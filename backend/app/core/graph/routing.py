@@ -294,6 +294,11 @@ SOFTENED_LIMITATION = "softened_by_context"  # contradicted as stated, not as me
 # OFF: every request, state field and output is byte-identical to before T73. Turning it on is a lead decision.
 RETRIEVAL_V2 = False
 
+# T81 (design §6): retrieval v3, only with RETRIEVAL_V2 on. Universal claims are searched with their T70 subject/outcome
+# filling an empty side, else the topic's one intervention; degenerate free-text rungs are not run; rerank uses the same frame.
+# OFF: byte-identical to before T81. Not in any label policy; turning it on is a lead decision.
+RETRIEVAL_V3 = False
+
 
 # T74 (design §5, §7): verifier and stance v5 (prompts verify_v5, stance_v3): contested evidence
 # is MIXED, non-applicable evidence is INSUFFICIENT (code post-checks in verifier.py), one
