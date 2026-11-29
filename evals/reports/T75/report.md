@@ -52,7 +52,7 @@ out of the routing hash, so `pipeline_version` is unchanged. v2 is part of the h
 ## v1 is byte-identical
 
 `t75_off_fingerprint.py` was run in this tree (after `apply_label_policy(v1)`) and in a worktree of
-`origin/auto/T74` @ 0674221. All **18 sha256 fingerprints match**:
+`origin/auto/T74` @ a9a0560. All **17 sha256 fingerprints match**:
 
 - T74's 12: every model request, the final state, the classification, persisted rows, claim views and
   the full `JobResultResponse`, for the sample and v135 008c97a3 runs.
