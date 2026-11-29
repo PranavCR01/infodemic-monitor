@@ -14,8 +14,8 @@
   "run_id": "T81-retrieval_v3-gold_other_tune-v3_ctx_depth50",
   "variant": "v3_ctx_depth50",
   "metric_name": "claims_with_gold_record_kept",
-  "value": 0.294,
-  "n_items": 34,
+  "value": 0.303,
+  "n_items": 33,
   "n_unit": "tune claims (gold SUPPORTED/CONTRADICTED with a cited PMID)",
-  "notes": "Tune split: development numbers, not product accuracy. 10/34 claims keep >=1 gold-cited PMID among the <=10 records passed to verification (11/51 gold records kept, 12 claims with one retrieved). (ii) the other tune videos; input: gold claim text, gold-derived context (topic subject, scope specific), as T73. LIVE NCBI E-utilities 2026-11-29 through one file cache (all configurations saw the same responses); retrieval nodes only, no critic rounds, no model calls. v2_ctx = T78's retrieval (RETRIEVAL_V2 + CLAIM_CONTEXT); v3_ctx = + RETRIEVAL_V3; v3_ctx_depth50 = v3 with Tier 1 50 deep (measured, not adopted). No CI."
+  "notes": "Tune split: development numbers, not product accuracy. 10/33 claims keep >=1 gold-cited PMID among the <=10 records passed to verification (11/50 gold records kept, 11 claims with one retrieved). (ii) the other tune videos; input: gold claim text, gold-derived context (topic subject, scope specific), as T73. LIVE NCBI E-utilities 2026-11-29 through one file cache (all configurations saw the same responses); retrieval nodes only, no critic rounds, no model calls. v2_ctx = T78's retrieval (RETRIEVAL_V2 + CLAIM_CONTEXT); v3_ctx = + RETRIEVAL_V3; v3_ctx_depth50 = v3 with Tier 1 50 deep (measured, not adopted). Screen-only claims excluded (lead 2026-11-29: OCR not used): v100 c1; all gold claims including them: 29/74. No CI."
 }

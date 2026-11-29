@@ -14,8 +14,8 @@
   "run_id": "T81-funnel-t78-never_retrieved_share",
   "variant": "T78 stored states (label_policy v2, real models)",
   "metric_name": "gold_records_never_retrieved_share",
-  "value": 0.781,
-  "n_items": 64,
-  "n_unit": "gold-cited PMIDs of T78 verified claims matched to a gold claim (33 claims)",
-  "notes": "Tune split: development numbers. Read from T78's stored states (origin/eval/T78), no model call, no re-run. Stages: never 50, dropped 4, kept-not-cited 0, cited 10. Matching: T72 automatic matcher as T80. The live depth check (NCBI, file cache) only locates never-retrieved records; it does not change these stages. No CI."
+  "value": 0.783,
+  "n_items": 60,
+  "n_unit": "gold-cited PMIDs of T78 speech-sourced verified claims matched to a gold claim (31 claims)",
+  "notes": "Tune split: development numbers. Read from T78's stored states (origin/eval/T78), no model call. Screen-only claims excluded (lead 2026-11-29: OCR not used). Stages: never 47, dropped 3, kept-not-cited 0, cited 10. Including screen-only (v114 c1, c2): 50/4/0/10 of 64. Matching: T72 automatic matcher as T80. Live NCBI depth check only locates records. No CI."
 }

@@ -6,6 +6,7 @@
    "group": "t66",
    "gold_claim": "c1",
    "pmid": "40416032",
+   "screen_only": false,
    "stage": "never",
    "claim_worst_query": "well_formed",
    "claim_best_query": "well_formed",
@@ -22,6 +23,7 @@
    "group": "t66",
    "gold_claim": "c1",
    "pmid": "32428300",
+   "screen_only": false,
    "stage": "cited",
    "claim_worst_query": "well_formed",
    "claim_best_query": "well_formed",
@@ -39,6 +41,7 @@
    "group": "t66",
    "gold_claim": "c2",
    "pmid": "32428300",
+   "screen_only": false,
    "stage": "never",
    "claim_worst_query": "stopword_pronoun",
    "claim_best_query": "stopword_pronoun",
@@ -57,6 +60,7 @@
    "group": "t66",
    "gold_claim": "c2",
    "pmid": "25161045",
+   "screen_only": false,
    "stage": "never",
    "claim_worst_query": "stopword_pronoun",
    "claim_best_query": "stopword_pronoun",
@@ -75,6 +79,7 @@
    "group": "t66",
    "gold_claim": "c2",
    "pmid": "40416032",
+   "screen_only": false,
    "stage": "never",
    "claim_worst_query": "stopword_pronoun",
    "claim_best_query": "stopword_pronoun",
@@ -91,6 +96,7 @@
    "group": "t66",
    "gold_claim": "c3",
    "pmid": "25161045",
+   "screen_only": false,
    "stage": "never",
    "claim_worst_query": "well_formed",
    "claim_best_query": "well_formed",
@@ -109,6 +115,7 @@
    "group": "t66",
    "gold_claim": "c3",
    "pmid": "37513547",
+   "screen_only": false,
    "stage": "never",
    "claim_worst_query": "well_formed",
    "claim_best_query": "well_formed",
@@ -125,6 +132,7 @@
    "group": "t66",
    "gold_claim": "c3",
    "pmid": "39820582",
+   "screen_only": false,
    "stage": "dropped",
    "claim_worst_query": "well_formed",
    "claim_best_query": "well_formed",
@@ -144,6 +152,7 @@
    "group": "t66",
    "gold_claim": "c3",
    "pmid": "23386268",
+   "screen_only": false,
    "stage": "never",
    "claim_worst_query": "well_formed",
    "claim_best_query": "well_formed",
@@ -164,6 +173,7 @@
    "group": "other_tune",
    "gold_claim": "c1",
    "pmid": "38351580",
+   "screen_only": false,
    "stage": "never",
    "claim_worst_query": "stopword_pronoun",
    "claim_best_query": "fragment",
@@ -181,6 +191,7 @@
    "group": "other_tune",
    "gold_claim": "c7",
    "pmid": "38967674",
+   "screen_only": false,
    "stage": "never",
    "claim_worst_query": "well_formed",
    "claim_best_query": "well_formed",
@@ -198,6 +209,7 @@
    "group": "t66",
    "gold_claim": "c2",
    "pmid": "40711778",
+   "screen_only": false,
    "stage": "never",
    "claim_worst_query": "well_formed",
    "claim_best_query": "well_formed",
@@ -214,6 +226,7 @@
    "group": "t66",
    "gold_claim": "c3",
    "pmid": "28612113",
+   "screen_only": false,
    "stage": "cited",
    "claim_worst_query": "well_formed",
    "claim_best_query": "well_formed",
@@ -229,6 +242,7 @@
    "group": "t66",
    "gold_claim": "c3",
    "pmid": "24789114",
+   "screen_only": false,
    "stage": "never",
    "claim_worst_query": "well_formed",
    "claim_best_query": "well_formed",
@@ -245,6 +259,7 @@
    "group": "t66",
    "gold_claim": "c1",
    "pmid": "25161045",
+   "screen_only": false,
    "stage": "never",
    "claim_worst_query": "well_formed",
    "claim_best_query": "well_formed",
@@ -263,6 +278,7 @@
    "group": "t66",
    "gold_claim": "c1",
    "pmid": "37513547",
+   "screen_only": false,
    "stage": "never",
    "claim_worst_query": "well_formed",
    "claim_best_query": "well_formed",
@@ -279,6 +295,7 @@
    "group": "t66",
    "gold_claim": "c3",
    "pmid": "40416032",
+   "screen_only": false,
    "stage": "never",
    "claim_worst_query": "well_formed",
    "claim_best_query": "well_formed",
@@ -295,6 +312,7 @@
    "group": "t66",
    "gold_claim": "c3",
    "pmid": "32428300",
+   "screen_only": false,
    "stage": "never",
    "claim_worst_query": "well_formed",
    "claim_best_query": "well_formed",
@@ -313,6 +331,7 @@
    "group": "t66",
    "gold_claim": "c5",
    "pmid": "28338764",
+   "screen_only": false,
    "stage": "cited",
    "claim_worst_query": "well_formed",
    "claim_best_query": "well_formed",
@@ -329,6 +348,7 @@
    "group": "t66",
    "gold_claim": "c5",
    "pmid": "33641343",
+   "screen_only": false,
    "stage": "cited",
    "claim_worst_query": "well_formed",
    "claim_best_query": "well_formed",
@@ -345,6 +365,7 @@
    "group": "t66",
    "gold_claim": "c2",
    "pmid": "41243115",
+   "screen_only": false,
    "stage": "cited",
    "claim_worst_query": "well_formed",
    "claim_best_query": "well_formed",
@@ -361,6 +382,7 @@
    "group": "t66",
    "gold_claim": "c2",
    "pmid": "23558162",
+   "screen_only": false,
    "stage": "never",
    "claim_worst_query": "well_formed",
    "claim_best_query": "well_formed",
@@ -378,6 +400,7 @@
    "group": "t66",
    "gold_claim": "c2",
    "pmid": "37905315",
+   "screen_only": false,
    "stage": "never",
    "claim_worst_query": "stopword_pronoun",
    "claim_best_query": "stopword_pronoun",
@@ -395,6 +418,7 @@
    "group": "t66",
    "gold_claim": "c2",
    "pmid": "25422909",
+   "screen_only": false,
    "stage": "never",
    "claim_worst_query": "stopword_pronoun",
    "claim_best_query": "stopword_pronoun",
@@ -412,6 +436,7 @@
    "group": "t66",
    "gold_claim": "c3",
    "pmid": "26205840",
+   "screen_only": false,
    "stage": "never",
    "claim_worst_query": "well_formed",
    "claim_best_query": "well_formed",
@@ -428,6 +453,7 @@
    "group": "t66",
    "gold_claim": "c3",
    "pmid": "25719336",
+   "screen_only": false,
    "stage": "never",
    "claim_worst_query": "well_formed",
    "claim_best_query": "well_formed",
@@ -444,6 +470,7 @@
    "group": "t66",
    "gold_claim": "c3",
    "pmid": "41634393",
+   "screen_only": false,
    "stage": "never",
    "claim_worst_query": "well_formed",
    "claim_best_query": "well_formed",
@@ -459,6 +486,7 @@
    "group": "t66",
    "gold_claim": "c6",
    "pmid": "40210826",
+   "screen_only": false,
    "stage": "cited",
    "claim_worst_query": "lost_subject",
    "claim_best_query": "lost_subject",
@@ -476,6 +504,7 @@
    "group": "t66",
    "gold_claim": "c6",
    "pmid": "33838606",
+   "screen_only": false,
    "stage": "cited",
    "claim_worst_query": "lost_subject",
    "claim_best_query": "lost_subject",
@@ -491,6 +520,7 @@
    "group": "t66",
    "gold_claim": "c6",
    "pmid": "34455534",
+   "screen_only": false,
    "stage": "cited",
    "claim_worst_query": "lost_subject",
    "claim_best_query": "lost_subject",
@@ -507,6 +537,7 @@
    "group": "t66",
    "gold_claim": "c7",
    "pmid": "37737817",
+   "screen_only": false,
    "stage": "dropped",
    "claim_worst_query": "well_formed",
    "claim_best_query": "well_formed",
@@ -526,6 +557,7 @@
    "group": "t66",
    "gold_claim": "c7",
    "pmid": "26257272",
+   "screen_only": false,
    "stage": "never",
    "claim_worst_query": "well_formed",
    "claim_best_query": "well_formed",
@@ -542,6 +574,7 @@
    "group": "t66",
    "gold_claim": "c1",
    "pmid": "40935270",
+   "screen_only": false,
    "stage": "never",
    "claim_worst_query": "wrong_concept",
    "claim_best_query": "wrong_concept",
@@ -559,6 +592,7 @@
    "group": "t66",
    "gold_claim": "c1",
    "pmid": "42416600",
+   "screen_only": false,
    "stage": "never",
    "claim_worst_query": "wrong_concept",
    "claim_best_query": "wrong_concept",
@@ -575,6 +609,7 @@
    "group": "t66",
    "gold_claim": "c1",
    "pmid": "42735223",
+   "screen_only": false,
    "stage": "never",
    "claim_worst_query": "wrong_concept",
    "claim_best_query": "wrong_concept",
@@ -591,6 +626,7 @@
    "group": "t66",
    "gold_claim": "c1",
    "pmid": "23629150",
+   "screen_only": false,
    "stage": "never",
    "claim_worst_query": "wrong_concept",
    "claim_best_query": "wrong_concept",
@@ -607,6 +643,7 @@
    "group": "t66",
    "gold_claim": "c2",
    "pmid": "30800285",
+   "screen_only": false,
    "stage": "never",
    "claim_worst_query": "lost_subject",
    "claim_best_query": "lost_subject",
@@ -624,6 +661,7 @@
    "group": "t66",
    "gold_claim": "c1",
    "pmid": "34401872",
+   "screen_only": false,
    "stage": "never",
    "claim_worst_query": "well_formed",
    "claim_best_query": "well_formed",
@@ -640,6 +678,7 @@
    "group": "t66",
    "gold_claim": "c1",
    "pmid": "34496196",
+   "screen_only": false,
    "stage": "never",
    "claim_worst_query": "well_formed",
    "claim_best_query": "well_formed",
@@ -655,6 +694,7 @@
    "group": "t66",
    "gold_claim": "c1",
    "pmid": "39202263",
+   "screen_only": false,
    "stage": "never",
    "claim_worst_query": "well_formed",
    "claim_best_query": "well_formed",
@@ -671,6 +711,7 @@
    "group": "t66",
    "gold_claim": "c2",
    "pmid": "34401872",
+   "screen_only": false,
    "stage": "never",
    "claim_worst_query": "well_formed",
    "claim_best_query": "well_formed",
@@ -687,6 +728,7 @@
    "group": "t66",
    "gold_claim": "c2",
    "pmid": "19571048",
+   "screen_only": false,
    "stage": "never",
    "claim_worst_query": "well_formed",
    "claim_best_query": "well_formed",
@@ -704,6 +746,7 @@
    "group": "t66",
    "gold_claim": "c2",
    "pmid": "39761023",
+   "screen_only": false,
    "stage": "never",
    "claim_worst_query": "well_formed",
    "claim_best_query": "well_formed",
@@ -721,6 +764,7 @@
    "group": "t66",
    "gold_claim": "c1",
    "pmid": "29528501",
+   "screen_only": false,
    "stage": "never",
    "claim_worst_query": "well_formed",
    "claim_best_query": "well_formed",
@@ -739,6 +783,7 @@
    "group": "t66",
    "gold_claim": "c2",
    "pmid": "7477165",
+   "screen_only": false,
    "stage": "cited",
    "claim_worst_query": "untranslated",
    "claim_best_query": "well_formed",
@@ -753,6 +798,7 @@
    "group": "t66",
    "gold_claim": "c2",
    "pmid": "1836712",
+   "screen_only": false,
    "stage": "never",
    "claim_worst_query": "untranslated",
    "claim_best_query": "well_formed",
@@ -769,6 +815,7 @@
    "group": "t66",
    "gold_claim": "c3",
    "pmid": "7477165",
+   "screen_only": false,
    "stage": "cited",
    "claim_worst_query": "untranslated",
    "claim_best_query": "well_formed",
@@ -783,6 +830,7 @@
    "group": "t66",
    "gold_claim": "c1",
    "pmid": "27633186",
+   "screen_only": false,
    "stage": "never",
    "claim_worst_query": "untranslated",
    "claim_best_query": "lost_subject",
@@ -800,6 +848,7 @@
    "group": "t66",
    "gold_claim": "c1",
    "pmid": "30615985",
+   "screen_only": false,
    "stage": "never",
    "claim_worst_query": "untranslated",
    "claim_best_query": "lost_subject",
@@ -816,6 +865,7 @@
    "group": "t66",
    "gold_claim": "c2",
    "pmid": "27633186",
+   "screen_only": false,
    "stage": "never",
    "claim_worst_query": "untranslated",
    "claim_best_query": "lost_subject",
@@ -833,6 +883,7 @@
    "group": "t66",
    "gold_claim": "c2",
    "pmid": "31422062",
+   "screen_only": false,
    "stage": "never",
    "claim_worst_query": "untranslated",
    "claim_best_query": "lost_subject",
@@ -851,6 +902,7 @@
    "group": "t66",
    "gold_claim": "c3",
    "pmid": "31422062",
+   "screen_only": false,
    "stage": "never",
    "claim_worst_query": "untranslated",
    "claim_best_query": "lost_subject",
@@ -869,6 +921,7 @@
    "group": "t66",
    "gold_claim": "c3",
    "pmid": "37952131",
+   "screen_only": false,
    "stage": "never",
    "claim_worst_query": "untranslated",
    "claim_best_query": "lost_subject",
@@ -887,6 +940,7 @@
    "group": "t66",
    "gold_claim": "c5",
    "pmid": "38018310",
+   "screen_only": false,
    "stage": "never",
    "claim_worst_query": "untranslated",
    "claim_best_query": "lost_subject",
@@ -904,6 +958,7 @@
    "group": "t66",
    "gold_claim": "c5",
    "pmid": "40437949",
+   "screen_only": false,
    "stage": "never",
    "claim_worst_query": "untranslated",
    "claim_best_query": "lost_subject",
@@ -920,6 +975,7 @@
    "group": "t66",
    "gold_claim": "c2",
    "pmid": "24651634",
+   "screen_only": true,
    "stage": "never",
    "claim_worst_query": "untranslated",
    "claim_best_query": "well_formed",
@@ -938,6 +994,7 @@
    "group": "t66",
    "gold_claim": "c2",
    "pmid": "34579105",
+   "screen_only": true,
    "stage": "never",
    "claim_worst_query": "untranslated",
    "claim_best_query": "well_formed",
@@ -954,6 +1011,7 @@
    "group": "t66",
    "gold_claim": "c2",
    "pmid": "35944931",
+   "screen_only": true,
    "stage": "dropped",
    "claim_worst_query": "untranslated",
    "claim_best_query": "well_formed",
@@ -974,6 +1032,7 @@
    "group": "t66",
    "gold_claim": "c3",
    "pmid": "24808490",
+   "screen_only": true,
    "stage": "never",
    "claim_worst_query": "untranslated",
    "claim_best_query": "well_formed",
@@ -992,6 +1051,7 @@
    "group": "t66",
    "gold_claim": "c1",
    "pmid": "16214597",
+   "screen_only": false,
    "stage": "never",
    "claim_worst_query": "untranslated",
    "claim_best_query": "lost_subject",
@@ -1009,6 +1069,7 @@
    "group": "t66",
    "gold_claim": "c2",
    "pmid": "35480616",
+   "screen_only": false,
    "stage": "never",
    "claim_worst_query": "untranslated",
    "claim_best_query": "well_formed",
@@ -1025,6 +1086,7 @@
    "group": "t66",
    "gold_claim": "c3",
    "pmid": "16214597",
+   "screen_only": false,
    "stage": "never",
    "claim_worst_query": "untranslated",
    "claim_best_query": "well_formed",
@@ -1042,6 +1104,7 @@
    "group": "t66",
    "gold_claim": "c3",
    "pmid": "33317019",
+   "screen_only": false,
    "stage": "dropped",
    "claim_worst_query": "untranslated",
    "claim_best_query": "well_formed",
@@ -1062,6 +1125,7 @@
    "group": "other_tune",
    "gold_claim": "c1",
    "pmid": "39384016",
+   "screen_only": false,
    "stage": "never",
    "claim_worst_query": "stopword_pronoun",
    "claim_best_query": "stopword_pronoun",
@@ -1085,6 +1149,7 @@
    "language": "und",
    "n_pool": 59,
    "n_kept": 10,
+   "screen_only": false,
    "queries": [
     {
      "query": "(\"Plant Oils\"[MeSH Terms] OR \"seed oils\"[tiab] OR \"vegetable oils\"[tiab])",
@@ -1117,6 +1182,7 @@
    "language": "en",
    "n_pool": 57,
    "n_kept": 10,
+   "screen_only": false,
    "queries": [
     {
      "query": "(\"saturated fat\"[tiab] OR \"saturated fatty acids\"[tiab])",
@@ -1150,6 +1216,7 @@
    "language": "en",
    "n_pool": 37,
    "n_kept": 10,
+   "screen_only": false,
    "queries": [
     {
      "query": "almost months healthier",
@@ -1179,6 +1246,7 @@
    "language": "en",
    "n_pool": 58,
    "n_kept": 10,
+   "screen_only": false,
    "queries": [
     {
      "query": "(\"Plant Oils\"[MeSH Terms] OR \"seed oils\"[tiab] OR \"vegetable oils\"[tiab])",
@@ -1213,6 +1281,7 @@
    "language": "en",
    "n_pool": 40,
    "n_kept": 10,
+   "screen_only": false,
    "queries": [
     {
      "query": "(\"Plant Oils\"[MeSH Terms] OR \"seed oils\"[tiab] OR \"vegetable oils\"[tiab])",
@@ -1244,6 +1313,7 @@
    "language": "und",
    "n_pool": 3,
    "n_kept": 1,
+   "screen_only": false,
    "queries": [
     {
      "query": "you'll abdominal fat",
@@ -1282,6 +1352,7 @@
    "language": "en",
    "n_pool": 40,
    "n_kept": 10,
+   "screen_only": false,
    "queries": [
     {
      "query": "(\"Prunus dulcis\"[MeSH Terms] OR almond[tiab])",
@@ -1313,6 +1384,7 @@
    "language": "en",
    "n_pool": 60,
    "n_kept": 10,
+   "screen_only": false,
    "queries": [
     {
      "query": "(\"Prunus dulcis\"[MeSH Terms] OR almond[tiab])",
@@ -1342,6 +1414,7 @@
    "language": "und",
    "n_pool": 9,
    "n_kept": 4,
+   "screen_only": false,
    "queries": [
     {
      "query": "you'll mood",
@@ -1375,6 +1448,7 @@
    "language": "und",
    "n_pool": 27,
    "n_kept": 10,
+   "screen_only": false,
    "queries": [
     {
      "query": "you'll sleep",
@@ -1413,6 +1487,7 @@
    "language": "en",
    "n_pool": 34,
    "n_kept": 10,
+   "screen_only": false,
    "queries": [
     {
      "query": "(Glutens[MeSH Terms] OR gluten[tiab]) AND ((Osteoporosis[MeSH Terms] OR osteoporosis[tiab]) OR (\"Autism Spectrum Disorder\"[MeSH Terms] OR autism[tiab]))",
@@ -1444,6 +1519,7 @@
    "language": "en",
    "n_pool": 40,
    "n_kept": 10,
+   "screen_only": false,
    "queries": [
     {
      "query": "(\"COVID-19 Vaccines\"[MeSH Terms] OR \"covid-19 vaccine\"[tiab])",
@@ -1473,6 +1549,7 @@
    "language": "en",
    "n_pool": 20,
    "n_kept": 10,
+   "screen_only": true,
    "queries": [
     {
      "query": "food million",
@@ -1497,6 +1574,7 @@
    "language": "en",
    "n_pool": 67,
    "n_kept": 10,
+   "screen_only": false,
    "queries": [
     {
      "query": "(Neoplasms[MeSH Terms] OR cancer[tiab] OR neoplasm[tiab] OR tumor[tiab])",
@@ -1534,6 +1612,7 @@
    "language": "en",
    "n_pool": 45,
    "n_kept": 10,
+   "screen_only": false,
    "queries": [
     {
      "query": "(Diet[MeSH Terms] OR diet[tiab]) AND (\"Autism Spectrum Disorder\"[MeSH Terms] OR autism[tiab])",
@@ -1566,6 +1645,7 @@
    "language": "en",
    "n_pool": 40,
    "n_kept": 2,
+   "screen_only": false,
    "queries": [
     {
      "query": "((\"Plant Oils\"[MeSH Terms] OR \"seed oils\"[tiab] OR \"vegetable oils\"[tiab]) AND ((Inflammation[MeSH Terms] OR inflammation[tiab]) OR (\"Cardiovascular Diseases\"[MeSH Terms] OR \"cardiovascular disease\"[tiab] OR \"heart disease\"[tiab]) OR (Obesity[MeSH Terms] OR obesity[tiab]))) AND (\"systematic review\"[pt] OR \"meta-analysis\"[pt] OR guideline[pt] OR \"practice guideline\"[pt] OR \"Cochrane Database Syst R",
@@ -1600,6 +1680,7 @@
    "language": "en",
    "n_pool": 58,
    "n_kept": 10,
+   "screen_only": false,
    "queries": [
     {
      "query": "(\"Dietary Carbohydrates\"[MeSH Terms] OR carbohydrate[tiab])",
@@ -1632,6 +1713,7 @@
    "language": "en",
    "n_pool": 40,
    "n_kept": 10,
+   "screen_only": false,
    "queries": [
     {
      "query": "(Butter[MeSH Terms] OR butter[tiab])",
@@ -1661,6 +1743,7 @@
    "language": "en",
    "n_pool": 43,
    "n_kept": 1,
+   "screen_only": false,
    "queries": [
     {
      "query": "hormonal problems endocrine",
@@ -1703,6 +1786,7 @@
    "language": "en",
    "n_pool": 36,
    "n_kept": 10,
+   "screen_only": false,
    "queries": [
     {
      "query": "(Vegetables[MeSH Terms] OR vegetables[tiab] OR \"vegetable intake\"[tiab])",
@@ -1727,6 +1811,7 @@
    "language": "en",
    "n_pool": 39,
    "n_kept": 10,
+   "screen_only": false,
    "queries": [
     {
      "query": "(\"Sodium Chloride, Dietary\"[MeSH Terms] OR \"salt intake\"[tiab] OR \"sodium intake\"[tiab]) AND (\"Cardiovascular Diseases\"[MeSH Terms] OR \"cardiovascular disease\"[tiab] OR \"heart disease\"[tiab])",
@@ -1759,6 +1844,7 @@
    "language": "en",
    "n_pool": 59,
    "n_kept": 10,
+   "screen_only": false,
    "queries": [
     {
      "query": "(\"Sodium Chloride, Dietary\"[MeSH Terms] OR \"salt intake\"[tiab] OR \"sodium intake\"[tiab])",
@@ -1788,6 +1874,7 @@
    "language": "en",
    "n_pool": 64,
    "n_kept": 10,
+   "screen_only": false,
    "queries": [
     {
      "query": "(\"Sodium Chloride, Dietary\"[MeSH Terms] OR \"salt intake\"[tiab] OR \"sodium intake\"[tiab]) AND (\"Administration, Oral\"[MeSH Terms] OR oral[tiab] OR dietary[tiab])",
@@ -1822,6 +1909,7 @@
    "language": "en",
    "n_pool": 53,
    "n_kept": 10,
+   "screen_only": false,
    "queries": [
     {
      "query": "(\"Sodium Chloride, Dietary\"[MeSH Terms] OR \"salt intake\"[tiab] OR \"sodium intake\"[tiab])",
@@ -1851,6 +1939,7 @@
    "language": "en",
    "n_pool": 39,
    "n_kept": 0,
+   "screen_only": false,
    "queries": [
     {
      "query": "milligrams resulted cardiac",
@@ -1888,6 +1977,7 @@
    "language": "en",
    "n_pool": 5,
    "n_kept": 1,
+   "screen_only": false,
    "queries": [
     {
      "query": "there's protective none",
@@ -1925,6 +2015,7 @@
    "language": "en",
    "n_pool": 53,
    "n_kept": 10,
+   "screen_only": false,
    "queries": [
     {
      "query": "(Obesity[MeSH Terms] OR obesity[tiab] OR \"body fatness\"[tiab]) AND (Neoplasms[MeSH Terms] OR cancer[tiab] OR neoplasm[tiab] OR tumor[tiab])",
@@ -1959,6 +2050,7 @@
    "language": "und",
    "n_pool": 57,
    "n_kept": 10,
+   "screen_only": false,
    "queries": [
     {
      "query": "(Fabaceae[MeSH Terms] OR legumes[tiab]) AND (Vegetables[MeSH Terms] OR vegetables[tiab] OR \"vegetable intake\"[tiab])",
@@ -1992,6 +2084,7 @@
    "language": "en",
    "n_pool": 35,
    "n_kept": 10,
+   "screen_only": false,
    "queries": [
     {
      "query": "(\"Red Meat\"[MeSH Terms] OR \"processed meat\"[tiab] OR \"red meat\"[tiab])",
@@ -2029,6 +2122,7 @@
    "language": "en",
    "n_pool": 58,
    "n_kept": 10,
+   "screen_only": false,
    "queries": [
     {
      "query": "(Colonoscopy[MeSH Terms] OR colonoscopy[tiab]) AND (Neoplasms[MeSH Terms] OR cancer[tiab] OR neoplasm[tiab] OR tumor[tiab])",
@@ -2063,6 +2157,7 @@
    "language": "en",
    "n_pool": 59,
    "n_kept": 10,
+   "screen_only": false,
    "queries": [
     {
      "query": "(Calcium[MeSH Terms] OR calcium[tiab]) AND ((\"Cardiovascular Diseases\"[MeSH Terms] OR \"cardiovascular disease\"[tiab] OR \"heart disease\"[tiab]) OR (Stroke[MeSH Terms] OR stroke[tiab]) OR (Cholesterol[MeSH Terms] OR cholesterol[tiab]))",
@@ -2092,6 +2187,7 @@
    "language": "en",
    "n_pool": 40,
    "n_kept": 10,
+   "screen_only": false,
    "queries": [
     {
      "query": "(Calcium[MeSH Terms] OR calcium[tiab]) AND ((\"Blood Coagulation\"[MeSH Terms] OR coagulation[tiab] OR clotting[tiab]) OR (Cholesterol[MeSH Terms] OR cholesterol[tiab]))",
@@ -2123,6 +2219,7 @@
    "language": "en",
    "n_pool": 59,
    "n_kept": 10,
+   "screen_only": false,
    "queries": [
     {
      "query": "(\"Tobacco Smoking\"[MeSH Terms] OR smoking[tiab])",
@@ -2157,6 +2254,7 @@
    "language": "en",
    "n_pool": 60,
    "n_kept": 10,
+   "screen_only": false,
    "queries": [
     {
      "query": "(\"Tobacco Smoking\"[MeSH Terms] OR smoking[tiab])",
@@ -2186,6 +2284,7 @@
    "language": "en",
    "n_pool": 40,
    "n_kept": 10,
+   "screen_only": false,
    "queries": [
     {
      "query": "(\"Alcohol Drinking\"[MeSH Terms] OR alcohol[tiab])",
@@ -2224,6 +2323,7 @@
    "language": "en",
    "n_pool": 37,
    "n_kept": 10,
+   "screen_only": false,
    "queries": [
     {
      "query": "(Vaccines[MeSH Terms] OR vaccine[tiab] OR vaccination[tiab]) AND (\"Abortion, Spontaneous\"[MeSH Terms] OR miscarriage[tiab]) AND (Pregnancy[MeSH Terms] OR pregnancy[tiab])",
@@ -2258,6 +2358,7 @@
    "language": "en",
    "n_pool": 73,
    "n_kept": 10,
+   "screen_only": false,
    "queries": [
     {
      "query": "(Vaccines[MeSH Terms] OR vaccine[tiab] OR vaccination[tiab]) AND (Pregnancy[MeSH Terms] OR pregnancy[tiab])",
@@ -2294,6 +2395,7 @@
    "language": "en",
    "n_pool": 39,
    "n_kept": 10,
+   "screen_only": false,
    "queries": [
     {
      "query": "(Vaccines[MeSH Terms] OR vaccine[tiab] OR vaccination[tiab]) AND (\"Abortion, Spontaneous\"[MeSH Terms] OR miscarriage[tiab])",
@@ -2326,6 +2428,7 @@
    "language": "en",
    "n_pool": 86,
    "n_kept": 10,
+   "screen_only": false,
    "queries": [
     {
      "query": "(\"Drinking Water\"[MeSH Terms] OR \"water intake\"[tiab]) AND (Infant[MeSH Terms] OR infants[tiab])",
@@ -2367,6 +2470,7 @@
    "language": "en",
    "n_pool": 46,
    "n_kept": 10,
+   "screen_only": false,
    "queries": [
     {
      "query": "(\"Blood-Brain Barrier\"[MeSH Terms] OR \"blood-brain barrier\"[tiab])",
@@ -2396,6 +2500,7 @@
    "language": "en",
    "n_pool": 20,
    "n_kept": 10,
+   "screen_only": false,
    "queries": [
     {
      "query": "(Fluorides[MeSH Terms] OR fluoride[tiab]) AND (\"Blood-Brain Barrier\"[MeSH Terms] OR \"blood-brain barrier\"[tiab]) AND (Infant[MeSH Terms] OR infants[tiab])",
@@ -2430,6 +2535,7 @@
    "language": "en",
    "n_pool": 58,
    "n_kept": 10,
+   "screen_only": false,
    "queries": [
     {
      "query": "(Fluorides[MeSH Terms] OR fluoride[tiab]) AND (Infant[MeSH Terms] OR infants[tiab])",
@@ -2464,6 +2570,7 @@
    "language": "en",
    "n_pool": 20,
    "n_kept": 1,
+   "screen_only": false,
    "queries": [
     {
      "query": "(\"Milk, Human\"[MeSH Terms] OR \"breast milk\"[tiab] OR \"human milk\"[tiab]) AND (\"Drinking Water\"[MeSH Terms] OR \"water intake\"[tiab]) AND (Infant[MeSH Terms] OR infants[tiab])",
@@ -2498,6 +2605,7 @@
    "language": "es",
    "n_pool": 6,
    "n_kept": 2,
+   "screen_only": false,
    "queries": [
     {
      "query": "espermatosoides mujeres resistentes",
@@ -2527,6 +2635,7 @@
    "language": "es",
    "n_pool": 35,
    "n_kept": 1,
+   "screen_only": false,
    "queries": [
     {
      "query": "programan relaciones específico",
@@ -2569,6 +2678,7 @@
    "language": "es",
    "n_pool": 40,
    "n_kept": 10,
+   "screen_only": false,
    "queries": [
     {
      "query": "((Ovulation[MeSH Terms] OR ovulation[tiab]) OR (\"Sex Preselection\"[MeSH Terms] OR \"sex selection\"[tiab] OR \"sex ratio\"[tiab]))",
@@ -2600,6 +2710,7 @@
    "language": "es",
    "n_pool": 40,
    "n_kept": 10,
+   "screen_only": false,
    "queries": [
     {
      "query": "((Ovulation[MeSH Terms] OR ovulation[tiab]) OR (\"Sex Preselection\"[MeSH Terms] OR \"sex selection\"[tiab] OR \"sex ratio\"[tiab]))",
@@ -2629,6 +2740,7 @@
    "language": "es",
    "n_pool": 2,
    "n_kept": 0,
+   "screen_only": false,
    "queries": [
     {
      "query": "espermatosoides mujeres sobreviven",
@@ -2658,6 +2770,7 @@
    "language": "en",
    "n_pool": 20,
    "n_kept": 9,
+   "screen_only": false,
    "queries": [
     {
      "query": "any disease free",
@@ -2691,6 +2804,7 @@
    "language": "en",
    "n_pool": 20,
    "n_kept": 10,
+   "screen_only": false,
    "queries": [
     {
      "query": "(grounding[tiab] OR earthing[tiab]) AND (Inflammation[MeSH Terms] OR inflammation[tiab])",
@@ -2720,6 +2834,7 @@
    "language": "en",
    "n_pool": 54,
    "n_kept": 10,
+   "screen_only": false,
    "queries": [
     {
      "query": "(grounding[tiab] OR earthing[tiab]) AND (Inflammation[MeSH Terms] OR inflammation[tiab])",
@@ -2754,6 +2869,7 @@
    "language": "en",
    "n_pool": 60,
    "n_kept": 10,
+   "screen_only": true,
    "queries": [
     {
      "query": "(Inflammation[MeSH Terms] OR inflammation[tiab])",
@@ -2788,6 +2904,7 @@
    "language": "en",
    "n_pool": 40,
    "n_kept": 10,
+   "screen_only": false,
    "queries": [
     {
      "query": "(grounding[tiab] OR earthing[tiab])",
@@ -2817,6 +2934,7 @@
    "language": "es",
    "n_pool": 60,
    "n_kept": 10,
+   "screen_only": false,
    "queries": [
     {
      "query": "(Vaccines[MeSH Terms] OR vaccine[tiab] OR vaccination[tiab]) AND (\"COVID-19\"[MeSH Terms] OR \"covid-19\"[tiab] OR \"sars-cov-2\"[tiab])",
@@ -2851,6 +2969,7 @@
    "language": "es",
    "n_pool": 40,
    "n_kept": 10,
+   "screen_only": false,
    "queries": [
     {
      "query": "(\"COVID-19\"[MeSH Terms] OR \"covid-19\"[tiab] OR \"sars-cov-2\"[tiab])",
@@ -2885,6 +3004,7 @@
    "language": "es",
    "n_pool": 40,
    "n_kept": 10,
+   "screen_only": false,
    "queries": [
     {
      "query": "(Vaccines[MeSH Terms] OR vaccine[tiab] OR vaccination[tiab])",
@@ -2914,6 +3034,7 @@
    "language": "en",
    "n_pool": 40,
    "n_kept": 10,
+   "screen_only": false,
    "queries": [
     {
      "query": "(\"Brain Neoplasms\"[MeSH Terms] OR \"brain tumor\"[tiab] OR meningioma[tiab])",
@@ -2943,6 +3064,7 @@
    "language": "en",
    "n_pool": 51,
    "n_kept": 10,
+   "screen_only": false,
    "queries": [
     {
      "query": "(\"Radiation, Ionizing\"[MeSH Terms] OR \"ionizing radiation\"[tiab]) AND (\"Brain Neoplasms\"[MeSH Terms] OR \"brain tumor\"[tiab] OR meningioma[tiab])",
@@ -2972,6 +3094,7 @@
    "language": "en",
    "n_pool": 80,
    "n_kept": 10,
+   "screen_only": false,
    "queries": [
     {
      "query": "(Neoplasms[MeSH Terms] OR cancer[tiab] OR neoplasm[tiab] OR tumor[tiab])",
@@ -3006,6 +3129,7 @@
    "language": "en",
    "n_pool": 41,
    "n_kept": 1,
+   "screen_only": false,
    "queries": [
     {
      "query": "(Neoplasms[MeSH Terms] OR cancer[tiab] OR neoplasm[tiab] OR tumor[tiab])",
@@ -3035,6 +3159,7 @@
    "language": "en",
    "n_pool": 60,
    "n_kept": 2,
+   "screen_only": false,
    "queries": [
     {
      "query": "(\"Brain Neoplasms\"[MeSH Terms] OR \"brain tumor\"[tiab] OR meningioma[tiab])",
@@ -3067,6 +3192,7 @@
    "language": "es",
    "n_pool": 40,
    "n_kept": 10,
+   "screen_only": false,
    "queries": [
     {
      "query": "(\"Diabetes Mellitus, Type 2\"[MeSH Terms] OR \"type 2 diabetes\"[tiab])",
@@ -3104,6 +3230,7 @@
    "language": "es",
    "n_pool": 86,
    "n_kept": 10,
+   "screen_only": false,
    "queries": [
     {
      "query": "(Stroke[MeSH Terms] OR stroke[tiab])",
@@ -3151,6 +3278,7 @@
    "language": "es",
    "n_pool": 60,
    "n_kept": 10,
+   "screen_only": false,
    "queries": [
     {
      "query": "(\"Cardiovascular Diseases\"[MeSH Terms] OR \"cardiovascular disease\"[tiab] OR \"heart disease\"[tiab])",
@@ -3193,6 +3321,7 @@
    "language": "es",
    "n_pool": 58,
    "n_kept": 0,
+   "screen_only": false,
    "queries": [
     {
      "query": "(((Neoplasms[MeSH Terms] OR cancer[tiab] OR neoplasm[tiab] OR tumor[tiab]) OR (Pancreatitis[MeSH Terms] OR pancreatitis[tiab]) OR (Seizures[MeSH Terms] OR seizures[tiab]) OR (\"Diabetes Mellitus, Type 2\"[MeSH Terms] OR \"type 2 diabetes\"[tiab]) OR (Stroke[MeSH Terms] OR stroke[tiab]))) AND (\"systematic review\"[pt] OR \"meta-analysis\"[pt] OR guideline[pt] OR \"practice guideline\"[pt] OR \"Cochrane Datab",
@@ -3247,6 +3376,7 @@
    "language": "es",
    "n_pool": 1,
    "n_kept": 0,
+   "screen_only": false,
    "queries": [
     {
      "query": "aumentando páncreas funcionar",
@@ -3290,6 +3420,7 @@
    "language": "es",
    "n_pool": 39,
    "n_kept": 10,
+   "screen_only": true,
    "queries": [
     {
      "query": "(\"Sodium Chloride, Dietary\"[MeSH Terms] OR \"salt intake\"[tiab] OR \"sodium intake\"[tiab]) AND (\"Cardiovascular Diseases\"[MeSH Terms] OR \"cardiovascular disease\"[tiab] OR \"heart disease\"[tiab])",
@@ -3321,6 +3452,7 @@
    "language": "es",
    "n_pool": 38,
    "n_kept": 10,
+   "screen_only": true,
    "queries": [
     {
      "query": "(\"Dietary Carbohydrates\"[MeSH Terms] OR carbohydrate[tiab])",
@@ -3350,6 +3482,7 @@
    "language": "es",
    "n_pool": 39,
    "n_kept": 0,
+   "screen_only": true,
    "queries": [
     {
      "query": "(\"Sodium Chloride, Dietary\"[MeSH Terms] OR \"salt intake\"[tiab] OR \"sodium intake\"[tiab])",
@@ -3379,6 +3512,7 @@
    "language": "es",
    "n_pool": 77,
    "n_kept": 7,
+   "screen_only": false,
    "queries": [
     {
      "query": "(Seawater[MeSH Terms] OR seawater[tiab] OR \"sea water\"[tiab]) AND (\"Metals, Heavy\"[MeSH Terms] OR \"heavy metals\"[tiab])",
@@ -3413,6 +3547,7 @@
    "language": "es",
    "n_pool": 34,
    "n_kept": 1,
+   "screen_only": false,
    "queries": [
     {
      "query": "(Vaccines[MeSH Terms] OR vaccine[tiab] OR vaccination[tiab]) AND (\"Metals, Heavy\"[MeSH Terms] OR \"heavy metals\"[tiab])",
@@ -3442,6 +3577,7 @@
    "language": "und",
    "n_pool": 72,
    "n_kept": 1,
+   "screen_only": false,
    "queries": [
     {
      "query": "(Seawater[MeSH Terms] OR seawater[tiab] OR \"sea water\"[tiab])",
@@ -3481,6 +3617,7 @@
    "language": "es",
    "n_pool": 39,
    "n_kept": 10,
+   "screen_only": false,
    "queries": [
     {
      "query": "(Seawater[MeSH Terms] OR seawater[tiab] OR \"sea water\"[tiab])",
@@ -3510,6 +3647,7 @@
    "language": "es",
    "n_pool": 0,
    "n_kept": 0,
+   "screen_only": false,
    "queries": [
     {
      "query": "constantemente residuos acumuladas",
@@ -3555,6 +3693,7 @@
    "language": "es",
    "n_pool": 39,
    "n_kept": 10,
+   "screen_only": false,
    "queries": [
     {
      "query": "(\"Hydroxymethylglutaryl-CoA Reductase Inhibitors\"[MeSH Terms] OR statin[tiab])",
@@ -3591,6 +3730,7 @@
    "language": "es",
    "n_pool": 40,
    "n_kept": 10,
+   "screen_only": false,
    "queries": [
     {
      "query": "(Ubiquinone[MeSH Terms] OR \"coenzyme q10\"[tiab])",
@@ -3623,6 +3763,7 @@
    "language": "es",
    "n_pool": 38,
    "n_kept": 10,
+   "screen_only": false,
    "queries": [
     {
      "query": "(\"Dietary Carbohydrates\"[MeSH Terms] OR carbohydrate[tiab]) AND (Cholesterol[MeSH Terms] OR cholesterol[tiab])",
@@ -3652,6 +3793,7 @@
    "language": "es",
    "n_pool": 41,
    "n_kept": 1,
+   "screen_only": false,
    "queries": [
     {
      "query": "(Cholesterol[MeSH Terms] OR cholesterol[tiab])",
@@ -3686,6 +3828,7 @@
    "language": "es",
    "n_pool": 40,
    "n_kept": 10,
+   "screen_only": false,
    "queries": [
     {
      "query": "((Cholesterol[MeSH Terms] OR cholesterol[tiab]) OR (\"Alzheimer Disease\"[MeSH Terms] OR alzheimer[tiab] OR dementia[tiab]))",
@@ -3722,6 +3865,7 @@
    "language": "en",
    "n_pool": 39,
    "n_kept": 10,
+   "screen_only": false,
    "queries": [
     {
      "query": "about parts million",
@@ -3751,6 +3895,7 @@
    "language": "en",
    "n_pool": 60,
    "n_kept": 10,
+   "screen_only": false,
    "queries": [
     {
      "query": "(Benzene[MeSH Terms] OR benzene[tiab])",
@@ -3780,6 +3925,7 @@
    "language": "en",
    "n_pool": 42,
    "n_kept": 1,
+   "screen_only": false,
    "queries": [
     {
      "query": "(Benzene[MeSH Terms] OR benzene[tiab]) AND (Cosmetics[MeSH Terms] OR cosmetic[tiab] OR \"personal care product\"[tiab] OR sunscreen[tiab])",
@@ -3819,6 +3965,7 @@
    "language": "en",
    "n_pool": 60,
    "n_kept": 10,
+   "screen_only": false,
    "queries": [
     {
      "query": "(Benzene[MeSH Terms] OR benzene[tiab])",
@@ -3848,6 +3995,7 @@
    "language": "en",
    "n_pool": 60,
    "n_kept": 0,
+   "screen_only": false,
    "queries": [
     {
      "query": "(Benzene[MeSH Terms] OR benzene[tiab]) AND (Cosmetics[MeSH Terms] OR cosmetic[tiab] OR \"personal care product\"[tiab] OR sunscreen[tiab])",
@@ -3882,6 +4030,7 @@
    "language": "en",
    "n_pool": 39,
    "n_kept": 1,
+   "screen_only": false,
    "queries": [
     {
      "query": "(\"Panic Disorder\"[MeSH Terms] OR \"panic attack\"[tiab])",
@@ -3900,19 +4049,19 @@
   "requests": 0
  },
  "summary": {
-  "gold_records": 64,
-  "matched_claims_with_gold_pmid": 33,
+  "gold_records": 60,
+  "matched_claims_with_gold_pmid": 31,
   "stages": {
-   "never": 50,
-   "dropped": 4,
+   "never": 47,
+   "dropped": 3,
    "kept_not_cited": 0,
    "cited": 10
   },
   "stage_share": {
-   "never": 0.781,
-   "dropped": 0.062,
+   "never": 0.783,
+   "dropped": 0.05,
    "kept_not_cited": 0.0,
-   "cited": 0.156
+   "cited": 0.167
   },
   "by_group": {
    "other_tune": {
@@ -3922,8 +4071,8 @@
     "cited": 0
    },
    "t66": {
-    "never": 47,
-    "dropped": 4,
+    "never": 44,
+    "dropped": 3,
     "kept_not_cited": 0,
     "cited": 10
    }
@@ -3933,10 +4082,10 @@
    "stopword_pronoun": 7,
    "wrong_concept": 4,
    "lost_subject": 1,
-   "untranslated": 15
+   "untranslated": 12
   },
   "never_by_claim_best_query": {
-   "well_formed": 29,
+   "well_formed": 26,
    "stopword_pronoun": 6,
    "fragment": 1,
    "wrong_concept": 4,
@@ -3946,33 +4095,56 @@
    "21-50": 3,
    "1-20 (live order moved)": 2,
    "51-200": 2,
-   "not in top 200": 43
+   "not in top 200": 40
   },
   "dropped_reasons": {
    "over_cap": 2,
-   "below_threshold": 2
+   "below_threshold": 1
   },
   "queries": {
-   "verified_claims": 85,
-   "queries": 197,
+   "verified_claims": 80,
+   "queries": 188,
    "classes": {
-    "stopword_pronoun": 10,
+    "stopword_pronoun": 9,
     "fragment": 11,
-    "untranslated": 33,
-    "lost_subject": 25,
+    "untranslated": 30,
+    "lost_subject": 23,
     "wrong_concept": 4,
-    "well_formed": 114
+    "well_formed": 111
    }
   },
   "claims_by_worst_query": {
    "well_formed": 39,
-   "stopword_pronoun": 7,
+   "stopword_pronoun": 6,
    "fragment": 8,
-   "lost_subject": 4,
+   "lost_subject": 3,
    "wrong_concept": 2,
-   "untranslated": 25
+   "untranslated": 22
   },
-  "claims_with_lost_referent": 20
+  "claims_with_lost_referent": 19,
+  "screen_only": {
+   "claims": [
+    "v23 c3",
+    "v92 c4",
+    "v114 c1",
+    "v114 c2",
+    "v114 c3"
+   ],
+   "stages": {
+    "never": 3,
+    "dropped": 1
+   }
+  },
+  "all_including_screen_only": {
+   "gold_records": 64,
+   "matched_claims_with_gold_pmid": 33,
+   "stages": {
+    "never": 50,
+    "dropped": 4,
+    "kept_not_cited": 0,
+    "cited": 10
+   }
+  }
  },
  "inputs": {
   "t78_ref": "origin/eval/T78",

@@ -48,7 +48,7 @@ def real_cases():
     ta = TypeAdapter(PipelineState)
     videos, gold = fn.tune_rows()
     t66 = fn.t66_videos()
-    cases, stored = [], {}
+    cases, stored, screen = [], {}, {}
     for vid in fn.t78_video_ids():
         assert videos[vid]["split"] == "tune", vid
         st = ta.validate_python(fn.load_t78(vid)["state"])
@@ -65,6 +65,7 @@ def real_cases():
             pm = gold_pmids(g["evidence_supporting"], g["evidence_contradicting"])
             if not pm:
                 continue
+            screen[(vid, c.claim_id)] = fn.screen_only(c.source_segment_ids, g)
             measured.append(ClaimCase(vid, c.claim_id, c.claim_text, c.claim_kind or "research_question", pm,
                                       "t72" if vid in t66 else "other_tune", gid, g["claim_verdict"]))
             stored[(vid, c.claim_id)] = [q.query for rnd in (st.get("retrieval_v2_trail") or {}).get(c.claim_id, [])
@@ -76,7 +77,7 @@ def real_cases():
                if c.claim_id not in ids]
         cases.append(VideoCase(vid, "", measured, ctx, contexts=dict(st.get("claim_contexts") or {}),
                                topic=st.get("video_topic")))
-    return cases, stored
+    return cases, stored, screen
 
 
 class CountingClient:
@@ -97,6 +98,12 @@ class CountingClient:
     def fetch(self, *a, **k):
         self.fetches += 1
         return self.inner.fetch(*a, **k)
+
+
+def fn_gold() -> dict:
+    import t81_funnel as fn
+
+    return fn.tune_rows()[1]
 
 
 def per_claim_requests(state, cid: str) -> dict:
@@ -125,7 +132,8 @@ def main(argv=None) -> int:
     client = CountingClient(inner)
     retriever = EvidenceRetriever(client, cache, max_results=20)
     gold_cases, _ = build_cases()
-    real, stored = real_cases()
+    real, stored, screen = real_cases()
+    gold_rows = {(r["video_id"], r["claim_id"]): r for rows in fn_gold().values() for r in rows}
     out: dict = {"inputs": {"pubmed": "offline cache" if args.offline else "live NCBI E-utilities (esearch/efetch)",
                             "ncbi_api_key": bool(os.environ.get("NCBI_API_KEY")), "split": "tune",
                             "gold": "T73 gold set: gold claim text, gold-derived context (topic subject, specific)",
@@ -146,12 +154,17 @@ def main(argv=None) -> int:
                         for c in vc.claims:
                             row = claim_result(c, state)
                             row["requests"] = per_claim_requests(state, c.claim_id)
+                            row["screen_only"] = (screen[(vc.video_id, c.claim_id)] if set_name == "real" else
+                                                  gold_rows[(vc.video_id, c.claim_id)].get("claim_source") == "screen")
                             if set_name == "real" and name == "v2_ctx":
                                 row["reproduces_t78_queries"] = row["queries"] == stored[(vc.video_id, c.claim_id)]
                             rows.append(row)
                         print(f"{name} {set_name} {vc.video_id}: "
                               f"{sum(bool(r['kept']) for r in rows[-len(vc.claims):])}/{len(vc.claims)}", flush=True)
-                    summ = summarize(rows)
+                    # Headline excludes screen-only claims (lead 2026-11-29: OCR is not used).
+                    summ = summarize([r for r in rows if not r["screen_only"]])
+                    summ["screen_only"] = [f"{r['video']} {r['claim']}" for r in rows if r["screen_only"]]
+                    summ["all_including_screen_only"] = summarize(rows)["all"]
                     summ["esearch_per_claim"] = round(sum(r["requests"]["esearch"] for r in rows) / max(1, len(rows)), 2)
                     summ["efetch_max_per_claim"] = round(
                         sum(r["requests"]["efetch_max"] for r in rows) / max(1, len(rows)), 2)

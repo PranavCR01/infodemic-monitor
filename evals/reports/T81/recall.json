@@ -19,28 +19,28 @@
    "gold": {
     "summary": {
      "all": {
-      "claims": 74,
-      "any_gold_retrieved": 34,
+      "claims": 73,
+      "any_gold_retrieved": 33,
       "any_gold_kept": 29,
-      "gold_records": 116,
-      "gold_records_retrieved": 44,
+      "gold_records": 115,
+      "gold_records_retrieved": 43,
       "gold_records_kept": 35,
-      "record_recall_kept": 0.302,
+      "record_recall_kept": 0.304,
       "causal_claims": 17,
       "drift_records_kept_causal": 2,
-      "tier1_kept": 452
+      "tier1_kept": 445
      },
      "other_tune": {
-      "claims": 34,
-      "any_gold_retrieved": 10,
+      "claims": 33,
+      "any_gold_retrieved": 9,
       "any_gold_kept": 8,
-      "gold_records": 51,
-      "gold_records_retrieved": 11,
+      "gold_records": 50,
+      "gold_records_retrieved": 10,
       "gold_records_kept": 8,
-      "record_recall_kept": 0.157,
+      "record_recall_kept": 0.16,
       "causal_claims": 4,
       "drift_records_kept_causal": 0,
-      "tier1_kept": 155
+      "tier1_kept": 148
      },
      "t72": {
       "claims": 40,
@@ -53,6 +53,21 @@
       "causal_claims": 13,
       "drift_records_kept_causal": 2,
       "tier1_kept": 297
+     },
+     "screen_only": [
+      "v100 c1"
+     ],
+     "all_including_screen_only": {
+      "claims": 74,
+      "any_gold_retrieved": 34,
+      "any_gold_kept": 29,
+      "gold_records": 116,
+      "gold_records_retrieved": 44,
+      "gold_records_kept": 35,
+      "record_recall_kept": 0.302,
+      "causal_claims": 17,
+      "drift_records_kept_causal": 2,
+      "tier1_kept": 452
      },
      "esearch_per_claim": 3.12,
      "efetch_max_per_claim": 2.43
@@ -99,7 +114,8 @@
       "requests": {
        "esearch": 3,
        "efetch_max": 2
-      }
+      },
+      "screen_only": true
      },
      {
       "video": "v109",
@@ -146,7 +162,8 @@
       "requests": {
        "esearch": 3,
        "efetch_max": 2
-      }
+      },
+      "screen_only": false
      },
      {
       "video": "v109",
@@ -193,7 +210,8 @@
       "requests": {
        "esearch": 3,
        "efetch_max": 3
-      }
+      },
+      "screen_only": false
      },
      {
       "video": "v109",
@@ -241,7 +259,8 @@
       "requests": {
        "esearch": 3,
        "efetch_max": 2
-      }
+      },
+      "screen_only": false
      },
      {
       "video": "v109",
@@ -286,7 +305,8 @@
       "requests": {
        "esearch": 3,
        "efetch_max": 2
-      }
+      },
+      "screen_only": false
      },
      {
       "video": "v109",
@@ -330,7 +350,8 @@
       "requests": {
        "esearch": 3,
        "efetch_max": 2
-      }
+      },
+      "screen_only": false
      },
      {
       "video": "v109",
@@ -376,7 +397,8 @@
       "requests": {
        "esearch": 3,
        "efetch_max": 2
-      }
+      },
+      "screen_only": false
      },
      {
       "video": "v109",
@@ -421,7 +443,8 @@
       "requests": {
        "esearch": 3,
        "efetch_max": 2
-      }
+      },
+      "screen_only": false
      },
      {
       "video": "v109",
@@ -462,7 +485,8 @@
       "requests": {
        "esearch": 3,
        "efetch_max": 2
-      }
+      },
+      "screen_only": false
      },
      {
       "video": "v109",
@@ -509,7 +533,8 @@
       "requests": {
        "esearch": 3,
        "efetch_max": 2
-      }
+      },
+      "screen_only": false
      },
      {
       "video": "v109",
@@ -554,7 +579,8 @@
       "requests": {
        "esearch": 3,
        "efetch_max": 2
-      }
+      },
+      "screen_only": false
      },
      {
       "video": "v110",
@@ -585,7 +611,8 @@
       "requests": {
        "esearch": 3,
        "efetch_max": 0
-      }
+      },
+      "screen_only": false
      },
      {
       "video": "v111",
@@ -614,7 +641,8 @@
       "requests": {
        "esearch": 2,
        "efetch_max": 2
-      }
+      },
+      "screen_only": false
      },
      {
       "video": "v111",
@@ -656,7 +684,8 @@
       "requests": {
        "esearch": 3,
        "efetch_max": 2
-      }
+      },
+      "screen_only": false
      },
      {
       "video": "v114",
@@ -701,7 +730,8 @@
       "requests": {
        "esearch": 3,
        "efetch_max": 2
-      }
+      },
+      "screen_only": false
      },
      {
       "video": "v114",
@@ -742,7 +772,8 @@
       "requests": {
        "esearch": 3,
        "efetch_max": 3
-      }
+      },
+      "screen_only": false
      },
      {
       "video": "v119",
@@ -785,7 +816,8 @@
       "requests": {
        "esearch": 4,
        "efetch_max": 4
-      }
+      },
+      "screen_only": false
      },
      {
       "video": "v121",
@@ -819,7 +851,8 @@
       "requests": {
        "esearch": 3,
        "efetch_max": 2
-      }
+      },
+      "screen_only": false
      },
      {
       "video": "v121",
@@ -849,7 +882,8 @@
       "requests": {
        "esearch": 2,
        "efetch_max": 2
-      }
+      },
+      "screen_only": false
      },
      {
       "video": "v122",
@@ -894,7 +928,8 @@
       "requests": {
        "esearch": 3,
        "efetch_max": 2
-      }
+      },
+      "screen_only": false
      },
      {
       "video": "v122",
@@ -935,7 +970,8 @@
       "requests": {
        "esearch": 3,
        "efetch_max": 2
-      }
+      },
+      "screen_only": false
      },
      {
       "video": "v122",
@@ -979,7 +1015,8 @@
       "requests": {
        "esearch": 3,
        "efetch_max": 2
-      }
+      },
+      "screen_only": false
      },
      {
       "video": "v122",
@@ -1024,7 +1061,8 @@
       "requests": {
        "esearch": 3,
        "efetch_max": 2
-      }
+      },
+      "screen_only": false
      },
      {
       "video": "v122",
@@ -1069,7 +1107,8 @@
       "requests": {
        "esearch": 3,
        "efetch_max": 2
-      }
+      },
+      "screen_only": false
      },
      {
       "video": "v122",
@@ -1110,7 +1149,8 @@
       "requests": {
        "esearch": 3,
        "efetch_max": 2
-      }
+      },
+      "screen_only": false
      },
      {
       "video": "v122",
@@ -1155,7 +1195,8 @@
       "requests": {
        "esearch": 3,
        "efetch_max": 2
-      }
+      },
+      "screen_only": false
      },
      {
       "video": "v131",
@@ -1198,7 +1239,8 @@
       "requests": {
        "esearch": 4,
        "efetch_max": 3
-      }
+      },
+      "screen_only": false
      },
      {
       "video": "v131",
@@ -1243,7 +1285,8 @@
       "requests": {
        "esearch": 3,
        "efetch_max": 3
-      }
+      },
+      "screen_only": false
      },
      {
       "video": "v131",
@@ -1284,7 +1327,8 @@
       "requests": {
        "esearch": 3,
        "efetch_max": 3
-      }
+      },
+      "screen_only": false
      },
      {
       "video": "v135",
@@ -1318,7 +1362,8 @@
       "requests": {
        "esearch": 4,
        "efetch_max": 3
-      }
+      },
+      "screen_only": false
      },
      {
       "video": "v135",
@@ -1360,7 +1405,8 @@
       "requests": {
        "esearch": 4,
        "efetch_max": 2
-      }
+      },
+      "screen_only": false
      },
      {
       "video": "v135",
@@ -1395,7 +1441,8 @@
       "requests": {
        "esearch": 4,
        "efetch_max": 2
-      }
+      },
+      "screen_only": false
      },
      {
       "video": "v135",
@@ -1441,7 +1488,8 @@
       "requests": {
        "esearch": 4,
        "efetch_max": 2
-      }
+      },
+      "screen_only": false
      },
      {
       "video": "v141",
@@ -1483,7 +1531,8 @@
       "requests": {
        "esearch": 4,
        "efetch_max": 3
-      }
+      },
+      "screen_only": false
      },
      {
       "video": "v177",
@@ -1525,7 +1574,8 @@
       "requests": {
        "esearch": 3,
        "efetch_max": 3
-      }
+      },
+      "screen_only": false
      },
      {
       "video": "v177",
@@ -1559,7 +1609,8 @@
       "requests": {
        "esearch": 2,
        "efetch_max": 2
-      }
+      },
+      "screen_only": false
      },
      {
       "video": "v177",
@@ -1588,7 +1639,8 @@
       "requests": {
        "esearch": 2,
        "efetch_max": 2
-      }
+      },
+      "screen_only": false
      },
      {
       "video": "v21",
@@ -1629,7 +1681,8 @@
       "requests": {
        "esearch": 3,
        "efetch_max": 2
-      }
+      },
+      "screen_only": false
      },
      {
       "video": "v21",
@@ -1670,7 +1723,8 @@
       "requests": {
        "esearch": 3,
        "efetch_max": 3
-      }
+      },
+      "screen_only": false
      },
      {
       "video": "v22",
@@ -1703,7 +1757,8 @@
       "requests": {
        "esearch": 3,
        "efetch_max": 2
-      }
+      },
+      "screen_only": false
      },
      {
       "video": "v22",
@@ -1750,7 +1805,8 @@
       "requests": {
        "esearch": 4,
        "efetch_max": 4
-      }
+      },
+      "screen_only": false
      },
      {
       "video": "v22",
@@ -1797,7 +1853,8 @@
       "requests": {
        "esearch": 3,
        "efetch_max": 2
-      }
+      },
+      "screen_only": false
      },
      {
       "video": "v23",
@@ -1838,7 +1895,8 @@
       "requests": {
        "esearch": 3,
        "efetch_max": 2
-      }
+      },
+      "screen_only": false
      },
      {
       "video": "v23",
@@ -1884,7 +1942,8 @@
       "requests": {
        "esearch": 3,
        "efetch_max": 3
-      }
+      },
+      "screen_only": false
      },
      {
       "video": "v24",
@@ -1929,7 +1988,8 @@
       "requests": {
        "esearch": 3,
        "efetch_max": 2
-      }
+      },
+      "screen_only": false
      },
      {
       "video": "v27",
@@ -1970,7 +2030,8 @@
       "requests": {
        "esearch": 3,
        "efetch_max": 3
-      }
+      },
+      "screen_only": false
      },
      {
       "video": "v27",
@@ -2011,7 +2072,8 @@
       "requests": {
        "esearch": 3,
        "efetch_max": 2
-      }
+      },
+      "screen_only": false
      },
      {
       "video": "v27",
@@ -2053,7 +2115,8 @@
       "requests": {
        "esearch": 3,
        "efetch_max": 2
-      }
+      },
+      "screen_only": false
      },
      {
       "video": "v39",
@@ -2087,7 +2150,8 @@
       "requests": {
        "esearch": 3,
        "efetch_max": 3
-      }
+      },
+      "screen_only": false
      },
      {
       "video": "v39",
@@ -2134,7 +2198,8 @@
       "requests": {
        "esearch": 2,
        "efetch_max": 2
-      }
+      },
+      "screen_only": false
      },
      {
       "video": "v51",
@@ -2175,7 +2240,8 @@
       "requests": {
        "esearch": 3,
        "efetch_max": 3
-      }
+      },
+      "screen_only": false
      },
      {
       "video": "v69",
@@ -2220,7 +2286,8 @@
       "requests": {
        "esearch": 4,
        "efetch_max": 4
-      }
+      },
+      "screen_only": false
      },
      {
       "video": "v69",
@@ -2268,7 +2335,8 @@
       "requests": {
        "esearch": 3,
        "efetch_max": 2
-      }
+      },
+      "screen_only": false
      },
      {
       "video": "v69",
@@ -2312,7 +2380,8 @@
       "requests": {
        "esearch": 4,
        "efetch_max": 4
-      }
+      },
+      "screen_only": false
      },
      {
       "video": "v69",
@@ -2354,7 +2423,8 @@
       "requests": {
        "esearch": 3,
        "efetch_max": 3
-      }
+      },
+      "screen_only": false
      },
      {
       "video": "v69",
@@ -2405,7 +2475,8 @@
       "requests": {
        "esearch": 3,
        "efetch_max": 2
-      }
+      },
+      "screen_only": false
      },
      {
       "video": "v69",
@@ -2448,7 +2519,8 @@
       "requests": {
        "esearch": 4,
        "efetch_max": 3
-      }
+      },
+      "screen_only": false
      },
      {
       "video": "v71",
@@ -2489,7 +2561,8 @@
       "requests": {
        "esearch": 3,
        "efetch_max": 3
-      }
+      },
+      "screen_only": false
      },
      {
       "video": "v71",
@@ -2531,7 +2604,8 @@
       "requests": {
        "esearch": 3,
        "efetch_max": 3
-      }
+      },
+      "screen_only": false
      },
      {
       "video": "v71",
@@ -2572,7 +2646,8 @@
       "requests": {
        "esearch": 3,
        "efetch_max": 2
-      }
+      },
+      "screen_only": false
      },
      {
       "video": "v78",
@@ -2616,7 +2691,8 @@
       "requests": {
        "esearch": 4,
        "efetch_max": 4
-      }
+      },
+      "screen_only": false
      },
      {
       "video": "v78",
@@ -2657,7 +2733,8 @@
       "requests": {
        "esearch": 3,
        "efetch_max": 3
-      }
+      },
+      "screen_only": false
      },
      {
       "video": "v79",
@@ -2703,7 +2780,8 @@
       "requests": {
        "esearch": 3,
        "efetch_max": 3
-      }
+      },
+      "screen_only": false
      },
      {
       "video": "v79",
@@ -2736,7 +2814,8 @@
       "requests": {
        "esearch": 3,
        "efetch_max": 3
-      }
+      },
+      "screen_only": false
      },
      {
       "video": "v79",
@@ -2782,7 +2861,8 @@
       "requests": {
        "esearch": 3,
        "efetch_max": 3
-      }
+      },
+      "screen_only": false
      },
      {
       "video": "v86",
@@ -2824,7 +2904,8 @@
       "requests": {
        "esearch": 3,
        "efetch_max": 2
-      }
+      },
+      "screen_only": false
      },
      {
       "video": "v86",
@@ -2857,7 +2938,8 @@
       "requests": {
        "esearch": 3,
        "efetch_max": 2
-      }
+      },
+      "screen_only": false
      },
      {
       "video": "v86",
@@ -2890,7 +2972,8 @@
       "requests": {
        "esearch": 3,
        "efetch_max": 3
-      }
+      },
+      "screen_only": false
      },
      {
       "video": "v87",
@@ -2921,7 +3004,8 @@
       "requests": {
        "esearch": 4,
        "efetch_max": 1
-      }
+      },
+      "screen_only": false
      },
      {
       "video": "v87",
@@ -2968,7 +3052,8 @@
       "requests": {
        "esearch": 4,
        "efetch_max": 3
-      }
+      },
+      "screen_only": false
      },
      {
       "video": "v88",
@@ -3016,7 +3101,8 @@
       "requests": {
        "esearch": 3,
        "efetch_max": 2
-      }
+      },
+      "screen_only": false
      },
      {
       "video": "v88",
@@ -3061,7 +3147,8 @@
       "requests": {
        "esearch": 3,
        "efetch_max": 2
-      }
+      },
+      "screen_only": false
      },
      {
       "video": "v95",
@@ -3102,7 +3189,8 @@
       "requests": {
        "esearch": 3,
        "efetch_max": 3
-      }
+      },
+      "screen_only": false
      },
      {
       "video": "v95",
@@ -3148,23 +3236,24 @@
       "requests": {
        "esearch": 3,
        "efetch_max": 3
-      }
+      },
+      "screen_only": false
      }
     ]
    },
    "real": {
     "summary": {
      "all": {
-      "claims": 33,
+      "claims": 31,
       "any_gold_retrieved": 9,
       "any_gold_kept": 7,
-      "gold_records": 64,
+      "gold_records": 60,
       "gold_records_retrieved": 13,
       "gold_records_kept": 11,
-      "record_recall_kept": 0.172,
-      "causal_claims": 5,
-      "drift_records_kept_causal": 3,
-      "tier1_kept": 216
+      "record_recall_kept": 0.183,
+      "causal_claims": 4,
+      "drift_records_kept_causal": 0,
+      "tier1_kept": 201
      },
      "other_tune": {
       "claims": 3,
@@ -3179,16 +3268,32 @@
       "tier1_kept": 1
      },
      "t72": {
-      "claims": 30,
+      "claims": 28,
       "any_gold_retrieved": 9,
       "any_gold_kept": 7,
-      "gold_records": 61,
+      "gold_records": 57,
       "gold_records_retrieved": 13,
       "gold_records_kept": 11,
-      "record_recall_kept": 0.18,
+      "record_recall_kept": 0.193,
+      "causal_claims": 4,
+      "drift_records_kept_causal": 0,
+      "tier1_kept": 200
+     },
+     "screen_only": [
+      "v114 c1",
+      "v114 c2"
+     ],
+     "all_including_screen_only": {
+      "claims": 33,
+      "any_gold_retrieved": 9,
+      "any_gold_kept": 7,
+      "gold_records": 64,
+      "gold_records_retrieved": 13,
+      "gold_records_kept": 11,
+      "record_recall_kept": 0.172,
       "causal_claims": 5,
       "drift_records_kept_causal": 3,
-      "tier1_kept": 215
+      "tier1_kept": 216
      },
      "esearch_per_claim": 2.91,
      "efetch_max_per_claim": 2.45
@@ -3239,6 +3344,7 @@
        "esearch": 3,
        "efetch_max": 3
       },
+      "screen_only": false,
       "reproduces_t78_queries": true
      },
      {
@@ -3282,6 +3388,7 @@
        "esearch": 2,
        "efetch_max": 2
       },
+      "screen_only": false,
       "reproduces_t78_queries": true
      },
      {
@@ -3329,6 +3436,7 @@
        "esearch": 3,
        "efetch_max": 2
       },
+      "screen_only": false,
       "reproduces_t78_queries": true
      },
      {
@@ -3359,6 +3467,7 @@
        "esearch": 2,
        "efetch_max": 1
       },
+      "screen_only": false,
       "reproduces_t78_queries": true
      },
      {
@@ -3401,6 +3510,7 @@
        "esearch": 3,
        "efetch_max": 3
       },
+      "screen_only": false,
       "reproduces_t78_queries": true
      },
      {
@@ -3443,6 +3553,7 @@
        "esearch": 3,
        "efetch_max": 2
       },
+      "screen_only": false,
       "reproduces_t78_queries": true
      },
      {
@@ -3490,6 +3601,7 @@
        "esearch": 3,
        "efetch_max": 3
       },
+      "screen_only": false,
       "reproduces_t78_queries": true
      },
      {
@@ -3525,6 +3637,7 @@
        "esearch": 3,
        "efetch_max": 3
       },
+      "screen_only": false,
       "reproduces_t78_queries": true
      },
      {
@@ -3568,6 +3681,7 @@
        "esearch": 3,
        "efetch_max": 2
       },
+      "screen_only": false,
       "reproduces_t78_queries": true
      },
      {
@@ -3616,6 +3730,7 @@
        "esearch": 2,
        "efetch_max": 2
       },
+      "screen_only": false,
       "reproduces_t78_queries": true
      },
      {
@@ -3663,6 +3778,7 @@
        "esearch": 3,
        "efetch_max": 3
       },
+      "screen_only": false,
       "reproduces_t78_queries": true
      },
      {
@@ -3695,6 +3811,7 @@
        "esearch": 1,
        "efetch_max": 1
       },
+      "screen_only": false,
       "reproduces_t78_queries": true
      },
      {
@@ -3740,6 +3857,7 @@
        "esearch": 4,
        "efetch_max": 4
       },
+      "screen_only": false,
       "reproduces_t78_queries": true
      },
      {
@@ -3792,6 +3910,7 @@
        "esearch": 3,
        "efetch_max": 2
       },
+      "screen_only": false,
       "reproduces_t78_queries": true
      },
      {
@@ -3835,6 +3954,7 @@
        "esearch": 3,
        "efetch_max": 3
       },
+      "screen_only": false,
       "reproduces_t78_queries": true
      },
      {
@@ -3880,6 +4000,7 @@
        "esearch": 3,
        "efetch_max": 3
       },
+      "screen_only": false,
       "reproduces_t78_queries": true
      },
      {
@@ -3922,6 +4043,7 @@
        "esearch": 3,
        "efetch_max": 3
       },
+      "screen_only": false,
       "reproduces_t78_queries": true
      },
      {
@@ -3967,6 +4089,7 @@
        "esearch": 4,
        "efetch_max": 4
       },
+      "screen_only": false,
       "reproduces_t78_queries": true
      },
      {
@@ -4009,6 +4132,7 @@
        "esearch": 3,
        "efetch_max": 3
       },
+      "screen_only": false,
       "reproduces_t78_queries": true
      },
      {
@@ -4053,6 +4177,7 @@
        "esearch": 4,
        "efetch_max": 4
       },
+      "screen_only": false,
       "reproduces_t78_queries": false
      },
      {
@@ -4095,6 +4220,7 @@
        "esearch": 3,
        "efetch_max": 3
       },
+      "screen_only": false,
       "reproduces_t78_queries": true
      },
      {
@@ -4144,6 +4270,7 @@
        "esearch": 3,
        "efetch_max": 2
       },
+      "screen_only": false,
       "reproduces_t78_queries": true
      },
      {
@@ -4190,6 +4317,7 @@
        "esearch": 3,
        "efetch_max": 2
       },
+      "screen_only": false,
       "reproduces_t78_queries": true
      },
      {
@@ -4233,6 +4361,7 @@
        "esearch": 3,
        "efetch_max": 2
       },
+      "screen_only": false,
       "reproduces_t78_queries": true
      },
      {
@@ -4276,6 +4405,7 @@
        "esearch": 3,
        "efetch_max": 3
       },
+      "screen_only": false,
       "reproduces_t78_queries": false
      },
      {
@@ -4319,6 +4449,7 @@
        "esearch": 3,
        "efetch_max": 2
       },
+      "screen_only": false,
       "reproduces_t78_queries": false
      },
      {
@@ -4351,6 +4482,7 @@
        "esearch": 3,
        "efetch_max": 2
       },
+      "screen_only": false,
       "reproduces_t78_queries": false
      },
      {
@@ -4395,6 +4527,7 @@
        "esearch": 3,
        "efetch_max": 2
       },
+      "screen_only": true,
       "reproduces_t78_queries": true
      },
      {
@@ -4437,6 +4570,7 @@
        "esearch": 3,
        "efetch_max": 2
       },
+      "screen_only": true,
       "reproduces_t78_queries": true
      },
      {
@@ -4479,6 +4613,7 @@
        "esearch": 3,
        "efetch_max": 2
       },
+      "screen_only": false,
       "reproduces_t78_queries": true
      },
      {
@@ -4521,6 +4656,7 @@
        "esearch": 3,
        "efetch_max": 2
       },
+      "screen_only": false,
       "reproduces_t78_queries": true
      },
      {
@@ -4566,6 +4702,7 @@
        "esearch": 3,
        "efetch_max": 2
       },
+      "screen_only": false,
       "reproduces_t78_queries": true
      },
      {
@@ -4607,6 +4744,7 @@
        "esearch": 2,
        "efetch_max": 2
       },
+      "screen_only": false,
       "reproduces_t78_queries": true
      }
     ]
@@ -4623,28 +4761,28 @@
    "gold": {
     "summary": {
      "all": {
-      "claims": 74,
-      "any_gold_retrieved": 34,
+      "claims": 73,
+      "any_gold_retrieved": 33,
       "any_gold_kept": 29,
-      "gold_records": 116,
-      "gold_records_retrieved": 44,
+      "gold_records": 115,
+      "gold_records_retrieved": 43,
       "gold_records_kept": 35,
-      "record_recall_kept": 0.302,
+      "record_recall_kept": 0.304,
       "causal_claims": 17,
       "drift_records_kept_causal": 2,
-      "tier1_kept": 453
+      "tier1_kept": 446
      },
      "other_tune": {
-      "claims": 34,
-      "any_gold_retrieved": 10,
+      "claims": 33,
+      "any_gold_retrieved": 9,
       "any_gold_kept": 8,
-      "gold_records": 51,
-      "gold_records_retrieved": 11,
+      "gold_records": 50,
+      "gold_records_retrieved": 10,
       "gold_records_kept": 8,
-      "record_recall_kept": 0.157,
+      "record_recall_kept": 0.16,
       "causal_claims": 4,
       "drift_records_kept_causal": 0,
-      "tier1_kept": 156
+      "tier1_kept": 149
      },
      "t72": {
       "claims": 40,
@@ -4657,6 +4795,21 @@
       "causal_claims": 13,
       "drift_records_kept_causal": 2,
       "tier1_kept": 297
+     },
+     "screen_only": [
+      "v100 c1"
+     ],
+     "all_including_screen_only": {
+      "claims": 74,
+      "any_gold_retrieved": 34,
+      "any_gold_kept": 29,
+      "gold_records": 116,
+      "gold_records_retrieved": 44,
+      "gold_records_kept": 35,
+      "record_recall_kept": 0.302,
+      "causal_claims": 17,
+      "drift_records_kept_causal": 2,
+      "tier1_kept": 453
      },
      "esearch_per_claim": 2.85,
      "efetch_max_per_claim": 2.46
@@ -4712,7 +4865,8 @@
       "requests": {
        "esearch": 2,
        "efetch_max": 2
-      }
+      },
+      "screen_only": true
      },
      {
       "video": "v109",
@@ -4773,7 +4927,8 @@
       "requests": {
        "esearch": 2,
        "efetch_max": 2
-      }
+      },
+      "screen_only": false
      },
      {
       "video": "v109",
@@ -4834,7 +4989,8 @@
       "requests": {
        "esearch": 2,
        "efetch_max": 2
-      }
+      },
+      "screen_only": false
      },
      {
       "video": "v109",
@@ -4896,7 +5052,8 @@
       "requests": {
        "esearch": 2,
        "efetch_max": 2
-      }
+      },
+      "screen_only": false
      },
      {
       "video": "v109",
@@ -4955,7 +5112,8 @@
       "requests": {
        "esearch": 2,
        "efetch_max": 2
-      }
+      },
+      "screen_only": false
      },
      {
       "video": "v109",
@@ -5013,7 +5171,8 @@
       "requests": {
        "esearch": 2,
        "efetch_max": 2
-      }
+      },
+      "screen_only": false
      },
      {
       "video": "v109",
@@ -5073,7 +5232,8 @@
       "requests": {
        "esearch": 2,
        "efetch_max": 2
-      }
+      },
+      "screen_only": false
      },
      {
       "video": "v109",
@@ -5132,7 +5292,8 @@
       "requests": {
        "esearch": 2,
        "efetch_max": 2
-      }
+      },
+      "screen_only": false
      },
      {
       "video": "v109",
@@ -5187,7 +5348,8 @@
       "requests": {
        "esearch": 2,
        "efetch_max": 2
-      }
+      },
+      "screen_only": false
      },
      {
       "video": "v109",
@@ -5248,7 +5410,8 @@
       "requests": {
        "esearch": 2,
        "efetch_max": 2
-      }
+      },
+      "screen_only": false
      },
      {
       "video": "v109",
@@ -5317,7 +5480,8 @@
       "requests": {
        "esearch": 2,
        "efetch_max": 2
-      }
+      },
+      "screen_only": false
      },
      {
       "video": "v110",
@@ -5361,7 +5525,8 @@
       "requests": {
        "esearch": 1,
        "efetch_max": 0
-      }
+      },
+      "screen_only": false
      },
      {
       "video": "v111",
@@ -5406,7 +5571,8 @@
       "requests": {
        "esearch": 3,
        "efetch_max": 2
-      }
+      },
+      "screen_only": false
      },
      {
       "video": "v111",
@@ -5458,7 +5624,8 @@
       "requests": {
        "esearch": 3,
        "efetch_max": 2
-      }
+      },
+      "screen_only": false
      },
      {
       "video": "v114",
@@ -5507,7 +5674,8 @@
       "requests": {
        "esearch": 3,
        "efetch_max": 2
-      }
+      },
+      "screen_only": false
      },
      {
       "video": "v114",
@@ -5562,7 +5730,8 @@
       "requests": {
        "esearch": 2,
        "efetch_max": 2
-      }
+      },
+      "screen_only": false
      },
      {
       "video": "v119",
@@ -5619,7 +5788,8 @@
       "requests": {
        "esearch": 3,
        "efetch_max": 3
-      }
+      },
+      "screen_only": false
      },
      {
       "video": "v121",
@@ -5678,7 +5848,8 @@
       "requests": {
        "esearch": 3,
        "efetch_max": 2
-      }
+      },
+      "screen_only": false
      },
      {
       "video": "v121",
@@ -5729,7 +5900,8 @@
       "requests": {
        "esearch": 3,
        "efetch_max": 2
-      }
+      },
+      "screen_only": false
      },
      {
       "video": "v122",
@@ -5783,7 +5955,8 @@
       "requests": {
        "esearch": 2,
        "efetch_max": 2
-      }
+      },
+      "screen_only": false
      },
      {
       "video": "v122",
@@ -5834,7 +6007,8 @@
       "requests": {
        "esearch": 3,
        "efetch_max": 2
-      }
+      },
+      "screen_only": false
      },
      {
       "video": "v122",
@@ -5887,7 +6061,8 @@
       "requests": {
        "esearch": 2,
        "efetch_max": 2
-      }
+      },
+      "screen_only": false
      },
      {
       "video": "v122",
@@ -5941,7 +6116,8 @@
       "requests": {
        "esearch": 2,
        "efetch_max": 2
-      }
+      },
+      "screen_only": false
      },
      {
       "video": "v122",
@@ -5995,7 +6171,8 @@
       "requests": {
        "esearch": 2,
        "efetch_max": 2
-      }
+      },
+      "screen_only": false
      },
      {
       "video": "v122",
@@ -6045,7 +6222,8 @@
       "requests": {
        "esearch": 2,
        "efetch_max": 2
-      }
+      },
+      "screen_only": false
      },
      {
       "video": "v122",
@@ -6099,7 +6277,8 @@
       "requests": {
        "esearch": 2,
        "efetch_max": 2
-      }
+      },
+      "screen_only": false
      },
      {
       "video": "v131",
@@ -6146,7 +6325,8 @@
       "requests": {
        "esearch": 4,
        "efetch_max": 3
-      }
+      },
+      "screen_only": false
      },
      {
       "video": "v131",
@@ -6195,7 +6375,8 @@
       "requests": {
        "esearch": 3,
        "efetch_max": 3
-      }
+      },
+      "screen_only": false
      },
      {
       "video": "v131",
@@ -6240,7 +6421,8 @@
       "requests": {
        "esearch": 3,
        "efetch_max": 3
-      }
+      },
+      "screen_only": false
      },
      {
       "video": "v135",
@@ -6283,7 +6465,8 @@
       "requests": {
        "esearch": 4,
        "efetch_max": 2
-      }
+      },
+      "screen_only": false
      },
      {
       "video": "v135",
@@ -6339,7 +6522,8 @@
       "requests": {
        "esearch": 3,
        "efetch_max": 2
-      }
+      },
+      "screen_only": false
      },
      {
       "video": "v135",
@@ -6378,7 +6562,8 @@
       "requests": {
        "esearch": 4,
        "efetch_max": 2
-      }
+      },
+      "screen_only": false
      },
      {
       "video": "v135",
@@ -6429,7 +6614,8 @@
       "requests": {
        "esearch": 5,
        "efetch_max": 3
-      }
+      },
+      "screen_only": false
      },
      {
       "video": "v141",
@@ -6485,7 +6671,8 @@
       "requests": {
        "esearch": 3,
        "efetch_max": 3
-      }
+      },
+      "screen_only": false
      },
      {
       "video": "v177",
@@ -6531,7 +6718,8 @@
       "requests": {
        "esearch": 3,
        "efetch_max": 3
-      }
+      },
+      "screen_only": false
      },
      {
       "video": "v177",
@@ -6585,7 +6773,8 @@
       "requests": {
        "esearch": 2,
        "efetch_max": 2
-      }
+      },
+      "screen_only": false
      },
      {
       "video": "v177",
@@ -6634,7 +6823,8 @@
       "requests": {
        "esearch": 2,
        "efetch_max": 2
-      }
+      },
+      "screen_only": false
      },
      {
       "video": "v21",
@@ -6679,7 +6869,8 @@
       "requests": {
        "esearch": 3,
        "efetch_max": 2
-      }
+      },
+      "screen_only": false
      },
      {
       "video": "v21",
@@ -6724,7 +6915,8 @@
       "requests": {
        "esearch": 3,
        "efetch_max": 3
-      }
+      },
+      "screen_only": false
      },
      {
       "video": "v22",
@@ -6788,7 +6980,8 @@
       "requests": {
        "esearch": 3,
        "efetch_max": 3
-      }
+      },
+      "screen_only": false
      },
      {
       "video": "v22",
@@ -6839,7 +7032,8 @@
       "requests": {
        "esearch": 4,
        "efetch_max": 4
-      }
+      },
+      "screen_only": false
      },
      {
       "video": "v22",
@@ -6890,7 +7084,8 @@
       "requests": {
        "esearch": 3,
        "efetch_max": 2
-      }
+      },
+      "screen_only": false
      },
      {
       "video": "v23",
@@ -6936,7 +7131,8 @@
       "requests": {
        "esearch": 4,
        "efetch_max": 3
-      }
+      },
+      "screen_only": false
      },
      {
       "video": "v23",
@@ -6986,7 +7182,8 @@
       "requests": {
        "esearch": 3,
        "efetch_max": 3
-      }
+      },
+      "screen_only": false
      },
      {
       "video": "v24",
@@ -7035,7 +7232,8 @@
       "requests": {
        "esearch": 3,
        "efetch_max": 2
-      }
+      },
+      "screen_only": false
      },
      {
       "video": "v27",
@@ -7080,7 +7278,8 @@
       "requests": {
        "esearch": 3,
        "efetch_max": 3
-      }
+      },
+      "screen_only": false
      },
      {
       "video": "v27",
@@ -7126,7 +7325,8 @@
       "requests": {
        "esearch": 4,
        "efetch_max": 3
-      }
+      },
+      "screen_only": false
      },
      {
       "video": "v27",
@@ -7172,7 +7372,8 @@
       "requests": {
        "esearch": 3,
        "efetch_max": 2
-      }
+      },
+      "screen_only": false
      },
      {
       "video": "v39",
@@ -7210,7 +7411,8 @@
       "requests": {
        "esearch": 3,
        "efetch_max": 3
-      }
+      },
+      "screen_only": false
      },
      {
       "video": "v39",
@@ -7267,7 +7469,8 @@
       "requests": {
        "esearch": 2,
        "efetch_max": 2
-      }
+      },
+      "screen_only": false
      },
      {
       "video": "v51",
@@ -7312,7 +7515,8 @@
       "requests": {
        "esearch": 3,
        "efetch_max": 3
-      }
+      },
+      "screen_only": false
      },
      {
       "video": "v69",
@@ -7361,7 +7565,8 @@
       "requests": {
        "esearch": 4,
        "efetch_max": 4
-      }
+      },
+      "screen_only": false
      },
      {
       "video": "v69",
@@ -7418,7 +7623,8 @@
       "requests": {
        "esearch": 3,
        "efetch_max": 2
-      }
+      },
+      "screen_only": false
      },
      {
       "video": "v69",
@@ -7466,7 +7672,8 @@
       "requests": {
        "esearch": 4,
        "efetch_max": 4
-      }
+      },
+      "screen_only": false
      },
      {
       "video": "v69",
@@ -7512,7 +7719,8 @@
       "requests": {
        "esearch": 3,
        "efetch_max": 3
-      }
+      },
+      "screen_only": false
      },
      {
       "video": "v69",
@@ -7578,7 +7786,8 @@
       "requests": {
        "esearch": 3,
        "efetch_max": 2
-      }
+      },
+      "screen_only": false
      },
      {
       "video": "v69",
@@ -7625,7 +7834,8 @@
       "requests": {
        "esearch": 4,
        "efetch_max": 3
-      }
+      },
+      "screen_only": false
      },
      {
       "video": "v71",
@@ -7670,7 +7880,8 @@
       "requests": {
        "esearch": 3,
        "efetch_max": 3
-      }
+      },
+      "screen_only": false
      },
      {
       "video": "v71",
@@ -7716,7 +7927,8 @@
       "requests": {
        "esearch": 3,
        "efetch_max": 3
-      }
+      },
+      "screen_only": false
      },
      {
       "video": "v71",
@@ -7766,7 +7978,8 @@
       "requests": {
        "esearch": 2,
        "efetch_max": 2
-      }
+      },
+      "screen_only": false
      },
      {
       "video": "v78",
@@ -7814,7 +8027,8 @@
       "requests": {
        "esearch": 4,
        "efetch_max": 4
-      }
+      },
+      "screen_only": false
      },
      {
       "video": "v78",
@@ -7859,7 +8073,8 @@
       "requests": {
        "esearch": 3,
        "efetch_max": 3
-      }
+      },
+      "screen_only": false
      },
      {
       "video": "v79",
@@ -7910,7 +8125,8 @@
       "requests": {
        "esearch": 4,
        "efetch_max": 3
-      }
+      },
+      "screen_only": false
      },
      {
       "video": "v79",
@@ -7948,7 +8164,8 @@
       "requests": {
        "esearch": 4,
        "efetch_max": 4
-      }
+      },
+      "screen_only": false
      },
      {
       "video": "v79",
@@ -7998,7 +8215,8 @@
       "requests": {
        "esearch": 3,
        "efetch_max": 3
-      }
+      },
+      "screen_only": false
      },
      {
       "video": "v86",
@@ -8049,7 +8267,8 @@
       "requests": {
        "esearch": 2,
        "efetch_max": 2
-      }
+      },
+      "screen_only": false
      },
      {
       "video": "v86",
@@ -8106,7 +8325,8 @@
       "requests": {
        "esearch": 2,
        "efetch_max": 2
-      }
+      },
+      "screen_only": false
      },
      {
       "video": "v86",
@@ -8145,7 +8365,8 @@
       "requests": {
        "esearch": 4,
        "efetch_max": 4
-      }
+      },
+      "screen_only": false
      },
      {
       "video": "v87",
@@ -8185,7 +8406,8 @@
       "requests": {
        "esearch": 4,
        "efetch_max": 1
-      }
+      },
+      "screen_only": false
      },
      {
       "video": "v87",
@@ -8236,7 +8458,8 @@
       "requests": {
        "esearch": 4,
        "efetch_max": 3
-      }
+      },
+      "screen_only": false
      },
      {
       "video": "v88",
@@ -8293,7 +8516,8 @@
       "requests": {
        "esearch": 2,
        "efetch_max": 2
-      }
+      },
+      "screen_only": false
      },
      {
       "video": "v88",
@@ -8347,7 +8571,8 @@
       "requests": {
        "esearch": 2,
        "efetch_max": 2
-      }
+      },
+      "screen_only": false
      },
      {
       "video": "v95",
@@ -8392,7 +8617,8 @@
       "requests": {
        "esearch": 3,
        "efetch_max": 3
-      }
+      },
+      "screen_only": false
      },
      {
       "video": "v95",
@@ -8447,23 +8673,24 @@
       "requests": {
        "esearch": 3,
        "efetch_max": 3
-      }
+      },
+      "screen_only": false
      }
     ]
    },
    "real": {
     "summary": {
      "all": {
-      "claims": 33,
+      "claims": 31,
       "any_gold_retrieved": 14,
       "any_gold_kept": 12,
-      "gold_records": 64,
+      "gold_records": 60,
       "gold_records_retrieved": 22,
       "gold_records_kept": 18,
-      "record_recall_kept": 0.281,
-      "causal_claims": 5,
-      "drift_records_kept_causal": 3,
-      "tier1_kept": 220
+      "record_recall_kept": 0.3,
+      "causal_claims": 4,
+      "drift_records_kept_causal": 0,
+      "tier1_kept": 205
      },
      "other_tune": {
       "claims": 3,
@@ -8478,16 +8705,32 @@
       "tier1_kept": 2
      },
      "t72": {
-      "claims": 30,
+      "claims": 28,
       "any_gold_retrieved": 14,
       "any_gold_kept": 12,
-      "gold_records": 61,
+      "gold_records": 57,
       "gold_records_retrieved": 22,
       "gold_records_kept": 18,
-      "record_recall_kept": 0.295,
+      "record_recall_kept": 0.316,
+      "causal_claims": 4,
+      "drift_records_kept_causal": 0,
+      "tier1_kept": 203
+     },
+     "screen_only": [
+      "v114 c1",
+      "v114 c2"
+     ],
+     "all_including_screen_only": {
+      "claims": 33,
+      "any_gold_retrieved": 14,
+      "any_gold_kept": 12,
+      "gold_records": 64,
+      "gold_records_retrieved": 22,
+      "gold_records_kept": 18,
+      "record_recall_kept": 0.281,
       "causal_claims": 5,
       "drift_records_kept_causal": 3,
-      "tier1_kept": 218
+      "tier1_kept": 220
      },
      "esearch_per_claim": 2.76,
      "efetch_max_per_claim": 2.55
@@ -8541,7 +8784,8 @@
       "requests": {
        "esearch": 3,
        "efetch_max": 3
-      }
+      },
+      "screen_only": false
      },
      {
       "video": "v11",
@@ -8589,7 +8833,8 @@
       "requests": {
        "esearch": 0,
        "efetch_max": 0
-      }
+      },
+      "screen_only": false
      },
      {
       "video": "v11",
@@ -8640,7 +8885,8 @@
       "requests": {
        "esearch": 4,
        "efetch_max": 3
-      }
+      },
+      "screen_only": false
      },
      {
       "video": "v21",
@@ -8696,7 +8942,8 @@
       "requests": {
        "esearch": 3,
        "efetch_max": 3
-      }
+      },
+      "screen_only": false
      },
      {
       "video": "v21",
@@ -8742,7 +8989,8 @@
       "requests": {
        "esearch": 4,
        "efetch_max": 4
-      }
+      },
+      "screen_only": false
      },
      {
       "video": "v23",
@@ -8788,7 +9036,8 @@
       "requests": {
        "esearch": 4,
        "efetch_max": 3
-      }
+      },
+      "screen_only": false
      },
      {
       "video": "v23",
@@ -8838,7 +9087,8 @@
       "requests": {
        "esearch": 3,
        "efetch_max": 3
-      }
+      },
+      "screen_only": false
      },
      {
       "video": "v39",
@@ -8876,7 +9126,8 @@
       "requests": {
        "esearch": 3,
        "efetch_max": 3
-      }
+      },
+      "screen_only": false
      },
      {
       "video": "v39",
@@ -8923,7 +9174,8 @@
       "requests": {
        "esearch": 4,
        "efetch_max": 2
-      }
+      },
+      "screen_only": false
      },
      {
       "video": "v39",
@@ -8980,7 +9232,8 @@
       "requests": {
        "esearch": 2,
        "efetch_max": 2
-      }
+      },
+      "screen_only": false
      },
      {
       "video": "v65",
@@ -9031,7 +9284,8 @@
       "requests": {
        "esearch": 4,
        "efetch_max": 4
-      }
+      },
+      "screen_only": false
      },
      {
       "video": "v69",
@@ -9102,7 +9356,8 @@
       "requests": {
        "esearch": 2,
        "efetch_max": 2
-      }
+      },
+      "screen_only": false
      },
      {
       "video": "v69",
@@ -9150,7 +9405,8 @@
       "requests": {
        "esearch": 4,
        "efetch_max": 4
-      }
+      },
+      "screen_only": false
      },
      {
       "video": "v69",
@@ -9216,7 +9472,8 @@
       "requests": {
        "esearch": 3,
        "efetch_max": 2
-      }
+      },
+      "screen_only": false
      },
      {
       "video": "v69",
@@ -9262,7 +9519,8 @@
       "requests": {
        "esearch": 3,
        "efetch_max": 3
-      }
+      },
+      "screen_only": false
      },
      {
       "video": "v71",
@@ -9310,7 +9568,8 @@
       "requests": {
        "esearch": 3,
        "efetch_max": 3
-      }
+      },
+      "screen_only": false
      },
      {
       "video": "v71",
@@ -9360,7 +9619,8 @@
       "requests": {
        "esearch": 3,
        "efetch_max": 3
-      }
+      },
+      "screen_only": false
      },
      {
       "video": "v78",
@@ -9408,7 +9668,8 @@
       "requests": {
        "esearch": 4,
        "efetch_max": 4
-      }
+      },
+      "screen_only": false
      },
      {
       "video": "v78",
@@ -9453,7 +9714,8 @@
       "requests": {
        "esearch": 3,
        "efetch_max": 3
-      }
+      },
+      "screen_only": false
      },
      {
       "video": "v87",
@@ -9501,7 +9763,8 @@
       "requests": {
        "esearch": 5,
        "efetch_max": 5
-      }
+      },
+      "screen_only": false
      },
      {
       "video": "v87",
@@ -9546,7 +9809,8 @@
       "requests": {
        "esearch": 3,
        "efetch_max": 3
-      }
+      },
+      "screen_only": false
      },
      {
       "video": "v88",
@@ -9603,7 +9867,8 @@
       "requests": {
        "esearch": 2,
        "efetch_max": 2
-      }
+      },
+      "screen_only": false
      },
      {
       "video": "v88",
@@ -9657,7 +9922,8 @@
       "requests": {
        "esearch": 2,
        "efetch_max": 2
-      }
+      },
+      "screen_only": false
      },
      {
       "video": "v109",
@@ -9718,7 +9984,8 @@
       "requests": {
        "esearch": 2,
        "efetch_max": 2
-      }
+      },
+      "screen_only": false
      },
      {
       "video": "v109",
@@ -9779,7 +10046,8 @@
       "requests": {
        "esearch": 2,
        "efetch_max": 2
-      }
+      },
+      "screen_only": false
      },
      {
       "video": "v109",
@@ -9841,7 +10109,8 @@
       "requests": {
        "esearch": 2,
        "efetch_max": 2
-      }
+      },
+      "screen_only": false
      },
      {
       "video": "v109",
@@ -9897,7 +10166,8 @@
       "requests": {
        "esearch": 2,
        "efetch_max": 2
-      }
+      },
+      "screen_only": false
      },
      {
       "video": "v114",
@@ -9949,7 +10219,8 @@
       "requests": {
        "esearch": 2,
        "efetch_max": 2
-      }
+      },
+      "screen_only": true
      },
      {
       "video": "v114",
@@ -10000,7 +10271,8 @@
       "requests": {
        "esearch": 3,
        "efetch_max": 2
-      }
+      },
+      "screen_only": true
      },
      {
       "video": "v122",
@@ -10059,7 +10331,8 @@
       "requests": {
        "esearch": 2,
        "efetch_max": 2
-      }
+      },
+      "screen_only": false
      },
      {
       "video": "v122",
@@ -10110,7 +10383,8 @@
       "requests": {
        "esearch": 3,
        "efetch_max": 2
-      }
+      },
+      "screen_only": false
      },
      {
       "video": "v122",
@@ -10163,7 +10437,8 @@
       "requests": {
        "esearch": 2,
        "efetch_max": 2
-      }
+      },
+      "screen_only": false
      },
      {
       "video": "v135",
@@ -10209,7 +10484,8 @@
       "requests": {
        "esearch": 0,
        "efetch_max": 0
-      }
+      },
+      "screen_only": false
      }
     ]
    }
@@ -10226,28 +10502,28 @@
    "gold": {
     "summary": {
      "all": {
-      "claims": 74,
-      "any_gold_retrieved": 38,
+      "claims": 73,
+      "any_gold_retrieved": 37,
       "any_gold_kept": 29,
-      "gold_records": 116,
-      "gold_records_retrieved": 50,
+      "gold_records": 115,
+      "gold_records_retrieved": 49,
       "gold_records_kept": 37,
-      "record_recall_kept": 0.319,
+      "record_recall_kept": 0.322,
       "causal_claims": 17,
       "drift_records_kept_causal": 1,
-      "tier1_kept": 511
+      "tier1_kept": 504
      },
      "other_tune": {
-      "claims": 34,
-      "any_gold_retrieved": 12,
+      "claims": 33,
+      "any_gold_retrieved": 11,
       "any_gold_kept": 10,
-      "gold_records": 51,
-      "gold_records_retrieved": 14,
+      "gold_records": 50,
+      "gold_records_retrieved": 13,
       "gold_records_kept": 11,
-      "record_recall_kept": 0.216,
+      "record_recall_kept": 0.22,
       "causal_claims": 4,
       "drift_records_kept_causal": 0,
-      "tier1_kept": 171
+      "tier1_kept": 164
      },
      "t72": {
       "claims": 40,
@@ -10260,6 +10536,21 @@
       "causal_claims": 13,
       "drift_records_kept_causal": 1,
       "tier1_kept": 340
+     },
+     "screen_only": [
+      "v100 c1"
+     ],
+     "all_including_screen_only": {
+      "claims": 74,
+      "any_gold_retrieved": 38,
+      "any_gold_kept": 29,
+      "gold_records": 116,
+      "gold_records_retrieved": 50,
+      "gold_records_kept": 37,
+      "record_recall_kept": 0.319,
+      "causal_claims": 17,
+      "drift_records_kept_causal": 1,
+      "tier1_kept": 511
      },
      "esearch_per_claim": 2.85,
      "efetch_max_per_claim": 2.46
@@ -10315,7 +10606,8 @@
       "requests": {
        "esearch": 2,
        "efetch_max": 2
-      }
+      },
+      "screen_only": true
      },
      {
       "video": "v109",
@@ -10376,7 +10668,8 @@
       "requests": {
        "esearch": 2,
        "efetch_max": 2
-      }
+      },
+      "screen_only": false
      },
      {
       "video": "v109",
@@ -10435,7 +10728,8 @@
       "requests": {
        "esearch": 2,
        "efetch_max": 2
-      }
+      },
+      "screen_only": false
      },
      {
       "video": "v109",
@@ -10497,7 +10791,8 @@
       "requests": {
        "esearch": 2,
        "efetch_max": 2
-      }
+      },
+      "screen_only": false
      },
      {
       "video": "v109",
@@ -10556,7 +10851,8 @@
       "requests": {
        "esearch": 2,
        "efetch_max": 2
-      }
+      },
+      "screen_only": false
      },
      {
       "video": "v109",
@@ -10614,7 +10910,8 @@
       "requests": {
        "esearch": 2,
        "efetch_max": 2
-      }
+      },
+      "screen_only": false
      },
      {
       "video": "v109",
@@ -10674,7 +10971,8 @@
       "requests": {
        "esearch": 2,
        "efetch_max": 2
-      }
+      },
+      "screen_only": false
      },
      {
       "video": "v109",
@@ -10733,7 +11031,8 @@
       "requests": {
        "esearch": 2,
        "efetch_max": 2
-      }
+      },
+      "screen_only": false
      },
      {
       "video": "v109",
@@ -10788,7 +11087,8 @@
       "requests": {
        "esearch": 2,
        "efetch_max": 2
-      }
+      },
+      "screen_only": false
      },
      {
       "video": "v109",
@@ -10847,7 +11147,8 @@
       "requests": {
        "esearch": 2,
        "efetch_max": 2
-      }
+      },
+      "screen_only": false
      },
      {
       "video": "v109",
@@ -10916,7 +11217,8 @@
       "requests": {
        "esearch": 2,
        "efetch_max": 2
-      }
+      },
+      "screen_only": false
      },
      {
       "video": "v110",
@@ -10960,7 +11262,8 @@
       "requests": {
        "esearch": 1,
        "efetch_max": 0
-      }
+      },
+      "screen_only": false
      },
      {
       "video": "v111",
@@ -11005,7 +11308,8 @@
       "requests": {
        "esearch": 3,
        "efetch_max": 2
-      }
+      },
+      "screen_only": false
      },
      {
       "video": "v111",
@@ -11061,7 +11365,8 @@
       "requests": {
        "esearch": 3,
        "efetch_max": 2
-      }
+      },
+      "screen_only": false
      },
      {
       "video": "v114",
@@ -11110,7 +11415,8 @@
       "requests": {
        "esearch": 3,
        "efetch_max": 2
-      }
+      },
+      "screen_only": false
      },
      {
       "video": "v114",
@@ -11165,7 +11471,8 @@
       "requests": {
        "esearch": 2,
        "efetch_max": 2
-      }
+      },
+      "screen_only": false
      },
      {
       "video": "v119",
@@ -11222,7 +11529,8 @@
       "requests": {
        "esearch": 3,
        "efetch_max": 3
-      }
+      },
+      "screen_only": false
      },
      {
       "video": "v121",
@@ -11281,7 +11589,8 @@
       "requests": {
        "esearch": 3,
        "efetch_max": 2
-      }
+      },
+      "screen_only": false
      },
      {
       "video": "v121",
@@ -11332,7 +11641,8 @@
       "requests": {
        "esearch": 3,
        "efetch_max": 2
-      }
+      },
+      "screen_only": false
      },
      {
       "video": "v122",
@@ -11384,7 +11694,8 @@
       "requests": {
        "esearch": 2,
        "efetch_max": 2
-      }
+      },
+      "screen_only": false
      },
      {
       "video": "v122",
@@ -11435,7 +11746,8 @@
       "requests": {
        "esearch": 3,
        "efetch_max": 2
-      }
+      },
+      "screen_only": false
      },
      {
       "video": "v122",
@@ -11488,7 +11800,8 @@
       "requests": {
        "esearch": 2,
        "efetch_max": 2
-      }
+      },
+      "screen_only": false
      },
      {
       "video": "v122",
@@ -11542,7 +11855,8 @@
       "requests": {
        "esearch": 2,
        "efetch_max": 2
-      }
+      },
+      "screen_only": false
      },
      {
       "video": "v122",
@@ -11596,7 +11910,8 @@
       "requests": {
        "esearch": 2,
        "efetch_max": 2
-      }
+      },
+      "screen_only": false
      },
      {
       "video": "v122",
@@ -11646,7 +11961,8 @@
       "requests": {
        "esearch": 2,
        "efetch_max": 2
-      }
+      },
+      "screen_only": false
      },
      {
       "video": "v122",
@@ -11700,7 +12016,8 @@
       "requests": {
        "esearch": 2,
        "efetch_max": 2
-      }
+      },
+      "screen_only": false
      },
      {
       "video": "v131",
@@ -11747,7 +12064,8 @@
       "requests": {
        "esearch": 4,
        "efetch_max": 3
-      }
+      },
+      "screen_only": false
      },
      {
       "video": "v131",
@@ -11796,7 +12114,8 @@
       "requests": {
        "esearch": 3,
        "efetch_max": 3
-      }
+      },
+      "screen_only": false
      },
      {
       "video": "v131",
@@ -11841,7 +12160,8 @@
       "requests": {
        "esearch": 3,
        "efetch_max": 3
-      }
+      },
+      "screen_only": false
      },
      {
       "video": "v135",
@@ -11885,7 +12205,8 @@
       "requests": {
        "esearch": 4,
        "efetch_max": 2
-      }
+      },
+      "screen_only": false
      },
      {
       "video": "v135",
@@ -11941,7 +12262,8 @@
       "requests": {
        "esearch": 3,
        "efetch_max": 2
-      }
+      },
+      "screen_only": false
      },
      {
       "video": "v135",
@@ -11980,7 +12302,8 @@
       "requests": {
        "esearch": 4,
        "efetch_max": 2
-      }
+      },
+      "screen_only": false
      },
      {
       "video": "v135",
@@ -12031,7 +12354,8 @@
       "requests": {
        "esearch": 5,
        "efetch_max": 3
-      }
+      },
+      "screen_only": false
      },
      {
       "video": "v141",
@@ -12089,7 +12413,8 @@
       "requests": {
        "esearch": 3,
        "efetch_max": 3
-      }
+      },
+      "screen_only": false
      },
      {
       "video": "v177",
@@ -12135,7 +12460,8 @@
       "requests": {
        "esearch": 3,
        "efetch_max": 3
-      }
+      },
+      "screen_only": false
      },
      {
       "video": "v177",
@@ -12191,7 +12517,8 @@
       "requests": {
        "esearch": 2,
        "efetch_max": 2
-      }
+      },
+      "screen_only": false
      },
      {
       "video": "v177",
@@ -12240,7 +12567,8 @@
       "requests": {
        "esearch": 2,
        "efetch_max": 2
-      }
+      },
+      "screen_only": false
      },
      {
       "video": "v21",
@@ -12285,7 +12613,8 @@
       "requests": {
        "esearch": 3,
        "efetch_max": 2
-      }
+      },
+      "screen_only": false
      },
      {
       "video": "v21",
@@ -12330,7 +12659,8 @@
       "requests": {
        "esearch": 3,
        "efetch_max": 3
-      }
+      },
+      "screen_only": false
      },
      {
       "video": "v22",
@@ -12395,7 +12725,8 @@
       "requests": {
        "esearch": 3,
        "efetch_max": 3
-      }
+      },
+      "screen_only": false
      },
      {
       "video": "v22",
@@ -12446,7 +12777,8 @@
       "requests": {
        "esearch": 4,
        "efetch_max": 4
-      }
+      },
+      "screen_only": false
      },
      {
       "video": "v22",
@@ -12498,7 +12830,8 @@
       "requests": {
        "esearch": 3,
        "efetch_max": 2
-      }
+      },
+      "screen_only": false
      },
      {
       "video": "v23",
@@ -12544,7 +12877,8 @@
       "requests": {
        "esearch": 4,
        "efetch_max": 3
-      }
+      },
+      "screen_only": false
      },
      {
       "video": "v23",
@@ -12596,7 +12930,8 @@
       "requests": {
        "esearch": 3,
        "efetch_max": 3
-      }
+      },
+      "screen_only": false
      },
      {
       "video": "v24",
@@ -12645,7 +12980,8 @@
       "requests": {
        "esearch": 3,
        "efetch_max": 2
-      }
+      },
+      "screen_only": false
      },
      {
       "video": "v27",
@@ -12690,7 +13026,8 @@
       "requests": {
        "esearch": 3,
        "efetch_max": 3
-      }
+      },
+      "screen_only": false
      },
      {
       "video": "v27",
@@ -12736,7 +13073,8 @@
       "requests": {
        "esearch": 4,
        "efetch_max": 3
-      }
+      },
+      "screen_only": false
      },
      {
       "video": "v27",
@@ -12782,7 +13120,8 @@
       "requests": {
        "esearch": 3,
        "efetch_max": 2
-      }
+      },
+      "screen_only": false
      },
      {
       "video": "v39",
@@ -12821,7 +13160,8 @@
       "requests": {
        "esearch": 3,
        "efetch_max": 3
-      }
+      },
+      "screen_only": false
      },
      {
       "video": "v39",
@@ -12878,7 +13218,8 @@
       "requests": {
        "esearch": 2,
        "efetch_max": 2
-      }
+      },
+      "screen_only": false
      },
      {
       "video": "v51",
@@ -12923,7 +13264,8 @@
       "requests": {
        "esearch": 3,
        "efetch_max": 3
-      }
+      },
+      "screen_only": false
      },
      {
       "video": "v69",
@@ -12972,7 +13314,8 @@
       "requests": {
        "esearch": 4,
        "efetch_max": 4
-      }
+      },
+      "screen_only": false
      },
      {
       "video": "v69",
@@ -13029,7 +13372,8 @@
       "requests": {
        "esearch": 3,
        "efetch_max": 2
-      }
+      },
+      "screen_only": false
      },
      {
       "video": "v69",
@@ -13077,7 +13421,8 @@
       "requests": {
        "esearch": 4,
        "efetch_max": 4
-      }
+      },
+      "screen_only": false
      },
      {
       "video": "v69",
@@ -13123,7 +13468,8 @@
       "requests": {
        "esearch": 3,
        "efetch_max": 3
-      }
+      },
+      "screen_only": false
      },
      {
       "video": "v69",
@@ -13189,7 +13535,8 @@
       "requests": {
        "esearch": 3,
        "efetch_max": 2
-      }
+      },
+      "screen_only": false
      },
      {
       "video": "v69",
@@ -13238,7 +13585,8 @@
       "requests": {
        "esearch": 4,
        "efetch_max": 3
-      }
+      },
+      "screen_only": false
      },
      {
       "video": "v71",
@@ -13283,7 +13631,8 @@
       "requests": {
        "esearch": 3,
        "efetch_max": 3
-      }
+      },
+      "screen_only": false
      },
      {
       "video": "v71",
@@ -13333,7 +13682,8 @@
       "requests": {
        "esearch": 3,
        "efetch_max": 3
-      }
+      },
+      "screen_only": false
      },
      {
       "video": "v71",
@@ -13383,7 +13733,8 @@
       "requests": {
        "esearch": 2,
        "efetch_max": 2
-      }
+      },
+      "screen_only": false
      },
      {
       "video": "v78",
@@ -13431,7 +13782,8 @@
       "requests": {
        "esearch": 4,
        "efetch_max": 4
-      }
+      },
+      "screen_only": false
      },
      {
       "video": "v78",
@@ -13476,7 +13828,8 @@
       "requests": {
        "esearch": 3,
        "efetch_max": 3
-      }
+      },
+      "screen_only": false
      },
      {
       "video": "v79",
@@ -13527,7 +13880,8 @@
       "requests": {
        "esearch": 4,
        "efetch_max": 3
-      }
+      },
+      "screen_only": false
      },
      {
       "video": "v79",
@@ -13570,7 +13924,8 @@
       "requests": {
        "esearch": 4,
        "efetch_max": 4
-      }
+      },
+      "screen_only": false
      },
      {
       "video": "v79",
@@ -13620,7 +13975,8 @@
       "requests": {
        "esearch": 3,
        "efetch_max": 3
-      }
+      },
+      "screen_only": false
      },
      {
       "video": "v86",
@@ -13671,7 +14027,8 @@
       "requests": {
        "esearch": 2,
        "efetch_max": 2
-      }
+      },
+      "screen_only": false
      },
      {
       "video": "v86",
@@ -13728,7 +14085,8 @@
       "requests": {
        "esearch": 2,
        "efetch_max": 2
-      }
+      },
+      "screen_only": false
      },
      {
       "video": "v86",
@@ -13768,7 +14126,8 @@
       "requests": {
        "esearch": 4,
        "efetch_max": 4
-      }
+      },
+      "screen_only": false
      },
      {
       "video": "v87",
@@ -13808,7 +14167,8 @@
       "requests": {
        "esearch": 4,
        "efetch_max": 1
-      }
+      },
+      "screen_only": false
      },
      {
       "video": "v87",
@@ -13859,7 +14219,8 @@
       "requests": {
        "esearch": 4,
        "efetch_max": 3
-      }
+      },
+      "screen_only": false
      },
      {
       "video": "v88",
@@ -13916,7 +14277,8 @@
       "requests": {
        "esearch": 2,
        "efetch_max": 2
-      }
+      },
+      "screen_only": false
      },
      {
       "video": "v88",
@@ -13970,7 +14332,8 @@
       "requests": {
        "esearch": 2,
        "efetch_max": 2
-      }
+      },
+      "screen_only": false
      },
      {
       "video": "v95",
@@ -14015,7 +14378,8 @@
       "requests": {
        "esearch": 3,
        "efetch_max": 3
-      }
+      },
+      "screen_only": false
      },
      {
       "video": "v95",
@@ -14070,23 +14434,24 @@
       "requests": {
        "esearch": 3,
        "efetch_max": 3
-      }
+      },
+      "screen_only": false
      }
     ]
    },
    "real": {
     "summary": {
      "all": {
-      "claims": 33,
-      "any_gold_retrieved": 17,
+      "claims": 31,
+      "any_gold_retrieved": 16,
       "any_gold_kept": 11,
-      "gold_records": 64,
-      "gold_records_retrieved": 28,
+      "gold_records": 60,
+      "gold_records_retrieved": 27,
       "gold_records_kept": 18,
-      "record_recall_kept": 0.281,
-      "causal_claims": 5,
-      "drift_records_kept_causal": 2,
-      "tier1_kept": 253
+      "record_recall_kept": 0.3,
+      "causal_claims": 4,
+      "drift_records_kept_causal": 0,
+      "tier1_kept": 234
      },
      "other_tune": {
       "claims": 3,
@@ -14101,16 +14466,32 @@
       "tier1_kept": 7
      },
      "t72": {
-      "claims": 30,
-      "any_gold_retrieved": 16,
+      "claims": 28,
+      "any_gold_retrieved": 15,
       "any_gold_kept": 10,
-      "gold_records": 61,
-      "gold_records_retrieved": 27,
+      "gold_records": 57,
+      "gold_records_retrieved": 26,
       "gold_records_kept": 17,
-      "record_recall_kept": 0.279,
+      "record_recall_kept": 0.298,
+      "causal_claims": 4,
+      "drift_records_kept_causal": 0,
+      "tier1_kept": 227
+     },
+     "screen_only": [
+      "v114 c1",
+      "v114 c2"
+     ],
+     "all_including_screen_only": {
+      "claims": 33,
+      "any_gold_retrieved": 17,
+      "any_gold_kept": 11,
+      "gold_records": 64,
+      "gold_records_retrieved": 28,
+      "gold_records_kept": 18,
+      "record_recall_kept": 0.281,
       "causal_claims": 5,
       "drift_records_kept_causal": 2,
-      "tier1_kept": 246
+      "tier1_kept": 253
      },
      "esearch_per_claim": 2.76,
      "efetch_max_per_claim": 2.55
@@ -14164,7 +14545,8 @@
       "requests": {
        "esearch": 3,
        "efetch_max": 3
-      }
+      },
+      "screen_only": false
      },
      {
       "video": "v11",
@@ -14212,7 +14594,8 @@
       "requests": {
        "esearch": 0,
        "efetch_max": 0
-      }
+      },
+      "screen_only": false
      },
      {
       "video": "v11",
@@ -14264,7 +14647,8 @@
       "requests": {
        "esearch": 4,
        "efetch_max": 3
-      }
+      },
+      "screen_only": false
      },
      {
       "video": "v21",
@@ -14329,7 +14713,8 @@
       "requests": {
        "esearch": 3,
        "efetch_max": 3
-      }
+      },
+      "screen_only": false
      },
      {
       "video": "v21",
@@ -14375,7 +14760,8 @@
       "requests": {
        "esearch": 4,
        "efetch_max": 4
-      }
+      },
+      "screen_only": false
      },
      {
       "video": "v23",
@@ -14421,7 +14807,8 @@
       "requests": {
        "esearch": 4,
        "efetch_max": 3
-      }
+      },
+      "screen_only": false
      },
      {
       "video": "v23",
@@ -14473,7 +14860,8 @@
       "requests": {
        "esearch": 3,
        "efetch_max": 3
-      }
+      },
+      "screen_only": false
      },
      {
       "video": "v39",
@@ -14512,7 +14900,8 @@
       "requests": {
        "esearch": 3,
        "efetch_max": 3
-      }
+      },
+      "screen_only": false
      },
      {
       "video": "v39",
@@ -14559,7 +14948,8 @@
       "requests": {
        "esearch": 4,
        "efetch_max": 2
-      }
+      },
+      "screen_only": false
      },
      {
       "video": "v39",
@@ -14616,7 +15006,8 @@
       "requests": {
        "esearch": 2,
        "efetch_max": 2
-      }
+      },
+      "screen_only": false
      },
      {
       "video": "v65",
@@ -14668,7 +15059,8 @@
       "requests": {
        "esearch": 4,
        "efetch_max": 4
-      }
+      },
+      "screen_only": false
      },
      {
       "video": "v69",
@@ -14739,7 +15131,8 @@
       "requests": {
        "esearch": 2,
        "efetch_max": 2
-      }
+      },
+      "screen_only": false
      },
      {
       "video": "v69",
@@ -14787,7 +15180,8 @@
       "requests": {
        "esearch": 4,
        "efetch_max": 4
-      }
+      },
+      "screen_only": false
      },
      {
       "video": "v69",
@@ -14853,7 +15247,8 @@
       "requests": {
        "esearch": 3,
        "efetch_max": 2
-      }
+      },
+      "screen_only": false
      },
      {
       "video": "v69",
@@ -14901,7 +15296,8 @@
       "requests": {
        "esearch": 3,
        "efetch_max": 3
-      }
+      },
+      "screen_only": false
      },
      {
       "video": "v71",
@@ -14949,7 +15345,8 @@
       "requests": {
        "esearch": 3,
        "efetch_max": 3
-      }
+      },
+      "screen_only": false
      },
      {
       "video": "v71",
@@ -14999,7 +15396,8 @@
       "requests": {
        "esearch": 3,
        "efetch_max": 3
-      }
+      },
+      "screen_only": false
      },
      {
       "video": "v78",
@@ -15047,7 +15445,8 @@
       "requests": {
        "esearch": 4,
        "efetch_max": 4
-      }
+      },
+      "screen_only": false
      },
      {
       "video": "v78",
@@ -15092,7 +15491,8 @@
       "requests": {
        "esearch": 3,
        "efetch_max": 3
-      }
+      },
+      "screen_only": false
      },
      {
       "video": "v87",
@@ -15140,7 +15540,8 @@
       "requests": {
        "esearch": 5,
        "efetch_max": 5
-      }
+      },
+      "screen_only": false
      },
      {
       "video": "v87",
@@ -15185,7 +15586,8 @@
       "requests": {
        "esearch": 3,
        "efetch_max": 3
-      }
+      },
+      "screen_only": false
      },
      {
       "video": "v88",
@@ -15242,7 +15644,8 @@
       "requests": {
        "esearch": 2,
        "efetch_max": 2
-      }
+      },
+      "screen_only": false
      },
      {
       "video": "v88",
@@ -15296,7 +15699,8 @@
       "requests": {
        "esearch": 2,
        "efetch_max": 2
-      }
+      },
+      "screen_only": false
      },
      {
       "video": "v109",
@@ -15357,7 +15761,8 @@
       "requests": {
        "esearch": 2,
        "efetch_max": 2
-      }
+      },
+      "screen_only": false
      },
      {
       "video": "v109",
@@ -15416,7 +15821,8 @@
       "requests": {
        "esearch": 2,
        "efetch_max": 2
-      }
+      },
+      "screen_only": false
      },
      {
       "video": "v109",
@@ -15478,7 +15884,8 @@
       "requests": {
        "esearch": 2,
        "efetch_max": 2
-      }
+      },
+      "screen_only": false
      },
      {
       "video": "v109",
@@ -15534,7 +15941,8 @@
       "requests": {
        "esearch": 2,
        "efetch_max": 2
-      }
+      },
+      "screen_only": false
      },
      {
       "video": "v114",
@@ -15588,7 +15996,8 @@
       "requests": {
        "esearch": 2,
        "efetch_max": 2
-      }
+      },
+      "screen_only": true
      },
      {
       "video": "v114",
@@ -15639,7 +16048,8 @@
       "requests": {
        "esearch": 3,
        "efetch_max": 2
-      }
+      },
+      "screen_only": true
      },
      {
       "video": "v122",
@@ -15696,7 +16106,8 @@
       "requests": {
        "esearch": 2,
        "efetch_max": 2
-      }
+      },
+      "screen_only": false
      },
      {
       "video": "v122",
@@ -15747,7 +16158,8 @@
       "requests": {
        "esearch": 3,
        "efetch_max": 2
-      }
+      },
+      "screen_only": false
      },
      {
       "video": "v122",
@@ -15800,7 +16212,8 @@
       "requests": {
        "esearch": 2,
        "efetch_max": 2
-      }
+      },
+      "screen_only": false
      },
      {
       "video": "v135",
@@ -15846,7 +16259,8 @@
       "requests": {
        "esearch": 0,
        "efetch_max": 0
-      }
+      },
+      "screen_only": false
      }
     ]
    }

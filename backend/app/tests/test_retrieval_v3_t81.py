@@ -324,3 +324,18 @@ def test_t81_scripts_read_tune_rows_only():
     assert set(claims) <= set(videos)
     src = path.read_text()
     assert 'split") or "").strip() == "tune"' in src and "eval/T76" not in src.replace("never fetch eval/T76", "")
+
+
+def test_screen_only_claims_are_flagged_for_exclusion():
+    """Lead decision 2026-11-29 (OCR not used): screen-only claims leave the headline numbers."""
+    import importlib.util
+    from pathlib import Path
+
+    path = Path(__file__).resolve().parents[2] / "scripts" / "t81_funnel.py"
+    spec = importlib.util.spec_from_file_location("t81_funnel_so", path)
+    mod = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(mod)
+    assert mod.screen_only(["o3", "o4"], None)
+    assert mod.screen_only(["t1"], {"claim_source": "screen"})
+    assert not mod.screen_only(["t1", "o2"], {"claim_source": "both"})
+    assert not mod.screen_only([], None)

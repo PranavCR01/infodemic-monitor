@@ -177,6 +177,14 @@ def classify_claim_queries(state, claim, plan_language: str, translated: bool) -
 # ------------------------------------------------------------------ funnel
 
 
+def screen_only(segment_ids, gold_row: dict | None) -> bool:
+    """Lead decision 2026-11-29 (OCR is not used in production): a claim whose only source is
+    on-screen text, i.e. the system claim cites only ``o*`` segments or its gold claim has
+    ``claim_source == "screen"``. Reported separately, not in headline numbers."""
+    ids = list(segment_ids or [])
+    return bool(ids) and all(str(x).startswith("o") for x in ids) or (gold_row or {}).get("claim_source") == "screen"
+
+
 def replay_rerank(state, claim):
     """The v2 reranker on the stored pool, as T78 ran it (RETRIEVAL_V2 + CLAIM_CONTEXT on)."""
     from app.core.graph import claim_context as cx
@@ -234,12 +242,14 @@ def funnel(t78_dir: str | None = None) -> dict:
             row = {"video": vid, "claim": cid, "group": "t66" if vid in t66 else "other_tune",
                    "text": claim.claim_text, "verdict": v.verdict.value, "gold_claim": gid,
                    "gold_verdict": g["claim_verdict"] if g else None, "gold_pmids": pm,
-                   "language": plan.get("language"), "n_pool": len(pool), "n_kept": len(kept), **qc}
+                   "language": plan.get("language"), "n_pool": len(pool), "n_kept": len(kept),
+                   "screen_only": screen_only(claim.source_segment_ids, g), **qc}
             claims_out.append(row)
             for p in pm:
                 stage = ("never" if p not in pool and p not in kept else "dropped" if p not in kept
                          else "kept_not_cited" if p not in cited else "cited")
                 rec = {"video": vid, "claim": cid, "group": row["group"], "gold_claim": gid, "pmid": p,
+                       "screen_only": row["screen_only"],
                        "stage": stage, "claim_worst_query": qc["worst"], "claim_best_query": qc["best"]}
                 if stage == "dropped":
                     rerank = rerank or replay_rerank(state, claim)
@@ -291,6 +301,18 @@ def live_depth(res: dict, cache_path: Path, t78_dir: str | None = None, depth: i
 
 
 def summarise(res: dict) -> dict:
+    """Headline: claims whose source is speech (screen-only claims excluded, lead 2026-11-29);
+    ``screen_only`` and ``all_including_screen_only`` are reported beside it."""
+    out = _summarise({"records": [r for r in res["records"] if not r["screen_only"]],
+                      "claims": [c for c in res["claims"] if not c["screen_only"]]})
+    out["screen_only"] = {"claims": [f"{c['video']} {c['claim']}" for c in res["claims"] if c["screen_only"]],
+                          "stages": dict(Counter(r["stage"] for r in res["records"] if r["screen_only"]))}
+    out["all_including_screen_only"] = {k: v for k, v in _summarise(res).items()
+                                        if k in ("gold_records", "matched_claims_with_gold_pmid", "stages")}
+    return out
+
+
+def _summarise(res: dict) -> dict:
     recs, claims = res["records"], res["claims"]
     n = len(recs)
     stages = Counter(r["stage"] for r in recs)

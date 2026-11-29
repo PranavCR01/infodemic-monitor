@@ -14,8 +14,8 @@
   "run_id": "T81-retrieval_v3-real_t72-v2_ctx",
   "variant": "v2_ctx",
   "metric_name": "claims_with_gold_record_kept",
-  "value": 0.233,
-  "n_items": 30,
+  "value": 0.25,
+  "n_items": 28,
   "n_unit": "T78 verified claims matched to a gold claim citing a PMID",
-  "notes": "Tune split: development numbers, not product accuracy. 7/30 claims keep >=1 gold-cited PMID among the <=10 records passed to verification (11/61 gold records kept, 9 claims with one retrieved). (i) T66's 18 videos; input: T78's real-model claim text, T70 contexts with their real scope, video topic. LIVE NCBI E-utilities 2026-11-29 through one file cache (all configurations saw the same responses); retrieval nodes only, no critic rounds, no model calls. v2_ctx = T78's retrieval (RETRIEVAL_V2 + CLAIM_CONTEXT); v3_ctx = + RETRIEVAL_V3; v3_ctx_depth50 = v3 with Tier 1 50 deep (measured, not adopted). No CI."
+  "notes": "Tune split: development numbers, not product accuracy. 7/28 claims keep >=1 gold-cited PMID among the <=10 records passed to verification (11/57 gold records kept, 9 claims with one retrieved). (i) T66's 18 videos; input: T78's real-model claim text, T70 contexts with their real scope, video topic. LIVE NCBI E-utilities 2026-11-29 through one file cache (all configurations saw the same responses); retrieval nodes only, no critic rounds, no model calls. v2_ctx = T78's retrieval (RETRIEVAL_V2 + CLAIM_CONTEXT); v3_ctx = + RETRIEVAL_V3; v3_ctx_depth50 = v3 with Tier 1 50 deep (measured, not adopted). Screen-only claims excluded (lead 2026-11-29: OCR not used): v114 c1, v114 c2; all real claims including them: 7/33. No CI."
 }
