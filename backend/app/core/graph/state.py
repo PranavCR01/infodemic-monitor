@@ -20,7 +20,11 @@ from __future__ import annotations
 
 import enum
 import operator
-from typing import Annotated, Any, Literal, Optional, TypedDict
+from typing import Annotated, Any, Literal, Optional
+
+# typing_extensions.TypedDict, not typing.TypedDict: pydantic can only build a schema for the
+# state (TypeAdapter(PipelineState), used by tests) from the former on Python < 3.12 (CI is 3.11).
+from typing_extensions import TypedDict
 
 from pydantic import BaseModel, ConfigDict, Field
 
