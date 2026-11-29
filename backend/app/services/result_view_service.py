@@ -187,6 +187,31 @@ def screen_quote(c: ClaimRow, index: dict[str, SegmentView]):
     return best_overlap_quote(c.text, screen, c.start_seconds, c.end_seconds, list(ids))
 
 
+def _split_v5(raw: Optional[dict]) -> tuple[Optional[dict], Optional[dict]]:
+    """T74: the stored search-trail JSON may carry the stance details and video frame."""
+    if not isinstance(raw, dict) or "verify_v5" not in raw:
+        return raw, None
+    rest = {k: v for k, v in raw.items() if k != "verify_v5"}
+    payload = raw.get("verify_v5")
+    return (rest or None), (payload if isinstance(payload, dict) else None)
+
+
+def video_frame_view(db: Session, job_id: str):
+    """T74: the video frame stored with the job's claims, or None."""
+    from app.api.result_models import VideoFrameView
+
+    rows = db.query(ClaimRow).filter(ClaimRow.job_id == job_id).order_by(ClaimRow.start_seconds,
+                                                                         ClaimRow.claim_id).all()
+    for c in rows:
+        _, payload = _split_v5(c.search_trail)
+        if payload and isinstance(payload.get("video_frame"), dict):
+            try:
+                return VideoFrameView.model_validate(payload["video_frame"])
+            except ValueError:
+                return None
+    return None
+
+
 def _split_trail(raw: Optional[dict]) -> tuple[Optional[dict], Optional[dict]]:
     """T70: the stored search-trail JSON may carry the claim's context next to the trail."""
     if not isinstance(raw, dict) or "claim_context" not in raw:
@@ -266,11 +291,26 @@ def claim_view(c: ClaimRow, index: dict[str, SegmentView], severity: Optional[di
     names = source_names(c)
     evidence = evidence_views(c, cited_only=True)
     quote = speaker_quote(c, index)
-    trail_raw, context_raw = _split_trail(c.search_trail)
+    from app.core.graph import verifier as vf
+
+    trail_v5, v5_raw = _split_v5(c.search_trail)
+    trail_raw, context_raw = _split_trail(trail_v5)
     raw_limitations = list(c.verification.limitations or []) if c.verification else []
-    # T69/T70 structured codes are for code, not readers (absent unless a switch was on).
-    shown_limitations = [x for x in raw_limitations if not cx.is_context_code(x)]
+    # T69/T70/T74 structured codes are for code, not readers (absent unless a switch was on).
+    shown_limitations = [x for x in raw_limitations if not cx.is_context_code(x) and not vf.is_v5_code(x)]
     t70: dict = {}
+    conflict = vf.evidence_conflict_of(raw_limitations)
+    if conflict is not None:
+        t70["evidence_conflict"] = conflict
+    adjustment = vf.verdict_adjustment_of(raw_limitations)
+    if adjustment is not None:
+        t70["verdict_adjustment"] = adjustment
+    if v5_raw and isinstance(v5_raw.get("stance_detail"), dict):
+        from app.api.result_models import StanceDetailView
+        try:
+            t70["stance_detail"] = StanceDetailView.model_validate(v5_raw["stance_detail"])
+        except ValueError:
+            pass
     if rt.CLAIM_CONTEXT or context_raw is not None:
         context = claim_context_view(context_raw, raw_limitations)
         t70["context"] = context
@@ -400,6 +440,7 @@ def job_result(db: Session, job: Job, result: Result) -> JobResultResponse:
         transcript_segments=transcript,
         ocr_segments=ocr,
         submitted_by=job.user_id,
+        video_frame=video_frame_view(db, job.id),
         **_versions(db, job),
     )
 

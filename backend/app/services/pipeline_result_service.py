@@ -127,6 +127,22 @@ def _with_claim_context(trail: Optional[dict], state: dict, cid: str) -> Optiona
     return {**(trail or {}), "claim_context": payload}
 
 
+def _with_v5(trail: Optional[dict], state: dict, cid: str) -> Optional[dict]:
+    """T74: keep the stance step's structured answers and the video frame with the claim's
+    search-trail JSON (as T70 keeps claim context: no migration). Nothing is added when the
+    run has neither (the switch was off), so those rows are unchanged."""
+    detail = (state.get("stance_details") or {}).get(cid)
+    frame = state.get("video_frame")
+    if detail is None and frame is None:
+        return trail
+    payload: dict = {}
+    if detail is not None:
+        payload["stance_detail"] = detail.model_dump(mode="json", exclude={"claim_id"})
+    if frame is not None:
+        payload["video_frame"] = frame.model_dump(mode="json", include={"frame", "segment_ids", "rationale"})
+    return {**(trail or {}), "verify_v5": payload}
+
+
 def _write_claim_level(db: Session, job_id: str, state: dict) -> None:
     from app.core.graph.judge import claim_label
     from app.services.search_trail import build_search_trail
@@ -158,8 +174,9 @@ def _write_claim_level(db: Session, job_id: str, state: dict) -> None:
             claim_kind=claim.claim_kind,
             label=claim_label(stance.stance if stance else None, verdict.verdict).value if verdict else None,
             deciding=cid in deciding,
-            search_trail=_with_claim_context(
+            search_trail=_with_v5(_with_claim_context(
                 _with_source_meta(build_search_trail(state, cid), _evidence_for_claim(state, cid)), state, cid),
+                state, cid),
         )
         db.add(row)
         if stance is not None:

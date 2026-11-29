@@ -208,6 +208,36 @@ class StanceResult(_Record):
     prompt_version: Optional[str] = None
 
 
+VIDEO_FRAMES = ("promoting", "myth_busting", "testimonial", "news_report", "satire", "mixed")
+STANCE_FRAMINGS = ("direct", "myth_then_correction", "list_item", "screen_header", "quoted_other")
+
+
+class VideoFrame(_Record):
+    """How the whole video presents its claims (T74, switch ``routing.VERIFY_V5``): asked
+    once per video, grounded in the segments it cites. A model's reading of untrusted video
+    material; it never decides a stance. Consumed by the judge (T75)."""
+
+    frame: Literal["promoting", "myth_busting", "testimonial", "news_report", "satire", "mixed"]
+    segment_ids: list[str]
+    rationale: str = ""
+    model: Optional[str] = None
+    prompt_version: Optional[str] = None
+
+
+class StanceDetail(_Record):
+    """T74 (switch ``routing.VERIFY_V5``): the stance step's structured answers next to a
+    ``StanceResult``. ``low_confidence`` sends the claim to review; ``post_check`` names the
+    code check that rejected the model's answer (the stance is then UNCLEAR)."""
+
+    claim_id: str
+    framing: Optional[Literal["direct", "myth_then_correction", "list_item", "screen_header",
+                              "quoted_other"]] = None
+    correction_segment_ids: list[str] = Field(default_factory=list)
+    stance_confidence: Optional[Literal["high", "low"]] = None
+    low_confidence: bool = False
+    post_check: Optional[str] = None
+
+
 # ``EvidenceRecord`` (§6) is defined in the retrieval package, which has no LangGraph
 # dependency, so the graph and the MCP server share it. Re-exported here.
 
@@ -394,6 +424,8 @@ CHECKPOINT_TYPES: tuple[type, ...] = (
     ClaimContext,
     VideoTopic,
     StanceResult,
+    VideoFrame,
+    StanceDetail,
     EvidenceRecord,
     VerificationResult,
     CriticResult,
@@ -445,6 +477,11 @@ class PipelineState(TypedDict, total=False):
     claim_contexts: dict[str, ClaimContext]
     video_topic: VideoTopic
     stance_results: dict[str, StanceResult]
+    # Verifier and stance v5 (T74, switch ``routing.VERIFY_V5``): the video's rhetorical
+    # frame, asked once, and per claim the stance step's structured answers. Optional and
+    # additive: written by analyze_stance only when the switch is on.
+    video_frame: VideoFrame
+    stance_details: dict[str, StanceDetail]
 
     # Retrieval loop (§6–§8).
     retrieval_queries: dict[str, list[str]]

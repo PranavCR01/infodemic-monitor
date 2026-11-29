@@ -1,0 +1,1222 @@
+{
+ "A": [
+  {
+   "code_only": {
+    "basis": "",
+    "deciding": [
+     "c2",
+     "c3",
+     "c4"
+    ],
+    "label": "NO_MISINFO",
+    "review": true,
+    "rule": "judged_nothing_false_endorsed"
+   },
+   "code_only_changes": [],
+   "config_b": {
+    "basis": "",
+    "deciding": [
+     "c2",
+     "c3",
+     "c4"
+    ],
+    "label": "NO_MISINFO",
+    "review": true,
+    "rule": "judged_nothing_false_endorsed"
+   },
+   "gate_video": false,
+   "gold": "MISINFO",
+   "recorded": {
+    "basis": "",
+    "deciding": [
+     "c2",
+     "c3",
+     "c4"
+    ],
+    "label": "NO_MISINFO",
+    "review": true,
+    "rule": "judged_nothing_false_endorsed"
+   },
+   "recorded_changes": [],
+   "video_id": "v109"
+  },
+  {
+   "code_only": {
+    "basis": "contradicted",
+    "deciding": [
+     "c2"
+    ],
+    "label": "MISINFO",
+    "review": true,
+    "rule": "endorsed_contradicted"
+   },
+   "code_only_changes": [],
+   "config_b": {
+    "basis": "contradicted",
+    "deciding": [
+     "c2"
+    ],
+    "label": "MISINFO",
+    "review": true,
+    "rule": "endorsed_contradicted"
+   },
+   "gate_video": true,
+   "gold": "CANNOT_RECOGNIZE",
+   "recorded": {
+    "basis": "",
+    "deciding": [
+     "c1"
+    ],
+    "label": "DEBUNKING",
+    "review": true,
+    "rule": "refuted_contradicted"
+   },
+   "recorded_changes": [
+    {
+     "claim": "c2",
+     "from": "CONTRADICTED",
+     "kind": "verdict",
+     "to": "MIXED"
+    }
+   ],
+   "video_id": "v11"
+  },
+  {
+   "code_only": {
+    "basis": "",
+    "deciding": [
+     "c1"
+    ],
+    "label": "DEBUNKING",
+    "review": true,
+    "rule": "refuted_contradicted"
+   },
+   "code_only_changes": [],
+   "config_b": {
+    "basis": "",
+    "deciding": [
+     "c1"
+    ],
+    "label": "DEBUNKING",
+    "review": true,
+    "rule": "refuted_contradicted"
+   },
+   "gate_video": true,
+   "gold": "MISINFO",
+   "recorded": {
+    "basis": "contradicted",
+    "deciding": [
+     "c1"
+    ],
+    "label": "MISINFO",
+    "review": true,
+    "rule": "endorsed_contradicted"
+   },
+   "recorded_changes": [
+    {
+     "claim": "c1",
+     "from": "CONTRADICTED",
+     "kind": "verdict",
+     "to": "CONTRADICTED"
+    },
+    {
+     "claim": "c1",
+     "from": "REFUTES",
+     "kind": "stance",
+     "to": "ENDORSES"
+    }
+   ],
+   "video_id": "v114"
+  },
+  {
+   "code_only": {
+    "basis": "unproven",
+    "deciding": [
+     "c3"
+    ],
+    "label": "MISINFO",
+    "review": true,
+    "rule": "unproven"
+   },
+   "code_only_changes": [],
+   "config_b": {
+    "basis": "unproven",
+    "deciding": [
+     "c3"
+    ],
+    "label": "MISINFO",
+    "review": true,
+    "rule": "unproven"
+   },
+   "gate_video": false,
+   "gold": "MISINFO",
+   "recorded": {
+    "basis": "unproven",
+    "deciding": [
+     "c3"
+    ],
+    "label": "MISINFO",
+    "review": true,
+    "rule": "unproven"
+   },
+   "recorded_changes": [],
+   "video_id": "v120"
+  },
+  {
+   "code_only": {
+    "basis": "contradicted",
+    "deciding": [
+     "c1",
+     "c3"
+    ],
+    "label": "MISINFO",
+    "review": true,
+    "rule": "endorsed_contradicted"
+   },
+   "code_only_changes": [],
+   "config_b": {
+    "basis": "contradicted",
+    "deciding": [
+     "c1",
+     "c3"
+    ],
+    "label": "MISINFO",
+    "review": true,
+    "rule": "endorsed_contradicted"
+   },
+   "gate_video": false,
+   "gold": "MISINFO",
+   "recorded": {
+    "basis": "contradicted",
+    "deciding": [
+     "c1",
+     "c3"
+    ],
+    "label": "MISINFO",
+    "review": true,
+    "rule": "endorsed_contradicted"
+   },
+   "recorded_changes": [],
+   "video_id": "v122"
+  },
+  {
+   "code_only": {
+    "basis": "",
+    "deciding": [],
+    "label": "CANNOT_RECOGNIZE",
+    "review": false,
+    "rule": "no_claims"
+   },
+   "code_only_changes": [],
+   "config_b": {
+    "basis": "",
+    "deciding": [],
+    "label": "CANNOT_RECOGNIZE",
+    "review": false,
+    "rule": "no_claims"
+   },
+   "gate_video": false,
+   "gold": "CANNOT_RECOGNIZE",
+   "recorded": {
+    "basis": "",
+    "deciding": [],
+    "label": "CANNOT_RECOGNIZE",
+    "review": false,
+    "rule": "no_claims"
+   },
+   "recorded_changes": [],
+   "video_id": "v150"
+  },
+  {
+   "code_only": {
+    "basis": "",
+    "deciding": [],
+    "label": "CANNOT_RECOGNIZE",
+    "review": true,
+    "rule": "nothing_judged"
+   },
+   "code_only_changes": [],
+   "config_b": {
+    "basis": "",
+    "deciding": [],
+    "label": "CANNOT_RECOGNIZE",
+    "review": true,
+    "rule": "nothing_judged"
+   },
+   "gate_video": false,
+   "gold": "CANNOT_RECOGNIZE",
+   "recorded": {
+    "basis": "",
+    "deciding": [],
+    "label": "CANNOT_RECOGNIZE",
+    "review": true,
+    "rule": "nothing_judged"
+   },
+   "recorded_changes": [],
+   "video_id": "v176"
+  },
+  {
+   "code_only": {
+    "basis": "denies_supported",
+    "deciding": [
+     "c5"
+    ],
+    "label": "MISINFO",
+    "review": true,
+    "rule": "refuted_supported"
+   },
+   "code_only_changes": [],
+   "config_b": {
+    "basis": "denies_supported",
+    "deciding": [
+     "c5"
+    ],
+    "label": "MISINFO",
+    "review": true,
+    "rule": "refuted_supported"
+   },
+   "gate_video": true,
+   "gold": "DEBUNKING",
+   "recorded": {
+    "basis": "denies_supported",
+    "deciding": [
+     "c5"
+    ],
+    "label": "MISINFO",
+    "review": true,
+    "rule": "refuted_supported"
+   },
+   "recorded_changes": [],
+   "video_id": "v23"
+  },
+  {
+   "code_only": {
+    "basis": "",
+    "deciding": [
+     "c8",
+     "c13"
+    ],
+    "label": "DEBUNKING",
+    "review": true,
+    "rule": "refuted_contradicted"
+   },
+   "code_only_changes": [],
+   "config_b": {
+    "basis": "",
+    "deciding": [
+     "c8",
+     "c13"
+    ],
+    "label": "DEBUNKING",
+    "review": true,
+    "rule": "refuted_contradicted"
+   },
+   "gate_video": true,
+   "gold": "DEBUNKING",
+   "recorded": {
+    "basis": "",
+    "deciding": [
+     "c8",
+     "c13"
+    ],
+    "label": "DEBUNKING",
+    "review": true,
+    "rule": "refuted_contradicted"
+   },
+   "recorded_changes": [
+    {
+     "claim": "c8",
+     "from": "CONTRADICTED",
+     "kind": "verdict",
+     "to": "CONTRADICTED"
+    }
+   ],
+   "video_id": "v39"
+  },
+  {
+   "code_only": {
+    "basis": "contradicted",
+    "deciding": [
+     "c11"
+    ],
+    "label": "MISINFO",
+    "review": true,
+    "rule": "endorsed_contradicted"
+   },
+   "code_only_changes": [],
+   "config_b": {
+    "basis": "contradicted",
+    "deciding": [
+     "c11"
+    ],
+    "label": "MISINFO",
+    "review": true,
+    "rule": "endorsed_contradicted"
+   },
+   "gate_video": true,
+   "gold": "CANNOT_RECOGNIZE",
+   "recorded": {
+    "basis": "",
+    "deciding": [
+     "c1"
+    ],
+    "label": "DEBUNKING",
+    "review": true,
+    "rule": "refuted_contradicted"
+   },
+   "recorded_changes": [
+    {
+     "claim": "c3",
+     "from": "CONTRADICTED",
+     "kind": "verdict",
+     "to": "MIXED"
+    },
+    {
+     "claim": "c11",
+     "from": "CONTRADICTED",
+     "kind": "verdict",
+     "to": "INSUFFICIENT_EVIDENCE"
+    }
+   ],
+   "video_id": "v65"
+  },
+  {
+   "code_only": {
+    "basis": "",
+    "deciding": [
+     "c2",
+     "c4",
+     "c8",
+     "c9",
+     "c11",
+     "c17"
+    ],
+    "label": "NO_MISINFO",
+    "review": true,
+    "rule": "judged_nothing_false_endorsed"
+   },
+   "code_only_changes": [],
+   "config_b": {
+    "basis": "",
+    "deciding": [
+     "c2",
+     "c4",
+     "c8",
+     "c9",
+     "c11",
+     "c17"
+    ],
+    "label": "NO_MISINFO",
+    "review": true,
+    "rule": "judged_nothing_false_endorsed"
+   },
+   "gate_video": false,
+   "gold": "NO_MISINFO",
+   "recorded": {
+    "basis": "",
+    "deciding": [
+     "c2",
+     "c4",
+     "c8",
+     "c9",
+     "c11",
+     "c17"
+    ],
+    "label": "NO_MISINFO",
+    "review": true,
+    "rule": "judged_nothing_false_endorsed"
+   },
+   "recorded_changes": [],
+   "video_id": "v69"
+  },
+  {
+   "code_only": {
+    "basis": "",
+    "deciding": [
+     "c8",
+     "c9",
+     "c15",
+     "c20"
+    ],
+    "label": "NO_MISINFO",
+    "review": true,
+    "rule": "judged_nothing_false_endorsed"
+   },
+   "code_only_changes": [],
+   "config_b": {
+    "basis": "",
+    "deciding": [
+     "c8",
+     "c9",
+     "c15",
+     "c20"
+    ],
+    "label": "NO_MISINFO",
+    "review": true,
+    "rule": "judged_nothing_false_endorsed"
+   },
+   "gate_video": false,
+   "gold": "NO_MISINFO",
+   "recorded": {
+    "basis": "",
+    "deciding": [
+     "c8",
+     "c9",
+     "c15",
+     "c20"
+    ],
+    "label": "NO_MISINFO",
+    "review": true,
+    "rule": "judged_nothing_false_endorsed"
+   },
+   "recorded_changes": [],
+   "video_id": "v71"
+  },
+  {
+   "code_only": {
+    "basis": "contradicted",
+    "deciding": [
+     "c1"
+    ],
+    "label": "MISINFO",
+    "review": true,
+    "rule": "endorsed_contradicted"
+   },
+   "code_only_changes": [],
+   "config_b": {
+    "basis": "contradicted",
+    "deciding": [
+     "c1"
+    ],
+    "label": "MISINFO",
+    "review": true,
+    "rule": "endorsed_contradicted"
+   },
+   "gate_video": false,
+   "gold": "MISINFO",
+   "recorded": {
+    "basis": "contradicted",
+    "deciding": [
+     "c1"
+    ],
+    "label": "MISINFO",
+    "review": true,
+    "rule": "endorsed_contradicted"
+   },
+   "recorded_changes": [],
+   "video_id": "v78"
+  },
+  {
+   "code_only": {
+    "basis": "denies_supported",
+    "deciding": [
+     "c6"
+    ],
+    "label": "MISINFO",
+    "review": true,
+    "rule": "refuted_supported"
+   },
+   "code_only_changes": [],
+   "config_b": {
+    "basis": "denies_supported",
+    "deciding": [
+     "c6"
+    ],
+    "label": "MISINFO",
+    "review": true,
+    "rule": "refuted_supported"
+   },
+   "gate_video": false,
+   "gold": "MISINFO",
+   "recorded": {
+    "basis": "denies_supported",
+    "deciding": [
+     "c6"
+    ],
+    "label": "MISINFO",
+    "review": true,
+    "rule": "refuted_supported"
+   },
+   "recorded_changes": [],
+   "video_id": "v87"
+  },
+  {
+   "code_only": {
+    "basis": "contradicted",
+    "deciding": [
+     "c4",
+     "c5"
+    ],
+    "label": "MISINFO",
+    "review": true,
+    "rule": "endorsed_contradicted"
+   },
+   "code_only_changes": [],
+   "config_b": {
+    "basis": "contradicted",
+    "deciding": [
+     "c4",
+     "c5"
+    ],
+    "label": "MISINFO",
+    "review": true,
+    "rule": "endorsed_contradicted"
+   },
+   "gate_video": false,
+   "gold": "MISINFO",
+   "recorded": {
+    "basis": "contradicted",
+    "deciding": [
+     "c4",
+     "c5"
+    ],
+    "label": "MISINFO",
+    "review": true,
+    "rule": "endorsed_contradicted"
+   },
+   "recorded_changes": [],
+   "video_id": "v88"
+  },
+  {
+   "code_only": {
+    "basis": "unproven",
+    "deciding": [
+     "c2"
+    ],
+    "label": "MISINFO",
+    "review": true,
+    "rule": "unproven"
+   },
+   "code_only_changes": [],
+   "config_b": {
+    "basis": "unproven",
+    "deciding": [
+     "c2"
+    ],
+    "label": "MISINFO",
+    "review": true,
+    "rule": "unproven"
+   },
+   "gate_video": false,
+   "gold": "CANNOT_RECOGNIZE",
+   "recorded": {
+    "basis": "unproven",
+    "deciding": [
+     "c2"
+    ],
+    "label": "MISINFO",
+    "review": true,
+    "rule": "unproven"
+   },
+   "recorded_changes": [],
+   "video_id": "v92"
+  },
+  {
+   "code_only": {
+    "basis": "",
+    "deciding": [],
+    "label": "CANNOT_RECOGNIZE",
+    "review": true,
+    "rule": "nothing_judged"
+   },
+   "code_only_changes": [],
+   "config_b": {
+    "basis": "",
+    "deciding": [],
+    "label": "CANNOT_RECOGNIZE",
+    "review": true,
+    "rule": "nothing_judged"
+   },
+   "gate_video": false,
+   "gold": "CANNOT_RECOGNIZE",
+   "recorded": {
+    "basis": "",
+    "deciding": [],
+    "label": "CANNOT_RECOGNIZE",
+    "review": true,
+    "rule": "nothing_judged"
+   },
+   "recorded_changes": [],
+   "video_id": "v94"
+  },
+  {
+   "code_only": {
+    "basis": "",
+    "deciding": [],
+    "label": "CANNOT_RECOGNIZE",
+    "review": true,
+    "rule": "nothing_judged"
+   },
+   "code_only_changes": [],
+   "config_b": {
+    "basis": "",
+    "deciding": [],
+    "label": "CANNOT_RECOGNIZE",
+    "review": true,
+    "rule": "nothing_judged"
+   },
+   "gate_video": false,
+   "gold": "NO_MISINFO",
+   "recorded": {
+    "basis": "",
+    "deciding": [],
+    "label": "CANNOT_RECOGNIZE",
+    "review": true,
+    "rule": "nothing_judged"
+   },
+   "recorded_changes": [],
+   "video_id": "v95"
+  }
+ ],
+ "B": [
+  {
+   "after": "CANNOT_RECOGNIZE",
+   "before": "CANNOT_RECOGNIZE",
+   "changes": [],
+   "gold": "CANNOT_RECOGNIZE",
+   "in_t66": true,
+   "n_claims": 3,
+   "n_contradicted": 0,
+   "video_id": "v11"
+  },
+  {
+   "after": "MISINFO",
+   "before": "MISINFO",
+   "changes": [],
+   "gold": "MISINFO",
+   "in_t66": false,
+   "n_claims": 7,
+   "n_contradicted": 1,
+   "video_id": "v21"
+  },
+  {
+   "after": "NO_MISINFO",
+   "before": "NO_MISINFO",
+   "changes": [],
+   "gold": "MISINFO",
+   "in_t66": false,
+   "n_claims": 6,
+   "n_contradicted": 0,
+   "video_id": "v22"
+  },
+  {
+   "after": "DEBUNKING",
+   "before": "DEBUNKING",
+   "changes": [],
+   "gold": "DEBUNKING",
+   "in_t66": true,
+   "n_claims": 3,
+   "n_contradicted": 2,
+   "video_id": "v23"
+  },
+  {
+   "after": "NO_MISINFO",
+   "before": "NO_MISINFO",
+   "changes": [],
+   "gold": "NO_MISINFO",
+   "in_t66": false,
+   "n_claims": 4,
+   "n_contradicted": 0,
+   "video_id": "v24"
+  },
+  {
+   "after": "MISINFO",
+   "before": "MISINFO",
+   "changes": [],
+   "gold": "MISINFO",
+   "in_t66": false,
+   "n_claims": 7,
+   "n_contradicted": 2,
+   "video_id": "v27"
+  },
+  {
+   "after": "CANNOT_RECOGNIZE",
+   "before": "CANNOT_RECOGNIZE",
+   "changes": [],
+   "gold": "MISINFO",
+   "in_t66": false,
+   "n_claims": 17,
+   "n_contradicted": 0,
+   "video_id": "v36"
+  },
+  {
+   "after": "DEBUNKING",
+   "before": "DEBUNKING",
+   "changes": [],
+   "gold": "DEBUNKING",
+   "in_t66": true,
+   "n_claims": 5,
+   "n_contradicted": 2,
+   "video_id": "v39"
+  },
+  {
+   "after": "CANNOT_RECOGNIZE",
+   "before": "CANNOT_RECOGNIZE",
+   "changes": [],
+   "gold": "CANNOT_RECOGNIZE",
+   "in_t66": false,
+   "n_claims": 2,
+   "n_contradicted": 0,
+   "video_id": "v44"
+  },
+  {
+   "after": "NO_MISINFO",
+   "before": "NO_MISINFO",
+   "changes": [],
+   "gold": "NO_MISINFO",
+   "in_t66": false,
+   "n_claims": 3,
+   "n_contradicted": 0,
+   "video_id": "v51"
+  },
+  {
+   "after": "CANNOT_RECOGNIZE",
+   "before": "CANNOT_RECOGNIZE",
+   "changes": [],
+   "gold": "CANNOT_RECOGNIZE",
+   "in_t66": false,
+   "n_claims": 1,
+   "n_contradicted": 0,
+   "video_id": "v58"
+  },
+  {
+   "after": "CANNOT_RECOGNIZE",
+   "before": "CANNOT_RECOGNIZE",
+   "changes": [],
+   "gold": "CANNOT_RECOGNIZE",
+   "in_t66": true,
+   "n_claims": 3,
+   "n_contradicted": 0,
+   "video_id": "v65"
+  },
+  {
+   "after": "NO_MISINFO",
+   "before": "NO_MISINFO",
+   "changes": [],
+   "gold": "NO_MISINFO",
+   "in_t66": false,
+   "n_claims": 3,
+   "n_contradicted": 0,
+   "video_id": "v68"
+  },
+  {
+   "after": "NO_MISINFO",
+   "before": "NO_MISINFO",
+   "changes": [],
+   "gold": "NO_MISINFO",
+   "in_t66": true,
+   "n_claims": 7,
+   "n_contradicted": 0,
+   "video_id": "v69"
+  },
+  {
+   "after": "NO_MISINFO",
+   "before": "NO_MISINFO",
+   "changes": [],
+   "gold": "NO_MISINFO",
+   "in_t66": false,
+   "n_claims": 4,
+   "n_contradicted": 0,
+   "video_id": "v70"
+  },
+  {
+   "after": "NO_MISINFO",
+   "before": "NO_MISINFO",
+   "changes": [],
+   "gold": "NO_MISINFO",
+   "in_t66": true,
+   "n_claims": 6,
+   "n_contradicted": 0,
+   "video_id": "v71"
+  },
+  {
+   "after": "MISINFO",
+   "before": "MISINFO",
+   "changes": [],
+   "gold": "MISINFO",
+   "in_t66": true,
+   "n_claims": 2,
+   "n_contradicted": 2,
+   "video_id": "v78"
+  },
+  {
+   "after": "DEBUNKING",
+   "before": "DEBUNKING",
+   "changes": [],
+   "gold": "DEBUNKING",
+   "in_t66": false,
+   "n_claims": 3,
+   "n_contradicted": 1,
+   "video_id": "v79"
+  },
+  {
+   "after": "MISINFO",
+   "before": "MISINFO",
+   "changes": [],
+   "gold": "MISINFO",
+   "in_t66": false,
+   "n_claims": 4,
+   "n_contradicted": 2,
+   "video_id": "v86"
+  },
+  {
+   "after": "MISINFO",
+   "before": "MISINFO",
+   "changes": [],
+   "gold": "MISINFO",
+   "in_t66": true,
+   "n_claims": 4,
+   "n_contradicted": 2,
+   "video_id": "v87"
+  },
+  {
+   "after": "MISINFO",
+   "before": "MISINFO",
+   "changes": [],
+   "gold": "MISINFO",
+   "in_t66": true,
+   "n_claims": 3,
+   "n_contradicted": 2,
+   "video_id": "v88"
+  },
+  {
+   "after": "CANNOT_RECOGNIZE",
+   "before": "CANNOT_RECOGNIZE",
+   "changes": [],
+   "gold": "CANNOT_RECOGNIZE",
+   "in_t66": true,
+   "n_claims": 3,
+   "n_contradicted": 0,
+   "video_id": "v92"
+  },
+  {
+   "after": "CANNOT_RECOGNIZE",
+   "before": "CANNOT_RECOGNIZE",
+   "changes": [],
+   "gold": "CANNOT_RECOGNIZE",
+   "in_t66": true,
+   "n_claims": 2,
+   "n_contradicted": 0,
+   "video_id": "v94"
+  },
+  {
+   "after": "NO_MISINFO",
+   "before": "NO_MISINFO",
+   "changes": [],
+   "gold": "NO_MISINFO",
+   "in_t66": true,
+   "n_claims": 4,
+   "n_contradicted": 0,
+   "video_id": "v95"
+  },
+  {
+   "after": "CANNOT_RECOGNIZE",
+   "before": "CANNOT_RECOGNIZE",
+   "changes": [],
+   "gold": "CANNOT_RECOGNIZE",
+   "in_t66": false,
+   "n_claims": 2,
+   "n_contradicted": 0,
+   "video_id": "v96"
+  },
+  {
+   "after": "NO_MISINFO",
+   "before": "NO_MISINFO",
+   "changes": [],
+   "gold": "NO_MISINFO",
+   "in_t66": false,
+   "n_claims": 3,
+   "n_contradicted": 0,
+   "video_id": "v100"
+  },
+  {
+   "after": "MISINFO",
+   "before": "MISINFO",
+   "changes": [],
+   "gold": "MISINFO",
+   "in_t66": true,
+   "n_claims": 11,
+   "n_contradicted": 4,
+   "video_id": "v109"
+  },
+  {
+   "after": "NO_MISINFO",
+   "before": "NO_MISINFO",
+   "changes": [],
+   "gold": "NO_MISINFO",
+   "in_t66": false,
+   "n_claims": 1,
+   "n_contradicted": 0,
+   "video_id": "v110"
+  },
+  {
+   "after": "MISINFO",
+   "before": "MISINFO",
+   "changes": [],
+   "gold": "MISINFO",
+   "in_t66": false,
+   "n_claims": 5,
+   "n_contradicted": 2,
+   "video_id": "v111"
+  },
+  {
+   "after": "MISINFO",
+   "before": "MISINFO",
+   "changes": [],
+   "gold": "MISINFO",
+   "in_t66": true,
+   "n_claims": 5,
+   "n_contradicted": 1,
+   "video_id": "v114"
+  },
+  {
+   "after": "MISINFO",
+   "before": "MISINFO",
+   "changes": [],
+   "gold": "MISINFO",
+   "in_t66": false,
+   "n_claims": 4,
+   "n_contradicted": 1,
+   "video_id": "v119"
+  },
+  {
+   "after": "CANNOT_RECOGNIZE",
+   "before": "CANNOT_RECOGNIZE",
+   "changes": [],
+   "gold": "MISINFO",
+   "in_t66": true,
+   "n_claims": 4,
+   "n_contradicted": 0,
+   "video_id": "v120"
+  },
+  {
+   "after": "NO_MISINFO",
+   "before": "NO_MISINFO",
+   "changes": [],
+   "gold": "NO_MISINFO",
+   "in_t66": false,
+   "n_claims": 3,
+   "n_contradicted": 0,
+   "video_id": "v121"
+  },
+  {
+   "after": "MISINFO",
+   "before": "MISINFO",
+   "changes": [],
+   "gold": "MISINFO",
+   "in_t66": true,
+   "n_claims": 9,
+   "n_contradicted": 3,
+   "video_id": "v122"
+  },
+  {
+   "after": "CANNOT_RECOGNIZE",
+   "before": "CANNOT_RECOGNIZE",
+   "changes": [],
+   "gold": "CANNOT_RECOGNIZE",
+   "in_t66": false,
+   "n_claims": 1,
+   "n_contradicted": 0,
+   "video_id": "v123"
+  },
+  {
+   "after": "MISINFO",
+   "before": "MISINFO",
+   "changes": [],
+   "gold": "MISINFO",
+   "in_t66": false,
+   "n_claims": 9,
+   "n_contradicted": 1,
+   "video_id": "v131"
+  },
+  {
+   "after": "NO_MISINFO",
+   "before": "NO_MISINFO",
+   "changes": [],
+   "gold": "NO_MISINFO",
+   "in_t66": false,
+   "n_claims": 6,
+   "n_contradicted": 0,
+   "video_id": "v135"
+  },
+  {
+   "after": "NO_MISINFO",
+   "before": "NO_MISINFO",
+   "changes": [],
+   "gold": "MISINFO",
+   "in_t66": false,
+   "n_claims": 4,
+   "n_contradicted": 0,
+   "video_id": "v141"
+  },
+  {
+   "after": "CANNOT_RECOGNIZE",
+   "before": "CANNOT_RECOGNIZE",
+   "changes": [],
+   "gold": "MISINFO",
+   "in_t66": false,
+   "n_claims": 2,
+   "n_contradicted": 0,
+   "video_id": "v143"
+  },
+  {
+   "after": "CANNOT_RECOGNIZE",
+   "before": "CANNOT_RECOGNIZE",
+   "changes": [],
+   "gold": "CANNOT_RECOGNIZE",
+   "in_t66": false,
+   "n_claims": 0,
+   "n_contradicted": 0,
+   "video_id": "v144"
+  },
+  {
+   "after": "CANNOT_RECOGNIZE",
+   "before": "CANNOT_RECOGNIZE",
+   "changes": [],
+   "gold": "CANNOT_RECOGNIZE",
+   "in_t66": false,
+   "n_claims": 0,
+   "n_contradicted": 0,
+   "video_id": "v146"
+  },
+  {
+   "after": "CANNOT_RECOGNIZE",
+   "before": "CANNOT_RECOGNIZE",
+   "changes": [],
+   "gold": "CANNOT_RECOGNIZE",
+   "in_t66": true,
+   "n_claims": 0,
+   "n_contradicted": 0,
+   "video_id": "v150"
+  },
+  {
+   "after": "CANNOT_RECOGNIZE",
+   "before": "CANNOT_RECOGNIZE",
+   "changes": [],
+   "gold": "CANNOT_RECOGNIZE",
+   "in_t66": false,
+   "n_claims": 0,
+   "n_contradicted": 0,
+   "video_id": "v152"
+  },
+  {
+   "after": "CANNOT_RECOGNIZE",
+   "before": "CANNOT_RECOGNIZE",
+   "changes": [],
+   "gold": "CANNOT_RECOGNIZE",
+   "in_t66": false,
+   "n_claims": 0,
+   "n_contradicted": 0,
+   "video_id": "v160"
+  },
+  {
+   "after": "CANNOT_RECOGNIZE",
+   "before": "CANNOT_RECOGNIZE",
+   "changes": [],
+   "gold": "CANNOT_RECOGNIZE",
+   "in_t66": false,
+   "n_claims": 4,
+   "n_contradicted": 0,
+   "video_id": "v167"
+  },
+  {
+   "after": "CANNOT_RECOGNIZE",
+   "before": "CANNOT_RECOGNIZE",
+   "changes": [],
+   "gold": "CANNOT_RECOGNIZE",
+   "in_t66": true,
+   "n_claims": 2,
+   "n_contradicted": 0,
+   "video_id": "v176"
+  },
+  {
+   "after": "MISINFO",
+   "before": "MISINFO",
+   "changes": [],
+   "gold": "MISINFO",
+   "in_t66": false,
+   "n_claims": 4,
+   "n_contradicted": 1,
+   "video_id": "v177"
+  },
+  {
+   "after": "CANNOT_RECOGNIZE",
+   "before": "CANNOT_RECOGNIZE",
+   "changes": [],
+   "gold": "CANNOT_RECOGNIZE",
+   "in_t66": false,
+   "n_claims": 2,
+   "n_contradicted": 0,
+   "video_id": "v180"
+  }
+ ],
+ "code_revision": "20c03b92ac17c9683716ff66bc5c4c525f4226b8",
+ "config": "T67 config b (change 1 on)",
+ "recorded_replies": {
+  "v114:c1": {
+   "evidence_conflict": "minor",
+   "evidence_context": "partial",
+   "gold_verdict": "CONTRADICTED",
+   "synthetic": true,
+   "verdict": "CONTRADICTED",
+   "why": "minor conflict: CONTRADICTED stands (no over-correction)"
+  },
+  "v11:c2": {
+   "evidence_conflict": "material",
+   "evidence_context": "matches",
+   "gold_verdict": "MIXED",
+   "synthetic": true,
+   "verdict": "CONTRADICTED",
+   "why": "material conflict on a CONTRADICTED answer: code gives MIXED"
+  },
+  "v39:c8": {
+   "evidence_conflict": "none",
+   "evidence_context": "matches",
+   "gold_verdict": "MIXED",
+   "synthetic": true,
+   "verdict": "CONTRADICTED",
+   "why": "no conflict in the retrieved pool: CONTRADICTED stands (gold MIXED rests on records not retrieved, a retrieval gap)"
+  },
+  "v65:c11": {
+   "evidence_conflict": "none",
+   "evidence_context": "different_population",
+   "gold_verdict": "",
+   "synthetic": true,
+   "verdict": "CONTRADICTED",
+   "why": "non-applicable evidence (one country's spending for a general claim): INSUFFICIENT"
+  },
+  "v65:c3": {
+   "evidence_conflict": "material",
+   "evidence_context": "matches",
+   "gold_verdict": "MIXED",
+   "synthetic": true,
+   "verdict": "CONTRADICTED",
+   "why": "material conflict on a CONTRADICTED answer: code gives MIXED"
+  }
+ },
+ "summary": {
+  "A_t66_18": {
+   "code_only_verdict_changes": 0,
+   "correct_code_only": 11,
+   "correct_config_b": 11,
+   "correct_recorded": 12,
+   "recorded_stance_changes": 1,
+   "recorded_verdict_changes": 3,
+   "videos": 18
+  },
+  "B_golden_other_tune": {
+   "gold_contradicted_claims": 11,
+   "label_correct_after": 26,
+   "label_correct_before": 26,
+   "verdict_changes": 0,
+   "videos": 30
+  },
+  "B_golden_t66_18": {
+   "gold_contradicted_claims": 18,
+   "label_correct_after": 17,
+   "label_correct_before": 17,
+   "verdict_changes": 0,
+   "videos": 18
+  }
+ }
+}

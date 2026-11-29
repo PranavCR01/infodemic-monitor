@@ -112,9 +112,31 @@ class ClaimContextView(BaseModel):
     search_facets: list[dict[str, str]] = Field(default_factory=list)
 
 
+class StanceDetailView(BaseModel):
+    """The stance step's structured answers (T74, switch VERIFY_V5)."""
+
+    framing: Optional[Literal["direct", "myth_then_correction", "list_item", "screen_header",
+                              "quoted_other"]] = None
+    correction_segment_ids: list[str] = Field(default_factory=list)
+    stance_confidence: Optional[Literal["high", "low"]] = None
+    low_confidence: bool = False  # sent to review
+    post_check: Optional[str] = None  # the code check that rejected the answer (stance UNCLEAR)
+
+
+class VideoFrameView(BaseModel):
+    """How the whole video presents its claims (T74, switch VERIFY_V5): promoting,
+    myth_busting, testimonial, news_report, satire or mixed, with the segments it rests on.
+    A model's reading; it never decides a stance or a label by itself."""
+
+    frame: Literal["promoting", "myth_busting", "testimonial", "news_report", "satire", "mixed"]
+    segment_ids: list[str] = Field(default_factory=list)
+    rationale: str = ""
+
+
 # T70 fields, left out of the JSON when empty, so results without claim context (the
-# switch off) serialize exactly as before.
-_T70_OPTIONAL = ("context", "context_text", "quote_source", "screen_quote")
+# switch off) serialize exactly as before. T74's fields likewise (switch VERIFY_V5).
+_T70_OPTIONAL = ("context", "context_text", "quote_source", "screen_quote",
+                 "evidence_conflict", "verdict_adjustment", "stance_detail")
 
 
 class ClaimView(BaseModel):
@@ -160,6 +182,12 @@ class ClaimView(BaseModel):
     context_text: Optional[str] = None
     quote_source: Optional[Literal["speech", "screen"]] = None
     screen_quote: Optional[str] = None
+    # T74 (switch VERIFY_V5): do credible sources disagree (none / minor / material), which
+    # code post-check changed the verdict (contradicted_to_mixed / contradicted_to_insufficient),
+    # and the stance step's structured answers. Omitted from the JSON when None.
+    evidence_conflict: Optional[Literal["none", "minor", "material"]] = None
+    verdict_adjustment: Optional[Literal["contradicted_to_mixed", "contradicted_to_insufficient"]] = None
+    stance_detail: Optional[StanceDetailView] = None
 
     @model_serializer(mode="wrap")
     def _omit_empty_t70(self, handler):
@@ -264,6 +292,16 @@ class JobResultResponse(BaseModel):
     current_job_id: Optional[str] = None
     is_current: bool = True
     latest_job: Optional[LatestJobView] = None
+    # T74 (switch VERIFY_V5): the video's rhetorical frame. Omitted from the JSON when None,
+    # so results without it serialize exactly as before.
+    video_frame: Optional[VideoFrameView] = None
+
+    @model_serializer(mode="wrap")
+    def _omit_empty_t74(self, handler):
+        data = handler(self)
+        if "video_frame" in data and data["video_frame"] is None:
+            del data["video_frame"]
+        return data
 
 
 class ClaimsResponse(BaseModel):

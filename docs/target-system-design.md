@@ -217,6 +217,14 @@ For each claim, a separate LLM step decides what the speaker does with it. This 
 
 **Confidence:** the stance step doesn't produce a usable confidence number until it's calibrated against labelled data (section 11). Until then the design leaves it empty rather than show a number nobody can interpret.
 
+**Stance v5 (T74, built but OFF: switch `routing.VERIFY_V5`, prompt `stance_v3`).** T72 found a screen card headed "NOS MINTIERON" (they lied to us) read as REFUTES (tune v114), and myths whose correction comes later or under a list header. With the switch on:
+
+- **One video frame**, asked once: `promoting` / `myth_busting` / `testimonial` / `news_report` / `satire` / `mixed`, citing segments that exist (else nothing is stored). Stored as `video_frame`, shown fenced to each stance call, exposed in the API; it never decides a stance (the judge may use it as a supporting signal, T75).
+- **The whole video in view** for each claim, not a ±15 s window, with rules for myth-then-correction, myth lists ("5 myths: 1. X") and card headers (under "MYTH:" the lines are REFUTES; under "THEY LIED TO US" they are ENDORSES).
+- **Structured answers** (`stance_details`): `framing`, `correction_segment_ids`, `stance_confidence`. Code rejects an answer that names a correction and still ENDORSES (one repair, then UNCLEAR and review); a low-confidence stance is kept and sent to review.
+
+Measured offline only (`evals/reports/T74/`): recorded replies, and a paid tune run proposed.
+
 **Probe: why not let the verifier decide stance too?** They answer different questions. The verifier asks "is this claim true?", using papers. Stance asks "does the speaker promote it?", using the video. A single step answering both is exactly how a debunking video ends up labelled MISINFO: the claim is false, so the step flags it, without noticing the speaker was correcting it.
 
 ## 6. Evidence retrieval and reranking (code)
@@ -465,6 +473,14 @@ The check lives in the verify step, not the judge, so the section 9 rules are un
 - **`contradicted_as_stated`**: would the papers contradict the claim's words alone?
 
 A claim that is contradicted as stated but not as meant gets the code `softened_by_context`. The judge sets it aside (section 9) and it always goes to review, so context never changes a label without a person seeing it. A universal claim is judged as stated and keeps no mismatch or softening code.
+
+**Contested and non-applicable evidence (T74, switch `routing.VERIFY_V5`, off; prompt `verify_v5`).** T72: on 18 tune videos, 4 of 8 gold-MIXED central claims came out CONTRADICTED (v11, v65, v114), and a peripheral claim was decided on one US-only record (v65). With the switch on the verifier answers two structured questions for every verdict, `evidence_conflict` (`none` / `minor` / `material`) and T70's `evidence_context`, and code post-checks the verdict without reading prose:
+
+- **Conflict is raised to `material`** when a credible record (systematic review, meta-analysis, randomised trial, guideline, or a section 6 reference) is cited on each side.
+- **A material conflict is never CONTRADICTED.** It is MIXED when a supporting record is cited, else INSUFFICIENT\_EVIDENCE.
+- **Evidence about a different population or exposure setting never gives CONTRADICTED.** It gives INSUFFICIENT\_EVIDENCE (`evidence_not_applicable:<kind>`).
+
+The codes `evidence_conflict:<v>` and `verdict_adjusted:<change>` are kept for the judge (T75) and the API, and hidden from readers.
 
 **It may only cite what was retrieved.** The prompt lists the papers with their IDs, and the output may only refer to those IDs. Validation (section 10) rejects any other ID.
 
