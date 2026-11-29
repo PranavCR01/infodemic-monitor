@@ -313,6 +313,26 @@ CLAIM_SELECTION = False
 # the video frame (T74) disagreeing with the label raises ``frame_disagrees`` (review only).
 CENTRAL_AGGREGATION = False
 
+# T79 (1) (design §10; bug from the T76 investigation): the quote check reads on-screen text
+# whitespace-insensitively and across adjacent OCR lines of one text block. OCR drops or adds
+# spaces ("Howto know ifyou have") and splits one caption into lines ("... have" + "ADHD:"
+# at the same time), so a correct quote of the screen was flagged "not in the video" (review
+# reason ``validation_failed:quote_membership:<cid>`` on every claim). Speech and claim-text
+# matching are unchanged. Not a label rule (labels never read it), so it is not part of
+# ``label_policy``. OFF: validation output is byte-identical to before T79. It changes which
+# videos v1 sends to review, so turning it on is the lead's decision (recommended: on).
+OCR_QUOTE_MATCH = False
+
+# T79 (2) (design §7): sign / diagnostic claims ("X is a sign / symptom / test / way to know you
+# have Y"). Needs VERIFY_V5 on too and verify_claims routed to prompt verify_v6 (verify_v5 plus
+# this rule). The tool asks two structured questions, ``claim_type`` and
+# ``specificity_supported`` (+ ``specificity_evidence_ids``), and a code post-check
+# (``verifier.apply_sign_post_check``) never lets association-only evidence give SUPPORTED: no
+# specificity -> CONTRADICTED when a cited record shows X is common / nonspecific, else
+# INSUFFICIENT_EVIDENCE. OFF: byte-identical. Not in ``LABEL_POLICIES`` (v1 or v2): adding it to
+# v2 is the lead's decision (see the T79 PR).
+VERIFY_V6 = False
+
 
 # ------------------------------------------------------------------ label policy (T75)
 
