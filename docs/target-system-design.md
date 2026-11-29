@@ -504,6 +504,12 @@ A claim that is contradicted as stated but not as meant gets the code `softened_
 
 The codes `evidence_conflict:<v>` and `verdict_adjusted:<change>` are kept for the judge (T75) and the API, and hidden from readers.
 
+**Sign and diagnostic claims (T79, switch `routing.VERIFY_V6`, off; prompt `verify_v6`, needs `VERIFY_V5`).** A claim that X is a sign, symptom, test or way to know you have Y asks the viewer to infer Y from X. Evidence that X and Y are associated does not support that. With the switch on, the verifier answers `claim_type` (`diagnostic_sign` / `other`) and, for a sign claim, `specificity_supported` (`yes` / `no` / `unclear`) with the papers that show specificity or diagnostic accuracy. Code then post-checks the verdict:
+
+- `yes` counts only when it names a paper cited as supporting.
+- Without specificity, SUPPORTED becomes CONTRADICTED when a cited paper shows X is common or nonspecific, else INSUFFICIENT\_EVIDENCE.
+- "Y involves X" (what a condition is) is not a sign claim.
+
 **It may only cite what was retrieved.** The prompt lists the papers with their IDs, and the output may only refer to those IDs. Validation (section 10) rejects any other ID.
 
 **Probe: how do we know it read the papers correctly?** Retrieving real papers guarantees the papers exist, not that they were read correctly. A real paper can still be cited for something it doesn't say ("evidence laundering"). Three things guard against this: the critic checks that each cited paper actually supports the verdict; the evaluation measures verdict accuracy against human labels; and every verdict shows its quoted evidence, so a researcher can check it in seconds.
@@ -661,6 +667,8 @@ Nothing reaches a researcher without passing plain-code checks. They catch fabri
 | **Timestamps:** within the video's length, start before end | Broken timing |
 | **Consistency:** the label matches what the judge's rules give for these claims | A label that contradicts its own claims |
 | **Length limits:** explanations within bounds | Runaway output |
+
+**On-screen quotes (T79, switch `routing.OCR_QUOTE_MATCH`, off).** OCR drops or adds spaces, loses accents, reads 0 as o and splits one caption into lines. With the switch on, a quote that fails the plain check may still match the screen text. Spaces and accents are ignored, 0/1 are read as o/l, and up to three adjacent lines of one text block are joined in screen order. The quote must still be one contiguous stretch of what the screen showed. Speech and claim texts are matched as before.
 
 **When a check fails:** one repair attempt (the failing step is re-run with the error message). If it fails again, the case goes to review with the failed check recorded as the reason. Invalid output can never go straight to the dashboard.
 

@@ -1,0 +1,21 @@
+{
+  "schema_version": "1",
+  "date": "2026-11-29",
+  "task": "T79",
+  "split": "tune",
+  "ci95": null,
+  "cost_usd": 0.0,
+  "report_path": "evals/reports/T79/report.md",
+  "models": [],
+  "run_id": "T79-ocr_quote_match-stored_tune_states-cleared",
+  "run_group": "T79-ocr-quote-match",
+  "pipeline_step": "validate_result",
+  "synthetic": false,
+  "variant": "ocr_quote_match_on",
+  "golden_set_ref": "in-repo research/claim-level/dataset tune transcripts; T66 stored states (langgraph-build) + T78 stored states (origin/eval/T78 @ 981b4ab, 5 tune videos)",
+  "metric_name": "quote_membership_flags_cleared",
+  "value": 5,
+  "n_items": 16,
+  "n_unit": "stored quote_membership flags on 23 finished tune videos (T66 18 + T78 5)",
+  "notes": "Count. Switch off reproduces 16 stored flags plus 1 from the segment rebuild (v65 c18, also cleared). Each cleared quote is a contiguous stretch of real on-screen text (accent loss x3, 0/o, elision across an interleaved handle); 11 still fail (translations, editorial insertions, ASR/OCR word errors). No CI."
+}

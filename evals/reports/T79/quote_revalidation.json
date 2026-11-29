@@ -1,0 +1,290 @@
+{
+ "tune_only": true,
+ "videos": 23,
+ "stored_flags": 16,
+ "flags_off": 17,
+ "flags_on": 11,
+ "stored_flags_cleared": 5,
+ "off_matches_stored": false,
+ "mismatch": [
+  {
+   "run": "T66",
+   "video_id": "v65",
+   "stored_not_recomputed": [],
+   "recomputed_not_stored": [
+    "quote_membership:analyze_stance:c18: stance rationale quotes 'MOST GUIDELINES SUGGEST MODERATION', which is not in the video"
+   ]
+  }
+ ],
+ "t78_ref": "origin/eval/T78",
+ "t78_commit": "981b4abbafb39ab0a0c5847be658a42396bc5b87",
+ "rows": [
+  {
+   "run": "T66",
+   "video_id": "v109",
+   "stored_flags": 0,
+   "flags_off": 0,
+   "flags_on": 0,
+   "cleared": [],
+   "still_flagged": []
+  },
+  {
+   "run": "T66",
+   "video_id": "v11",
+   "stored_flags": 0,
+   "flags_off": 0,
+   "flags_on": 0,
+   "cleared": [],
+   "still_flagged": []
+  },
+  {
+   "run": "T66",
+   "video_id": "v114",
+   "stored_flags": 2,
+   "flags_off": 2,
+   "flags_on": 2,
+   "cleared": [],
+   "still_flagged": [
+    "quote_membership:analyze_stance:c1: stance rationale quotes 'they lied to us', which is not in the video",
+    "quote_membership:analyze_stance:c3: stance rationale quotes 'La sal es vida, el cuerpo [no] puede fabricar, sinembargo el azucar si', which is not in the video"
+   ]
+  },
+  {
+   "run": "T66",
+   "video_id": "v120",
+   "stored_flags": 0,
+   "flags_off": 0,
+   "flags_on": 0,
+   "cleared": [],
+   "still_flagged": []
+  },
+  {
+   "run": "T66",
+   "video_id": "v122",
+   "stored_flags": 4,
+   "flags_off": 4,
+   "flags_on": 1,
+   "cleared": [
+    {
+     "issue": "quote_membership:analyze_stance:c6: stance rationale quotes 'pueden causar una infinidad de síntomas musculares', which is not in the video",
+     "was_stored": true,
+     "quote": "pueden causar una infinidad de síntomas musculares",
+     "ocr_window": "elcorazonlamentetraedemenciaporfavorprotejanalossuyoslasestatinaspuedencausarunainfinidaddesintomasmuscularesdolorrigidezfatigaaumentodelasensibilidaddebilidadcalambrespesadez"
+    },
+    {
+     "issue": "quote_membership:analyze_stance:c8: stance rationale quotes 'inhiben la absorcion de la vitamina B12, disminuyen la absorcion de la vitamina ', which is not in the video",
+     "was_stored": true,
+     "quote": "inhiben la absorcion de la vitamina B12, disminuyen la absorcion de la vitamina ",
+     "ocr_window": "eltratamientoconestatinasseasocioconun46masderiesgodeladiabetestipo2ademasinhibenlaabsorciondelavitaminabl2disminuyenlaabsorciondelavitaminakyacidofolicoloquepuedeinduciranemiaseinterferenciasconanticoagulantes"
+    },
+    {
+     "issue": "quote_membership:analyze_stance:c9: stance rationale quotes 'también bloquean la coenzima Q10, siendo esta la que disminuye el riesgo de muer', which is not in the video",
+     "was_stored": true,
+     "quote": "también bloquean la coenzima Q10, siendo esta la que disminuye el riesgo de muer",
+     "ocr_window": "tambienbloqueanlacoenzimaqlosiendoestalaquedisminuyeelriesgodemuerteenpacientesconinsuficienciacardiaca"
+    }
+   ],
+   "still_flagged": [
+    "quote_membership:analyze_stance:c7: stance rationale quotes 'El tratamiento con estatinas se asoció con un 46 % más de riesgo de diabetes tip', which is not in the video"
+   ]
+  },
+  {
+   "run": "T66",
+   "video_id": "v150",
+   "stored_flags": 0,
+   "flags_off": 0,
+   "flags_on": 0,
+   "cleared": [],
+   "still_flagged": []
+  },
+  {
+   "run": "T66",
+   "video_id": "v176",
+   "stored_flags": 0,
+   "flags_off": 0,
+   "flags_on": 0,
+   "cleared": [],
+   "still_flagged": []
+  },
+  {
+   "run": "T66",
+   "video_id": "v23",
+   "stored_flags": 0,
+   "flags_off": 0,
+   "flags_on": 0,
+   "cleared": [],
+   "still_flagged": []
+  },
+  {
+   "run": "T66",
+   "video_id": "v39",
+   "stored_flags": 1,
+   "flags_off": 1,
+   "flags_on": 1,
+   "cleared": [],
+   "still_flagged": [
+    "quote_membership:analyze_stance:c13: stance rationale quotes '5. that vegetables are bad for you', which is not in the video"
+   ]
+  },
+  {
+   "run": "T66",
+   "video_id": "v65",
+   "stored_flags": 2,
+   "flags_off": 3,
+   "flags_on": 1,
+   "cleared": [
+    {
+     "issue": "quote_membership:analyze_stance:c17: stance rationale quotes 'DOCTORS DONT... THEIR PATIENTS', which is not in the video",
+     "was_stored": true,
+     "quote": "DOCTORS DONT... THEIR PATIENTS",
+     "ocr_window": "5ooomgdailyrubin_allergyookdoctorsdontallergytheirpatients"
+    },
+    {
+     "issue": "quote_membership:analyze_stance:c18: stance rationale quotes 'MOST GUIDELINES SUGGEST MODERATION', which is not in the video",
+     "was_stored": false,
+     "quote": "MOST GUIDELINES SUGGEST MODERATION",
+     "ocr_window": "dietmostguidelinessuggestmoderationtikok"
+    }
+   ],
+   "still_flagged": [
+    "quote_membership:analyze_stance:c16: stance rationale quotes 'IDEAL SALT CONSUMPTION 5000mg Daily.', which is not in the video"
+   ]
+  },
+  {
+   "run": "T66",
+   "video_id": "v69",
+   "stored_flags": 0,
+   "flags_off": 0,
+   "flags_on": 0,
+   "cleared": [],
+   "still_flagged": []
+  },
+  {
+   "run": "T66",
+   "video_id": "v71",
+   "stored_flags": 0,
+   "flags_off": 0,
+   "flags_on": 0,
+   "cleared": [],
+   "still_flagged": []
+  },
+  {
+   "run": "T66",
+   "video_id": "v78",
+   "stored_flags": 0,
+   "flags_off": 0,
+   "flags_on": 0,
+   "cleared": [],
+   "still_flagged": []
+  },
+  {
+   "run": "T66",
+   "video_id": "v87",
+   "stored_flags": 1,
+   "flags_off": 1,
+   "flags_on": 1,
+   "cleared": [],
+   "still_flagged": [
+    "quote_membership:analyze_stance:c7: stance rationale quotes 'has basically been disproven', which is not in the video"
+   ]
+  },
+  {
+   "run": "T66",
+   "video_id": "v88",
+   "stored_flags": 1,
+   "flags_off": 1,
+   "flags_on": 1,
+   "cleared": [],
+   "still_flagged": [
+    "quote_membership:analyze_stance:c5: stance rationale quotes 'los espermatozoides que van a ser mujeres sobreviven más días.', which is not in the video"
+   ]
+  },
+  {
+   "run": "T66",
+   "video_id": "v92",
+   "stored_flags": 1,
+   "flags_off": 1,
+   "flags_on": 1,
+   "cleared": [],
+   "still_flagged": [
+    "quote_membership:analyze_stance:c1: stance rationale quotes 'Inflammation is the ROOT CAUSE Of every disease known to man... Think about it,', which is not in the video"
+   ]
+  },
+  {
+   "run": "T66",
+   "video_id": "v94",
+   "stored_flags": 0,
+   "flags_off": 0,
+   "flags_on": 0,
+   "cleared": [],
+   "still_flagged": []
+  },
+  {
+   "run": "T66",
+   "video_id": "v95",
+   "stored_flags": 0,
+   "flags_off": 0,
+   "flags_on": 0,
+   "cleared": [],
+   "still_flagged": []
+  },
+  {
+   "run": "T78",
+   "video_id": "v135",
+   "stored_flags": 1,
+   "flags_off": 1,
+   "flags_on": 1,
+   "cleared": [],
+   "still_flagged": [
+    "quote_membership:analyze_stance:c3: stance rationale quotes 'is less scary than some people are making it sound', which is not in the video"
+   ]
+  },
+  {
+   "run": "T78",
+   "video_id": "v176",
+   "stored_flags": 0,
+   "flags_off": 0,
+   "flags_on": 0,
+   "cleared": [],
+   "still_flagged": []
+  },
+  {
+   "run": "T78",
+   "video_id": "v65",
+   "stored_flags": 1,
+   "flags_off": 1,
+   "flags_on": 0,
+   "cleared": [
+    {
+     "issue": "quote_membership:analyze_stance:c12: stance rationale quotes '5000mg Daily', which is not in the video",
+     "was_stored": true,
+     "quote": "5000mg Daily",
+     "ocr_window": "downrightsadallergvidealsaltconsumptionallergyrubin5ooomgdailyrubin_allergy"
+    }
+   ],
+   "still_flagged": []
+  },
+  {
+   "run": "T78",
+   "video_id": "v69",
+   "stored_flags": 1,
+   "flags_off": 1,
+   "flags_on": 1,
+   "cleared": [],
+   "still_flagged": [
+    "quote_membership:analyze_stance:c16: stance rationale quotes 'the number one fear of people under 50 with their health is cancer,', which is not in the video"
+   ]
+  },
+  {
+   "run": "T78",
+   "video_id": "v95",
+   "stored_flags": 1,
+   "flags_off": 1,
+   "flags_on": 1,
+   "cleared": [],
+   "still_flagged": [
+    "quote_membership:analyze_stance:c3: stance rationale quotes 'None of them are cancerous', which is not in the video"
+   ]
+  }
+ ]
+}

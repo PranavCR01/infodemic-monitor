@@ -1,0 +1,21 @@
+{
+  "schema_version": "1",
+  "date": "2026-11-29",
+  "task": "T79",
+  "split": "tune",
+  "ci95": null,
+  "cost_usd": 0.0,
+  "report_path": "evals/reports/T79/report.md",
+  "models": [],
+  "run_id": "T79-off-fingerprints",
+  "run_group": "T79-off",
+  "pipeline_step": "validate_result",
+  "synthetic": false,
+  "variant": "switches_off",
+  "golden_set_ref": "origin/langgraph-build @ 093de10 (base); tune stored states as above",
+  "metric_name": "fingerprints_identical",
+  "value": 1,
+  "n_items": 1,
+  "n_unit": "whole fingerprint document (T75 harness + validation on 23 tune states + verifier v5 requests/results)",
+  "notes": "Boolean (1 = identical). scripts/t79_off_fingerprint.py run in this tree and with FP_BACKEND at the base; outputs identical. No CI."
+}
