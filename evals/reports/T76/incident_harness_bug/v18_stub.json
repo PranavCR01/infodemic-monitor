@@ -1,0 +1,16 @@
+{
+ "video_id": "v18",
+ "status": "errored",
+ "cost_usd": null,
+ "state": {},
+ "t76": {
+  "run_position": 1,
+  "upper_usd": 4.7013,
+  "error": "AttributeError: 'GoldVideo' object has no attribute 'fusion'",
+  "refusals": [],
+  "degraded_signals": [
+   "status errored: None"
+  ],
+  "label_policy": "v2"
+ }
+}

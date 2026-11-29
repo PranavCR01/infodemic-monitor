@@ -1,0 +1,399 @@
+{
+  "n_videos": 50,
+  "total_expected_usd": 15.42,
+  "total_upper_usd": 167.49,
+  "per_video": {
+    "v07": {
+      "content_chars": 5102,
+      "gold_claims": 5,
+      "claims_assumed_upper": 10,
+      "expected_usd": 0.4146,
+      "upper_usd": 3.9959
+    },
+    "v13": {
+      "content_chars": 2770,
+      "gold_claims": 3,
+      "claims_assumed_upper": 7,
+      "expected_usd": 0.2553,
+      "upper_usd": 2.8
+    },
+    "v18": {
+      "content_chars": 408,
+      "gold_claims": 6,
+      "claims_assumed_upper": 12,
+      "expected_usd": 0.4755,
+      "upper_usd": 4.7013
+    },
+    "v19": {
+      "content_chars": 3938,
+      "gold_claims": 5,
+      "claims_assumed_upper": 10,
+      "expected_usd": 0.4111,
+      "upper_usd": 3.9799
+    },
+    "v20": {
+      "content_chars": 693,
+      "gold_claims": 5,
+      "claims_assumed_upper": 10,
+      "expected_usd": 0.4014,
+      "upper_usd": 3.9353
+    },
+    "v25": {
+      "content_chars": 2755,
+      "gold_claims": 3,
+      "claims_assumed_upper": 7,
+      "expected_usd": 0.2553,
+      "upper_usd": 2.7999
+    },
+    "v28": {
+      "content_chars": 1828,
+      "gold_claims": 5,
+      "claims_assumed_upper": 10,
+      "expected_usd": 0.4048,
+      "upper_usd": 3.9509
+    },
+    "v29": {
+      "content_chars": 1212,
+      "gold_claims": 1,
+      "claims_assumed_upper": 5,
+      "expected_usd": 0.1014,
+      "upper_usd": 2.0124
+    },
+    "v30": {
+      "content_chars": 4402,
+      "gold_claims": 4,
+      "claims_assumed_upper": 8,
+      "expected_usd": 0.3355,
+      "upper_usd": 3.2063
+    },
+    "v31": {
+      "content_chars": 6092,
+      "gold_claims": 5,
+      "claims_assumed_upper": 10,
+      "expected_usd": 0.4176,
+      "upper_usd": 4.0095
+    },
+    "v32": {
+      "content_chars": 5023,
+      "gold_claims": 6,
+      "claims_assumed_upper": 12,
+      "expected_usd": 0.4916,
+      "upper_usd": 4.7763
+    },
+    "v33": {
+      "content_chars": 999,
+      "gold_claims": 4,
+      "claims_assumed_upper": 8,
+      "expected_usd": 0.327,
+      "upper_usd": 3.168
+    },
+    "v35": {
+      "content_chars": 4909,
+      "gold_claims": 3,
+      "claims_assumed_upper": 7,
+      "expected_usd": 0.2596,
+      "upper_usd": 2.8214
+    },
+    "v37": {
+      "content_chars": 4430,
+      "gold_claims": 4,
+      "claims_assumed_upper": 8,
+      "expected_usd": 0.3356,
+      "upper_usd": 3.2066
+    },
+    "v38": {
+      "content_chars": 3590,
+      "gold_claims": 2,
+      "claims_assumed_upper": 6,
+      "expected_usd": 0.1804,
+      "upper_usd": 2.4192
+    },
+    "v40": {
+      "content_chars": 1775,
+      "gold_claims": 2,
+      "claims_assumed_upper": 6,
+      "expected_usd": 0.1777,
+      "upper_usd": 2.4034
+    },
+    "v41": {
+      "content_chars": 1113,
+      "gold_claims": 2,
+      "claims_assumed_upper": 6,
+      "expected_usd": 0.1767,
+      "upper_usd": 2.3976
+    },
+    "v42": {
+      "content_chars": 1710,
+      "gold_claims": 5,
+      "claims_assumed_upper": 10,
+      "expected_usd": 0.4044,
+      "upper_usd": 3.9492
+    },
+    "v52": {
+      "content_chars": 994,
+      "gold_claims": 2,
+      "claims_assumed_upper": 6,
+      "expected_usd": 0.1765,
+      "upper_usd": 2.3965
+    },
+    "v55": {
+      "content_chars": 9637,
+      "gold_claims": 3,
+      "claims_assumed_upper": 7,
+      "expected_usd": 0.269,
+      "upper_usd": 2.8687
+    },
+    "v61": {
+      "content_chars": 2106,
+      "gold_claims": 4,
+      "claims_assumed_upper": 8,
+      "expected_usd": 0.3298,
+      "upper_usd": 3.1805
+    },
+    "v62": {
+      "content_chars": 12932,
+      "gold_claims": 2,
+      "claims_assumed_upper": 6,
+      "expected_usd": 0.1944,
+      "upper_usd": 2.501
+    },
+    "v63": {
+      "content_chars": 5221,
+      "gold_claims": 6,
+      "claims_assumed_upper": 12,
+      "expected_usd": 0.4923,
+      "upper_usd": 4.7795
+    },
+    "v64": {
+      "content_chars": 5248,
+      "gold_claims": 3,
+      "claims_assumed_upper": 7,
+      "expected_usd": 0.2602,
+      "upper_usd": 2.8248
+    },
+    "v66": {
+      "content_chars": 4056,
+      "gold_claims": 3,
+      "claims_assumed_upper": 7,
+      "expected_usd": 0.2579,
+      "upper_usd": 2.8129
+    },
+    "v67": {
+      "content_chars": 26288,
+      "gold_claims": 2,
+      "claims_assumed_upper": 6,
+      "expected_usd": 0.2144,
+      "upper_usd": 2.6179
+    },
+    "v72": {
+      "content_chars": 1976,
+      "gold_claims": 5,
+      "claims_assumed_upper": 10,
+      "expected_usd": 0.4052,
+      "upper_usd": 3.9529
+    },
+    "v73": {
+      "content_chars": 3521,
+      "gold_claims": 4,
+      "claims_assumed_upper": 8,
+      "expected_usd": 0.3333,
+      "upper_usd": 3.1964
+    },
+    "v74": {
+      "content_chars": 1944,
+      "gold_claims": 2,
+      "claims_assumed_upper": 6,
+      "expected_usd": 0.1779,
+      "upper_usd": 2.4048
+    },
+    "v76": {
+      "content_chars": 8398,
+      "gold_claims": 2,
+      "claims_assumed_upper": 6,
+      "expected_usd": 0.1876,
+      "upper_usd": 2.4613
+    },
+    "v77": {
+      "content_chars": 2582,
+      "gold_claims": 5,
+      "claims_assumed_upper": 10,
+      "expected_usd": 0.407,
+      "upper_usd": 3.9612
+    },
+    "v80": {
+      "content_chars": 1413,
+      "gold_claims": 3,
+      "claims_assumed_upper": 7,
+      "expected_usd": 0.2526,
+      "upper_usd": 2.7864
+    },
+    "v82": {
+      "content_chars": 7298,
+      "gold_claims": 3,
+      "claims_assumed_upper": 7,
+      "expected_usd": 0.2643,
+      "upper_usd": 2.8453
+    },
+    "v84": {
+      "content_chars": 1243,
+      "gold_claims": 3,
+      "claims_assumed_upper": 7,
+      "expected_usd": 0.2522,
+      "upper_usd": 2.7847
+    },
+    "v91": {
+      "content_chars": 2023,
+      "gold_claims": 4,
+      "claims_assumed_upper": 8,
+      "expected_usd": 0.3296,
+      "upper_usd": 3.1795
+    },
+    "v117": {
+      "content_chars": 1651,
+      "gold_claims": 2,
+      "claims_assumed_upper": 6,
+      "expected_usd": 0.1775,
+      "upper_usd": 2.4023
+    },
+    "v118": {
+      "content_chars": 154,
+      "gold_claims": 1,
+      "claims_assumed_upper": 5,
+      "expected_usd": 0.1004,
+      "upper_usd": 2.0045
+    },
+    "v124": {
+      "content_chars": 1951,
+      "gold_claims": 9,
+      "claims_assumed_upper": 18,
+      "expected_usd": 0.7081,
+      "upper_usd": 7.0478
+    },
+    "v126": {
+      "content_chars": 3885,
+      "gold_claims": 16,
+      "claims_assumed_upper": 32,
+      "expected_usd": 1.2547,
+      "upper_usd": 12.5444
+    },
+    "v137": {
+      "content_chars": 515,
+      "gold_claims": 1,
+      "claims_assumed_upper": 5,
+      "expected_usd": 0.1007,
+      "upper_usd": 2.0072
+    },
+    "v149": {
+      "content_chars": 2480,
+      "gold_claims": 4,
+      "claims_assumed_upper": 8,
+      "expected_usd": 0.3307,
+      "upper_usd": 3.1847
+    },
+    "v155": {
+      "content_chars": 0,
+      "gold_claims": 5,
+      "claims_assumed_upper": 10,
+      "expected_usd": 0.3993,
+      "upper_usd": 3.9257
+    },
+    "v157": {
+      "content_chars": 310,
+      "gold_claims": 0,
+      "claims_assumed_upper": 4,
+      "expected_usd": 0.0256,
+      "upper_usd": 1.6208
+    },
+    "v161": {
+      "content_chars": 539,
+      "gold_claims": 6,
+      "claims_assumed_upper": 12,
+      "expected_usd": 0.4759,
+      "upper_usd": 4.7034
+    },
+    "v165": {
+      "content_chars": 1793,
+      "gold_claims": 2,
+      "claims_assumed_upper": 6,
+      "expected_usd": 0.1777,
+      "upper_usd": 2.4035
+    },
+    "v168": {
+      "content_chars": 1173,
+      "gold_claims": 5,
+      "claims_assumed_upper": 10,
+      "expected_usd": 0.4028,
+      "upper_usd": 3.9419
+    },
+    "v170": {
+      "content_chars": 683,
+      "gold_claims": 1,
+      "claims_assumed_upper": 5,
+      "expected_usd": 0.1009,
+      "upper_usd": 2.0085
+    },
+    "v172": {
+      "content_chars": 1453,
+      "gold_claims": 1,
+      "claims_assumed_upper": 5,
+      "expected_usd": 0.1017,
+      "upper_usd": 2.0143
+    },
+    "v174": {
+      "content_chars": 2722,
+      "gold_claims": 5,
+      "claims_assumed_upper": 10,
+      "expected_usd": 0.4075,
+      "upper_usd": 3.9631
+    },
+    "v179": {
+      "content_chars": 1232,
+      "gold_claims": 0,
+      "claims_assumed_upper": 4,
+      "expected_usd": 0.0261,
+      "upper_usd": 1.6266
+    }
+  },
+  "routing": {
+    "extract_claims": {
+      "provider": "anthropic",
+      "model": "claude-sonnet-5-5",
+      "prompt": "extract_v6"
+    },
+    "analyze_stance": {
+      "provider": "anthropic",
+      "model": "claude-sonnet-5-5",
+      "prompt": "stance_v3"
+    },
+    "plan_search": {
+      "provider": "anthropic",
+      "model": "claude-haiku-5-5",
+      "prompt": "search_assist_v1"
+    },
+    "translate_claim": {
+      "provider": "anthropic",
+      "model": "claude-haiku-5-5",
+      "prompt": "translate_v1"
+    },
+    "find_study": {
+      "provider": "anthropic",
+      "model": "claude-haiku-5-5",
+      "prompt": "find_study_v1"
+    },
+    "verify_claims": {
+      "provider": "anthropic",
+      "model": "claude-opus-5-5",
+      "prompt": "verify_v5"
+    },
+    "critique": {
+      "provider": "openai",
+      "model": "gpt-4o-2024-08-06",
+      "prompt": "critic_v1"
+    },
+    "judge_explanation": {
+      "provider": "anthropic",
+      "model": "claude-sonnet-5-5",
+      "prompt": "explain_v2"
+    }
+  }
+}
