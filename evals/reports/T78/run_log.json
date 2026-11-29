@@ -61,21 +61,111 @@
       "cost_usd": 1.181228,
       "problems": [],
       "wall_s": 129.0
+    },
+    "v109": {
+      "index": 5,
+      "status": "finished",
+      "label": "CANNOT_RECOGNIZE",
+      "cost_usd": 1.082893,
+      "problems": [],
+      "wall_s": 118.0
+    },
+    "v150": {
+      "index": 6,
+      "status": "finished",
+      "label": "CANNOT_RECOGNIZE",
+      "cost_usd": 0.019734,
+      "problems": [],
+      "wall_s": 3.2
+    },
+    "v11": {
+      "index": 7,
+      "status": "finished",
+      "label": "DEBUNKING",
+      "cost_usd": 1.07642,
+      "problems": [],
+      "wall_s": 135.1
+    },
+    "v39": {
+      "index": 8,
+      "status": "finished",
+      "label": "DEBUNKING",
+      "cost_usd": 1.147793,
+      "problems": [],
+      "wall_s": 161.0
+    },
+    "v23": {
+      "index": 9,
+      "status": "finished",
+      "label": "CANNOT_RECOGNIZE",
+      "cost_usd": 1.272515,
+      "problems": [],
+      "wall_s": 141.0
+    },
+    "v120": {
+      "index": 10,
+      "status": "finished",
+      "label": "MISINFO",
+      "cost_usd": 0.811669,
+      "problems": [
+        "degraded node path: judge_classification: explanation rejected (an unproven claim is described as false); template used"
+      ],
+      "wall_s": 127.4
+    },
+    "v92": {
+      "index": 11,
+      "status": "finished",
+      "label": "MISINFO",
+      "cost_usd": 1.131208,
+      "problems": [],
+      "wall_s": 144.6
+    },
+    "v114": {
+      "index": 12,
+      "status": "finished",
+      "label": "CANNOT_RECOGNIZE",
+      "cost_usd": 0.480548,
+      "problems": [],
+      "wall_s": 60.4
+    },
+    "v71": {
+      "index": 13,
+      "status": "finished",
+      "label": "MISINFO",
+      "cost_usd": 1.287503,
+      "problems": [],
+      "wall_s": 125.4
+    },
+    "v88": {
+      "index": 14,
+      "status": "finished",
+      "label": "MISINFO",
+      "cost_usd": 0.569784,
+      "problems": [],
+      "wall_s": 83.7
+    },
+    "v122": {
+      "index": 15,
+      "status": "finished",
+      "label": "MISINFO",
+      "cost_usd": 1.172016,
+      "problems": [],
+      "wall_s": 146.2
     }
   },
   "stopped": null,
   "spend": {
     "cap_usd": 30.0,
-    "spent_usd": 4.665254,
-    "calls": 147,
+    "spent_usd": 14.717338,
+    "calls": 453,
     "refused_calls": 0,
     "stopped_at_cap": false,
     "by_model": {
-      "claude-sonnet-5-5": 2.012738,
-      "claude-haiku-5-5": 0.012341,
-      "web_search_fees": 0.08,
-      "claude-opus-5-5": 2.031128,
-      "gpt-4o-2024-08-06": 0.529048
+      "claude-sonnet-5-5": 4.169976,
+      "claude-haiku-5-5": 0.042879,
+      "web_search_fees": 0.26,
+      "claude-opus-5-5": 8.147696,
+      "gpt-4o-2024-08-06": 2.096788
     },
     "billing_error": null
   }
