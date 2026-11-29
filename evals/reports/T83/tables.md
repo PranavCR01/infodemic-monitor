@@ -17,15 +17,15 @@
 | v94 | CANNOT_REC | 32 | – | CANNOT_REC ✓ | CANNOT_REC ✓ | CANNOT_REC ✓ | CANNOT_REC ✓ | CANNOT_REC ✓ | CANNOT_REC ✓ | CANNOT_REC ✓ | CANNOT_REC ✓ |
 | v95 | NO_MISINFO | 44 | – | CANNOT_REC ✗ | CANNOT_REC ✗ | CANNOT_REC ✗ | CANNOT_REC ✗ | CANNOT_REC ✗ | NO_MISINFO ✓ | NO_MISINFO ✓ | NO_MISINFO ✓ |
 | v109 | MISINFO | 28 | – | NO_MISINFO ✗ | NO_MISINFO ✗ | NO_MISINFO ✗ | CANNOT_REC ✗ | CANNOT_REC ✗ | MISINFO ✓ | MISINFO ✓ | MISINFO ✓ |
-| v114 | MISINFO (no audio: excluded) | 1 | c1, c2, c3 | DEBUNKING ✗ → **CANNOT_REC ✗** | CANNOT_REC ✗ | DEBUNKING ✗ → **CANNOT_REC ✗** | MISINFO ✓ → **CANNOT_REC ✗** | MISINFO ✓ → **CANNOT_REC ✗** | CANNOT_REC ✗ | CANNOT_REC ✗ | CANNOT_REC ✗ |
+| v114 | MISINFO | 1 | c1, c2, c3 | DEBUNKING ✗ → **CANNOT_REC ✗** | CANNOT_REC ✗ | DEBUNKING ✗ → **CANNOT_REC ✗** | MISINFO ✓ → **CANNOT_REC ✗** | MISINFO ✓ → **CANNOT_REC ✗** | CANNOT_REC ✗ | CANNOT_REC ✗ | CANNOT_REC ✗ |
 | v120 | MISINFO | 0 | – | MISINFO ✓ | MISINFO ✓ | MISINFO ✓ | MISINFO ✓ | MISINFO ✓ | MISINFO ✓ | MISINFO ✓ | MISINFO ✓ |
 | v122 | MISINFO | 21 | c6, c7, c8, c9, c10 | MISINFO ✓ | CANNOT_REC ✗ | MISINFO ✓ | MISINFO ✓ | MISINFO ✓ | MISINFO ✓ | MISINFO ✓ | MISINFO ✓ |
 | v150 | CANNOT_REC | 3 | – | CANNOT_REC ✓ | CANNOT_REC ✓ | CANNOT_REC ✓ | CANNOT_REC ✓ | CANNOT_REC ✓ | CANNOT_REC ✓ | CANNOT_REC ✓ | CANNOT_REC ✓ |
 | v176 | CANNOT_REC | 19 | – | CANNOT_REC ✓ | CANNOT_REC ✓ | CANNOT_REC ✓ | CANNOT_REC ✓ | CANNOT_REC ✓ | CANNOT_REC ✓ | CANNOT_REC ✓ | CANNOT_REC ✓ |
 | **correct, T66's 18 (old gold, with OCR)** | | | | 11 | 7 | 11 | 12 | 12 | 14 | 16 | 14 |
 | **correct, T66's 18, OCR out (scoped gold)** | | | | 11 | 7 | 11 | 11 | 11 | 14 | 16 | 14 |
-| **correct / 17 in scope (no-audio out), OCR out** | | | | 11 | 7 | 11 | 11 | 11 | 14 | 16 | 14 |
-| correct / 17, old (with OCR), same videos | | | | 11 | 7 | 11 | 11 | 11 | 14 | 16 | 14 |
+| **correct / 18 in scope (no-audio out), OCR out** | | | | 11 | 7 | 11 | 11 | 11 | 14 | 16 | 14 |
+| correct / 18, old (with OCR), same videos | | | | 11 | 7 | 11 | 12 | 12 | 14 | 16 | 14 |
 
 ### B. T78's 20 stored states (T80)
 
@@ -43,7 +43,7 @@
 | v23 | DEBUNKING | 42 | c3 | CANNOT_REC ✗ | DEBUNKING ✓ | DEBUNKING ✓ | DEBUNKING ✓ | DEBUNKING ✓ | DEBUNKING ✓ |
 | v120 | MISINFO | 0 | – | MISINFO ✓ | MISINFO ✓ | MISINFO ✓ | MISINFO ✓ | MISINFO ✓ | MISINFO ✓ |
 | v92 | CANNOT_REC | 15 | c4 | MISINFO ✗ | MISINFO ✗ | MISINFO ✗ | MISINFO ✗ | CANNOT_REC ✓ | CANNOT_REC ✓ |
-| v114 | MISINFO (no audio: excluded) | 1 | c1, c2, c3 | CANNOT_REC ✗ | CANNOT_REC ✗ | CANNOT_REC ✗ | CANNOT_REC ✗ | CANNOT_REC ✗ | CANNOT_REC ✗ |
+| v114 | MISINFO | 1 | c1, c2, c3 | CANNOT_REC ✗ | CANNOT_REC ✗ | CANNOT_REC ✗ | CANNOT_REC ✗ | CANNOT_REC ✗ | CANNOT_REC ✗ |
 | v71 | NO_MISINFO | 43 | – | MISINFO ✗ | MISINFO ✗ | MISINFO ✗ | MISINFO ✗ | MISINFO ✗ | MISINFO ✗ |
 | v88 | MISINFO | 10 | – | MISINFO ✓ | MISINFO ✓ | MISINFO ✓ | MISINFO ✓ | MISINFO ✓ | MISINFO ✓ |
 | v122 | MISINFO | 21 | c6, c7, c8, c9, c10 | MISINFO ✓ | MISINFO ✓ | MISINFO ✓ | MISINFO ✓ | MISINFO ✓ | MISINFO ✓ |
@@ -53,10 +53,10 @@
 | v21 * | MISINFO | 26 | – | MISINFO ✓ | MISINFO ✓ | MISINFO ✓ | MISINFO ✓ | NO_MISINFO ✗ | NO_MISINFO ✗ |
 | **correct, T66's 18 (old gold, with OCR)** | | | | 9 | 10 | 10 | 10 | 14 | 14 |
 | **correct, T66's 18, OCR out (scoped gold)** | | | | 9 | 10 | 10 | 10 | 14 | 14 |
-| **correct / 17 in scope (no-audio out), OCR out** | | | | 9 | 10 | 10 | 10 | 14 | 14 |
-| correct / 17, old (with OCR), same videos | | | | 9 | 10 | 10 | 10 | 14 | 14 |
+| **correct / 18 in scope (no-audio out), OCR out** | | | | 9 | 10 | 10 | 10 | 14 | 14 |
+| correct / 18, old (with OCR), same videos | | | | 9 | 10 | 10 | 10 | 14 | 14 |
 | correct, all 20 old | | | | 11 | 12 | 12 | 12 | 15 | 15 |
-| correct / 19 of the 20 in scope, OCR out | | | | 11 | 12 | 12 | 12 | 15 | 15 |
+| correct / 20 of the 20 in scope, OCR out | | | | 11 | 12 | 12 | 12 | 15 | 15 |
 
 `*` not one of T66's 18.
 
@@ -78,7 +78,7 @@
 | v94 | **paid re-run advised (extraction saw screen text)**: claims were extracted from an input with screen text | **paid re-run advised (extraction saw screen text)**: claims were extracted from an input with screen text |
 | v95 | **paid re-run advised (extraction saw screen text)**: claims were extracted from an input with screen text | **paid re-run advised (extraction saw screen text)**: claims were extracted from an input with screen text |
 | v109 | **paid re-run needed**: deciding claims grounded in or answered from screen text: c2, c3, c4 | **paid re-run advised (extraction saw screen text)**: claims were extracted from an input with screen text |
-| v114 | **out of scope (no usable speech)**: out_of_scope:no_audio | **out of scope (no usable speech)**: out_of_scope:no_audio |
+| v114 | **paid re-run needed**: OCR-only claims removed: c1, c2, c3; the video frame cites on-screen segments; a label moved when OCR was taken out | **paid re-run needed**: OCR-only claims removed: c1, c2, c3; removed claims held selection slots (c1, c2, c3); the claims that would take them were never verified; the video frame cites on-screen segments |
 | v120 | **exact (input had no on-screen text)** | **exact (input had no on-screen text)** |
 | v122 | **paid re-run needed**: OCR-only claims removed: c6, c7, c8, c9, c10; deciding claims grounded in or answered from screen text: c1, c3 | **paid re-run needed**: OCR-only claims removed: c6, c7, c8, c9, c10; deciding claims grounded in or answered from screen text: c1, c3; the video frame cites on-screen segments |
 | v135 | n/a | **paid re-run needed**: OCR-only claims removed: c12, c17 |

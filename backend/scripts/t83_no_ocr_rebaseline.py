@@ -143,7 +143,7 @@ t67 = _load("t67", HERE / "t67_label_rules_replay.py")
 t72 = _load("t72", REPO / "evals" / "reports" / "T72_error_analysis" / "analyze_t72.py")
 t75 = _load("t75", HERE / "t75_label_policy_replay.py")
 
-from app.core.extraction.speech_scope import NO_AUDIO_REASON, has_usable_speech, speech_word_count  # noqa: E402
+from app.core.extraction.speech_scope import NO_AUDIO_REASON, content_words, has_usable_speech  # noqa: E402
 from app.core.graph import routing as rt  # noqa: E402
 from app.evaluation import metrics  # noqa: E402
 from app.evaluation.routing_experiment.items import transcript_segments  # noqa: E402
@@ -226,7 +226,7 @@ def speech_check(vid: str, row: dict) -> dict:
     data = json.loads((DATASET / "transcripts" / f"{vid}.json").read_text(encoding="utf-8"))
     segs = transcript_segments(data)
     dur = (data.get("transcript") or {}).get("duration_seconds") if isinstance(data.get("transcript"), dict) else None
-    return {"usable": has_usable_speech(segs, dur), "words": speech_word_count(segs), "duration_seconds": dur}
+    return {"usable": has_usable_speech(segs, dur), "words": content_words(segs), "duration_seconds": dur}
 
 
 def tune_scope(gold_rows: dict, claims: list[dict]) -> dict:

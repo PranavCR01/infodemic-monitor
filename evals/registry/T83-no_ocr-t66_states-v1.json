@@ -10,12 +10,12 @@
   "synthetic": false,
   "pipeline_step": "judge_classification",
   "metric_name": "video_label_accuracy",
-  "n_items": 17,
+  "n_items": 18,
   "run_id": "T83-no_ocr-t66_states-v1",
   "run_group": "T83-no-ocr-rebaseline-t66-states",
   "variant": "label_policy_v1_no_ocr",
-  "value": 0.6471,
+  "value": 0.6111,
   "golden_set_ref": "in-repo research/claim-level/dataset (tune rows only); T66 stored states (pipeline 3372ef3)",
-  "n_unit": "T66's 18 finished tune videos minus v114 (no usable speech)",
-  "notes": "11/17. label_policy v1 (shipped) via T75's harness, T64 guard re-applied; was 11/18 with OCR. Inputs WITHOUT OCR (T83): OCR-only claims removed from the stored states and screen-only gold claims left out (gold re-derived by §9 where a video lost claims); v114 excluded as no usable speech (T82 rule via shim). The states were made from inputs WITH stored OCR text, so extraction, stance and verification still saw it: a lower bound on OCR's effect, not a no-OCR measurement. Deterministic code, network blocked, $0. No CI."
+  "n_unit": "T66's 18 finished tune videos (none lacks usable speech under T82's rule)",
+  "notes": "11/18. label_policy v1 (shipped) via T75's harness, T64 guard re-applied; was 11/18 with OCR. Inputs WITHOUT OCR (T83): OCR-only claims removed from the stored states and screen-only gold claims left out (gold re-derived by §9 where a video lost claims); no-audio videos excluded by T82's rule (none among these 18). The states were made from inputs WITH stored OCR text, so extraction, stance and verification still saw it: a lower bound on OCR's effect, not a no-OCR measurement. Deterministic code, network blocked, $0. No CI."
 }

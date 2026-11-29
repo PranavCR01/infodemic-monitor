@@ -13,9 +13,9 @@
   "n_items": 48,
   "run_id": "T83-eval_scope-tune-no_audio_excluded",
   "run_group": "T83-eval-scope",
-  "variant": "speech_scope_shim_min_words_8",
-  "value": 5,
+  "variant": "t82_rule_via_shim",
+  "value": 4,
   "golden_set_ref": "in-repo research/claim-level/dataset (tune rows only, transcripts of tune videos)",
   "n_unit": "in-scope tune videos",
-  "notes": "Count, not a rate: v100, v110, v114, v144, v146 have no usable speech (T82 rule via T83 shim: < 8 words). 43 tune videos stay scored. 16 screen-only gold claims (v36 x12, v92 x1, v100 x3) are reported, not scored; v36's gold becomes CANNOT_RECOGNIZE in scope. Inputs without OCR. Deterministic, $0."
+  "notes": "Count, not a rate: v100, v110, v144, v146 have no usable speech (T82's rule, PR #173, copied into T83's shim). 44 tune videos stay scored. 16 screen-only gold claims (v36 x12, v92 x1, v100 x3) are reported, not scored; v36's gold becomes CANNOT_RECOGNIZE in scope. Inputs without OCR. Deterministic, $0."
 }

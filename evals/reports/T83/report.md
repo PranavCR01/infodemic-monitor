@@ -4,29 +4,33 @@
 
 ## Headline
 
-Taking OCR out of the stored states moves **no label on any in-scope video**. The only video whose label moves is v114, and v114 is now out of scope (no usable speech). So the headline numbers change only because v114 leaves the denominator.
+Taking OCR out of the stored states moves **one label: v114**. It changes under every v1 and v2 configuration of T66's states, and it is the only video that changes correctness: under v2 it was right (MISINFO, decided on an on-screen card) and is now wrong.
 
-| harness, configuration | old: T66's 18, with OCR | new: 17 in scope, OCR out | old, same 17 videos |
-|---|---|---|---|
-| T75 v1 on T66's states (shipped `label_policy` v1) | **11/18** | **11/17** | 11/17 |
-| T67 config b (T64 guard + change 1) | 11/18 | 11/17 | 11/17 |
-| T67 config f (change 3 only) | 7/18 | 7/17 | 7/17 |
-| T75 v2 as T75 replayed it (CENTRAL_AGGREGATION on) | 12/18 | 11/17 | 11/17 |
-| v2 as shipped now (CENTRAL_AGGREGATION off, #171) on T66's states | 12/18 | 11/17 | 11/17 |
-| T72 gold verdicts on matched claims, v1 | 14/18 | 14/17 | 14/17 |
-| T75 gold verdicts, v2 (aggregation on / off) | 16/18 / 14/18 | 16/17 / 14/17 | 16/17 / 14/17 |
-| **T80 R0: v2 as T78 really ran it** | **9/18** | **9/17** | 9/17 |
-| **T80 R1: v2, aggregation off** | **10/18** | **10/17** | 10/17 |
-| T80 R3: v1 rules on T78's verdicts, post-check undone | 10/18 | 10/17 | 10/17 |
-| T80 R4: R1 with post-check undone | 10/18 | 10/17 | 10/17 |
-| T80 gold verdicts, v1 / v2 (now aggregation off) | 14/18 / 14/18 | 14/17 / 14/17 | 14/17 / 14/17 |
-| T80 on all 20 of T78's videos: R0 / R1 | 11/20 / 12/20 | 11/19 / 12/19 | |
+- v114's three claims all came only from the screen. Its "speech" is five sung words.
+- T82's scope rule keeps v114 in scope, because lyrics are words. So v114 stays in the denominator and counts as a no-OCR miss.
+- No other video changes label, in either harness.
 
-Reference points from the task: T66 18 v1 replay 11/18 → **11/17**; T78 real v2 9/18 → **9/17**; T80 R1 10/18 → **10/17**.
+| harness, configuration | old: T66's 18, with OCR | new: T66's 18, OCR out (scoped gold) |
+|---|---|---|
+| T75 v1 on T66's states (shipped `label_policy` v1) | **11/18** | **11/18** |
+| T67 config b (T64 guard + change 1) | 11/18 | 11/18 |
+| T67 config f (change 3 only) | 7/18 | 7/18 |
+| T75 v2 as T75 replayed it (CENTRAL_AGGREGATION on) | 12/18 | **11/18** (v114 lost) |
+| v2 as shipped now (CENTRAL_AGGREGATION off, #171) on T66's states | 12/18 | **11/18** (v114 lost) |
+| T72 gold verdicts on matched claims, v1 | 14/18 | 14/18 |
+| T75 gold verdicts, v2 (aggregation on / off) | 16/18 / 14/18 | 16/18 / 14/18 |
+| **T80 R0: v2 as T78 really ran it** | **9/18** | **9/18** |
+| **T80 R1: v2, aggregation off** | **10/18** | **10/18** |
+| T80 R3: v1 rules on T78's verdicts, post-check undone | 10/18 | 10/18 |
+| T80 R4: R1 with post-check undone | 10/18 | 10/18 |
+| T80 gold verdicts, v1 / v2 (now aggregation off) | 14/18 / 14/18 | 14/18 / 14/18 |
+| T80 on all 20 of T78's videos: R0 / R1 | 11/20 / 12/20 | 11/20 / 12/20 |
 
-v114 is the only change. Under v1 it was wrong before (DEBUNKING) and is still wrong (CANNOT_REC), so v1 drops no correct answer. Under v2 it was right before (MISINFO, decided on the on-screen card), so v2 loses one correct answer: 12/18 becomes 11/17.
+None of T66's 18 or T78's 20 videos has no usable speech under T82's rule, so the denominators stay the same.
 
-**Read this as a lower bound on how much OCR mattered, not as a no-OCR measurement.** The stored states were produced from inputs with on-screen text. The replay can remove claims that came only from the screen, but it cannot redo extraction, stance, retrieval or verification without that text. 16 of the 17 in-scope T66 videos, and 18 of the 19 in-scope T78 videos, had on-screen text in their input. Their fair no-OCR numbers need a new paid run (table at the end).
+Reference points from the task: T66 18 v1 replay 11/18 → **11/18**; T78 real v2 9/18 → **9/18**; T80 R1 10/18 → **10/18**. On T66's states, v2's one-video lead over v1 (12 vs 11) came from OCR: without it, v1 and v2 are level at 11/18.
+
+**Read this as a lower bound on how much OCR mattered, not as a no-OCR measurement.** The stored states were produced from inputs with on-screen text. The replay can remove claims that came only from the screen, but it cannot redo extraction, stance, retrieval or verification without that text. 17 of T66's 18 videos, and 19 of T78's 20, had on-screen text in their input. Their fair no-OCR numbers need a new paid run (table at the end).
 
 ## (a) The loader
 
@@ -58,26 +62,30 @@ v114 is the only change. Under v1 it was wrong before (DEBUNKING) and is still w
 
 The scope rules read only inputs the caller has already loaded. They never open a file.
 
-**T82 shim.** T82 is building `has_usable_speech` in parallel and had not pushed when this was finished. `backend/app/core/extraction/speech_scope.py` is a minimal shim marked "replaced by T82". It has the same module path, names and signature.
+**T82 shim.** T82 is building `has_usable_speech` in parallel. It opened PR #173 (branch `auto/T82` @ e17694e) while this task was finishing, and that PR is not merged.
 
-- Shim rule: at least 8 words across the transcript segments. A word is a run of letters or digits in any script; an inner apostrophe keeps it whole.
+- `backend/app/core/extraction/speech_scope.py` is a shim marked "replaced by T82". It copies the rule part of T82's file unchanged: same names, signature, constants and logic. So the eval scope uses exactly the rule production will use. T82's graph helpers and result wording are left out.
 - Nothing in the product pipeline imports it.
-- **Whichever of T82 / T83 merges second must reconcile the two files.** Keep T82's rule. If T82's rule excludes a different set, re-run `scripts/t83_no_ocr_rebaseline.py` and update this report.
+- **Whichever of T82 / T83 merges second must reconcile the file: take T82's version as it is.** If T82's rule changes before it merges, re-run `scripts/t83_no_ocr_rebaseline.py` and update this report.
+- T82's rule:
+  - It reads Whisper's segments only.
+  - Segments that are only sound tags or stock silence phrases ("you", "thank you", ...) are dropped. Repeated segments count once.
+  - Speech is usable with at least 3 content words, and at least 3 words a minute when the length is known.
 
 **Tune split under the T83 scope** (48 in-scope tune videos; the 7 `out_of_scope` ones are left out as before):
 
-| excluded video | reason | speech words | duration | gold | case tags |
+| excluded video | reason | content words | duration | gold | case tags |
 |---|---|---|---|---|---|
-| v100 | out_of_scope:no_audio | 0 | 5.0 s | NO_MISINFO | screen_only; other_language |
-| v110 | out_of_scope:no_audio | 1 ("You") | 30.4 s | NO_MISINFO | screen_only; other_language |
-| v114 | out_of_scope:no_audio | 5 (a sung line) | 6.0 s | MISINFO | screen_only; other_language; clearly_false |
-| v144 | out_of_scope:no_audio | 0 | 30.2 s | CANNOT_RECOGNIZE | satire; no_claims |
-| v146 | out_of_scope:no_audio | 0 | 14.3 s | CANNOT_RECOGNIZE | no_claims |
+| v100 | out_of_scope:no_audio | 0 (no segments) | 5.0 s | NO_MISINFO | screen_only; other_language |
+| v110 | out_of_scope:no_audio | 0 (Whisper's "You" over music) | 30.4 s | NO_MISINFO | screen_only; other_language |
+| v144 | out_of_scope:no_audio | 0 (no segments) | 30.2 s | CANNOT_RECOGNIZE | satire; no_claims |
+| v146 | out_of_scope:no_audio | 0 (no segments) | 14.3 s | CANNOT_RECOGNIZE | no_claims |
 
-That leaves **43 scored tune videos**.
+That leaves **44 scored tune videos**. T82's report states that its rule catches no video with real speech.
 
-- Three of the five excluded videos are tagged `screen_only`, and two have no claims.
-- No video with real speech is caught. The shortest real-speech transcripts kept are v160 (13 words, a song lyric, no claims) and v150 (23 words). Every other video with a speech or both-source gold claim has at least 29 words.
+v114 (5 sung words over a text card, tagged `screen_only`) stays in scope under T82's rule. A first version of the T83 shim (at least 8 words) excluded it. That version was dropped in favour of T82's rule, so the eval scope and production cannot disagree.
+
+v114 and v110 are tagged `screen_only`, but their gold claims are labelled `claim_source = both`. So the screen-only rule below does not remove them. For v114 this matters: its gold stays MISINFO, while a system without OCR has nothing to extract from five sung words. **Lead's call:** relabel those claims `screen`, which would make v114's scored gold CANNOT_RECOGNIZE, or keep them as they are. The golden set was not edited here.
 
 **Screen-only gold claims in the tune split** (16 claims in 3 videos; 13 in scored videos):
 
@@ -108,7 +116,7 @@ The test split was not read. The same rules apply to it when the final held-out 
 - **What "OCR out" does to a stored state:**
   - A claim whose `source_segment_ids` are all on-screen (`o*`) is removed, together with its stance, stance details, context, role, evidence, verdict and critic result.
   - Claims grounded in both speech and screen are kept unchanged and listed. So are kept claims whose stance, stance details or context cite an on-screen segment, and frames or topics that cite one. The stored answer used OCR, and only a new run can take that out.
-- **Gold in the T83 scope:** screen-only gold claims are left out of matching and the label (see (b)), and no-audio videos are left out of the headline denominator.
+- **Gold in the T83 scope:** screen-only gold claims are left out of matching and the label (see (b)), and no-audio videos are left out of the headline denominator. None of T66's 18 or T78's 20 videos is a no-audio video.
 - **TUNE only:**
   - `t67.tune_rows` keeps only `split == tune` rows of `videos.csv` and their claims.
   - Each video is asserted tune before its state or transcript is read.
@@ -135,13 +143,13 @@ The test split was not read. The same rules apply to it when the final held-out 
 | v94 | CANNOT_REC | 32 | – | CANNOT_REC ✓ | CANNOT_REC ✓ | CANNOT_REC ✓ | CANNOT_REC ✓ | CANNOT_REC ✓ |
 | v95 | NO_MISINFO | 44 | – | CANNOT_REC ✗ | CANNOT_REC ✗ | CANNOT_REC ✗ | CANNOT_REC ✗ | NO_MISINFO ✓ |
 | v109 | MISINFO | 28 | – | NO_MISINFO ✗ | NO_MISINFO ✗ | CANNOT_REC ✗ | CANNOT_REC ✗ | MISINFO ✓ |
-| **v114** | MISINFO, **excluded (no audio)** | 1 | c1, c2, c3 (all) | DEBUNKING ✗ → CANNOT_REC ✗ | DEBUNKING ✗ → CANNOT_REC ✗ | **MISINFO ✓ → CANNOT_REC ✗** | **MISINFO ✓ → CANNOT_REC ✗** | CANNOT_REC ✗ |
+| **v114** | MISINFO | 1 | c1, c2, c3 (all) | DEBUNKING ✗ → CANNOT_REC ✗ | DEBUNKING ✗ → CANNOT_REC ✗ | **MISINFO ✓ → CANNOT_REC ✗** | **MISINFO ✓ → CANNOT_REC ✗** | CANNOT_REC ✗ |
 | v120 | MISINFO | **0** | – | MISINFO ✓ | MISINFO ✓ | MISINFO ✓ | MISINFO ✓ | MISINFO ✓ |
 | v122 | MISINFO | 21 | c6–c10 | MISINFO ✓ | MISINFO ✓ | MISINFO ✓ | MISINFO ✓ | MISINFO ✓ |
 | v150 | CANNOT_REC | 3 | – | CANNOT_REC ✓ | CANNOT_REC ✓ | CANNOT_REC ✓ | CANNOT_REC ✓ | CANNOT_REC ✓ |
 | v176 | CANNOT_REC | 19 | – | CANNOT_REC ✓ | CANNOT_REC ✓ | CANNOT_REC ✓ | CANNOT_REC ✓ | CANNOT_REC ✓ |
 | **correct, 18 old** | | | | 11 | 11 | 12 | 12 | 14 |
-| **correct, 17 in scope, OCR out** | | | | **11** | **11** | **11** | **11** | **14** |
+| **correct, 18, OCR out** | | | | **11** | **11** | **11** | **11** | **14** |
 
 **B. T78's 20 stored states (T80's harness).** v135 and v21 are not among T66's 18.
 
@@ -159,7 +167,7 @@ The test split was not read. The same rules apply to it when the final held-out 
 | v23 | DEBUNKING | 42 | c3 (selected) | CANNOT_REC ✗ | DEBUNKING ✓ | DEBUNKING ✓ | DEBUNKING ✓ |
 | v120 | MISINFO | **0** | – | MISINFO ✓ | MISINFO ✓ | MISINFO ✓ | MISINFO ✓ |
 | v92 | CANNOT_REC | 15 | c4 (selected) | MISINFO ✗ | MISINFO ✗ | MISINFO ✗ | CANNOT_REC ✓ |
-| **v114** | MISINFO, **excluded (no audio)** | 1 | c1, c2, c3 (all) | CANNOT_REC ✗ | CANNOT_REC ✗ | CANNOT_REC ✗ | CANNOT_REC ✗ |
+| **v114** | MISINFO | 1 | c1, c2, c3 (all, all selected) | CANNOT_REC ✗ | CANNOT_REC ✗ | CANNOT_REC ✗ | CANNOT_REC ✗ |
 | v71 | NO_MISINFO | 43 | – | MISINFO ✗ | MISINFO ✗ | MISINFO ✗ | MISINFO ✗ |
 | v88 | MISINFO | 10 | – | MISINFO ✓ | MISINFO ✓ | MISINFO ✓ | MISINFO ✓ |
 | v122 | MISINFO | 21 | c6–c10 | MISINFO ✓ | MISINFO ✓ | MISINFO ✓ | MISINFO ✓ |
@@ -168,14 +176,14 @@ The test split was not read. The same rules apply to it when the final held-out 
 | v87 | MISINFO | 3 | – | NO_MISINFO ✗ | NO_MISINFO ✗ | NO_MISINFO ✗ | MISINFO ✓ |
 | v21 | MISINFO | 26 | – | MISINFO ✓ | MISINFO ✓ | MISINFO ✓ | NO_MISINFO ✗ |
 | **correct, T66's 18 old** | | | | 9 | 10 | 10 | 14 |
-| **correct, 17 in scope, OCR out** | | | | **9** | **10** | **10** | **14** |
+| **correct, T66's 18, OCR out** | | | | **9** | **10** | **10** | **14** |
 
 No label in B changes when OCR is taken out.
 
 - In v114 all three claims were OCR-only. With them gone the state has no claims, and the label stays CANNOT_REC.
 - The OCR-only claims removed elsewhere (v135, v23, v92, v122) never decided a label.
 
-**Which videos change:** only v114. It changes in A under v1, T67 b and both v2s, and it leaves the scope. No in-scope video changes label or correctness in any configuration of either harness.
+**Which videos change:** only v114. Its label changes in A under v1, T67 b and both v2s, and its correctness changes under both v2s (✓ → ✗). In B it was already CANNOT_REC. No other video changes label or correctness in any configuration of either harness.
 
 ## Where a fair no-OCR number needs a new paid run
 
@@ -197,7 +205,7 @@ Removing OCR from a stored state only changes what the judge sees. Every decidin
 | v94 | advised | advised |
 | v95 | advised | advised |
 | v109 | needed: deciding c2, c3, c4 grounded in speech + screen | advised |
-| **v114** | **out of scope; no re-run needed** | **out of scope; no re-run needed** |
+| **v114** | needed: all 3 claims OCR-only and removed; its label moved; T74's recorded frame cites on-screen segments | needed: all 3 claims OCR-only and removed (all selected); the frame cites on-screen segments |
 | v120 | exact | exact |
 | v122 | needed: 5 OCR-only claims removed; deciding c1, c3 grounded in speech + screen | needed: 5 OCR-only claims removed; deciding c1, c3 grounded in speech + screen; frame cites on-screen segments |
 | v135 | (not in T66's 18) | needed: OCR-only c12, c17 removed |
@@ -206,11 +214,11 @@ Removing OCR from a stored state only changes what the judge sees. Every decidin
 
 Two videos need special mention:
 
-- **v114 needs no paid run.** Its stance depended on the on-screen "NOS MINTIERON" header:
+- **v114.** Its stance depended on the on-screen "NOS MINTIERON" header:
   - T66's stance_v1 read the header as the speaker rejecting the claims (REFUTES → DEBUNKING).
   - T78's stance_v3 read it as the card endorsing them.
 
-  Its speech is 5 sung words, so under the T83 scope it is out of scope, and production answers it with `out_of_scope:no_audio` once T82 ships. No no-OCR analysis of v114 exists to measure. Every earlier v114 number, right or wrong, measured an OCR configuration.
+  Every earlier v114 number, right or wrong, measured an OCR configuration. Without OCR, all that is left is five sung words, so the replay's CANNOT_REC is very likely what a real no-OCR run gives. Confirming it costs about one extraction call. It stays a miss against its MISINFO gold unless the lead relabels its claims `screen` (see (b)).
 - **Screen-only claims:**
   - v92's screen-only gold claim c3 is out of the gold. Its gold label does not change, but its stored claims include an OCR-only claim, and a speech-grounded claim drew on the screen text.
   - v36 (12 screen-only claims; gold MISINFO → CANNOT_RECOGNIZE in scope) was in neither run. Its first no-OCR number needs a paid run.
@@ -220,7 +228,7 @@ A paid run is not part of this task. It needs the lead's direct approval with a 
 ## Files
 
 - `backend/app/evaluation/dataset.py`, `runner.py`, `records.py`, `scope.py` (new): the loader flag, `RunConfig.inputs`, `effective_config` and `scope` on run records, and the scope rules.
-- `backend/app/core/extraction/speech_scope.py` (new): T82 shim.
+- `backend/app/core/extraction/speech_scope.py` (new): T82 shim, the rule part of T82's file @ e17694e.
 - `backend/scripts/t83_no_ocr_rebaseline.py` (new): this replay.
 - `backend/app/tests/test_eval_scope_t83.py`, `backend/app/tests/test_t83_rebaseline.py` (new).
 - `evals/reports/T66/run_t66.py`: `--include-ocr`.

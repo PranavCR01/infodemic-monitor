@@ -23,7 +23,7 @@ from typing import Any, Iterable, Optional
 
 from pydantic import BaseModel, Field
 
-from app.core.extraction.speech_scope import NO_AUDIO_REASON, has_usable_speech, speech_word_count
+from app.core.extraction.speech_scope import NO_AUDIO_REASON, content_words, has_usable_speech
 from app.core.schemas.pipeline import MisinfoLabel
 from app.evaluation import metrics
 from app.evaluation.dataset import GoldVideo, VideoInput
@@ -112,7 +112,7 @@ def apply_scope(
         x = inputs.get(v.video_id)
         if exclude_no_audio and x is not None and not usable_speech(x):
             report.excluded_no_audio.append(NoAudioExclusion(
-                video_id=v.video_id, speech_words=speech_word_count(segments_of(x)),
+                video_id=v.video_id, speech_words=content_words(segments_of(x)),
                 duration_seconds=(x.fusion.metadata or {}).get("duration_seconds"), gold_label=v.label.value,
             ))
             continue

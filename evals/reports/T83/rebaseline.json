@@ -15,7 +15,7 @@
    "cf_v1_gold_verdicts": {
     "changed_vs_old": [],
     "correctness_changed": [],
-    "n_scoped": 17,
+    "n_scoped": 18,
     "no_ocr_scoped": 14,
     "no_ocr_states_18": 14,
     "old_18": 14,
@@ -24,7 +24,7 @@
    "cf_v2_gold_verdicts": {
     "changed_vs_old": [],
     "correctness_changed": [],
-    "n_scoped": 17,
+    "n_scoped": 18,
     "no_ocr_scoped": 14,
     "no_ocr_states_18": 14,
     "old_18": 14,
@@ -33,7 +33,7 @@
    "cf_v2_gold_verdicts_t75": {
     "changed_vs_old": [],
     "correctness_changed": [],
-    "n_scoped": 17,
+    "n_scoped": 18,
     "no_ocr_scoped": 16,
     "no_ocr_states_18": 16,
     "old_18": 16,
@@ -44,7 +44,7 @@
      "v114"
     ],
     "correctness_changed": [],
-    "n_scoped": 17,
+    "n_scoped": 18,
     "no_ocr_scoped": 11,
     "no_ocr_states_18": 11,
     "old_18": 11,
@@ -53,7 +53,7 @@
    "t67_f": {
     "changed_vs_old": [],
     "correctness_changed": [],
-    "n_scoped": 17,
+    "n_scoped": 18,
     "no_ocr_scoped": 7,
     "no_ocr_states_18": 7,
     "old_18": 7,
@@ -64,7 +64,7 @@
      "v114"
     ],
     "correctness_changed": [],
-    "n_scoped": 17,
+    "n_scoped": 18,
     "no_ocr_scoped": 11,
     "no_ocr_states_18": 11,
     "old_18": 11,
@@ -77,11 +77,11 @@
     "correctness_changed": [
      "v114"
     ],
-    "n_scoped": 17,
+    "n_scoped": 18,
     "no_ocr_scoped": 11,
     "no_ocr_states_18": 11,
     "old_18": 12,
-    "old_on_scoped_videos": 11
+    "old_on_scoped_videos": 12
    },
    "v2_t75": {
     "changed_vs_old": [
@@ -90,11 +90,11 @@
     "correctness_changed": [
      "v114"
     ],
-    "n_scoped": 17,
+    "n_scoped": 18,
     "no_ocr_scoped": 11,
     "no_ocr_states_18": 11,
     "old_18": 12,
-    "old_on_scoped_videos": 11
+    "old_on_scoped_videos": 12
    }
   },
   "videos": [
@@ -2794,14 +2794,16 @@
     "ocr_segments_in_input": 1,
     "paid_rerun": {
      "reasons": [
-      "out_of_scope:no_audio"
+      "OCR-only claims removed: c1, c2, c3",
+      "the video frame cites on-screen segments",
+      "a label moved when OCR was taken out"
      ],
-     "verdict": "out of scope (no usable speech)"
+     "verdict": "paid re-run needed"
     },
     "screen_only_gold": [],
     "speech": {
      "duration_seconds": 5.97,
-     "usable": false,
+     "usable": true,
      "words": 5
     },
     "video_id": "v114",
@@ -3519,8 +3521,8 @@
    "R0": {
     "changed_vs_old": [],
     "correctness_changed": [],
-    "n_scoped": 17,
-    "n_scoped_all": 19,
+    "n_scoped": 18,
+    "n_scoped_all": 20,
     "no_ocr_scoped": 9,
     "no_ocr_scoped_all": 11,
     "no_ocr_states_18": 9,
@@ -3531,8 +3533,8 @@
    "R1": {
     "changed_vs_old": [],
     "correctness_changed": [],
-    "n_scoped": 17,
-    "n_scoped_all": 19,
+    "n_scoped": 18,
+    "n_scoped_all": 20,
     "no_ocr_scoped": 10,
     "no_ocr_scoped_all": 12,
     "no_ocr_states_18": 10,
@@ -3543,8 +3545,8 @@
    "R3": {
     "changed_vs_old": [],
     "correctness_changed": [],
-    "n_scoped": 17,
-    "n_scoped_all": 19,
+    "n_scoped": 18,
+    "n_scoped_all": 20,
     "no_ocr_scoped": 10,
     "no_ocr_scoped_all": 12,
     "no_ocr_states_18": 10,
@@ -3555,8 +3557,8 @@
    "R4": {
     "changed_vs_old": [],
     "correctness_changed": [],
-    "n_scoped": 17,
-    "n_scoped_all": 19,
+    "n_scoped": 18,
+    "n_scoped_all": 20,
     "no_ocr_scoped": 10,
     "no_ocr_scoped_all": 12,
     "no_ocr_states_18": 10,
@@ -3567,8 +3569,8 @@
    "cf_gold_v1": {
     "changed_vs_old": [],
     "correctness_changed": [],
-    "n_scoped": 17,
-    "n_scoped_all": 19,
+    "n_scoped": 18,
+    "n_scoped_all": 20,
     "no_ocr_scoped": 14,
     "no_ocr_scoped_all": 15,
     "no_ocr_states_18": 14,
@@ -3579,8 +3581,8 @@
    "cf_gold_v2": {
     "changed_vs_old": [],
     "correctness_changed": [],
-    "n_scoped": 17,
-    "n_scoped_all": 19,
+    "n_scoped": 18,
+    "n_scoped_all": 20,
     "no_ocr_scoped": 14,
     "no_ocr_scoped_all": 15,
     "no_ocr_states_18": 14,
@@ -5337,14 +5339,16 @@
     "ocr_segments_in_input": 1,
     "paid_rerun": {
      "reasons": [
-      "out_of_scope:no_audio"
+      "OCR-only claims removed: c1, c2, c3",
+      "removed claims held selection slots (c1, c2, c3); the claims that would take them were never verified",
+      "the video frame cites on-screen segments"
      ],
-     "verdict": "out of scope (no usable speech)"
+     "verdict": "paid re-run needed"
     },
     "screen_only_gold": [],
     "speech": {
      "duration_seconds": 5.97,
-     "usable": false,
+     "usable": true,
      "words": 5
     },
     "video_id": "v114",
@@ -6401,7 +6405,7 @@
  "model_calls": 0,
  "network": "blocked during the replay; provider keys removed",
  "revisions": {
-  "code": "952634750e72f7d6c44ce249f855b6940dee42c9",
+  "code": "17fdbfc1eb57ce4b234044db8e08ec1934fbf8da",
   "t78": "a09ea866734af2f3c22285922ba483615fccd74e",
   "t80": "63dc640d0ef5326799037f282d30256ee7338d3a"
  },
@@ -6420,16 +6424,8 @@
     "duration_seconds": 30.35,
     "gold": "NO_MISINFO",
     "reason": "out_of_scope:no_audio",
-    "speech_words": 1,
+    "speech_words": 0,
     "video_id": "v110"
-   },
-   {
-    "case_tags": "screen_only;other_language;clearly_false;true_and_false;multi_claim",
-    "duration_seconds": 5.97,
-    "gold": "MISINFO",
-    "reason": "out_of_scope:no_audio",
-    "speech_words": 5,
-    "video_id": "v114"
    },
    {
     "case_tags": "satire;no_claims",
@@ -6449,7 +6445,7 @@
    }
   ],
   "in_scope_tune_videos": 48,
-  "scored_videos": 43,
+  "scored_videos": 44,
   "screen_only_claims": [
    {
     "claim_ids": [

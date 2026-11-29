@@ -51,8 +51,8 @@ def _transcript(vid: str, segments: list[str], duration: float = 30.0) -> dict:
 
 @pytest.fixture
 def golden(tmp_path) -> Path:
-    """Three tune videos: speech (with one screen-only gold claim), a silent text card, and
-    Whisper's stock output on silence."""
+    """Three tune videos: speech (with one screen-only gold claim), a text card over music,
+    and Whisper's stock output on silence."""
     d = tmp_path / "golden"
     (d / "transcripts").mkdir(parents=True)
     videos = [
@@ -77,7 +77,7 @@ def golden(tmp_path) -> Path:
             extra = {"claim_kind": "research_question"} if name == "claims.csv" else {"split": "tune"}
             for r in rows:
                 w.writerow({**{c: "" for c in cols}, **extra, **r})
-    for vid, segs in (("s1", [SPEECH]), ("s2", ["I know it's getting late"]), ("s3", ["You"])):
+    for vid, segs in (("s1", [SPEECH]), ("s2", ["[Music]", "♪ ♪"]), ("s3", ["You"])):
         (d / "transcripts" / f"{vid}.json").write_text(json.dumps(_transcript(vid, segs)))
     return d
 
@@ -142,10 +142,11 @@ def test_speech_rule_names_and_cases():
     assert not has_usable_speech([])
     assert not has_usable_speech(None, duration_seconds=5.0)
     assert not has_usable_speech([{"text": "You"}])
-    assert not has_usable_speech([{"text": "I know it's getting late"}])
+    assert not has_usable_speech([{"text": "[Music]"}, {"text": "Thank you."}, {"text": "Thank you."}])
+    assert has_usable_speech([{"text": "Vaccines cause autism"}])  # T82: a short claim is speech
     assert has_usable_speech([{"text": SPEECH}])
     assert has_usable_speech(["¿Cómo escoger el sexo de tu bebé? Parte 2. ¿Sabías que"])  # any script
-    assert speech_scope.MIN_WORDS == 8
+    assert speech_scope.MIN_CONTENT_WORDS == 3
 
 
 def test_screen_only_claims_leave_the_gold_and_the_label_is_rederived(golden):
@@ -165,7 +166,7 @@ def test_apply_scope_excludes_no_audio_and_reports(golden):
     videos, rep = apply_scope(ds.videos, ds.inputs)
     assert [v.video_id for v in videos] == ["s1"]
     assert [(x.video_id, x.reason, x.speech_words) for x in rep.excluded_no_audio] == [
-        ("s2", NO_AUDIO_REASON, 5), ("s3", NO_AUDIO_REASON, 1)]
+        ("s2", NO_AUDIO_REASON, 0), ("s3", NO_AUDIO_REASON, 0)]
     assert [x.video_id for x in rep.screen_only_claims] == ["s1"] and rep.gold_label_changed == []
     # Comparison mode: screen claims stay; the no-audio rule can be turned off too.
     ds_ocr = load_dataset(golden, include_ocr=True)
