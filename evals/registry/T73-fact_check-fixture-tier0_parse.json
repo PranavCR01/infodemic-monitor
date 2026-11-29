@@ -1,0 +1,21 @@
+{
+  "schema_version": "1",
+  "date": "2026-11-29",
+  "task": "T73",
+  "split": null,
+  "ci95": null,
+  "cost_usd": 0.0,
+  "report_path": "evals/reports/T73/report.md",
+  "run_group": "T73-fact-check-fixture",
+  "pipeline_step": "retrieve_evidence",
+  "synthetic": true,
+  "golden_set_ref": null,
+  "models": [],
+  "run_id": "T73-fact_check-fixture-tier0_parse",
+  "variant": "recorded_fixture",
+  "metric_name": "reviews_kept",
+  "value": 1,
+  "n_items": 5,
+  "n_unit": "ClaimReview entries in the hand-written fixture",
+  "notes": "SYNTHETIC: hand-written response in the Google Fact Check Tools API format (backend/app/tests/fixtures/fact_check_t73); the API was never called. Not a golden split. 1 of 5 reviews kept: one too old, one future-dated, one off-topic, one non-https URL dropped. Checks the date filter, relevance check and URL rule, not real-world recall."
+}

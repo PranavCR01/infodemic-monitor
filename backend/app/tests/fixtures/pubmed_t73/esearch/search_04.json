@@ -1,0 +1,42 @@
+{
+ "header": {
+  "type": "esearch",
+  "version": "0.3"
+ },
+ "esearchresult": {
+  "count": "416",
+  "retmax": "10",
+  "retstart": "0",
+  "idlist": [
+   "23749111",
+   "29284222",
+   "34283442",
+   "39203926",
+   "27911450",
+   "27183032",
+   "37927787",
+   "33447443",
+   "22112477",
+   "34618835"
+  ],
+  "translationset": [
+   {
+    "from": "common",
+    "to": "\"common\"[All Fields] OR \"commonalities\"[All Fields] OR \"commonality\"[All Fields] OR \"commoner\"[All Fields] OR \"commoners\"[All Fields] OR \"commons\"[All Fields]"
+   },
+   {
+    "from": "environmental",
+    "to": "\"environment\"[MeSH Terms] OR \"environment\"[All Fields] OR \"environmental\"[All Fields] OR \"environmentally\"[All Fields] OR \"environmentals\"[All Fields]"
+   },
+   {
+    "from": "risk factor",
+    "to": "\"risk factors\"[MeSH Terms] OR (\"risk\"[All Fields] AND \"factors\"[All Fields]) OR \"risk factors\"[All Fields] OR (\"risk\"[All Fields] AND \"factor\"[All Fields]) OR \"risk factor\"[All Fields]"
+   },
+   {
+    "from": "tumors",
+    "to": "\"cysts\"[MeSH Terms] OR \"cysts\"[All Fields] OR \"cyst\"[All Fields] OR \"neurofibroma\"[MeSH Terms] OR \"neurofibroma\"[All Fields] OR \"neurofibromas\"[All Fields] OR \"tumor's\"[All Fields] OR \"tumoral\"[All Fields] OR \"tumorous\"[All Fields] OR \"tumour\"[All Fields] OR \"neoplasms\"[MeSH Terms] OR \"neoplasms\"[All Fields] OR \"tumor\"[All Fields] OR \"tumour's\"[All Fields] OR \"tumoural\"[All Fields] OR \"tumourous\"[All Fields] OR \"tumours\"[All Fields] OR \"tumors\"[All Fields]"
+   }
+  ],
+  "querytranslation": "(\"common\"[All Fields] OR \"commonalities\"[All Fields] OR \"commonality\"[All Fields] OR \"commoner\"[All Fields] OR \"commoners\"[All Fields] OR \"commons\"[All Fields]) AND (\"environment\"[MeSH Terms] OR \"environment\"[All Fields] OR \"environmental\"[All Fields] OR \"environmentally\"[All Fields] OR \"environmentals\"[All Fields]) AND (\"risk factors\"[MeSH Terms] OR (\"risk\"[All Fields] AND \"factors\"[All Fields]) OR \"risk factors\"[All Fields] OR (\"risk\"[All Fields] AND \"factor\"[All Fields]) OR \"risk factor\"[All Fields]) AND \"types\"[All Fields] AND (\"cysts\"[MeSH Terms] OR \"cysts\"[All Fields] OR \"cyst\"[All Fields] OR \"neurofibroma\"[MeSH Terms] OR \"neurofibroma\"[All Fields] OR \"neurofibromas\"[All Fields] OR \"tumor s\"[All Fields] OR \"tumoral\"[All Fields] OR \"tumorous\"[All Fields] OR \"tumour\"[All Fields] OR \"neoplasms\"[MeSH Terms] OR \"neoplasms\"[All Fields] OR \"tumor\"[All Fields] OR \"tumour s\"[All Fields] OR \"tumoural\"[All Fields] OR \"tumourous\"[All Fields] OR \"tumours\"[All Fields] OR \"tumors\"[All Fields])"
+ }
+}

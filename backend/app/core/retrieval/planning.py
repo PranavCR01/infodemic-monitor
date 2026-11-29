@@ -107,10 +107,11 @@ def _concepts_in(matches: Iterable[Match], start: int, end: int) -> list[Concept
     return [m.concept for m in matches if m.start >= start and m.end <= end]
 
 
-def frame_claim(claim_text: str) -> ClaimFrame:
-    """Rule-based PICO breakdown of one claim (§6 step 1)."""
+def frame_claim(claim_text: str, *, matcher=None) -> ClaimFrame:
+    """Rule-based PICO breakdown of one claim (§6 step 1). ``matcher`` (T73, retrieval
+    v2 only) replaces the lexicon lookup; ``None`` is the shipped lexicon."""
     text = normalize_claim(claim_text)
-    matches = find_concepts(text)
+    matches = (matcher or find_concepts)(text)
 
     population: list[Concept] = []
     comparator: list[Concept] = []

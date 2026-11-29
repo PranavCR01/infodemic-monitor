@@ -243,6 +243,17 @@ Every model helper is optional: with no route in `config/routing.yaml` (or switc
 
 **Claim context in planning (T70, switch off).** A claim with grounded, specific context (section 4) is searched with it first. The claim's intervention (or the context's product) is ANDed with the exposure route or setting the context names: dermal, cosmetic, inhalation, oral or occupational, from a small cue table, since routes are not in the MeSH lexicon. The context's population or condition is added through the lexicon when the claim names none. Then the ordinary ladder runs. For v135 the first query is `benzene AND (Skin Absorption OR dermal OR percutaneous OR topical)` instead of `benzene` alone. A universal claim is planned exactly as before, and the search trail records which facets were used.
 
+**Retrieval v2: the claim as a question, searched by evidence tier (T73, switch `RETRIEVAL_V2`, off).** T72 found that 23 of 26 decisive central claims left INSUFFICIENT never retrieved a record the golden set cites. Most claims get one search round (a second runs only when the first is empty or the critic asks), and that round ran the ladder's narrowest rung. With the switch on:
+
+- **The question.** The claim's PICO frame, completed from its grounded context (T70): the context's subject fills a missing intervention or condition, or replaces a generic term with its narrower heading ("these types of tumors" in a brain-tumour video). Its population, outcome and exposure route fill what the claim leaves out; nothing the claim names is replaced. A list of outcomes is ORed. A few common concepts missing from the lexicon are added for v2 only (`question.EXTRA_LEXICON`), so v1's queries are unchanged.
+- **The ladder.** citation lookup → the question → its core (intervention AND outcome) → the v1 rungs → the bare claim's content words last.
+- **Evidence tiers, recorded per record** (`evidence_tiers`). Tier 0 is prior fact-checks (Google Fact Check Tools, ClaimReview). Tier 1 is systematic reviews, meta-analyses, guidelines, Cochrane and the allow-listed references. Tier 2 is everything else. Tier 1 is searched by adding a PubMed publication-type filter to the same query.
+- **The first round is a bundle:** Tier 1 of the question and of its core, the question itself, and the claim's words. Later rounds run the next rung at both tiers. Every query is in `retrieval_v2_trail`.
+- **Tier 0 is built but disabled.** It runs only when a client is injected. It needs an API key, an allowed host, and a decision on how the verifier may use a prior fact-check. Its text is untrusted (sanitised, fenced), filtered by review date (5 years) and by relevance to the claim. It is never passed to the verifier as evidence.
+- **Before verification,** a kept record with no abstract gets one by EFetch (by PMID, or by DOI for `journal_doi` records).
+
+Measured on the tune split with live PubMed and no model calls: `evals/reports/T73/report.md`.
+
 ### Calling PubMed
 
 - **ESearch** with `sort=relevance` returns matching paper IDs (PMIDs). Without that flag PubMed returns the newest papers first, which is how "vaccines cause autism" once returned unrelated 2026 genetics papers.
@@ -373,6 +384,8 @@ Search returns papers that *mention* the topic; reranking keeps the ones that *t
 - **Study type, scored separately from relevance:** systematic reviews and randomised trials in humans rank above observational studies, which rank above animal, lab and single-case studies. PubMed's publication type field makes this a lookup, not a judgment.
 - **Cap:** at most 10 papers per claim go forward to verification.
 - **"X antagonists" are not X (T64):** a mention of an intervention immediately followed by "antagonist(s)" does not count as matching it, and neither does its parent heading inside that phrase. "Vitamin K antagonists" are warfarin-type anticoagulants. In production job d2bf4179, three such papers were kept at the top for a vitamin K claim; they now score as if vitamin K were absent and are dropped. A paper that also names the intervention plainly still matches.
+
+- **Retrieval v2 (T73, switch off):** papers are scored against the claim's question (the claim plus its context). A side the question leaves empty is scored on the claim's own remaining words. For a claim that X *causes* Y, a paper with no risk or epidemiology wording is demoted (×0.8), and more if its title reads as treatment or mechanism (radiotherapy, tumour biology: ×0.4 in all). Up to 3 Tier 1 records that clear the threshold are always kept.
 
 **Probe: why not make the vector store the main search, or add a web search?** PubMed's own search plus reranking is designed for exactly this literature, and every result comes with a stable ID that can be checked. The vector store exists only for documents PubMed doesn't have, and only runs when PubMed comes up short. A general web search would bring in sources nobody can vouch for.
 

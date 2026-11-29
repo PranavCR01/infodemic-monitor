@@ -279,6 +279,13 @@ SETTING_MATCH = {"matches": "same", "partial": "partial",
 SETTING_MATCH_LIMITATION = "setting_match"  # stored as "setting_match:<same|partial|different>"
 SOFTENED_LIMITATION = "softened_by_context"  # contradicted as stated, not as meant
 
+# T73 (lead-approved queue row; design §6): retrieval v2. When on, each claim's first search round runs
+# a bundle (PICO question from the claim + its T70 context, Tier 1 review/guideline filter, bare claim
+# words), records each record's evidence tier, demotes cause-vs-treatment drift, fills missing abstracts
+# by EFetch before verification, and (only if a Fact Check client is injected) looks up prior fact-checks.
+# OFF: every request, state field and output is byte-identical to before T73. Turning it on is a lead decision.
+RETRIEVAL_V2 = False
+
 
 def context_mismatch_rule_on() -> bool:
     """T69's set-aside reads the mismatch code under its own switch or under T70's."""
