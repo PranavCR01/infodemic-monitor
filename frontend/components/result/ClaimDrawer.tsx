@@ -4,7 +4,7 @@ import * as Dialog from "@radix-ui/react-dialog";
 import { useEffect, useRef, useState } from "react";
 import { Icon, StanceChip, VerdictChip, buttonClass } from "@/components/ui";
 import { clock, type Claim, type Segment, type Source } from "@/lib/api/result-adapter";
-import { claimMeaning, STANCES } from "@/lib/vocabulary";
+import { claimMeaning, STANCES, uncheckedText } from "@/lib/vocabulary";
 import { unusedSources } from "@/lib/search-finding";
 import { ClaimSearch } from "./ClaimSearch";
 import { SourceCard, sortSources } from "./SourceCard";
@@ -158,7 +158,7 @@ export function ClaimDrawer({ claims, openId, transcript, onNavigate, onClose, o
                 <section aria-labelledby="d-ev" className="flex flex-col gap-2.5">
                   <h3 id="d-ev" className="text-cap font-semibold uppercase tracking-wider text-ink-3">What the evidence shows</h3>
                   <div className="flex flex-wrap items-center gap-2.5">
-                    {c.verdict ? <VerdictChip verdict={c.verdict} /> : <span className="text-small text-ink-2">Not checked</span>}
+                    {c.verdict ? <VerdictChip verdict={c.verdict} /> : <span className="text-small text-ink-2">{uncheckedText(c)}</span>}
                     <span className="text-small tabular-nums text-ink-2">
                       {c.evidence.contradicts} {c.evidence.contradicts === 1 ? "source contradicts" : "sources contradict"} · {c.evidence.supports}{" "}
                       {c.evidence.supports === 1 ? "supports" : "support"}

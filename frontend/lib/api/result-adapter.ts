@@ -108,6 +108,8 @@ export type Claim = {
   contextText: string | null;
   /** T70: do the papers study the claim's setting as meant? */
   settingMatch: "same" | "partial" | "different" | null;
+  /** T75: true when the claim was not one of those picked for checking (label_policy v2). */
+  notSelected: boolean;
   modality: "speech" | "screen" | "both" | null;
   sourceSegmentIds: string[];
   sources: Source[];
@@ -353,6 +355,7 @@ function toClaim(c: RawClaim, number: number): Claim {
     quoteSource: c.quote_source ?? null,
     contextText: c.context_text?.trim() || null,
     settingMatch: c.context?.setting_match ?? null,
+    notSelected: c.verification_status === "not_selected",
     modality: c.modality ?? null,
     sourceSegmentIds: c.source_segment_ids ?? [],
     sources,

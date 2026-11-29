@@ -74,6 +74,8 @@ export type RawClaim = {
   context?: RawClaimContext | null;
   context_text?: string | null;
   quote_source?: "speech" | "screen" | null;
+  /** T75 (label_policy v2): "not_selected" = not one of the claims picked for checking. Omitted when absent. */
+  verification_status?: "checked" | "not_selected" | null;
   screen_quote?: string | null;
 };
 
