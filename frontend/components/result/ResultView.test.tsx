@@ -29,8 +29,10 @@ describe("ResultView", () => {
 
   it("marks a pending result as provisional and lists reasons by claim number", () => {
     render(<ResultView result={adaptResult(MOCK_MISINFO_PENDING)} />);
-    const banner = screen.getByRole("status");
-    expect(banner).toHaveTextContent("Treat this label as provisional");
+    const banner = screen.getByRole("region", { name: /Treat this label as provisional/ });
+    // T77: reasons are grouped and collapsed; opening the group shows "Claim 3: ...".
+    expect(within(banner).queryByText(/^Claim 3:/)).not.toBeInTheDocument();
+    fireEvent.click(within(banner).getByRole("button", { name: /evidence was thin/ }));
     expect(within(banner).getByText(/^Claim 3:/)).toBeInTheDocument();
     expect(screen.getByText("System assessment")).toBeInTheDocument();
     expect(screen.getByText("Pending review")).toBeInTheDocument();

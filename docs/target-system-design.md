@@ -185,6 +185,15 @@ The output format is enforced with a forced tool call and a Pydantic schema, so 
 
 Measured offline only (`evals/reports/T70/`): the code is checked on production rows with hand-written model replies; what the models do with it needs the paid tune run (proposed, $30 cap).
 
+**Claim selection (T75, built but OFF: switch `routing.CLAIM_SELECTION`, part of `label_policy: v2`).** T72 found about half of the extracted claims have no gold counterpart, and peripheral ones decided labels (v23, v65). With the switch on (prompt `extract_v6`):
+
+- **Two structured answers per claim:** `role` (`thesis_or_recommendation` / `supporting_fact` / `aside` / `quoted_or_opposing`) and `check_worthy` (health-harm relevant: someone could act on it or be misled by it about their health; false for trivia, motives, media figures, opinions). In a debunk or list video each debunked or listed claim is a main point; the opposing view a speaker answers while stating their own point is `quoted_or_opposing`.
+- **Code selects** (`claim_selection.select_claims`): check-worthy first, then thesis, supporting, quoted, aside, then video order. At most **5** claims are searched and verified; with fewer than 3 check-worthy, central claims fill up to 3.
+- **The rest are logged, not checked:** stored in `claim_roles` with `selected = false`, shown in the API as `verification_status: "not_selected"` with their role.
+- A claim with no role record counts as central and check-worthy, so nothing is softened without a structured answer.
+
+Measured offline only (`evals/reports/T75/`): hand-written role answers on T66's 18 videos; a paid run of `extract_v6` is proposed.
+
 **Safety net after extraction (code).** A deduplication step catches the same claim extracted twice, for example said at 0:04 and repeated at 0:14. It compares claims by meaning (embedding similarity) within one video. When unsure, it keeps them separate, because a wrong merge hides a claim while a duplicate only adds noise.
 
 **Probe: long videos.** The fused timeline is passed in windows of a few minutes with a small overlap, and the deduplication step merges claims found twice at window edges. Short-form videos usually fit in one pass.
@@ -217,6 +226,14 @@ For each claim, a separate LLM step decides what the speaker does with it. This 
 
 **Confidence:** the stance step doesn't produce a usable confidence number until it's calibrated against labelled data (section 11). Until then the design leaves it empty rather than show a number nobody can interpret.
 
+**Stance v5 (T74, built but OFF: switch `routing.VERIFY_V5`, prompt `stance_v3`).** T72 found a screen card headed "NOS MINTIERON" (they lied to us) read as REFUTES (tune v114), and myths whose correction comes later or under a list header. With the switch on:
+
+- **One video frame**, asked once: `promoting` / `myth_busting` / `testimonial` / `news_report` / `satire` / `mixed`, citing segments that exist (else nothing is stored). Stored as `video_frame`, shown fenced to each stance call, exposed in the API; it never decides a stance (the judge may use it as a supporting signal, T75).
+- **The whole video in view** for each claim, not a ±15 s window, with rules for myth-then-correction, myth lists ("5 myths: 1. X") and card headers (under "MYTH:" the lines are REFUTES; under "THEY LIED TO US" they are ENDORSES).
+- **Structured answers** (`stance_details`): `framing`, `correction_segment_ids`, `stance_confidence`. Code rejects an answer that names a correction and still ENDORSES (one repair, then UNCLEAR and review); a low-confidence stance is kept and sent to review.
+
+Measured offline only (`evals/reports/T74/`): recorded replies, and a paid tune run proposed.
+
 **Probe: why not let the verifier decide stance too?** They answer different questions. The verifier asks "is this claim true?", using papers. Stance asks "does the speaker promote it?", using the video. A single step answering both is exactly how a debunking video ends up labelled MISINFO: the claim is false, so the step flags it, without noticing the speaker was correcting it.
 
 ## 6. Evidence retrieval and reranking (code)
@@ -242,6 +259,17 @@ Retrieval is deterministic code that searches PubMed for each claim, falling bac
 Every model helper is optional: with no route in `config/routing.yaml` (or switched off in `config/pipeline.yaml`), planning runs on the rules alone. What planning decided (language, translation, carried-over concept, citation cue, assistant use, each query's rung) is recorded in the claim's search trail.
 
 **Claim context in planning (T70, switch off).** A claim with grounded, specific context (section 4) is searched with it first. The claim's intervention (or the context's product) is ANDed with the exposure route or setting the context names: dermal, cosmetic, inhalation, oral or occupational, from a small cue table, since routes are not in the MeSH lexicon. The context's population or condition is added through the lexicon when the claim names none. Then the ordinary ladder runs. For v135 the first query is `benzene AND (Skin Absorption OR dermal OR percutaneous OR topical)` instead of `benzene` alone. A universal claim is planned exactly as before, and the search trail records which facets were used.
+
+**Retrieval v2: the claim as a question, searched by evidence tier (T73, switch `RETRIEVAL_V2`, off).** T72 found that 23 of 26 decisive central claims left INSUFFICIENT never retrieved a record the golden set cites. Most claims get one search round (a second runs only when the first is empty or the critic asks), and that round ran the ladder's narrowest rung. With the switch on:
+
+- **The question.** The claim's PICO frame, completed from its grounded context (T70): the context's subject fills a missing intervention or condition, or replaces a generic term with its narrower heading ("these types of tumors" in a brain-tumour video). Its population, outcome and exposure route fill what the claim leaves out; nothing the claim names is replaced. A list of outcomes is ORed. A few common concepts missing from the lexicon are added for v2 only (`question.EXTRA_LEXICON`), so v1's queries are unchanged.
+- **The ladder.** citation lookup → the question → its core (intervention AND outcome) → the v1 rungs → the bare claim's content words last.
+- **Evidence tiers, recorded per record** (`evidence_tiers`). Tier 0 is prior fact-checks (Google Fact Check Tools, ClaimReview). Tier 1 is systematic reviews, meta-analyses, guidelines, Cochrane and the allow-listed references. Tier 2 is everything else. Tier 1 is searched by adding a PubMed publication-type filter to the same query.
+- **The first round is a bundle:** Tier 1 of the question and of its core, the question itself, and the claim's words. Later rounds run the next rung at both tiers. Every query is in `retrieval_v2_trail`.
+- **Tier 0 is built but disabled.** It runs only when a client is injected. It needs an API key, an allowed host, and a decision on how the verifier may use a prior fact-check. Its text is untrusted (sanitised, fenced), filtered by review date (5 years) and by relevance to the claim. It is never passed to the verifier as evidence.
+- **Before verification,** a kept record with no abstract gets one by EFetch (by PMID, or by DOI for `journal_doi` records).
+
+Measured on the tune split with live PubMed and no model calls: `evals/reports/T73/report.md`.
 
 ### Calling PubMed
 
@@ -374,6 +402,8 @@ Search returns papers that *mention* the topic; reranking keeps the ones that *t
 - **Cap:** at most 10 papers per claim go forward to verification.
 - **"X antagonists" are not X (T64):** a mention of an intervention immediately followed by "antagonist(s)" does not count as matching it, and neither does its parent heading inside that phrase. "Vitamin K antagonists" are warfarin-type anticoagulants. In production job d2bf4179, three such papers were kept at the top for a vitamin K claim; they now score as if vitamin K were absent and are dropped. A paper that also names the intervention plainly still matches.
 
+- **Retrieval v2 (T73, switch off):** papers are scored against the claim's question (the claim plus its context). A side the question leaves empty is scored on the claim's own remaining words. For a claim that X *causes* Y, a paper with no risk or epidemiology wording is demoted (×0.8), and more if its title reads as treatment or mechanism (radiotherapy, tumour biology: ×0.4 in all). Up to 3 Tier 1 records that clear the threshold are always kept.
+
 **Probe: why not make the vector store the main search, or add a web search?** PubMed's own search plus reranking is designed for exactly this literature, and every result comes with a stable ID that can be checked. The vector store exists only for documents PubMed doesn't have, and only runs when PubMed comes up short. A general web search would bring in sources nobody can vouch for.
 
 ### Retrieval as a shared service (MCP)
@@ -465,6 +495,14 @@ The check lives in the verify step, not the judge, so the section 9 rules are un
 - **`contradicted_as_stated`**: would the papers contradict the claim's words alone?
 
 A claim that is contradicted as stated but not as meant gets the code `softened_by_context`. The judge sets it aside (section 9) and it always goes to review, so context never changes a label without a person seeing it. A universal claim is judged as stated and keeps no mismatch or softening code.
+
+**Contested and non-applicable evidence (T74, switch `routing.VERIFY_V5`, off; prompt `verify_v5`).** T72: on 18 tune videos, 4 of 8 gold-MIXED central claims came out CONTRADICTED (v11, v65, v114), and a peripheral claim was decided on one US-only record (v65). With the switch on the verifier answers two structured questions for every verdict, `evidence_conflict` (`none` / `minor` / `material`) and T70's `evidence_context`, and code post-checks the verdict without reading prose:
+
+- **Conflict is raised to `material`** when a credible record (systematic review, meta-analysis, randomised trial, guideline, or a section 6 reference) is cited on each side.
+- **A material conflict is never CONTRADICTED.** It is MIXED when a supporting record is cited, else INSUFFICIENT\_EVIDENCE.
+- **Evidence about a different population or exposure setting never gives CONTRADICTED.** It gives INSUFFICIENT\_EVIDENCE (`evidence_not_applicable:<kind>`).
+
+The codes `evidence_conflict:<v>` and `verdict_adjusted:<change>` are kept for the judge (T75) and the API, and hidden from readers.
 
 **It may only cite what was retrieved.** The prompt lists the papers with their IDs, and the output may only refer to those IDs. Validation (section 10) rejects any other ID.
 
@@ -576,6 +614,19 @@ The second value is the `misinfo_basis`, the third the deciding claims, and the 
 - T69's context-mismatch rule also runs under this switch, for claims judged in context. Universal claims never carry its code.
 
 On the v135 production rows, with mocked replies, the result is NO-MISINFO + review when the verifier judges the claim as meant or flags the setting, and MISINFO when it ignores the context. On the stored T66 states and golden claims no label changes. If every endorsed contradiction were softened (a counterfactual upper bound), 12 of the 18 gold-MISINFO tune videos (golden claims) could get a milder label, each sent to review (`evals/reports/T70/`).
+
+**Central-claim aggregation (T75, built but OFF: switch `routing.CENTRAL_AGGREGATION`, part of `label_policy: v2`).** With T74's calibrated verdicts, v11 and v65 went MISINFO → DEBUNKING on a peripheral refuted claim. With the switch on:
+
+- **Only central claims decide** (role thesis or supporting, from §4's selection; no role record counts as central).
+- **MISINFO** (every basis) needs a central, endorsed, **check-worthy** claim. Contradicted MISINFO also needs no material evidence conflict (T74's `evidence_conflict:material`) and applicable evidence (no `evidence_not_applicable` or T69 mismatch code); otherwise `contested_contradiction:<claim>` or `evidence_not_applicable:<claim>`.
+- **A contradicted peripheral (or not check-worthy) claim alone** never gives MISINFO: it raises `partly_inaccurate:<claim>` (review).
+- **DEBUNKING** needs the speaker to refute a central, check-worthy claim the evidence contradicts, under the same two conditions.
+- **The video frame (T74) is a supporting signal, never the decider:** MISINFO in a myth-busting, satire or news video, or DEBUNKING in a promoting or testimonial video, adds `frame_disagrees` (review); the label is unchanged.
+- Flags collected from every claim (`denies_supported`, `unproven_claim`, `possible_debunk`, `mixed_evidence`) still are.
+
+**One label-policy setting (T75).** `label_policy` in `config/routing.yaml` names the whole rule combination: `v1` (today: T67 changes 1 and 3 on; T67 change 2, T69, T70, T73 `RETRIEVAL_V2`, T74 and T75 off) or `v2` (all on except T67 change 2, which still makes three gold-MISINFO labels worse). v2 needs `extract_v6`, `stance_v3` and `verify_v5` routed, checked at start-up; v1 leaves the routing hash and every output byte-identical, v2 is part of `pipeline_version`.
+
+On the offline replay (`evals/reports/T75/`): the 18 T66 videos go 11/18 (v1) → 12/18 (v2, hand-written answers), none lost; v11, v23 and v65 are no longer decided by peripheral claims but are still wrong (central verdict and retrieval errors). With gold verdicts, v1 gets 14/18 and v2 16/18. Three MISINFO videos get a milder label (v11, v23, v65), none of them gold MISINFO. On the other 30 tune videos' golden claims no label changes.
 
 **Probe: why MISINFO for an unproven claim?** In the golden set, 39 videos were rated false by fact-checkers while no study tested the specific claim ("sea moss cures thyroid disease"). Fact-checkers and WHO treat promoting an untested cure as misinformation, because the burden of proof is on the claim. Calling those videos CANNOT RECOGNIZE would hide the most common kind of health misinformation. The label is kept honest by three limits: it applies only to endorsed efficacy claims (never to harm or mechanism claims), only after the full retrieval budget finds nothing, and it is shown as "MISINFO (unproven)", never as "false", and always reviewed.
 

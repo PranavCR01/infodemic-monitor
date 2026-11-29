@@ -2,8 +2,8 @@
 
 import Link from "next/link";
 import { useSearchParams } from "next/navigation";
-import { useCallback, useEffect, useMemo, useRef, useState } from "react";
-import { Icon, ReviewBanner, ReviewReasonChip, buttonClass } from "@/components/ui";
+import { Fragment, useCallback, useEffect, useMemo, useRef, useState } from "react";
+import { Icon, buttonClass } from "@/components/ui";
 import { claimAt, type Claim, type ResultModel } from "@/lib/api/result-adapter";
 import type { RequestOutcome } from "@/lib/api/review-request";
 import { Assessment, type ReanalyseControls } from "./Assessment";
@@ -13,6 +13,8 @@ import { ClaimCard } from "./ClaimCard";
 import { ClaimTimeline } from "./ClaimTimeline";
 import { HowWeSearched } from "./HowWeSearched";
 import { flaggedClaimIds } from "@/lib/search-finding";
+import { isQuietClaim, orderClaims } from "@/lib/vocabulary";
+import { ReviewFlags } from "./ReviewFlags";
 import { Transcript } from "./Transcript";
 import { VideoPlayer, type PlayerHandle } from "./VideoPlayer";
 
@@ -83,6 +85,11 @@ export function ResultView({ result: r, videoUrl = null, onVideoError, onRequest
     return () => v.removeEventListener("timeupdate", onTime);
   }, [r.claims, videoUrl]);
 
+  // T77: deciding claims first, then settled ones, then the quiet ones the evidence could not settle.
+  const ordered = useMemo(() => orderClaims(r.claims), [r.claims]);
+  const firstQuiet = ordered.findIndex(isQuietClaim);
+  const quietCount = firstQuiet < 0 ? 0 : ordered.length - firstQuiet;
+
   const duration = Math.max(0, ...r.transcript.map((s) => s.end), ...r.claims.map((c) => c.end));
 
   return (
@@ -95,19 +102,12 @@ export function ResultView({ result: r, videoUrl = null, onVideoError, onRequest
         <span className="font-mono">{r.filename}</span>
       </nav>
 
-      {r.reviewStatus === "PENDING" && (
-        <ReviewBanner>
-          {r.reasons.length > 0
-            ? r.reasons.map((reason, i) => (
-                <ReviewReasonChip key={i} code={reason.code} text={reason.claimNumber ? `Claim ${reason.claimNumber}: ${reason.text}` : reason.text} />
-              ))
-            : null}
-        </ReviewBanner>
-      )}
-
       <VersionNotices r={r} />
 
       <Assessment r={r} onRequestReview={onRequestReview} reanalyse={reanalyse} />
+
+      {/* T77: below the label and explanation, grouped and collapsed. */}
+      {r.reviewStatus === "PENDING" && <ReviewFlags reasons={r.reasons} />}
 
       <PreviousAnalyses r={r} />
 
@@ -132,9 +132,14 @@ export function ResultView({ result: r, videoUrl = null, onVideoError, onRequest
             <h2 id="claims-h" className="text-h2 text-ink">
               Claims ({r.claims.length})
             </h2>
-            {r.claims.map((c) => (
+            {ordered.map((c, i) => (
+              <Fragment key={c.id}>
+              {i === firstQuiet && (
+                <p className="mt-2 text-cap font-semibold uppercase tracking-wider text-ink-3">
+                  Not settled by the evidence ({quietCount})
+                </p>
+              )}
               <ClaimCard
-                key={c.id}
                 ref={(el) => {
                   if (el) cardRefs.current.set(c.id, el);
                   else cardRefs.current.delete(c.id);
@@ -144,7 +149,9 @@ export function ResultView({ result: r, videoUrl = null, onVideoError, onRequest
                 onSelect={() => select(c, false)}
                 onSeek={seek}
                 onOpen={() => setOpen(c.id)}
+                quiet={isQuietClaim(c)}
               />
+              </Fragment>
             ))}
           </section>
         </div>

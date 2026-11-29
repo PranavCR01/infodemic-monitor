@@ -18,6 +18,9 @@ beforeEach(() => window.history.replaceState(null, "", "/jobs/mock-job-1"));
 
 const open = (n: number) => {
   const card = screen.getByRole("article", { name: `Claim ${n}` });
+  // T77: a claim the evidence could not settle is collapsed; open it first.
+  const toggle = within(card).queryByRole("button", { name: `Claim ${n}`, expanded: false });
+  if (toggle) fireEvent.click(toggle);
   fireEvent.click(within(card).getByRole("button", { name: /details/i }));
   return screen.getByRole("dialog");
 };

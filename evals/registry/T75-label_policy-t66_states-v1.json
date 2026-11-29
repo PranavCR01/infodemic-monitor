@@ -1,0 +1,21 @@
+{
+  "schema_version": "1",
+  "date": "2026-11-29",
+  "task": "T75",
+  "split": "tune",
+  "ci95": null,
+  "cost_usd": 0.0,
+  "report_path": "evals/reports/T75/report.md",
+  "models": [],
+  "run_id": "T75-label_policy-t66_states-v1",
+  "run_group": "T75-label-policy-replay",
+  "pipeline_step": "judge_classification",
+  "synthetic": false,
+  "golden_set_ref": "in-repo research/claim-level/dataset (tune rows only); T66 stored states (pipeline 3372ef3)",
+  "variant": "label_policy_v1",
+  "metric_name": "video_label_accuracy",
+  "value": 0.6111,
+  "n_items": 18,
+  "n_unit": "T66 finished tune videos (stored states)",
+  "notes": "label_policy v1 (shipped) on stored states, T64 guard re-applied; reproduces T72 config b on all 18 (asserted). Deterministic code, no model. No CI."
+}

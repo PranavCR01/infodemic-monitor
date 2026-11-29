@@ -1,0 +1,21 @@
+{
+  "schema_version": "1",
+  "date": "2026-11-29",
+  "task": "T74",
+  "split": "tune",
+  "ci95": null,
+  "cost_usd": 0.0,
+  "report_path": "evals/reports/T74/report.md",
+  "golden_set_ref": "in-repo research/claim-level/dataset (tune rows only); T66 stored states (pipeline 3372ef3)",
+  "run_id": "T74-verify_v5-t66_states-code_only_verdict_changes",
+  "run_group": "T74-verify-v5-replay",
+  "pipeline_step": "verify_claims",
+  "synthetic": false,
+  "models": [],
+  "variant": "code_only",
+  "metric_name": "verdicts_changed",
+  "value": 0,
+  "n_items": 162,
+  "n_unit": "stored verdicts on 18 T66 tune videos",
+  "notes": "Count, not a rate. The code-only rule (a credible record cited on each side of CONTRADICTED / MIXED) never fires: no stored CONTRADICTED verdict cites a supporting record. No CI."
+}

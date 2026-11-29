@@ -76,6 +76,8 @@ def routing_snapshot(config: RoutingConfig) -> dict:
     if fb.use is not None:
         fallback["use"] = {"provider": fb.use.provider, "model": fb.use.model}
     routed = {"steps": steps, "fallback": fallback}
+    if getattr(config, "label_policy", "v1") != "v1":
+        routed["label_policy"] = config.label_policy  # T75: hashed; v1 leaves the hash as before
     return {
         "schema": SNAPSHOT_SCHEMA,
         "routing_version": config.version,
@@ -86,8 +88,11 @@ def routing_snapshot(config: RoutingConfig) -> dict:
 
 
 def routing_hash(routed: Mapping[str, Any]) -> str:
-    """First 8 hex chars of sha256 over the canonical JSON of ``steps`` and ``fallback``."""
+    """First 8 hex chars of sha256 over the canonical JSON of ``steps`` and ``fallback`` (and,
+    T75, ``label_policy`` when it is not the default v1)."""
     payload = {"steps": routed.get("steps") or {}, "fallback": routed.get("fallback") or {}}
+    if routed.get("label_policy"):  # T75: only a non-default policy is part of the hash
+        payload["label_policy"] = routed["label_policy"]
     canonical = json.dumps(payload, sort_keys=True, separators=(",", ":"), ensure_ascii=True)
     return hashlib.sha256(canonical.encode()).hexdigest()[:HASH_LEN]
 

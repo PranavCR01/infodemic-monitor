@@ -1,0 +1,21 @@
+{
+  "schema_version": "1",
+  "date": "2026-11-29",
+  "task": "T75",
+  "split": "tune",
+  "ci95": null,
+  "cost_usd": 0.0,
+  "report_path": "evals/reports/T75/report.md",
+  "models": [],
+  "run_id": "T75-label_policy-t66_states-v2-softened_misinfo",
+  "run_group": "T75-label-policy-replay",
+  "pipeline_step": "judge_classification",
+  "synthetic": true,
+  "golden_set_ref": "in-repo research/claim-level/dataset (tune rows only); T66 stored states (pipeline 3372ef3)",
+  "variant": "label_policy_v2_recorded",
+  "metric_name": "misinfo_softened_count",
+  "value": 3.0,
+  "n_items": 18,
+  "n_unit": "T66 finished tune videos (stored states)",
+  "notes": "SYNTHETIC roles. MISINFO under v1 with a milder label under v2: v11, v23, v65; none is gold MISINFO. No CI."
+}

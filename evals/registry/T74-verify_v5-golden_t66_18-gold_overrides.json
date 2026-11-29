@@ -1,0 +1,21 @@
+{
+  "schema_version": "1",
+  "date": "2026-11-29",
+  "task": "T74",
+  "split": "tune",
+  "ci95": null,
+  "cost_usd": 0.0,
+  "report_path": "evals/reports/T74/report.md",
+  "golden_set_ref": "in-repo research/claim-level/dataset (tune rows only); T66 stored states (pipeline 3372ef3)",
+  "run_id": "T74-verify_v5-golden_t66_18-gold_overrides",
+  "run_group": "T74-verify-v5-golden",
+  "pipeline_step": "verify_claims",
+  "synthetic": false,
+  "models": [],
+  "variant": "code_only",
+  "metric_name": "gold_verdicts_overridden",
+  "value": 0,
+  "n_items": 18,
+  "n_unit": "gold CONTRADICTED claims on the 18 T66 tune videos",
+  "notes": "Count. Golden stances and verdicts with cited records from the offline evidence cache (T67 input B); the code-only post-check changes no gold verdict; labels 17/18 before and after. No CI."
+}

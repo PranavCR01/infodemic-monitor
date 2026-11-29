@@ -1,0 +1,6 @@
+{
+ "(\"Radiation, Ionizing\"[MeSH Terms] OR \"ionizing radiation\"[tiab]) AND (Neoplasms[MeSH Terms] OR cancer[tiab] OR neoplasm[tiab] OR tumor[tiab])": "search_01.json",
+ "((\"Radiation, Ionizing\"[MeSH Terms] OR \"ionizing radiation\"[tiab]) AND (\"Brain Neoplasms\"[MeSH Terms] OR \"brain tumor\"[tiab] OR meningioma[tiab])) AND (\"systematic review\"[pt] OR \"meta-analysis\"[pt] OR guideline[pt] OR \"practice guideline\"[pt] OR \"Cochrane Database Syst Rev\"[ta])": "search_02.json",
+ "(\"Radiation, Ionizing\"[MeSH Terms] OR \"ionizing radiation\"[tiab]) AND (\"Brain Neoplasms\"[MeSH Terms] OR \"brain tumor\"[tiab] OR meningioma[tiab])": "search_03.json",
+ "common environmental risk factor types tumors": "search_04.json"
+}

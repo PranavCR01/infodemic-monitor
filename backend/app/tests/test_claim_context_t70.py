@@ -161,7 +161,8 @@ def test_off_planner_and_state_fields_unchanged():
 
 
 def test_ownership_declares_the_new_fields():
-    assert {"claims", "claim_contexts", "video_topic"} == set(NODE_OUTPUTS[r.EXTRACT_CLAIMS])
+    # T75 adds claim_roles (switch CLAIM_SELECTION), likewise optional and additive.
+    assert {"claims", "claim_contexts", "video_topic", "claim_roles"} == set(NODE_OUTPUTS[r.EXTRACT_CLAIMS])
 
 
 def test_switch_on_needs_context_prompts(on):

@@ -1,0 +1,21 @@
+{
+  "schema_version": "1",
+  "date": "2026-11-29",
+  "task": "T74",
+  "split": "tune",
+  "ci95": null,
+  "cost_usd": 0.0,
+  "report_path": "evals/reports/T74/report.md",
+  "golden_set_ref": "in-repo research/claim-level/dataset (tune rows only); T66 stored states (pipeline 3372ef3)",
+  "run_id": "T74-verify_v5-t66_states-recorded",
+  "run_group": "T74-verify-v5-replay",
+  "pipeline_step": "judge_classification",
+  "synthetic": true,
+  "models": [],
+  "variant": "recorded_replies",
+  "metric_name": "video_label_accuracy",
+  "value": 0.6667,
+  "n_items": 18,
+  "n_unit": "T66 finished tune videos (stored states)",
+  "notes": "SYNTHETIC (hand-written model replies). Tune split, synthetic: hand-written verify_v5 answers for v11 c2, v65 c3, v65 c11, v114 c1, v39 c8 and the recorded stance for v114 c1, overlaid on stored states and run through the code post-check and judge (config b). 12/18 vs 11/18: v114 MISINFO (fixed, via stance); v11 and v65 MISINFO -> DEBUNKING (still wrong: a peripheral REFUTES+CONTRADICTED c1 now decides; gold CANNOT_RECOGNIZE). Shows what the code does with such answers, not what a model answers. These are the cases the change was designed for. No CI."
+}

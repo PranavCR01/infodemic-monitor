@@ -1,0 +1,25 @@
+{
+ "header": {
+  "type": "esearch",
+  "version": "0.3"
+ },
+ "esearchresult": {
+  "count": "12",
+  "retmax": "10",
+  "retstart": "0",
+  "idlist": [
+   "22952197",
+   "37340151",
+   "31729636",
+   "32910229",
+   "42822284",
+   "31502516",
+   "31134228",
+   "23101479",
+   "33360951",
+   "42071202"
+  ],
+  "translationset": [],
+  "querytranslation": "(\"radiation, ionizing\"[MeSH Terms] OR \"ionizing radiation\"[Title/Abstract]) AND (\"Brain Neoplasms\"[MeSH Terms] OR \"brain tumor\"[Title/Abstract] OR \"meningioma\"[Title/Abstract]) AND (\"systematic review\"[Publication Type] OR \"meta-analysis\"[Publication Type] OR \"guideline\"[Publication Type] OR \"practice guideline\"[Publication Type] OR \"Cochrane Database Syst Rev\"[Journal])"
+ }
+}
