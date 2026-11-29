@@ -1,0 +1,21 @@
+{
+  "schema_version": "1",
+  "date": "2026-11-29",
+  "task": "T79",
+  "split": "tune",
+  "ci95": null,
+  "cost_usd": 0.0,
+  "report_path": "evals/reports/T79/report.md",
+  "models": [],
+  "run_id": "T79-verify_v6-sign_replay-synthetic",
+  "run_group": "T79-verify-v6-sign",
+  "pipeline_step": "verify_claims",
+  "synthetic": true,
+  "variant": "verify_v6_on",
+  "golden_set_ref": "in-repo research/claim-level/dataset (tune rows only): v177, v86 golden claims and verbatim transcript sentences",
+  "metric_name": "sign_claims_supported_after_rule",
+  "value": 0,
+  "n_items": 4,
+  "n_unit": "sign claims with association-only SUPPORTED replies (2 tune transcript sentences, 2 synthetic)",
+  "notes": "Count. SYNTHETIC: hand-written verifier replies and evidence records, no model call. 4/4 leave SUPPORTED (2 CONTRADICTED, 2 INSUFFICIENT_EVIDENCE); 9 non-sign controls (7 golden claims) unchanged. Shows what the code does with a reply, not what a model would reply. No CI."
+}

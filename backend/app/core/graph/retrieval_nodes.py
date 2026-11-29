@@ -51,6 +51,13 @@ rules find no concept in a claim.
   cause-vs-treatment drift and keeps up to 3 Tier 1 records; kept records without an abstract
   get one by EFetch (``abstracts.py``); ``evidence_tiers`` records each kept record's tier.
   With the switch off none of this runs and no v2 field is written.
+- Retrieval v3 (T81, switch ``routing.RETRIEVAL_V3``, off; only with v2 on): planning uses
+  ``app.core.retrieval.query_v3``. A universal claim's T70 subject / outcome may fill a side the
+  claim leaves empty (never its population, exposure or amount), else the video topic's single
+  intervention; free-text rungs that are stop words only, fragments or untranslated are not run
+  (the plan's ``v3`` block records them and the referents used); a rebuilt rung (intervention AND
+  the claim's leftover words) joins the first round; Tier 1 may fetch ``TIER1_DEPTH`` PMIDs (20).
+  The reranker scores against the same v3 frame. Off: byte-identical (``t81_off_fingerprint.py``).
 
 Use them by overriding the stubs:
 
@@ -82,6 +89,8 @@ from app.core.retrieval.find_study import FindStudyStep
 from app.core.retrieval.library.fallback import LibraryFallback, merge_library_evidence, should_fire
 from app.core.retrieval.planning import QueryPlanner, SearchPlan
 from app.core.retrieval.question import QuestionPlanner, V2Plan
+from app.core.retrieval import query_v3 as qv3
+from app.core.retrieval.query_v3 import QuestionPlannerV3, referent_hint
 from app.core.retrieval.pubmed import PubMedClient
 from app.core.retrieval.references.search import ReferenceSearcher
 from app.core.retrieval.rerank import MAX_EVIDENCE_PER_CLAIM, Reranker
@@ -111,6 +120,7 @@ def make_retrieval_nodes(
     filler given, one is built on the retriever's PubMed client."""
     planner = planner or QueryPlanner()
     qplanner = QuestionPlanner(planner)
+    qplanner3 = QuestionPlannerV3(planner)  # T81, used only with routing.RETRIEVAL_V3 on
     if abstract_filler is None and getattr(retriever, "client", None) is not None:
         abstract_filler = AbstractFiller(retriever.client)
 
@@ -125,6 +135,8 @@ def make_retrieval_nodes(
         return planner.plan(claim.claim_text, claim_kind=claim.claim_kind, context=context_of(state))
 
     def plan_v2(state: PipelineState, claim) -> V2Plan:
+        if r.RETRIEVAL_V3:
+            return plan_v3(qplanner3, state, claim, context_of(state))
         hint = cx.planner_hint(cx.context_of(state, claim.claim_id))
         return qplanner.plan(claim.claim_text, claim_kind=claim.claim_kind, context=context_of(state),
                              claim_context=hint)
@@ -370,7 +382,10 @@ def make_retrieval_nodes(
             for b in bundle:
                 n0 = len(evidence[cid])
                 try:
-                    result = retriever.retrieve(b.query)
+                    if r.RETRIEVAL_V3 and b.tier == 1 and qv3.TIER1_DEPTH > getattr(retriever, "max_results", 0):
+                        result = retriever.retrieve(b.query, max_results=qv3.TIER1_DEPTH)
+                    else:
+                        result = retriever.retrieve(b.query)
                 except Exception as exc:  # noqa: BLE001 - recorded in state, not raised
                     errors.append(NodeError(
                         node=r.RETRIEVE_EVIDENCE, claim_id=cid, retryable=True,
@@ -434,12 +449,15 @@ def make_rerank_node(
     if library is not None and library.reranker is not reranker:
         library = LibraryFallback(library.searcher, reranker, library.candidates)
     qplanner = question_planner or QuestionPlanner(planner or QueryPlanner())
+    qplanner3 = QuestionPlannerV3(qplanner.planner)  # T81, used only with routing.RETRIEVAL_V3 on
 
     def v2_frame(state: PipelineState, claim):
         """T73: the claim's question frame (claim + context), for scoring."""
         try:
-            hint = cx.planner_hint(cx.context_of(state, claim.claim_id))
             ctx = tuple(c.claim_text for c in state.get("claims", []))
+            if r.RETRIEVAL_V3:
+                return plan_v3(qplanner3, state, claim, ctx).question.frame
+            hint = cx.planner_hint(cx.context_of(state, claim.claim_id))
             return qplanner.plan(claim.claim_text, claim_kind=claim.claim_kind, context=ctx,
                                  claim_context=hint).question.frame
         except Exception:  # noqa: BLE001 - score against the claim alone
@@ -585,6 +603,18 @@ def make_rerank_node(
         return update
 
     return {r.RERANK_EVIDENCE: rerank_evidence}
+
+
+def plan_v3(qplanner3: QuestionPlannerV3, state: PipelineState, claim, context: tuple[str, ...]):
+    """T81: the claim's v3 plan. A specific claim gets v2's context hint; a universal one only
+    its grounded subject / outcome (``query_v3.referent_hint``); the video topic may fill a
+    missing intervention. Context is read only with ``routing.CLAIM_CONTEXT`` on, as v2 does."""
+    hint = cx.planner_hint(cx.context_of(state, claim.claim_id))
+    raw = (state.get("claim_contexts") or {}).get(claim.claim_id) if r.CLAIM_CONTEXT else None
+    topic = state.get("video_topic")
+    return qplanner3.plan(claim.claim_text, claim_kind=claim.claim_kind, context=context, claim_context=hint,
+                          referents=referent_hint(raw, specific_hint=hint),
+                          topic=getattr(topic, "text", None) if topic is not None else None)
 
 
 def _bq(tier: int, kind: str, query: str):

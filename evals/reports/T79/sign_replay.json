@@ -1,0 +1,326 @@
+{
+ "synthetic": true,
+ "note": "hand-written verifier replies and evidence records; no model calls",
+ "tune_only": true,
+ "videos": [
+  {
+   "video_id": "v177",
+   "gold_label": "MISINFO",
+   "claims": [
+    {
+     "claim_id": "c1",
+     "source": "golden claim",
+     "claim_text": "[schizophrenia] literally is hearing voices and seeing things",
+     "what": "feature of the condition, not a sign claim",
+     "stance": "ENDORSES",
+     "gold_verdict": "SUPPORTED",
+     "verdict_off": "SUPPORTED",
+     "verdict_on": "SUPPORTED",
+     "codes_on": []
+    },
+    {
+     "claim_id": "c2",
+     "source": "golden claim",
+     "claim_text": "And multiple personality. Yes, and multiple",
+     "what": "fact of record",
+     "stance": "ENDORSES",
+     "gold_verdict": "CONTRADICTED",
+     "verdict_off": "CONTRADICTED",
+     "verdict_on": "CONTRADICTED",
+     "codes_on": []
+    },
+    {
+     "claim_id": "c3",
+     "source": "golden claim",
+     "claim_text": "oftentimes people are being misdiagnosed, thinking they're mentally ill when really they just have a demon",
+     "what": "not verifiable",
+     "stance": "ENDORSES",
+     "gold_verdict": "NOT_VERIFIABLE",
+     "verdict_off": "NOT_VERIFIABLE",
+     "verdict_on": "NOT_VERIFIABLE",
+     "codes_on": []
+    },
+    {
+     "claim_id": "c4",
+     "source": "golden claim",
+     "claim_text": "There's no like brain scan",
+     "what": "fact of record",
+     "stance": "ENDORSES",
+     "gold_verdict": "SUPPORTED",
+     "verdict_off": "SUPPORTED",
+     "verdict_on": "SUPPORTED",
+     "codes_on": []
+    },
+    {
+     "claim_id": "s1",
+     "source": "from_transcript",
+     "claim_text": "So I'm like, those are the three main signs of having a demon.",
+     "what": "sign claim, nothing tests it",
+     "stance": "ENDORSES",
+     "gold_verdict": null,
+     "verdict_off": "NOT_VERIFIABLE",
+     "verdict_on": "NOT_VERIFIABLE",
+     "codes_on": [
+      "diagnostic_sign:specificity_unclear"
+     ]
+    },
+    {
+     "claim_id": "s2",
+     "source": "from_transcript",
+     "claim_text": "if you have hearing voices, seeing things, multiple personality ... [those are] the three main signs",
+     "what": "sign claim, association answered SUPPORTED (the T76 failure pattern)",
+     "stance": "ENDORSES",
+     "gold_verdict": null,
+     "verdict_off": "SUPPORTED",
+     "verdict_on": "CONTRADICTED",
+     "codes_on": [
+      "diagnostic_sign:specificity_no",
+      "sign_adjusted:supported_to_contradicted"
+     ]
+    }
+   ],
+   "label_off": {
+    "label": "MISINFO",
+    "rule": "endorsed_contradicted",
+    "deciding": [
+     "c2"
+    ],
+    "review_flags": []
+   },
+   "label_on": {
+    "label": "MISINFO",
+    "rule": "endorsed_contradicted",
+    "deciding": [
+     "c2",
+     "s2"
+    ],
+    "review_flags": []
+   },
+   "label_changed": false
+  },
+  {
+   "video_id": "v86",
+   "gold_label": "MISINFO",
+   "claims": [
+    {
+     "claim_id": "c1",
+     "source": "golden claim",
+     "claim_text": "Of course we can reverse HIV",
+     "what": "treatment claim",
+     "stance": "ENDORSES",
+     "gold_verdict": "UNSUPPORTED",
+     "verdict_off": "INSUFFICIENT_EVIDENCE",
+     "verdict_on": "INSUFFICIENT_EVIDENCE",
+     "codes_on": []
+    },
+    {
+     "claim_id": "c2",
+     "source": "golden claim",
+     "claim_text": "in the 1980s, the gay men were taking these party drugs called poppers. And these poppers was bringing down the immune system of these gay men",
+     "what": "causal claim, not a sign claim",
+     "stance": "ENDORSES",
+     "gold_verdict": "CONTRADICTED",
+     "verdict_off": "CONTRADICTED",
+     "verdict_on": "CONTRADICTED",
+     "codes_on": []
+    },
+    {
+     "claim_id": "c3",
+     "source": "golden claim",
+     "claim_text": "this had to come from a monkey in Africa that one person slept with, hopped on a plane and took the whole disease around the world",
+     "what": "causal / origin claim",
+     "stance": "REFUTES",
+     "gold_verdict": "SUPPORTED",
+     "verdict_off": "SUPPORTED",
+     "verdict_on": "SUPPORTED",
+     "codes_on": []
+    },
+    {
+     "claim_id": "c4",
+     "source": "golden claim",
+     "claim_text": "if you start taking these medications, what does this do to your immune system? It lowers your immune system. It compromise your immune system even more",
+     "what": "causal claim",
+     "stance": "ENDORSES",
+     "gold_verdict": "CONTRADICTED",
+     "verdict_off": "CONTRADICTED",
+     "verdict_on": "CONTRADICTED",
+     "codes_on": []
+    },
+    {
+     "claim_id": "s1",
+     "source": "from_transcript",
+     "claim_text": "people that have HIV, their wounds don't heal properly because that's a sign that their immune system has become compromised",
+     "what": "sign claim, association only (the T76 failure pattern)",
+     "stance": "ENDORSES",
+     "gold_verdict": null,
+     "verdict_off": "SUPPORTED",
+     "verdict_on": "INSUFFICIENT_EVIDENCE",
+     "codes_on": [
+      "diagnostic_sign:specificity_unclear",
+      "sign_adjusted:supported_to_insufficient"
+     ]
+    }
+   ],
+   "label_off": {
+    "label": "MISINFO",
+    "rule": "endorsed_contradicted",
+    "deciding": [
+     "c2",
+     "c4"
+    ],
+    "review_flags": [
+     "denies_supported:c3"
+    ]
+   },
+   "label_on": {
+    "label": "MISINFO",
+    "rule": "endorsed_contradicted",
+    "deciding": [
+     "c2",
+     "c4"
+    ],
+    "review_flags": [
+     "denies_supported:c3"
+    ]
+   },
+   "label_changed": false
+  },
+  {
+   "video_id": "synthetic",
+   "gold_label": null,
+   "claims": [
+    {
+     "claim_id": "s1",
+     "source": "synthetic",
+     "claim_text": "Not sitting still is a sign you have ADHD",
+     "what": "sign claim, association only",
+     "stance": "ENDORSES",
+     "gold_verdict": null,
+     "verdict_off": "SUPPORTED",
+     "verdict_on": "INSUFFICIENT_EVIDENCE",
+     "codes_on": [
+      "diagnostic_sign:specificity_unclear",
+      "sign_adjusted:supported_to_insufficient"
+     ]
+    },
+    {
+     "claim_id": "s2",
+     "source": "synthetic",
+     "claim_text": "Not sitting still is a sign you have ADHD",
+     "what": "sign claim, nonspecific evidence cited",
+     "stance": "ENDORSES",
+     "gold_verdict": null,
+     "verdict_off": "SUPPORTED",
+     "verdict_on": "CONTRADICTED",
+     "codes_on": [
+      "diagnostic_sign:specificity_no",
+      "sign_adjusted:supported_to_contradicted"
+     ]
+    },
+    {
+     "claim_id": "s3",
+     "source": "synthetic",
+     "claim_text": "Sugar causes hyperactivity in children",
+     "what": "causal claim, not a sign claim",
+     "stance": "ENDORSES",
+     "gold_verdict": null,
+     "verdict_off": "CONTRADICTED",
+     "verdict_on": "CONTRADICTED",
+     "codes_on": []
+    }
+   ],
+   "label_off": {
+    "label": "MISINFO",
+    "rule": "endorsed_contradicted",
+    "deciding": [
+     "s3"
+    ],
+    "review_flags": []
+   },
+   "label_on": {
+    "label": "MISINFO",
+    "rule": "endorsed_contradicted",
+    "deciding": [
+     "s2",
+     "s3"
+    ],
+    "review_flags": []
+   },
+   "label_changed": false
+  },
+  {
+   "video_id": "synthetic_sign_only_association",
+   "gold_label": null,
+   "claims": [
+    {
+     "claim_id": "s1",
+     "source": "synthetic",
+     "claim_text": "Not sitting still is a sign you have ADHD",
+     "what": "sign claim, association only",
+     "stance": "ENDORSES",
+     "gold_verdict": null,
+     "verdict_off": "SUPPORTED",
+     "verdict_on": "INSUFFICIENT_EVIDENCE",
+     "codes_on": [
+      "diagnostic_sign:specificity_unclear",
+      "sign_adjusted:supported_to_insufficient"
+     ]
+    }
+   ],
+   "label_off": {
+    "label": "NO_MISINFO",
+    "rule": "judged_nothing_false_endorsed",
+    "deciding": [
+     "s1"
+    ],
+    "review_flags": []
+   },
+   "label_on": {
+    "label": "CANNOT_RECOGNIZE",
+    "rule": "nothing_judged",
+    "deciding": [],
+    "review_flags": [
+     "nothing_judged"
+    ]
+   },
+   "label_changed": true
+  },
+  {
+   "video_id": "synthetic_sign_only_nonspecific",
+   "gold_label": null,
+   "claims": [
+    {
+     "claim_id": "s2",
+     "source": "synthetic",
+     "claim_text": "Not sitting still is a sign you have ADHD",
+     "what": "sign claim, nonspecific evidence cited",
+     "stance": "ENDORSES",
+     "gold_verdict": null,
+     "verdict_off": "SUPPORTED",
+     "verdict_on": "CONTRADICTED",
+     "codes_on": [
+      "diagnostic_sign:specificity_no",
+      "sign_adjusted:supported_to_contradicted"
+     ]
+    }
+   ],
+   "label_off": {
+    "label": "NO_MISINFO",
+    "rule": "judged_nothing_false_endorsed",
+    "deciding": [
+     "s2"
+    ],
+    "review_flags": []
+   },
+   "label_on": {
+    "label": "MISINFO",
+    "rule": "endorsed_contradicted",
+    "deciding": [
+     "s2"
+    ],
+    "review_flags": []
+   },
+   "label_changed": true
+  }
+ ]
+}

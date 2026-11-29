@@ -69,6 +69,14 @@ How it fits:
   (``evidence_not_applicable:<kind>``); one with a material conflict (the model's answer, or a
   credible record cited on each side) becomes MIXED, or INSUFFICIENT_EVIDENCE when no
   supporting record is cited. Every verdict keeps ``evidence_conflict:<v>``.
+- **Sign / diagnostic claims (T79, switch ``routing.VERIFY_V6``, off; prompt ``verify_v6``,
+  needs ``VERIFY_V5`` on).** The tool also asks ``claim_type`` (diagnostic_sign / other) and,
+  for a sign claim ("X is a sign / symptom / test / way to know you have Y"),
+  ``specificity_supported`` (yes / no / unclear) with ``specificity_evidence_ids``. Code
+  (:func:`apply_sign_post_check`) never lets association-only evidence make a sign claim
+  SUPPORTED: "yes" counts only when it names a cited supporting record; otherwise SUPPORTED
+  becomes CONTRADICTED when a cited record shows X is nonspecific ("no"), else
+  INSUFFICIENT_EVIDENCE. Then T74's post-check runs as usual.
 - **Loop-aware.** Only ``routing.claims_to_verify`` claims are (re)judged; others keep
   their verdict. A REVISE_VERIFICATION re-run counts against the revision budget and
   shows the critic's notes; a RETRIEVE_MORE re-run judges the new evidence.
@@ -136,7 +144,7 @@ __all__ = [
     "VerifierToolOutput", "InvalidVerification", "PromptNotFoundError",
     "build_prompt", "build_request", "check_citations", "parse_verification",
     "verify_claim", "make_verify_claims",
-    "V5_PROMPTS", "apply_v5_post_check", "evidence_conflict_of", "verdict_adjustment_of", "is_v5_code",
+    "V5_PROMPTS", "V6_PROMPTS", "apply_sign_post_check", "sign_check_of", "apply_v5_post_check", "evidence_conflict_of", "verdict_adjustment_of", "is_v5_code",
 ]
 
 
@@ -165,6 +173,11 @@ class VerifierToolOutput(VerificationOutput):
     # T74: do credible sources that test the claim disagree? Asked only with
     # ``routing.VERIFY_V5`` on (prompt verify_v5); rejected otherwise (``check_switches``).
     evidence_conflict: Optional[Literal["none", "minor", "material"]] = None
+    # T79: sign / diagnostic claims. Asked only with ``routing.VERIFY_V6`` on (prompt
+    # verify_v6); rejected otherwise (``parse_verification``), as before T79.
+    claim_type: Optional[Literal["diagnostic_sign", "other"]] = None
+    specificity_supported: Optional[Literal["yes", "no", "unclear"]] = None
+    specificity_evidence_ids: Optional[list[str]] = None
 
     @field_validator("limitations")
     @classmethod
@@ -271,7 +284,37 @@ EVIDENCE_CONFLICT_PROPERTY: dict = {
 }
 
 
-def verify_tool(*, context_mode: bool = False, in_context: bool = False, v5: bool = False) -> dict:
+# T79: the sign / diagnostic questions (switch VERIFY_V6, prompt verify_v6; on top of v5).
+SIGN_CLAIM_TYPES = ("diagnostic_sign", "other")
+SPECIFICITY_VALUES = ("yes", "no", "unclear")
+CLAIM_TYPE_PROPERTY: dict = {
+    "type": "string",
+    "enum": list(SIGN_CLAIM_TYPES),
+    "description": "diagnostic_sign: the claim says X is a sign, symptom, test or way to know you have Y "
+                   "(the viewer is asked to infer Y from X). other: any other claim.",
+}
+SPECIFICITY_PROPERTY: dict = {
+    "type": "string",
+    "enum": list(SPECIFICITY_VALUES),
+    "description": "For a diagnostic_sign claim: does a cited paper show X alone is specific to or "
+                   "diagnostically accurate for Y (yes), do the papers show X is common or nonspecific "
+                   "(no), or do they only show an association / not address specificity (unclear)? "
+                   "unclear for claim_type other.",
+}
+SPECIFICITY_IDS_PROPERTY: dict = {
+    "type": "array", "items": {"type": "string"},
+    "description": "With specificity_supported yes: IDs of the supporting papers that show specificity or "
+                   "diagnostic accuracy. Otherwise empty.",
+}
+V6_INSTRUCTION = (
+    "Answer claim_type, specificity_supported and specificity_evidence_ids for every verdict. A "
+    "diagnostic_sign claim is SUPPORTED only if a cited paper shows the sign is specific to or "
+    "diagnostically accurate for the condition; association alone is not enough.\n"
+)
+
+
+def verify_tool(*, context_mode: bool = False, in_context: bool = False, v5: bool = False,
+                v6: bool = False) -> dict:
     """The ``record_verdict`` tool for the current switches: ``VERIFY_TOOL`` unchanged,
     plus ``evidence_context`` when ``routing.CONTEXT_MISMATCH_RULE`` is on (T69). With
     T70's ``context_mode`` the field takes ``partial`` too and is required, and a claim
@@ -285,6 +328,10 @@ def verify_tool(*, context_mode: bool = False, in_context: bool = False, v5: boo
         if context_mode and in_context:
             props["contradicted_as_stated"] = CONTRADICTED_AS_STATED_PROPERTY
             required.append("contradicted_as_stated")
+        if v6:  # T79
+            props.update(claim_type=CLAIM_TYPE_PROPERTY, specificity_supported=SPECIFICITY_PROPERTY,
+                         specificity_evidence_ids=SPECIFICITY_IDS_PROPERTY)
+            required += ["claim_type", "specificity_supported", "specificity_evidence_ids"]
         schema["properties"], schema["required"] = props, required
         return {**VERIFY_TOOL, "input_schema": schema}
     if context_mode:
@@ -367,6 +414,7 @@ def _instructions(
     context_mode: bool = False,
     in_context: bool = False,
     v5: bool = False,
+    v6: bool = False,
 ) -> str:
     unsupported = (
         "UNSUPPORTED is allowed for this claim (a treatment or prevention claim): use it if no "
@@ -399,6 +447,8 @@ def _instructions(
         text += EVIDENCE_CONTEXT_INSTRUCTION  # T69
     if v5:
         text += V5_INSTRUCTION  # T74
+    if v6:
+        text += V6_INSTRUCTION  # T79
     return text + f"\nCall {TOOL_NAME} with your verdict."
 
 
@@ -415,6 +465,7 @@ def build_prompt(
     context: Optional[ClaimContext] = None,
     topic: Optional[VideoTopic] = None,
     v5: bool = False,
+    v6: bool = False,
 ) -> GuardedPrompt:
     """The fenced prompt: T10's verification builder with our instructions, plus the
     critic's notes on a revision (fenced: they are a model's words about untrusted text).
@@ -422,6 +473,8 @@ def build_prompt(
     in_context = context_mode and cx.is_specific(context)
     prompt = verification_prompt(
         claim, evidence, task=(_instructions(claim, evidence, repair_note, allow_unsupported,
+                                             context_mode, in_context, v5=True, v6=True) if v5 and v6 else
+                               _instructions(claim, evidence, repair_note, allow_unsupported,
                                              context_mode, in_context, v5=True) if v5 else
                                _instructions(claim, evidence, repair_note, allow_unsupported,
                                              context_mode, in_context)),
@@ -442,11 +495,12 @@ def build_prompt(
 
 
 def build_request(prompt: GuardedPrompt, *, context_mode: bool = False, in_context: bool = False,
-                  v5: bool = False) -> dict:
+                  v5: bool = False, v6: bool = False) -> dict:
     """Provider-neutral request body: one user message plus a forced tool call."""
     return {
         "messages": [{"role": "user", "content": prompt.render()}],
-        "tools": [verify_tool(context_mode=context_mode, in_context=in_context, v5=True) if v5 else
+        "tools": [verify_tool(context_mode=context_mode, in_context=in_context, v5=True, v6=True) if v5 and v6 else
+                  verify_tool(context_mode=context_mode, in_context=in_context, v5=True) if v5 else
                   verify_tool(context_mode=context_mode, in_context=in_context)],
         "tool_choice": TOOL_CHOICE,
         "max_tokens": 1024,
@@ -505,12 +559,20 @@ def check_citations(out: VerifierToolOutput, allowed_ids: Iterable[str]) -> None
 
 
 def parse_verification(raw: Any, allowed_ids: Iterable[str], *, context_mode: bool = False,
-                       in_context: bool = False, v5: bool = False) -> VerifierToolOutput:
+                       in_context: bool = False, v5: bool = False, v6: bool = False) -> VerifierToolOutput:
     """Parse and check one answer. Raises ``InvalidVerification``."""
     try:
         out = parse_output(STEP, raw, VerifierToolOutput)
     except OutputViolation as exc:
         raise InvalidVerification("output_rejected", exc.reason) from None
+    allowed_ids = list(allowed_ids)
+    if v5 and v6:
+        check_v6_fields(out, allowed_ids)  # type: ignore[arg-type]
+    else:  # T79 fields without the switch: rejected as before T79
+        for name in V6_FIELDS:
+            if getattr(out, name) is not None:
+                raise InvalidVerification("output_rejected", f"schema violation at {name}: "
+                                                             "Extra inputs are not permitted")
     if v5:
         check_v5_fields(out, context_mode=context_mode, in_context=in_context)  # type: ignore[arg-type]
     elif out.evidence_conflict is not None:  # T74 field without its switch: rejected as before T74
@@ -617,9 +679,12 @@ def verdict_adjustment_of(limitations: Iterable[str]) -> Optional[str]:
 
 
 def is_v5_code(text: str) -> bool:
-    """Structured codes T74 stores in ``limitations``: for code, not for readers."""
+    """Structured codes T74 stores in ``limitations``: for code, not for readers. T79's
+    sign codes count too (they exist only with ``routing.VERIFY_V6`` on)."""
     if not isinstance(text, str):
         return False
+    if is_sign_code(text):
+        return True
     head, sep, tail = text.partition(":")
     if not sep:
         return False
@@ -677,6 +742,103 @@ def apply_v5_post_check(
     })
 
 
+# ------------------------------------------------------------------ sign post-check (T79)
+
+V6_PROMPTS = frozenset({"verify_v6"})  # verifier prompts that ask the T79 questions (on top of v5)
+V6_FIELDS = ("claim_type", "specificity_supported", "specificity_evidence_ids")
+SIGN_LIMITATION = "diagnostic_sign"  # stored as "diagnostic_sign:specificity_<yes|no|unclear>"
+SIGN_ADJUSTED_LIMITATION = "sign_adjusted"  # "sign_adjusted:supported_to_<contradicted|insufficient>"
+SIGN_ADJUSTMENTS = ("supported_to_contradicted", "supported_to_insufficient")
+SIGN_UNBACKED_LIMITATION = "sign_specificity_unbacked"  # "yes" that named no cited supporting record
+SIGN_NONSPECIFIC_PREFIX = ("The claim presents this as a sign of the condition, and the studies show it is "
+                           "common or not specific to it, so it cannot tell you that you have it. ")
+SIGN_INSUFFICIENT_PREFIX = ("The claim presents this as a sign of the condition, and the studies show only an "
+                            "association, not that it points to the condition, so the evidence is recorded "
+                            "as insufficient. ")
+
+
+def check_v6_fields(out: VerifierToolOutput, allowed_ids: Iterable[str]) -> None:
+    """T79: with VERIFY_V6 on, ``claim_type`` and ``specificity_supported`` are required for
+    every verdict, and ``specificity_evidence_ids`` may name only papers retrieved for this
+    claim (a fabricated ID is rejected, as in the citation lists)."""
+    if out.claim_type is None or out.specificity_supported is None:
+        raise InvalidVerification("output_rejected", "claim_type and specificity_supported are required")
+    allowed = set(allowed_ids)
+    unknown = [i for i in out.specificity_evidence_ids or [] if i not in allowed]
+    if unknown:
+        raise InvalidVerification(
+            "fabricated_citation", f"specificity_evidence_ids not retrieved for this claim: {unknown}")
+
+
+def sign_check_of(limitations: Iterable[str]) -> Optional[str]:
+    """The T79 specificity answer kept on a sign claim's verdict (yes / no / unclear), or None."""
+    prefix = SIGN_LIMITATION + ":specificity_"
+    for x in limitations or ():
+        if isinstance(x, str) and x.startswith(prefix) and x[len(prefix):] in SPECIFICITY_VALUES:
+            return x[len(prefix):]
+    return None
+
+
+def is_sign_code(text: str) -> bool:
+    """Structured codes T79 stores in ``limitations``: for code, not for readers."""
+    if not isinstance(text, str):
+        return False
+    head, sep, tail = text.partition(":")
+    if not sep:
+        return text == SIGN_UNBACKED_LIMITATION
+    if head == SIGN_LIMITATION:
+        return tail.removeprefix("specificity_") in SPECIFICITY_VALUES and tail.startswith("specificity_")
+    return head == SIGN_ADJUSTED_LIMITATION and tail in SIGN_ADJUSTMENTS
+
+
+def apply_sign_post_check(
+    result: VerificationResult,
+    *,
+    claim_type: Optional[str],
+    specificity_supported: Optional[str],
+    specificity_evidence_ids: Optional[Iterable[str]],
+) -> VerificationResult:
+    """T79 (2): the deterministic rule for sign / diagnostic claims. Code only: it reads the
+    structured answers and the cited IDs, never the explanation.
+
+    - Not a sign claim (``claim_type`` other or missing): unchanged.
+    - A sign claim keeps ``diagnostic_sign:specificity_<v>``. ``yes`` counts only when
+      ``specificity_evidence_ids`` names a record cited as supporting; otherwise it is read as
+      ``unclear`` (``sign_specificity_unbacked``).
+    - SUPPORTED without specificity: CONTRADICTED when the answer is ``no`` and a contradicting
+      record is cited (the papers show the sign is common / nonspecific), else
+      INSUFFICIENT_EVIDENCE. The association-only supporting records are dropped from the
+      supporting list (they do not back the claim as a sign); the explanation still names them.
+    - Other verdicts keep their verdict. Idempotent."""
+    if claim_type != "diagnostic_sign":
+        return result
+    spec = specificity_supported if specificity_supported in SPECIFICITY_VALUES else "unclear"
+    earlier = sign_check_of(result.limitations)
+    if earlier is not None and specificity_supported is None:
+        spec = earlier  # a second pass keeps the first answer
+    codes: list[str] = []
+    backing = [i for i in specificity_evidence_ids or () if i in result.supporting_evidence_ids]
+    if spec == "yes" and not backing:
+        spec = "unclear"
+        codes.append(SIGN_UNBACKED_LIMITATION)
+    limitations = [x for x in result.limitations if not is_sign_code(x)]
+    codes.insert(0, f"{SIGN_LIMITATION}:specificity_{spec}")
+    codes += [x for x in result.limitations if x.startswith(SIGN_ADJUSTED_LIMITATION + ":") and is_sign_code(x)]
+    update: dict = {}
+    if result.verdict == Verdict.SUPPORTED and spec != "yes":
+        if spec == "no" and result.contradicting_evidence_ids:
+            update.update(verdict=Verdict.CONTRADICTED, explanation=SIGN_NONSPECIFIC_PREFIX + result.explanation)
+            codes.append(f"{SIGN_ADJUSTED_LIMITATION}:supported_to_contradicted")
+        else:
+            update.update(verdict=Verdict.INSUFFICIENT_EVIDENCE,
+                          explanation=SIGN_INSUFFICIENT_PREFIX + result.explanation)
+            codes.append(f"{SIGN_ADJUSTED_LIMITATION}:supported_to_insufficient")
+        update["supporting_evidence_ids"] = []
+        update["explanation"] = update["explanation"][:MAX_EXPLANATION_CHARS]
+    update["limitations"] = [*limitations, *dict.fromkeys(codes)]
+    return result.model_copy(update=update)
+
+
 # ------------------------------------------------------------------ user-facing text (T65)
 
 
@@ -726,6 +888,7 @@ def verify_claim(
     context: Optional[ClaimContext] = None,
     topic: Optional[VideoTopic] = None,
     v5: bool = False,
+    v6: bool = False,
 ) -> tuple[VerificationResult, list[NodeError]]:
     """Verify one claim. Never raises for model trouble: the safe default is
     INSUFFICIENT_EVIDENCE with the reason recorded.
@@ -766,7 +929,14 @@ def verify_claim(
     repair_note: Optional[str] = None
     model: Optional[str] = None
     for attempt in range(max_repairs + 1):
-        if v5:  # T74 (with T70's context when CLAIM_CONTEXT is on too)
+        if v5 and v6:  # T79 (v5 plus the sign questions)
+            prompt = build_prompt(
+                claim, evidence, system_prompt, critic=critic, repair_note=repair_note, max_chars=max_chars,
+                allow_unsupported=allow_unsupported, context_mode=context_mode, context=context, topic=topic,
+                v5=True, v6=True,
+            )
+            request = build_request(prompt, context_mode=context_mode, in_context=in_context, v5=True, v6=True)
+        elif v5:  # T74 (with T70's context when CLAIM_CONTEXT is on too)
             prompt = build_prompt(
                 claim, evidence, system_prompt, critic=critic, repair_note=repair_note, max_chars=max_chars,
                 allow_unsupported=allow_unsupported, context_mode=context_mode, context=context, topic=topic,
@@ -796,6 +966,9 @@ def verify_claim(
         model, recorded_version = _record_meta(result)
         try:
             out = (parse_verification(getattr(result, "output", None), allowed,
+                                      context_mode=context_mode, in_context=in_context, v5=True, v6=True)
+                   if v5 and v6 else
+                   parse_verification(getattr(result, "output", None), allowed,
                                       context_mode=context_mode, in_context=in_context, v5=True) if v5 else
                    parse_verification(getattr(result, "output", None), allowed,
                                       context_mode=context_mode, in_context=in_context))
@@ -849,7 +1022,7 @@ def verify_claim(
             ), errors
         if v5:
             return _v5_result(claim, out, evidence, in_context, context_mode, model,
-                              recorded_version or prompt_version), errors
+                              recorded_version or prompt_version, v6=v6), errors
         return VerificationResult(
             claim_id=claim.claim_id,
             verdict=out.verdict,
@@ -866,7 +1039,7 @@ def verify_claim(
 
 
 def _v5_result(claim: GraphClaim, out: VerifierToolOutput, evidence: Sequence[EvidenceRecord], in_context: bool,
-               context_mode: bool, model: Optional[str], version: str) -> VerificationResult:
+               context_mode: bool, model: Optional[str], version: str, *, v6: bool = False) -> VerificationResult:
     """T74: the parsed answer, with T70's setting codes (derived from evidence_context) and
     then the deterministic post-check (:func:`apply_v5_post_check`)."""
     # T69's mismatch code is superseded: the applicability post-check below never lets a
@@ -884,6 +1057,10 @@ def _v5_result(claim: GraphClaim, out: VerifierToolOutput, evidence: Sequence[Ev
         model=model,
         prompt_version=version,
     )
+    if v6:  # T79: the sign rule first, so T74's checks also apply to a verdict it changes
+        base = apply_sign_post_check(base, claim_type=out.claim_type,
+                                     specificity_supported=out.specificity_supported,
+                                     specificity_evidence_ids=out.specificity_evidence_ids)
     return apply_v5_post_check(base, evidence, evidence_conflict=out.evidence_conflict,
                                evidence_context=out.evidence_context)
 
@@ -922,9 +1099,26 @@ def check_v5_prompt(version: str) -> bool:
     can't ask the v5 questions is a configuration error, caught when the node is built."""
     if not r.VERIFY_V5:
         return False
-    if version not in V5_PROMPTS:
+    allowed = V5_PROMPTS | V6_PROMPTS if r.VERIFY_V6 else V5_PROMPTS  # T79: verify_v6 is v5 plus the sign rule
+    if version not in allowed:
         raise ValueError(f"routing.VERIFY_V5 is on but verify_claims routes to {version!r}; "
-                         f"route it to one of {sorted(V5_PROMPTS)} in config/routing.yaml")
+                         f"route it to one of {sorted(allowed)} in config/routing.yaml")
+    return True
+
+
+def check_v6_prompt(version: str, v5: bool) -> bool:
+    """T79: whether the node asks the sign questions. ``routing.VERIFY_V6`` on needs
+    ``VERIFY_V5`` on and verify_claims routed to verify_v6; verify_v6 with the switch off is a
+    configuration error too (its prompt asks for fields the tool would not have)."""
+    if not r.VERIFY_V6:
+        if version in V6_PROMPTS:
+            raise ValueError(f"verify_claims routes to {version!r} but routing.VERIFY_V6 is off")
+        return False
+    if not v5:
+        raise ValueError("routing.VERIFY_V6 is on but routing.VERIFY_V5 is off; verify_v6 extends verify_v5")
+    if version not in V6_PROMPTS:
+        raise ValueError(f"routing.VERIFY_V6 is on but verify_claims routes to {version!r}; "
+                         f"route it to one of {sorted(V6_PROMPTS)} in config/routing.yaml")
     return True
 
 
@@ -955,6 +1149,7 @@ def make_verify_claims(
     version = resolve_prompt_version(caller, prompt_version)
     system_prompt = load_prompt(version)
     v5 = check_v5_prompt(version)  # T74: switch on needs verify_v5
+    v6 = check_v6_prompt(version, v5)  # T79: switch on needs verify_v6 (and VERIFY_V5)
     if v5:
         context_mode = r.CLAIM_CONTEXT  # verify_v5 carries T70's context rules too
     else:
@@ -979,7 +1174,7 @@ def make_verify_claims(
                     critic=critic, max_repairs=max_repairs, max_chars=max_chars,
                     allow_unsupported=r.unproven_eligible(state, cid),
                     context_mode=context_mode, context=cx.context_of(state, cid) if context_mode else None,
-                    topic=state.get("video_topic") if context_mode else None, v5=True,
+                    topic=state.get("video_topic") if context_mode else None, v5=True, v6=v6,
                 )
             elif context_mode:
                 result, errs = verify_claim(

@@ -92,6 +92,11 @@ class ValidationLimits:
     duration_tolerance_seconds: float = 0.5
     # Quotes shorter than this are not checked (single words, IDs in quotes).
     min_quote_chars: int = 12
+    # T79 (``routing.OCR_QUOTE_MATCH``): on-screen lines joined for the quote check. Lines
+    # are adjacent when the next one starts at the same time (within this tolerance) or
+    # before the previous one has left the screen; at most this many are joined.
+    ocr_same_time_seconds: float = 0.05
+    max_ocr_lines_joined: int = 3
 
 
 DEFAULT_LIMITS = ValidationLimits()
@@ -139,6 +144,44 @@ def _norm(text: str) -> str:
     text = unicodedata.normalize("NFKC", text or "").casefold()
     text = text.replace("’", "'").replace("‘", "'").replace("“", '"').replace("”", '"')
     return " ".join(re.sub(r"[^\w' ]+", " ", text).split())
+
+
+# T79: the two digit/letter confusions OCR makes most (``5ooomg``, ``t0``), folded on both sides.
+_OCR_CONFUSABLE = str.maketrans({"0": "o", "1": "l"})
+
+
+def _compact(text: str) -> str:
+    """T79: the form on-screen text is matched in. ``_norm`` with every space removed (OCR
+    drops or adds spaces: "Howto know ifyou have"), accents removed (OCR often loses them:
+    "sintomas") and 0/1 read as o/l. Applied to the quote and the screen alike."""
+    text = unicodedata.normalize("NFKD", _norm(text))
+    text = "".join(ch for ch in text if not unicodedata.combining(ch))
+    return text.replace(" ", "").translate(_OCR_CONFUSABLE)
+
+
+def _ocr_adjacent(a: OcrSegment, b: OcrSegment, limits: ValidationLimits) -> bool:
+    """``b`` (sorted after ``a`` by start) belongs to the same text block as ``a``: shown at
+    the same time, or appearing before ``a`` has left the screen."""
+    tol = limits.ocr_same_time_seconds
+    return b.start - a.start <= tol or b.start <= max(a.start, a.end) + tol
+
+
+def ocr_windows(state: PipelineState, limits: ValidationLimits = DEFAULT_LIMITS) -> list[str]:
+    """T79: every on-screen line, and every run of up to ``max_ocr_lines_joined`` adjacent
+    lines of one text block joined in screen order, in the compact (space-free) form. A
+    quote matches only as one contiguous piece of one of these."""
+    indexed = [(i, s) for i, s in enumerate(state.get("ocr_segments") or []) if isinstance(s, OcrSegment)]
+    segs = [s for _, s in sorted(indexed, key=lambda p: (p[1].start, p[0]))]
+    out: list[str] = []
+    for i, first in enumerate(segs):
+        window = [first]
+        out.append(_compact(first.text))
+        for nxt in segs[i + 1:i + max(1, limits.max_ocr_lines_joined)]:
+            if not _ocr_adjacent(window[-1], nxt, limits):
+                break
+            window.append(nxt)
+            out.append(_compact(" ".join(w.text for w in window)))
+    return list(dict.fromkeys(w for w in out if w))
 
 
 _QUOTE_RE = re.compile(r'"([^"\n]+)"|“([^”\n]+)”')
@@ -293,6 +336,11 @@ def check_quotes(state: PipelineState, limits: ValidationLimits = DEFAULT_LIMITS
     Claim texts count as quotable because the explanation quotes claims and extraction
     keeps claims close to the original words (T10 checks that grounding). A snippet
     ending in "…" (the judge's truncation) must match as a prefix.
+
+    T79 (``routing.OCR_QUOTE_MATCH``, off): a quote not found that way may still match the
+    on-screen text in its compact form (no spaces, no accents, 0/1 read as o/l), within one
+    line or a run of up to ``max_ocr_lines_joined`` adjacent lines of one text block
+    (:func:`ocr_windows`). Speech and claim texts are matched exactly as before.
     """
     # Speech is one running text: Whisper cuts segments mid-sentence, so a quote may
     # cross a segment boundary (T18 smoke run). Each OCR line and claim stays separate.
@@ -302,16 +350,11 @@ def check_quotes(state: PipelineState, limits: ValidationLimits = DEFAULT_LIMITS
                 if sid not in {t.segment_id for t in speech}]
     sources += [_norm(c.claim_text) for c in state.get("claims") or [] if isinstance(c, GraphClaim)]
     corpus = "\n".join(sources)
+    # T79 (switch off: not built, and the check below is unchanged).
+    screen = ocr_windows(state, limits) if r.OCR_QUOTE_MATCH else []
 
-    def found(snippet: str) -> bool:
-        s = _norm(snippet.rstrip("…").rstrip("."))
-        if len(s) < limits.min_quote_chars or s in corpus:
-            return True
-        # An elided quote ("a ... b"): every piece in the video, in order, in one source.
-        parts = [_norm(p) for p in re.split(r"\.\.\.|…", snippet.rstrip("…").rstrip(".")) if _norm(p)]
-        if len(parts) < 2:
-            return False
-        for src in sources:
+    def in_order(parts: list[str], pool: list[str]) -> bool:
+        for src in pool:
             at = 0
             for part in parts:
                 at = src.find(part, at)
@@ -321,6 +364,25 @@ def check_quotes(state: PipelineState, limits: ValidationLimits = DEFAULT_LIMITS
             else:
                 return True
         return False
+
+    def found(snippet: str) -> bool:
+        s = _norm(snippet.rstrip("…").rstrip("."))
+        if len(s) < limits.min_quote_chars or s in corpus:
+            return True
+        # An elided quote ("a ... b"): every piece in the video, in order, in one source.
+        pieces = [p for p in re.split(r"\.\.\.|…", snippet.rstrip("…").rstrip(".")) if _norm(p)]
+        parts = [_norm(p) for p in pieces]
+        if len(parts) >= 2 and in_order(parts, sources):
+            return True
+        if not screen:
+            return False
+        # T79: the on-screen text without spaces, across adjacent lines of one block. The
+        # whole quote (or every piece of an elided one, in order) must be one contiguous
+        # stretch of one window, so words the screen never showed still fail.
+        compact = [_compact(p) for p in pieces]
+        if len(compact) == 1:
+            return any(compact[0] in w for w in screen)
+        return in_order(compact, screen)
 
     issues: list[ValidationIssue] = []
     final = state.get("final_result")

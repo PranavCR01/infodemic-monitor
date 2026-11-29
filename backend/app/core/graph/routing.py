@@ -294,6 +294,11 @@ SOFTENED_LIMITATION = "softened_by_context"  # contradicted as stated, not as me
 # OFF: every request, state field and output is byte-identical to before T73. Turning it on is a lead decision.
 RETRIEVAL_V2 = False
 
+# T81 (design §6): retrieval v3, only with RETRIEVAL_V2 on. Universal claims are searched with their T70 subject/outcome
+# filling an empty side, else the topic's one intervention; degenerate free-text rungs are not run; rerank uses the same frame.
+# OFF: byte-identical to before T81. Not in any label policy; turning it on is a lead decision.
+RETRIEVAL_V3 = False
+
 
 # T74 (design §5, §7): verifier and stance v5 (prompts verify_v5, stance_v3): contested evidence
 # is MIXED, non-applicable evidence is INSUFFICIENT (code post-checks in verifier.py), one
@@ -312,6 +317,26 @@ CLAIM_SELECTION = False
 # evidence; a contradicted peripheral claim raises ``partly_inaccurate:<cid>`` and never decides;
 # the video frame (T74) disagreeing with the label raises ``frame_disagrees`` (review only).
 CENTRAL_AGGREGATION = False
+
+# T79 (1) (design §10; bug from the T76 investigation): the quote check reads on-screen text
+# whitespace-insensitively and across adjacent OCR lines of one text block. OCR drops or adds
+# spaces ("Howto know ifyou have") and splits one caption into lines ("... have" + "ADHD:"
+# at the same time), so a correct quote of the screen was flagged "not in the video" (review
+# reason ``validation_failed:quote_membership:<cid>`` on every claim). Speech and claim-text
+# matching are unchanged. Not a label rule (labels never read it), so it is not part of
+# ``label_policy``. OFF: validation output is byte-identical to before T79. It changes which
+# videos v1 sends to review, so turning it on is the lead's decision (recommended: on).
+OCR_QUOTE_MATCH = False
+
+# T79 (2) (design §7): sign / diagnostic claims ("X is a sign / symptom / test / way to know you
+# have Y"). Needs VERIFY_V5 on too and verify_claims routed to prompt verify_v6 (verify_v5 plus
+# this rule). The tool asks two structured questions, ``claim_type`` and
+# ``specificity_supported`` (+ ``specificity_evidence_ids``), and a code post-check
+# (``verifier.apply_sign_post_check``) never lets association-only evidence give SUPPORTED: no
+# specificity -> CONTRADICTED when a cited record shows X is common / nonspecific, else
+# INSUFFICIENT_EVIDENCE. OFF: byte-identical. Not in ``LABEL_POLICIES`` (v1 or v2): adding it to
+# v2 is the lead's decision (see the T79 PR).
+VERIFY_V6 = False
 
 
 # ------------------------------------------------------------------ label policy (T75)
@@ -344,10 +369,14 @@ LABEL_POLICIES: dict[str, dict[str, bool]] = {
     # video and makes three gold-MISINFO labels worse even with central aggregation on (T66 v88;
     # golden v119 and v177: well-cited Spanish and non-intervention contradictions read as thin).
     # Central aggregation already stops v65's thin peripheral claim (evals/reports/T75/report.md).
+    # CENTRAL_AGGREGATION (T75 b) is OFF in v2 by the lead's decision (2026-11-29): on T78's
+    # real-model tune states it was the only judge-layer switch that changed a label, and it lost
+    # v23 (refuted myths tagged quoted_or_opposing left no central claim); T80 replay R1 10/18 vs
+    # R0 9/18 (evals/reports/T80 on eval/T80, PR #170). The switch and its code stay.
     "v2": {
         "KEEP_VERDICT_WHEN_CRITIC_BUDGET_EXHAUSTED": True, "THIN_CONTRADICTION_RULE": False,
         "ANALYSIS_INCOMPLETE_RULE": True, "CONTEXT_MISMATCH_RULE": True, "CLAIM_CONTEXT": True,
-        "RETRIEVAL_V2": True, "VERIFY_V5": True, "CLAIM_SELECTION": True, "CENTRAL_AGGREGATION": True,
+        "RETRIEVAL_V2": True, "VERIFY_V5": True, "CLAIM_SELECTION": True, "CENTRAL_AGGREGATION": False,
     },
 }
 DEFAULT_LABEL_POLICY = "v1"

@@ -33,18 +33,26 @@ CONFIGS: dict[str, dict] = {
     "v2": {"RETRIEVAL_V2": True, "CLAIM_CONTEXT": False},
     "v2_ctx": {"RETRIEVAL_V2": True, "CLAIM_CONTEXT": True},
     "v2_ctx_v1lex": {"RETRIEVAL_V2": True, "CLAIM_CONTEXT": True, "v1_lexicon": True},
+    # T81: retrieval v3 (on top of v2 + context), and v3 with Tier 1 fetched 50 deep (measured, not adopted).
+    "v3_ctx": {"RETRIEVAL_V2": True, "CLAIM_CONTEXT": True, "RETRIEVAL_V3": True},
+    "v3_ctx_depth50": {"RETRIEVAL_V2": True, "CLAIM_CONTEXT": True, "RETRIEVAL_V3": True, "tier1_depth": 50},
 }
 
 
 @contextlib.contextmanager
 def switches(cfg: dict):
+    from app.core.retrieval import query_v3 as qv3
     from app.core.retrieval import question as qmod
 
-    saved = {k: getattr(rt, k) for k in ("RETRIEVAL_V2", "CLAIM_CONTEXT")}
+    saved = {k: getattr(rt, k) for k in ("RETRIEVAL_V2", "CLAIM_CONTEXT", "RETRIEVAL_V3")}
     saved_lex = qmod._V2_PATTERNS
+    saved_depth = qv3.TIER1_DEPTH
     try:
         rt.RETRIEVAL_V2 = bool(cfg.get("RETRIEVAL_V2"))
         rt.CLAIM_CONTEXT = bool(cfg.get("CLAIM_CONTEXT"))
+        rt.RETRIEVAL_V3 = bool(cfg.get("RETRIEVAL_V3"))
+        if cfg.get("tier1_depth"):
+            qv3.TIER1_DEPTH = int(cfg["tier1_depth"])
         if cfg.get("v1_lexicon"):
             from app.core.retrieval.mesh import _PATTERNS
 
@@ -54,6 +62,7 @@ def switches(cfg: dict):
         for k, v in saved.items():
             setattr(rt, k, v)
         qmod._V2_PATTERNS = saved_lex
+        qv3.TIER1_DEPTH = saved_depth
 
 
 def topic_subject(topic: str) -> str:
@@ -95,6 +104,10 @@ class VideoCase:
     subject: str
     claims: list[ClaimCase]
     context_claims: list[tuple[str, str, str]] = field(default_factory=list)  # (id, text, kind), not measured
+    # T81: a real run's T70 contexts (claim id -> ClaimContext, any scope) and video topic, used
+    # instead of the gold-derived subject when given.
+    contexts: Optional[dict] = None
+    topic: Optional[object] = None
 
 
 def run_video(case: VideoCase, retriever, *, budgets=rt.DEFAULT_BUDGETS, max_rounds: int = 5) -> dict:
@@ -110,10 +123,15 @@ def run_video(case: VideoCase, retriever, *, budgets=rt.DEFAULT_BUDGETS, max_rou
     claims = [gc(c.claim_id, c.text, c.kind, True) for c in case.claims]
     claims += [gc(i, t, k, False) for i, t, k in case.context_claims]
     state: dict = {"claims": claims}
-    ctxs = {c.claim_id: gold_context(c.claim_id, case.subject) for c in case.claims}
-    ctxs = {k: v for k, v in ctxs.items() if v is not None}
+    if case.contexts is not None:
+        ctxs = dict(case.contexts)
+    else:
+        ctxs = {c.claim_id: gold_context(c.claim_id, case.subject) for c in case.claims}
+        ctxs = {k: v for k, v in ctxs.items() if v is not None}
     if ctxs and rt.CLAIM_CONTEXT:
         state["claim_contexts"] = ctxs
+    if case.topic is not None and rt.CLAIM_CONTEXT:
+        state["video_topic"] = case.topic
     nodes = make_retrieval_nodes(retriever, planner=QueryPlanner(), budgets=budgets)
     for _ in range(max_rounds):
         if not rt.claims_to_retrieve(state, budgets):
@@ -141,6 +159,8 @@ def claim_result(case: ClaimCase, state: dict) -> dict:
     tier1_kept = sum(1 for e in kept_recs if evidence_tier(e)[0] == 1)
     queries = [q for rnd in (state.get("search_trail") or {}).get(cid, []) for q in [rnd.pubmed_query] if q]
     v2q = [q.query for rnd in (state.get("retrieval_v2_trail") or {}).get(cid, []) for q in rnd.queries]
+    plan = ((state.get("search_trail") or {}).get(cid) or [None])[0]
+    v3 = ((getattr(plan, "plan", None) or {}).get("v3")) if plan is not None else None
     return {
         "video": case.video_id, "claim": cid, "gold_claim": case.gold_claim_id, "group": case.group,
         "gold_verdict": case.verdict, "text": case.text, "gold": case.gold,
@@ -151,6 +171,7 @@ def claim_result(case: ClaimCase, state: dict) -> dict:
         "tier1_kept": tier1_kept,
         "kept_titles": [f"{e.pmid or e.evidence_id} [{e.study_type}] {e.title[:110]}" for e in kept_recs],
         "abstracts_filled": list(tiers.abstracts_filled) if tiers else [],
+        **({"v3": v3} if v3 is not None else {}),
     }
 
 
