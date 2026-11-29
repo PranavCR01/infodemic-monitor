@@ -70,13 +70,15 @@ def test_policy_table_covers_every_named_switch():
     assert {s for _, s in SWITCHES} == named
     for name, values in r.LABEL_POLICIES.items():
         assert set(values) == named, name
-    assert all(r.LABEL_POLICIES["v2"][k] for k in named - {"THIN_CONTRADICTION_RULE"})
+    assert all(r.LABEL_POLICIES["v2"][k] for k in named - {"THIN_CONTRADICTION_RULE", "CENTRAL_AGGREGATION"})
     assert r.LABEL_POLICIES["v2"]["THIN_CONTRADICTION_RULE"] is False  # T75 recommendation: off
+    assert r.LABEL_POLICIES["v2"]["CENTRAL_AGGREGATION"] is False  # lead 2026-11-29, after T78/T80
 
 
 def test_apply_label_policy_sets_and_names_the_combination(restore_switches):
     applied = r.apply_label_policy("v2")
-    assert applied["VERIFY_V5"] and r.VERIFY_V5 and r.CLAIM_CONTEXT and r.CENTRAL_AGGREGATION and r.CLAIM_SELECTION
+    assert applied["VERIFY_V5"] and r.VERIFY_V5 and r.CLAIM_CONTEXT and r.CLAIM_SELECTION
+    assert not r.CENTRAL_AGGREGATION  # off in v2 (lead 2026-11-29)
     assert jg.ANALYSIS_INCOMPLETE_RULE and not jg.THIN_CONTRADICTION_RULE
     assert r.matching_label_policy() == "v2"
     r.CLAIM_CONTEXT = False
@@ -431,7 +433,7 @@ def test_every_new_flag_has_plain_text_in_backend_constants():
     assert v.claim_id == "c3" and "partly inaccurate" in v.text and "c3" not in v.text
 
 
-def test_judge_and_validation_agree_with_roles_and_frame(v2):
+def test_judge_and_validation_agree_with_roles_and_frame(v2, agg):
     from app.core.graph.judge import judge
     from app.core.graph.validation import check_consistency
 
@@ -566,9 +568,11 @@ def t66_rows():
         vid = rec["video_id"]
         base = rp.t67.apply_t64_guard(rp.t67._STATE.validate_python(rec["state"]))
         st = rp.v2_state(base, vid)
+        # T75's gate as designed: v2 WITH central aggregation. v2 itself now has it off (lead
+        # 2026-11-29, after T78/T80), so the override pins this historical gate to what T75 tested.
         rows[vid] = {"gold": gold[vid]["video_level_label"], "v1": rp.judge_under(base, "v1"),
-                     "v2": rp.judge_under(st, "v2"), "roles": st.get("claim_roles") or {},
-                     "v2_thin": rp.judge_under(st, "v2", THIN_CONTRADICTION_RULE=True)}
+                     "v2": rp.judge_under(st, "v2", CENTRAL_AGGREGATION=True), "roles": st.get("claim_roles") or {},
+                     "v2_thin": rp.judge_under(st, "v2", CENTRAL_AGGREGATION=True, THIN_CONTRADICTION_RULE=True)}
     return rows
 
 
