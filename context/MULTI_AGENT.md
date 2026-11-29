@@ -2592,6 +2592,23 @@ Built by the automated build on 2026-11-28 (lead approved; no spend, no migratio
   - The paid run is proposed only: `evals/reports/T70/run_t70.py`, estimate about $24-26 for 20 videos, cap $30 proposed, runner hard cap $35.
 - **Test changes.** New `test_claim_context_t70.py` (46 tests) and `frontend/lib/api/t70.test.tsx` (5 tests). No existing test changed.
 
+## 7an. Result Page: Grouped Review Flags and Quieter Unsettled Claims (T77; design §11)
+
+Built by the automated build on 2026-11-29 (lead approved; frontend only, no spend, no backend change). Files: `frontend/lib/vocabulary.ts`, `frontend/components/result/*`.
+
+- **Review flags are grouped.** `REASON_GROUP_OF` (vocabulary) maps each review rule to one of five groups; anything else, including codes this frontend does not know yet, goes to "Other reasons". Groups, in display order: evidence thin/missing/mixed; evidence doesn't match the claim's setting; a second check disagreed or asked for a person; the speaker's position needs a person's check; the analysis was incomplete; other. A job usually shows 3-4 of them. The task suggested 3-4 groups in total; the speaker-position flags (`unclear_stance`, `false_claim_not_refuted`, `possible_debunk`, ...) fit none of the four examples, so they got a fifth group rather than being forced into "other".
+  - `user_requested` and `prompt_injection_suspected` sit in "Other reasons" on purpose: neither is about the evidence or the analysis.
+  - Each group is a `<button aria-expanded aria-controls>`, collapsed by default, with a count in text ("12 reasons, 7 claims"). Opening it lists each reason exactly as before ("Claim 3: ..."). Nothing is removed.
+  - The panel is a labelled region, not `role="status"`: opening a group must not be announced as a live update.
+  - It moved from above the assessment card to directly below it (below label, explanation and "How it was reached"). The "Pending review" tag next to the label still marks the result provisional before the panel is read.
+- **Quiet claims.** `isQuietClaim`: verdict INSUFFICIENT_EVIDENCE, NOT_VERIFIABLE or none (unknown verdict values parse to none), and not deciding. A deciding claim is never quiet. `orderClaims`: deciding, then settled (SUPPORTED, CONTRADICTED, MIXED, UNSUPPORTED), then quiet; time order inside each; claim numbers unchanged. UNSUPPORTED counts as settled: it can make a video MISINFO (unproven).
+  - Quiet cards: dashed border, sunken background, smaller text, under a "Not settled by the evidence (n)" heading, collapsed behind a `Claim N` disclosure button. The verdict name is shown in text, so colour is not the only cue. Opening shows the unchanged card, including T70's on-screen quoting and "In context:".
+  - The drawer returns focus to the card's toggle when its "Details" button is hidden (quiet card collapsed), via `toggleButtonId`.
+  - The timeline, transcript and drawer keep time order; only the card list is reordered.
+- **No switch.** CLAUDE.md rule 1 asks for new behaviour behind an off switch. This is a display-only change the task asked for directly; labels, verdicts, reasons and the API are untouched. Flagged in the PR for the lead.
+- **Later merges (T74/T75).** A new reason code needs only a `REVIEW_REASONS` entry and a `REASON_GROUP_OF` entry; until then it shows under "Other reasons" with the generic sentence. A new verdict value shows as "Not checked" in the quiet section until `VERDICT_VALUES` knows it.
+- Tests: `components/result/T77.test.tsx` (18) with an invented 22-reason, 12-claim fixture (`t77-fixture.ts`) in the API shape. Two existing tests changed to open a collapsed group or card first.
+
 ## 8. Team
 
 | Person | Current issue | Notes |
@@ -2613,6 +2630,7 @@ replacement.
 
 _(Add a dated entry each week with what was done, what was found, and what's next.)_
 
+- **2026-11-29**: T77 (design §11) result page: review reasons in 5 plain-language groups plus "Other", collapsed with counts, below the assessment; INSUFFICIENT_EVIDENCE / NOT_VERIFIABLE / unchecked non-deciding claims collapsed, quieter and listed last. Frontend only, no spend, no switch (display only; flagged for the lead). Unknown codes go to "Other". Lint, tsc, vitest (608) and next build pass. Decisions in §7an. Branch `auto/T77`.
 - **2026-11-28**: T70 (design §4, §6, §7, §9) claim context, built and **switched off** (`routing.CLAIM_CONTEXT`). No spend, no migration, test split not read. extract_v5 adds a grounded per-claim context and a one-line topic. The planner adds the context's route and setting facets. verify_v4 judges claims as meant, reusing T69's `evidence_context` (+`partial`; `setting_match` derived) and adding `contradicted_as_stated`; softened claims are set aside and reviewed, and universal claims are judged as stated. The report and API show "In context:" and "On screen:". Flag off is byte-identical to c5fdec5 (fingerprints). Gate, with mocked replies: v135 ×3 NO_MISINFO + review, and still MISINFO if the model ignores the context; vitamin K and T66 unchanged. Paid tune run proposed only (about $26, $30 cap), awaiting the lead. Decisions in §7am. Branch `auto/T70`.
 - **2026-11-28**: T69 (design §7, §9) `contradiction_context_mismatch` label rule, built and
   **switched off** (`routing.CONTEXT_MISMATCH_RULE`). No spend, no migration, test split not

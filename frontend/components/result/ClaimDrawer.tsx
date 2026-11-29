@@ -25,6 +25,9 @@ type Direction = "CONTRADICTS" | "SUPPORTS";
 /** id of a claim card's "details" button, so focus can come back to it. */
 export const openButtonId = (claimId: string) => `claim-${claimId}-open`;
 
+/** T77: id of a quiet (collapsed) claim card's expand button, where focus goes when "details" is hidden. */
+export const toggleButtonId = (claimId: string) => `claim-${claimId}-toggle`;
+
 /** Which list to open on: the one that matches the verdict, else the longer one. */
 export function defaultDirection(c: Claim): Direction {
   if (c.verdict === "SUPPORTED") return "SUPPORTS";
@@ -82,7 +85,10 @@ export function ClaimDrawer({ claims, openId, transcript, onNavigate, onClose, o
             // Opened from code, not a Dialog.Trigger, so Radix has nowhere to return focus.
             // Return it to the "details" button of the claim last shown (WCAG 2.4.3).
             e.preventDefault();
-            if (lastShown.current) document.getElementById(openButtonId(lastShown.current))?.focus();
+            if (lastShown.current) {
+              const id = lastShown.current;
+              (document.getElementById(openButtonId(id)) ?? document.getElementById(toggleButtonId(id)))?.focus();
+            }
           }}
           className="fixed inset-y-0 right-0 z-50 flex w-full flex-col bg-surface shadow-3 sm:max-w-[640px] sm:border-l sm:border-line md:max-w-[90vw] lg:max-w-[640px]"
         >

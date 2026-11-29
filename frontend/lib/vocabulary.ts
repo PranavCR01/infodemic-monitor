@@ -353,6 +353,95 @@ export function reasonText(code: string): string {
   return REVIEW_REASONS[reasonRule(code)] ?? GENERIC_REASON;
 }
 
+// ---------------------------------------------------------------- review-reason groups (T77)
+
+/**
+ * The result page shows review reasons in a few plain-language groups, each with a
+ * count, instead of one chip per claim per reason. Grouping only: every reason is
+ * still listed when its group is opened.
+ */
+export type ReasonGroupKey = "evidence" | "second_check" | "setting" | "incomplete" | "speaker" | "other";
+
+/** Display order. `other` is last and catches every code not in REASON_GROUP_OF. */
+export const REASON_GROUPS: { key: ReasonGroupKey; title: string }[] = [
+  { key: "evidence", title: "The evidence was thin, missing or mixed" },
+  { key: "setting", title: "The evidence doesn't match the claim's setting" },
+  { key: "second_check", title: "A second check disagreed or asked for a person" },
+  { key: "speaker", title: "The speaker's position needs a person's check" },
+  { key: "incomplete", title: "The analysis was incomplete" },
+  { key: "other", title: "Other reasons" },
+];
+
+/**
+ * Rule name (see `reasonRule`) → group. A new backend code shows up under "Other
+ * reasons" until it is added here; it is never dropped.
+ */
+export const REASON_GROUP_OF: Record<string, Exclude<ReasonGroupKey, "other">> = {
+  weak_evidence: "evidence",
+  weak_study_types: "evidence",
+  conflicting_evidence: "evidence",
+  mixed_evidence: "evidence",
+  high_risk_uncertain: "evidence",
+  unproven_claim: "evidence",
+  nothing_judged: "evidence",
+  main_claims_unchecked: "evidence",
+  thin_contradiction: "evidence",
+  contradiction_context_mismatch: "setting",
+  softened_by_context: "setting",
+  critic_escalated: "second_check",
+  second_check_disagreed: "second_check",
+  validation_failed: "second_check",
+  low_confidence: "second_check",
+  unclear_stance: "speaker",
+  unclear_stance_contradicted: "speaker",
+  false_claim_not_refuted: "speaker",
+  mixed_video: "speaker",
+  denies_supported: "speaker",
+  possible_debunk: "speaker",
+  analysis_incomplete: "incomplete",
+  verification_failed: "incomplete",
+  budget_exhausted: "incomplete",
+  guardrail: "incomplete",
+  // user_requested and prompt_injection_suspected stay under "Other reasons".
+};
+
+export function reasonGroup(code: string): ReasonGroupKey {
+  return REASON_GROUP_OF[reasonRule(code)] ?? "other";
+}
+
+/**
+ * Reasons in display groups: only non-empty groups, in REASON_GROUPS order, each
+ * keeping the reasons' original order. Every input reason is in exactly one group.
+ */
+export function groupReasons<T extends { code: string }>(reasons: readonly T[]): { key: ReasonGroupKey; title: string; items: T[] }[] {
+  const by = new Map<ReasonGroupKey, T[]>();
+  for (const r of reasons) {
+    const k = reasonGroup(r.code);
+    by.set(k, [...(by.get(k) ?? []), r]);
+  }
+  return REASON_GROUPS.filter((g) => by.has(g.key)).map((g) => ({ ...g, items: by.get(g.key)! }));
+}
+
+// ---------------------------------------------------------------- quiet claims (T77)
+
+/** Verdicts that settle nothing: their claim cards are shown collapsed, after the others. */
+export const QUIET_VERDICTS: readonly Verdict[] = ["INSUFFICIENT_EVIDENCE", "NOT_VERIFIABLE"];
+
+/**
+ * A claim card is "quiet" (collapsed, lower weight, listed last) when its verdict
+ * settles nothing, or it has no verdict at all. A claim that decided the label is
+ * never quiet. Unknown verdict values (parsed to null) count as no verdict.
+ */
+export function isQuietClaim(c: { verdict: Verdict | null; deciding: boolean }): boolean {
+  return !c.deciding && (c.verdict === null || QUIET_VERDICTS.includes(c.verdict));
+}
+
+/** Claim-list order: deciding claims, then other settled claims, then quiet ones; time order within each. */
+export function orderClaims<T extends { verdict: Verdict | null; deciding: boolean }>(claims: readonly T[]): T[] {
+  const rank = (c: T) => (c.deciding ? 0 : isQuietClaim(c) ? 2 : 1);
+  return claims.map((c, i) => ({ c, i })).sort((a, b) => rank(a.c) - rank(b.c) || a.i - b.i).map(({ c }) => c);
+}
+
 // ---------------------------------------------------------------- "what this means"
 
 /**
