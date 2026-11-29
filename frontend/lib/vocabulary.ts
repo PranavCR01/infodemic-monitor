@@ -331,6 +331,15 @@ export const REVIEW_REASONS: Record<string, string> = {
   // T70: judge:softened_by_context:<cid>. Off by default (routing.CLAIM_CONTEXT).
   softened_by_context:
     "The evidence contradicts this claim as worded, but not as the video means it in context, so it did not decide the label. Check the context it was judged in.",
+  // T75 (label_policy v2): the claim did not decide the label. Mirrors backend review_reasons.py.
+  partly_inaccurate:
+    "The evidence contradicts this claim, but it is a side point rather than one of the video's main claims, so it did not decide the label.",
+  contested_contradiction: "Credible sources disagree about this claim, so the evidence against it did not decide the label.",
+  evidence_not_applicable:
+    "The evidence against this claim is about a different population or setting, so it did not decide the label.",
+  // T75: video-level; the label is unchanged.
+  frame_disagrees:
+    "How the video presents its claims as a whole does not fit the label. Check the speaker's stance on the claims that decided it.",
   // judge:<flag>
   mixed_video: "The video both spreads and corrects false claims.",
   unclear_stance_contradicted: "A false claim is made, but the speaker's position on it is unclear.",
@@ -386,6 +395,9 @@ export const REASON_GROUP_OF: Record<string, Exclude<ReasonGroupKey, "other">> =
   nothing_judged: "evidence",
   main_claims_unchecked: "evidence",
   thin_contradiction: "evidence",
+  partly_inaccurate: "evidence",
+  contested_contradiction: "evidence",
+  evidence_not_applicable: "setting",
   contradiction_context_mismatch: "setting",
   softened_by_context: "setting",
   critic_escalated: "second_check",
@@ -398,6 +410,7 @@ export const REASON_GROUP_OF: Record<string, Exclude<ReasonGroupKey, "other">> =
   mixed_video: "speaker",
   denies_supported: "speaker",
   possible_debunk: "speaker",
+  frame_disagrees: "speaker",
   analysis_incomplete: "incomplete",
   verification_failed: "incomplete",
   budget_exhausted: "incomplete",
@@ -434,6 +447,13 @@ export const QUIET_VERDICTS: readonly Verdict[] = ["INSUFFICIENT_EVIDENCE", "NOT
  */
 export function isQuietClaim(c: { verdict: Verdict | null; deciding: boolean }): boolean {
   return !c.deciding && (c.verdict === null || QUIET_VERDICTS.includes(c.verdict));
+}
+
+/** T75: what an unverified claim card says instead of a verdict. */
+export const NOT_CHECKED = "Not checked";
+export const NOT_SELECTED = "Not checked: not one of the video's main claims";
+export function uncheckedText(c: { notSelected?: boolean }): string {
+  return c.notSelected ? NOT_SELECTED : NOT_CHECKED;
 }
 
 /** Claim-list order: deciding claims, then other settled claims, then quiet ones; time order within each. */

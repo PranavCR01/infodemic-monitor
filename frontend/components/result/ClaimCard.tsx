@@ -3,7 +3,7 @@
 import { forwardRef, useState } from "react";
 import { Icon, StanceChip, VerdictChip } from "@/components/ui";
 import { clock, evidenceText, type Claim } from "@/lib/api/result-adapter";
-import { claimMeaning, EVIDENCE_LEVEL_DISPLAY, VERDICTS } from "@/lib/vocabulary";
+import { claimMeaning, EVIDENCE_LEVEL_DISPLAY, uncheckedText, VERDICTS } from "@/lib/vocabulary";
 import { openButtonId, toggleButtonId } from "./ClaimDrawer";
 
 const MODALITY: Record<"speech" | "screen", { icon: string; text: string }> = {
@@ -89,7 +89,7 @@ export const ClaimCard = forwardRef<HTMLElement, Props>(function ClaimCard({ cla
         )}
         {quiet && (
           // Text, not colour, says why the card is quiet: the verdict's own name.
-          <span className="text-cap text-ink-2">· {c.verdict ? VERDICTS[c.verdict].display : "Not checked"}</span>
+          <span className="text-cap text-ink-2">· {c.verdict ? VERDICTS[c.verdict].display : uncheckedText(c)}</span>
         )}
       </header>
 
@@ -114,7 +114,7 @@ export const ClaimCard = forwardRef<HTMLElement, Props>(function ClaimCard({ cla
       <div className="flex flex-col gap-1.5">
         <p className="text-cap font-semibold uppercase tracking-wider text-ink-3">What the evidence shows</p>
         <div className="flex flex-wrap items-center gap-2">
-          {c.verdict ? <VerdictChip verdict={c.verdict} /> : <span className="text-small text-ink-2">Not checked</span>}
+          {c.verdict ? <VerdictChip verdict={c.verdict} /> : <span className="text-small text-ink-2">{uncheckedText(c)}</span>}
           <span className="text-small text-ink-2">{evidenceText(c.evidence, EVIDENCE_LEVEL_DISPLAY)}</span>
         </div>
         {c.verdictExplanation && <p className="text-small text-ink">{c.verdictExplanation}</p>}
