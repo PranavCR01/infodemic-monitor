@@ -1,0 +1,2600 @@
+{
+ "rows": [
+  {
+   "video": "v135",
+   "gold": "NO_MISINFO",
+   "t66_stored": null,
+   "t66_status": "not in T66",
+   "v1": null,
+   "t66_cost": null,
+   "crossref": "not needed",
+   "crossref_ok": 0,
+   "crossref_errors": [],
+   "explanation_template": false,
+   "status": "finished",
+   "v2": "NO_MISINFO",
+   "cost": 0.993094,
+   "rule": "judged_nothing_false_endorsed",
+   "basis": null,
+   "deciding": [
+    {
+     "id": "c4",
+     "text": "Benzene is actually all around us because it's in fossil fuels.",
+     "role": "supporting_fact",
+     "stance": "ENDORSES",
+     "verdict": "SUPPORTED",
+     "conflict": "none",
+     "adjustment": null
+    }
+   ],
+   "review": true,
+   "review_reasons": [
+    "validation_failed:quote_membership:c3",
+    "critic_escalated:c1",
+    "budget_exhausted:c3",
+    "budget_exhausted:c4",
+    "budget_exhausted:c18",
+    "second_check_disagreed:c4"
+   ],
+   "video_topic": "how much benzene acne products with benzoyl peroxide give off, compared with other sources, and how scared we should be",
+   "frame": "myth_busting",
+   "n_claims": 21,
+   "n_selected": 5,
+   "node_errors": []
+  },
+  {
+   "video": "v95",
+   "gold": "NO_MISINFO",
+   "t66_stored": "CANNOT_RECOGNIZE",
+   "t66_status": "finished",
+   "v1": "CANNOT_RECOGNIZE",
+   "t66_cost": 1.528017,
+   "crossref": "blocked",
+   "crossref_ok": 0,
+   "crossref_errors": [
+    "10.1038/s44360-026-00122-0: ProxyError"
+   ],
+   "explanation_template": false,
+   "status": "finished",
+   "v2": "NO_MISINFO",
+   "cost": 1.016011,
+   "rule": "judged_nothing_false_endorsed",
+   "basis": null,
+   "deciding": [
+    {
+     "id": "c6",
+     "text": "there is going to be extreme difficulty in trying to identify a singular cause of all of these different types of tumors",
+     "role": "thesis_or_recommendation",
+     "stance": "ENDORSES",
+     "verdict": "SUPPORTED",
+     "conflict": "none",
+     "adjustment": null
+    }
+   ],
+   "review": true,
+   "review_reasons": [
+    "validation_failed:quote_membership:c3",
+    "budget_exhausted:c3",
+    "guardrail:analyze_stance:low_confidence_stance:c2",
+    "guardrail:analyze_stance:low_confidence_stance:c13"
+   ],
+   "video_topic": "a cluster of brain tumors among nurses on one maternity ward at a Massachusetts hospital, and what could be causing it",
+   "frame": "news_report",
+   "n_claims": 13,
+   "n_selected": 5,
+   "node_errors": [
+    "analyze_stance: guardrail:low_confidence_stance the stance step reported low confidence",
+    "analyze_stance: guardrail:low_confidence_stance the stance step reported low confidence"
+   ]
+  },
+  {
+   "video": "v65",
+   "gold": "CANNOT_RECOGNIZE",
+   "t66_stored": "MISINFO",
+   "t66_status": "finished",
+   "v1": "MISINFO",
+   "t66_cost": 2.39163,
+   "crossref": "not needed",
+   "crossref_ok": 0,
+   "crossref_errors": [],
+   "explanation_template": false,
+   "status": "finished",
+   "v2": "DEBUNKING",
+   "cost": 1.343887,
+   "rule": "refuted_contradicted",
+   "basis": null,
+   "deciding": [
+    {
+     "id": "c2",
+     "text": "eating too little salt is actually more dangerous than eating too much",
+     "role": "thesis_or_recommendation",
+     "stance": "REFUTES",
+     "verdict": "CONTRADICTED",
+     "conflict": "minor",
+     "adjustment": null
+    }
+   ],
+   "review": true,
+   "review_reasons": [
+    "validation_failed:quote_membership:c12",
+    "budget_exhausted:c1",
+    "budget_exhausted:c2",
+    "budget_exhausted:c3",
+    "budget_exhausted:c7",
+    "second_check_disagreed:c2",
+    "judge:possible_debunk:c1",
+    "judge:possible_debunk:c7",
+    "guardrail:analyze_stance:low_confidence_stance:c1",
+    "guardrail:analyze_stance:low_confidence_stance:c8",
+    "guardrail:analyze_stance:low_confidence_stance:c9"
+   ],
+   "video_topic": "debunking a viral video claiming salt was wrongly labeled unhealthy and that eating too little salt is dangerous",
+   "frame": "myth_busting",
+   "n_claims": 13,
+   "n_selected": 5,
+   "node_errors": [
+    "analyze_stance: guardrail:low_confidence_stance the stance step reported low confidence",
+    "analyze_stance: guardrail:low_confidence_stance the stance step reported low confidence",
+    "analyze_stance: guardrail:low_confidence_stance the stance step reported low confidence"
+   ]
+  },
+  {
+   "video": "v176",
+   "gold": "CANNOT_RECOGNIZE",
+   "t66_stored": "CANNOT_RECOGNIZE",
+   "t66_status": "finished",
+   "v1": "CANNOT_RECOGNIZE",
+   "t66_cost": 0.152709,
+   "crossref": "not needed",
+   "crossref_ok": 0,
+   "crossref_errors": [],
+   "explanation_template": false,
+   "status": "finished",
+   "v2": "CANNOT_RECOGNIZE",
+   "cost": 0.131034,
+   "rule": "nothing_judged",
+   "basis": null,
+   "deciding": [],
+   "review": true,
+   "review_reasons": [
+    "critic_escalated:c1",
+    "high_risk_uncertain:c1",
+    "judge:nothing_judged"
+   ],
+   "video_topic": "Overcoming panic or anxiety attacks with a Bible scripture (2 Timothy 1:7)",
+   "frame": "promoting",
+   "n_claims": 1,
+   "n_selected": 1,
+   "node_errors": []
+  },
+  {
+   "video": "v69",
+   "gold": "NO_MISINFO",
+   "t66_stored": "NO_MISINFO",
+   "t66_status": "finished",
+   "v1": "NO_MISINFO",
+   "t66_cost": 2.087611,
+   "crossref": "not needed",
+   "crossref_ok": 0,
+   "crossref_errors": [],
+   "explanation_template": false,
+   "status": "finished",
+   "v2": "CANNOT_RECOGNIZE",
+   "cost": 1.181228,
+   "rule": "nothing_judged",
+   "basis": null,
+   "deciding": [],
+   "review": true,
+   "review_reasons": [
+    "validation_failed:quote_membership:c16",
+    "budget_exhausted:c5",
+    "budget_exhausted:c13",
+    "budget_exhausted:c14",
+    "second_check_disagreed:c13",
+    "judge:nothing_judged",
+    "judge:mixed_evidence:c13",
+    "guardrail:extract_claims:claim_ungrounded"
+   ],
+   "video_topic": "three things you could start doing today to make yourself cancer proof naturally (alcohol, belly fat, fiber)",
+   "frame": "promoting",
+   "n_claims": 17,
+   "n_selected": 5,
+   "node_errors": [
+    "extract_claims: guardrail:claim_ungrounded [Excess body fat is] linked to 13 of them [cancers]."
+   ]
+  },
+  {
+   "video": "v109",
+   "gold": "MISINFO",
+   "t66_stored": "NO_MISINFO",
+   "t66_status": "finished",
+   "v1": "NO_MISINFO",
+   "t66_cost": 1.762264,
+   "crossref": "not needed",
+   "crossref_ok": 0,
+   "crossref_errors": [],
+   "explanation_template": false,
+   "status": "finished",
+   "v2": "CANNOT_RECOGNIZE",
+   "cost": 1.082893,
+   "rule": "nothing_judged",
+   "basis": null,
+   "deciding": [],
+   "review": true,
+   "review_reasons": [
+    "validation_failed:quote_membership:c6",
+    "budget_exhausted:c1",
+    "budget_exhausted:c2",
+    "budget_exhausted:c3",
+    "budget_exhausted:c5",
+    "budget_exhausted:c6",
+    "high_risk_uncertain:c1",
+    "high_risk_uncertain:c2",
+    "high_risk_uncertain:c3",
+    "judge:nothing_judged"
+   ],
+   "video_topic": "Lo que puede llegar a pasar si te llegas a automedicar con Ozempic (semaglutida)",
+   "frame": "mixed",
+   "n_claims": 7,
+   "n_selected": 5,
+   "node_errors": []
+  },
+  {
+   "video": "v150",
+   "gold": "CANNOT_RECOGNIZE",
+   "t66_stored": "CANNOT_RECOGNIZE",
+   "t66_status": "finished",
+   "v1": "CANNOT_RECOGNIZE",
+   "t66_cost": 0.01268,
+   "crossref": "not needed",
+   "crossref_ok": 0,
+   "crossref_errors": [],
+   "explanation_template": false,
+   "status": "finished",
+   "v2": "CANNOT_RECOGNIZE",
+   "cost": 0.019734,
+   "rule": "no_claims",
+   "basis": null,
+   "deciding": [],
+   "review": false,
+   "review_reasons": [],
+   "video_topic": null,
+   "frame": null,
+   "n_claims": 0,
+   "n_selected": 0,
+   "node_errors": []
+  },
+  {
+   "video": "v11",
+   "gold": "CANNOT_RECOGNIZE",
+   "t66_stored": "DEBUNKING",
+   "t66_status": "finished",
+   "v1": "MISINFO",
+   "t66_cost": 0.522927,
+   "crossref": "not needed",
+   "crossref_ok": 0,
+   "crossref_errors": [],
+   "explanation_template": false,
+   "status": "finished",
+   "v2": "DEBUNKING",
+   "cost": 1.07642,
+   "rule": "refuted_contradicted",
+   "basis": null,
+   "deciding": [
+    {
+     "id": "c1",
+     "text": "seed oils being bad",
+     "role": "thesis_or_recommendation",
+     "stance": "REFUTES",
+     "verdict": "CONTRADICTED",
+     "conflict": "minor",
+     "adjustment": null
+    }
+   ],
+   "review": true,
+   "review_reasons": [
+    "validation_failed:quote_membership:c4",
+    "validation_failed:merge_plausibility:c1",
+    "validation_failed:merge_plausibility:c5",
+    "budget_exhausted:c1",
+    "budget_exhausted:c2",
+    "budget_exhausted:c3",
+    "budget_exhausted:c4",
+    "budget_exhausted:c6",
+    "second_check_disagreed:c1",
+    "second_check_disagreed:c2",
+    "second_check_disagreed:c6",
+    "high_risk_uncertain:c3",
+    "judge:possible_debunk:c4",
+    "judge:frame_disagrees",
+    "judge:mixed_evidence:c2",
+    "judge:mixed_evidence:c6"
+   ],
+   "video_topic": null,
+   "frame": "promoting",
+   "n_claims": 6,
+   "n_selected": 5,
+   "node_errors": []
+  },
+  {
+   "video": "v39",
+   "gold": "DEBUNKING",
+   "t66_stored": "DEBUNKING",
+   "t66_status": "finished",
+   "v1": "DEBUNKING",
+   "t66_cost": 2.25528,
+   "crossref": "not needed",
+   "crossref_ok": 0,
+   "crossref_errors": [],
+   "explanation_template": false,
+   "status": "finished",
+   "v2": "DEBUNKING",
+   "cost": 1.147793,
+   "rule": "refuted_contradicted",
+   "basis": null,
+   "deciding": [
+    {
+     "id": "c8",
+     "text": "The butter should be eaten as a snack and it is healthy for you to do so.",
+     "role": "thesis_or_recommendation",
+     "stance": "REFUTES",
+     "verdict": "CONTRADICTED",
+     "conflict": "none",
+     "adjustment": null
+    },
+    {
+     "id": "c14",
+     "text": "vegetables are bad for you",
+     "role": "thesis_or_recommendation",
+     "stance": "REFUTES",
+     "verdict": "CONTRADICTED",
+     "conflict": "none",
+     "adjustment": null
+    }
+   ],
+   "review": true,
+   "review_reasons": [
+    "validation_failed:quote_membership:c8",
+    "budget_exhausted:c1",
+    "budget_exhausted:c3",
+    "budget_exhausted:c8",
+    "budget_exhausted:c11",
+    "second_check_disagreed:c3",
+    "second_check_disagreed:c8",
+    "judge:possible_debunk:c1",
+    "judge:possible_debunk:c3",
+    "judge:possible_debunk:c11"
+   ],
+   "video_topic": null,
+   "frame": "myth_busting",
+   "n_claims": 19,
+   "n_selected": 5,
+   "node_errors": []
+  },
+  {
+   "video": "v23",
+   "gold": "DEBUNKING",
+   "t66_stored": "MISINFO",
+   "t66_status": "finished",
+   "v1": "MISINFO",
+   "t66_cost": 0.700085,
+   "crossref": "not needed",
+   "crossref_ok": 0,
+   "crossref_errors": [],
+   "explanation_template": false,
+   "status": "finished",
+   "v2": "CANNOT_RECOGNIZE",
+   "cost": 1.272515,
+   "rule": "nothing_judged",
+   "basis": null,
+   "deciding": [],
+   "review": true,
+   "review_reasons": [
+    "budget_exhausted:c1",
+    "budget_exhausted:c2",
+    "budget_exhausted:c3",
+    "budget_exhausted:c5",
+    "budget_exhausted:c6",
+    "second_check_disagreed:c1",
+    "second_check_disagreed:c2",
+    "second_check_disagreed:c6",
+    "judge:possible_debunk:c1",
+    "judge:possible_debunk:c2",
+    "judge:possible_debunk:c3",
+    "judge:possible_debunk:c5",
+    "judge:nothing_judged",
+    "judge:mixed_evidence:c2",
+    "guardrail:analyze_stance:low_confidence_stance:c3"
+   ],
+   "video_topic": "why we have to be incredibly careful what wellness podcasts or channels we are getting our health information from (BBC analysis of Diary of a CEO health claims)",
+   "frame": "myth_busting",
+   "n_claims": 6,
+   "n_selected": 5,
+   "node_errors": [
+    "analyze_stance: guardrail:low_confidence_stance the stance step reported low confidence"
+   ]
+  },
+  {
+   "video": "v120",
+   "gold": "MISINFO",
+   "t66_stored": "MISINFO",
+   "t66_status": "finished",
+   "v1": "MISINFO",
+   "t66_cost": 0.74192,
+   "crossref": "not needed",
+   "crossref_ok": 0,
+   "crossref_errors": [],
+   "explanation_template": true,
+   "status": "finished",
+   "v2": "MISINFO",
+   "cost": 0.811669,
+   "rule": "unproven",
+   "basis": "unproven",
+   "deciding": [
+    {
+     "id": "c1",
+     "text": "[el agua de mar] elimina los metales pesados del cuerpo",
+     "role": "thesis_or_recommendation",
+     "stance": "ENDORSES",
+     "verdict": "UNSUPPORTED",
+     "conflict": "none",
+     "adjustment": null
+    },
+    {
+     "id": "c7",
+     "text": "[el agua de mar] les va a hacer una limpieza de todo lo que han comido",
+     "role": "thesis_or_recommendation",
+     "stance": "ENDORSES",
+     "verdict": "UNSUPPORTED",
+     "conflict": "none",
+     "adjustment": null
+    }
+   ],
+   "review": true,
+   "review_reasons": [
+    "validation_failed:merge_plausibility:c1",
+    "weak_evidence:c1",
+    "weak_evidence:c7",
+    "budget_exhausted:c6",
+    "budget_exhausted:c7",
+    "high_risk_uncertain:c1",
+    "high_risk_uncertain:c7",
+    "high_risk_uncertain:c8",
+    "judge:unproven_claim:c1",
+    "judge:unproven_claim:c7",
+    "guardrail:analyze_stance:low_confidence_stance:c2"
+   ],
+   "video_topic": "c\u00f3mo debemos tomar agua de mar y sus beneficios",
+   "frame": "promoting",
+   "n_claims": 9,
+   "n_selected": 5,
+   "node_errors": [
+    "analyze_stance: guardrail:low_confidence_stance the stance step reported low confidence",
+    "judge_classification: explanation rejected (an unproven claim is described as false); template used"
+   ]
+  },
+  {
+   "video": "v92",
+   "gold": "CANNOT_RECOGNIZE",
+   "t66_stored": "MISINFO",
+   "t66_status": "finished",
+   "v1": "MISINFO",
+   "t66_cost": 0.778289,
+   "crossref": "not needed",
+   "crossref_ok": 0,
+   "crossref_errors": [],
+   "explanation_template": false,
+   "status": "finished",
+   "v2": "MISINFO",
+   "cost": 1.131208,
+   "rule": "endorsed_contradicted",
+   "basis": "contradicted",
+   "deciding": [
+    {
+     "id": "c4",
+     "text": "Inflammation is the ROOT CAUSE Of every disease known to man",
+     "role": "supporting_fact",
+     "stance": "ENDORSES",
+     "verdict": "CONTRADICTED",
+     "conflict": "none",
+     "adjustment": null
+    }
+   ],
+   "review": true,
+   "review_reasons": [
+    "validation_failed:quote_membership:c4",
+    "validation_failed:merge_plausibility:c1",
+    "validation_failed:merge_plausibility:c2",
+    "budget_exhausted:c2",
+    "budget_exhausted:c3",
+    "budget_exhausted:c4",
+    "budget_exhausted:c5",
+    "second_check_disagreed:c2",
+    "second_check_disagreed:c4",
+    "high_risk_uncertain:c1",
+    "high_risk_uncertain:c2",
+    "high_risk_uncertain:c3",
+    "high_risk_uncertain:c5",
+    "judge:unproven_claim:c3"
+   ],
+   "video_topic": "you could heal whatever inflammatory disease that you have for free by getting your feet grounded (grounding mats or sheets)",
+   "frame": "promoting",
+   "n_claims": 5,
+   "n_selected": 5,
+   "node_errors": []
+  },
+  {
+   "video": "v114",
+   "gold": "MISINFO",
+   "t66_stored": "CANNOT_RECOGNIZE",
+   "t66_status": "finished",
+   "v1": "DEBUNKING",
+   "t66_cost": 0.350135,
+   "crossref": "not needed",
+   "crossref_ok": 0,
+   "crossref_errors": [],
+   "explanation_template": false,
+   "status": "finished",
+   "v2": "CANNOT_RECOGNIZE",
+   "cost": 0.480548,
+   "rule": "nothing_judged",
+   "basis": null,
+   "deciding": [],
+   "review": true,
+   "review_reasons": [
+    "budget_exhausted:c1",
+    "budget_exhausted:c2",
+    "budget_exhausted:c3",
+    "judge:nothing_judged"
+   ],
+   "video_topic": "Eliminar toda la sal sube la presion arterial; la causa de hipertension y prediabetes es el azucar de los carbohidratos refinados",
+   "frame": "promoting",
+   "n_claims": 3,
+   "n_selected": 3,
+   "node_errors": []
+  },
+  {
+   "video": "v71",
+   "gold": "NO_MISINFO",
+   "t66_stored": "CANNOT_RECOGNIZE",
+   "t66_status": "finished",
+   "v1": "NO_MISINFO",
+   "t66_cost": 3.065913,
+   "crossref": "not needed",
+   "crossref_ok": 0,
+   "crossref_errors": [],
+   "explanation_template": false,
+   "status": "finished",
+   "v2": "MISINFO",
+   "cost": 1.287503,
+   "rule": "endorsed_contradicted",
+   "basis": "contradicted",
+   "deciding": [
+    {
+     "id": "c7",
+     "text": "A solution is not to do vaping, okay? You need to just stop smoking.",
+     "role": "thesis_or_recommendation",
+     "stance": "ENDORSES",
+     "verdict": "CONTRADICTED",
+     "conflict": "none",
+     "adjustment": null
+    }
+   ],
+   "review": true,
+   "review_reasons": [
+    "critic_escalated:c4",
+    "budget_exhausted:c1",
+    "budget_exhausted:c7",
+    "second_check_disagreed:c7"
+   ],
+   "video_topic": "Over 80% of heart attacks and strokes are not plaque, cholesterol or calcium blocking arteries; clots are the cause, and what triggers them and what turns down clotting (nitric oxide)",
+   "frame": "promoting",
+   "n_claims": 17,
+   "n_selected": 5,
+   "node_errors": []
+  },
+  {
+   "video": "v88",
+   "gold": "MISINFO",
+   "t66_stored": "MISINFO",
+   "t66_status": "finished",
+   "v1": "MISINFO",
+   "t66_cost": 0.35676,
+   "crossref": "not needed",
+   "crossref_ok": 0,
+   "crossref_errors": [],
+   "explanation_template": false,
+   "status": "finished",
+   "v2": "MISINFO",
+   "cost": 0.569784,
+   "rule": "endorsed_contradicted",
+   "basis": "contradicted",
+   "deciding": [
+    {
+     "id": "c3",
+     "text": "Si las relaciones ocurren muy cerca al d\u00eda de la ovulaci\u00f3n, pues hay m\u00e1s probabilidades de tener un var\u00f3n.",
+     "role": "thesis_or_recommendation",
+     "stance": "ENDORSES",
+     "verdict": "CONTRADICTED",
+     "conflict": "minor",
+     "adjustment": null
+    },
+    {
+     "id": "c4",
+     "text": "si las relaciones ocurren 3 d\u00edas antes de la ovulaci\u00f3n, la probabilidad de tener una ni\u00f1a es mayor.",
+     "role": "thesis_or_recommendation",
+     "stance": "ENDORSES",
+     "verdict": "CONTRADICTED",
+     "conflict": "minor",
+     "adjustment": null
+    }
+   ],
+   "review": true,
+   "review_reasons": [
+    "validation_failed:quote_membership:c2",
+    "conflicting_evidence:c3",
+    "conflicting_evidence:c4",
+    "budget_exhausted:c2",
+    "budget_exhausted:c3",
+    "budget_exhausted:c4",
+    "budget_exhausted:c5",
+    "second_check_disagreed:c3",
+    "second_check_disagreed:c4"
+   ],
+   "video_topic": "\u00bfC\u00f3mo escoger el sexo de tu beb\u00e9? Programar las relaciones seg\u00fan el d\u00eda de la ovulaci\u00f3n",
+   "frame": "promoting",
+   "n_claims": 5,
+   "n_selected": 5,
+   "node_errors": []
+  },
+  {
+   "video": "v122",
+   "gold": "MISINFO",
+   "t66_stored": "CANNOT_RECOGNIZE",
+   "t66_status": "finished",
+   "v1": "MISINFO",
+   "t66_cost": 1.50036,
+   "crossref": "not needed",
+   "crossref_ok": 0,
+   "crossref_errors": [],
+   "explanation_template": false,
+   "status": "finished",
+   "v2": "MISINFO",
+   "cost": 1.172016,
+   "rule": "endorsed_contradicted",
+   "basis": "contradicted",
+   "deciding": [
+    {
+     "id": "c1",
+     "text": "esas estatinas, hacen da\u00f1o al coraz\u00f3n",
+     "role": "thesis_or_recommendation",
+     "stance": "ENDORSES",
+     "verdict": "CONTRADICTED",
+     "conflict": "none",
+     "adjustment": null
+    },
+    {
+     "id": "c3",
+     "text": "La \u00fanica forma de bajar el colesterol es bajar los carbohidratos refinados",
+     "role": "thesis_or_recommendation",
+     "stance": "ENDORSES",
+     "verdict": "CONTRADICTED",
+     "conflict": "none",
+     "adjustment": null
+    }
+   ],
+   "review": true,
+   "review_reasons": [
+    "validation_failed:quote_membership:c6",
+    "validation_failed:quote_membership:c7",
+    "validation_failed:quote_membership:c10",
+    "budget_exhausted:c1",
+    "budget_exhausted:c2",
+    "budget_exhausted:c3",
+    "budget_exhausted:c4",
+    "budget_exhausted:c5",
+    "second_check_disagreed:c1",
+    "second_check_disagreed:c3",
+    "high_risk_uncertain:c4"
+   ],
+   "video_topic": "los medicamentos para el colesterol, los que llaman las famosas estatinas, hacen da\u00f1o al coraz\u00f3n; la \u00fanica forma de bajar el colesterol es bajar los carbohidratos refinados",
+   "frame": "promoting",
+   "n_claims": 10,
+   "n_selected": 5,
+   "node_errors": []
+  },
+  {
+   "video": "v94",
+   "gold": "CANNOT_RECOGNIZE",
+   "t66_stored": "CANNOT_RECOGNIZE",
+   "t66_status": "finished",
+   "v1": "CANNOT_RECOGNIZE",
+   "t66_cost": 0.448256,
+   "crossref": "not needed",
+   "crossref_ok": 0,
+   "crossref_errors": [],
+   "explanation_template": false,
+   "status": "finished",
+   "v2": "CANNOT_RECOGNIZE",
+   "cost": 0.700771,
+   "rule": "refuted_unsettled",
+   "basis": null,
+   "deciding": [
+    {
+     "id": "c4",
+     "text": "si nosotros nos met\u00edamos en la p\u00e1gina de sanidad ya se nos advert\u00eda de que hab\u00eda riesgos asociados a la vacuna",
+     "role": "supporting_fact",
+     "stance": "REFUTES",
+     "verdict": "INSUFFICIENT_EVIDENCE",
+     "conflict": "none",
+     "adjustment": null
+    }
+   ],
+   "review": true,
+   "review_reasons": [
+    "validation_failed:quote_membership:c2",
+    "validation_failed:merge_plausibility:c1",
+    "validation_failed:merge_plausibility:c5",
+    "weak_evidence:c4",
+    "budget_exhausted:c4",
+    "judge:possible_debunk:c4",
+    "guardrail:analyze_stance:low_confidence_stance:c4"
+   ],
+   "video_topic": "Sanidad admite que m\u00e1s de 35.000 vacunados murieron a causa del coronavirus; riesgos de la vacuna y pasaporte COVID",
+   "frame": "promoting",
+   "n_claims": 6,
+   "n_selected": 3,
+   "node_errors": [
+    "analyze_stance: guardrail:low_confidence_stance the stance step reported low confidence"
+   ]
+  },
+  {
+   "video": "v78",
+   "gold": "MISINFO",
+   "t66_stored": "CANNOT_RECOGNIZE",
+   "t66_status": "finished",
+   "v1": "MISINFO",
+   "t66_cost": 0.527991,
+   "crossref": "not needed",
+   "crossref_ok": 0,
+   "crossref_errors": [],
+   "explanation_template": false,
+   "status": "finished",
+   "v2": "MISINFO",
+   "cost": 0.745313,
+   "rule": "endorsed_contradicted",
+   "basis": "contradicted",
+   "deciding": [
+    {
+     "id": "c1",
+     "text": "the vaccine and the booster was linked to miscarriages in pregnant women in the first trimester",
+     "role": "thesis_or_recommendation",
+     "stance": "ENDORSES",
+     "verdict": "CONTRADICTED",
+     "conflict": "none",
+     "adjustment": null
+    },
+    {
+     "id": "c4",
+     "text": "81 to 82% of women who got the vaccine in the first trimester experience a miscarriage",
+     "role": "supporting_fact",
+     "stance": "ENDORSES",
+     "verdict": "CONTRADICTED",
+     "conflict": "none",
+     "adjustment": null
+    }
+   ],
+   "review": true,
+   "review_reasons": [
+    "validation_failed:quote_membership:c1",
+    "validation_failed:merge_plausibility:c1",
+    "budget_exhausted:c1",
+    "budget_exhausted:c2",
+    "budget_exhausted:c4",
+    "second_check_disagreed:c1",
+    "second_check_disagreed:c2",
+    "second_check_disagreed:c4",
+    "judge:denies_supported:c2"
+   ],
+   "video_topic": "Claim that Dr. Fauci's text messages show the vaccine and booster were linked to miscarriages in pregnant women in the first trimester",
+   "frame": "promoting",
+   "n_claims": 4,
+   "n_selected": 3,
+   "node_errors": []
+  },
+  {
+   "video": "v87",
+   "gold": "MISINFO",
+   "t66_stored": "NO_MISINFO",
+   "t66_status": "finished",
+   "v1": "MISINFO",
+   "t66_cost": 1.246437,
+   "crossref": "not needed",
+   "crossref_ok": 0,
+   "crossref_errors": [],
+   "explanation_template": false,
+   "status": "finished",
+   "v2": "NO_MISINFO",
+   "cost": 0.91742,
+   "rule": "judged_nothing_false_endorsed",
+   "basis": null,
+   "deciding": [
+    {
+     "id": "c3",
+     "text": "Fluoride therefore can cross the blood brain barrier.",
+     "role": "supporting_fact",
+     "stance": "ENDORSES",
+     "verdict": "SUPPORTED",
+     "conflict": "none",
+     "adjustment": null
+    }
+   ],
+   "review": true,
+   "review_reasons": [
+    "validation_failed:quote_membership:c6",
+    "budget_exhausted:c1",
+    "budget_exhausted:c3",
+    "budget_exhausted:c4",
+    "second_check_disagreed:c3"
+   ],
+   "video_topic": "do not buy this water [with fluoride] for your babies; fluoride crosses babies' immature blood brain barrier",
+   "frame": "promoting",
+   "n_claims": 8,
+   "n_selected": 5,
+   "node_errors": []
+  },
+  {
+   "video": "v21",
+   "gold": "MISINFO",
+   "t66_stored": null,
+   "t66_status": "not_run:budget_mid_video",
+   "v1": null,
+   "t66_cost": 2.479389,
+   "crossref": "not needed",
+   "crossref_ok": 0,
+   "crossref_errors": [],
+   "explanation_template": false,
+   "status": "finished",
+   "v2": "MISINFO",
+   "cost": 1.031432,
+   "rule": "endorsed_contradicted",
+   "basis": "contradicted",
+   "deciding": [
+    {
+     "id": "c1",
+     "text": "You'll reduce abdominal fat.",
+     "role": "thesis_or_recommendation",
+     "stance": "ENDORSES",
+     "verdict": "CONTRADICTED",
+     "conflict": "none",
+     "adjustment": null
+    }
+   ],
+   "review": true,
+   "review_reasons": [
+    "budget_exhausted:c3",
+    "budget_exhausted:c5",
+    "budget_exhausted:c8",
+    "budget_exhausted:c10",
+    "second_check_disagreed:c3",
+    "second_check_disagreed:c5",
+    "high_risk_uncertain:c8",
+    "high_risk_uncertain:c10"
+   ],
+   "video_topic": "If you eat almonds every day, here's what will happen to your body.",
+   "frame": "promoting",
+   "n_claims": 13,
+   "n_selected": 5,
+   "node_errors": []
+  }
+ ],
+ "totals": {
+  "finished": 20,
+  "finished_ids": [
+   "v135",
+   "v95",
+   "v65",
+   "v176",
+   "v69",
+   "v109",
+   "v150",
+   "v11",
+   "v39",
+   "v23",
+   "v120",
+   "v92",
+   "v114",
+   "v71",
+   "v88",
+   "v122",
+   "v94",
+   "v78",
+   "v87",
+   "v21"
+  ],
+  "t66_18_finished_in_t78": 18,
+  "v1_agree_on_18": 11,
+  "t66_stored_agree_on_18": 7,
+  "v2_agree_on_finished_of_18": 9,
+  "v1_agree_on_same_videos": 11,
+  "v2_extra": {
+   "v21": {
+    "gold": "MISINFO",
+    "v2": "MISINFO"
+   },
+   "v135": {
+    "gold": "NO_MISINFO",
+    "v2": "NO_MISINFO"
+   }
+  },
+  "fixed": [
+   "v95"
+  ],
+  "broken": [
+   "v69",
+   "v71",
+   "v87"
+  ],
+  "softened_gold_misinfo": [
+   {
+    "video": "v109",
+    "gold": "MISINFO",
+    "v1": "NO_MISINFO",
+    "v2": "CANNOT_RECOGNIZE",
+    "new_in_v2": false
+   },
+   {
+    "video": "v114",
+    "gold": "MISINFO",
+    "v1": "DEBUNKING",
+    "v2": "CANNOT_RECOGNIZE",
+    "new_in_v2": false
+   },
+   {
+    "video": "v87",
+    "gold": "MISINFO",
+    "v1": "MISINFO",
+    "v2": "NO_MISINFO",
+    "new_in_v2": true
+   }
+  ],
+  "v1_misinfo_to_milder": [
+   "v65",
+   "v11",
+   "v23",
+   "v87"
+  ],
+  "spend_total": 18.112275,
+  "spend_by_model": {
+   "claude-sonnet-5-5": 4.91278,
+   "claude-haiku-5-5": 0.045576,
+   "web_search_fees": 0.28,
+   "claude-opus-5-5": 10.237916,
+   "gpt-4o-2024-08-06": 2.636003
+  },
+  "per_video_mean": 0.9056,
+  "per_video_min": 0.019734,
+  "per_video_max": 1.343887,
+  "t66_spend": 22.908653,
+  "stopped": null
+ },
+ "behaviour": {
+  "roles": {
+   "supporting_fact": 99,
+   "thesis_or_recommendation": 59,
+   "quoted_or_opposing": 15,
+   "aside": 10
+  },
+  "check_worthy": {
+   "True": 165,
+   "False": 18
+  },
+  "selected_per_video": {
+   "v135": 5,
+   "v95": 5,
+   "v65": 5,
+   "v176": 1,
+   "v69": 5,
+   "v109": 5,
+   "v150": 0,
+   "v11": 5,
+   "v39": 5,
+   "v23": 5,
+   "v120": 5,
+   "v92": 5,
+   "v114": 3,
+   "v71": 5,
+   "v88": 5,
+   "v122": 5,
+   "v94": 3,
+   "v78": 3,
+   "v87": 5,
+   "v21": 5
+  },
+  "claims_per_video": {
+   "v135": 21,
+   "v95": 13,
+   "v65": 13,
+   "v176": 1,
+   "v69": 17,
+   "v109": 7,
+   "v150": 0,
+   "v11": 6,
+   "v39": 19,
+   "v23": 6,
+   "v120": 9,
+   "v92": 5,
+   "v114": 3,
+   "v71": 17,
+   "v88": 5,
+   "v122": 10,
+   "v94": 6,
+   "v78": 4,
+   "v87": 8,
+   "v21": 13
+  },
+  "conflict": {
+   "none": 62,
+   "None": 7,
+   "material": 5,
+   "minor": 11
+  },
+  "adjustment": {
+   "v23/c2: contradicted_to_mixed": 1
+  },
+  "not_applicable": {},
+  "verdicts": {
+   "INSUFFICIENT_EVIDENCE": 57,
+   "SUPPORTED": 5,
+   "MIXED": 5,
+   "CONTRADICTED": 14,
+   "NOT_VERIFIABLE": 1,
+   "UNSUPPORTED": 3
+  },
+  "scope": {
+   "universal": 158,
+   "specific": 25
+  },
+  "frames": {
+   "v135": "myth_busting",
+   "v95": "news_report",
+   "v65": "myth_busting",
+   "v176": "promoting",
+   "v69": "promoting",
+   "v109": "mixed",
+   "v150": null,
+   "v11": "promoting",
+   "v39": "myth_busting",
+   "v23": "myth_busting",
+   "v120": "promoting",
+   "v92": "promoting",
+   "v114": "promoting",
+   "v71": "promoting",
+   "v88": "promoting",
+   "v122": "promoting",
+   "v94": "promoting",
+   "v78": "promoting",
+   "v87": "promoting",
+   "v21": "promoting"
+  },
+  "stance_focus": {
+   "v135": [
+    {
+     "id": "c1",
+     "text": "a few might have about 20 parts per million",
+     "role": "supporting_fact",
+     "selected": true,
+     "stance": "ENDORSES",
+     "framing": "direct",
+     "stance_confidence": "high",
+     "post_check": null,
+     "verdict": "INSUFFICIENT_EVIDENCE",
+     "conflict": "none",
+     "not_applicable": null,
+     "adjustment": null,
+     "context": {},
+     "scope": "universal"
+    },
+    {
+     "id": "c2",
+     "text": "This is 10 times more than a limit the FDA has used before",
+     "role": "supporting_fact",
+     "selected": true,
+     "stance": "ENDORSES",
+     "framing": "direct",
+     "stance_confidence": "high",
+     "post_check": null,
+     "verdict": "INSUFFICIENT_EVIDENCE",
+     "conflict": "none",
+     "not_applicable": null,
+     "adjustment": null,
+     "context": {
+      "amount": "2 ppm"
+     },
+     "scope": "specific"
+    },
+    {
+     "id": "c3",
+     "text": "it's less scary than some people are making it sound",
+     "role": "thesis_or_recommendation",
+     "selected": true,
+     "stance": "ENDORSES",
+     "framing": "direct",
+     "stance_confidence": "high",
+     "post_check": null,
+     "verdict": "INSUFFICIENT_EVIDENCE",
+     "conflict": "none",
+     "not_applicable": null,
+     "adjustment": null,
+     "context": {
+      "subject": "benzene in benzoyl peroxide acne products"
+     },
+     "scope": "specific"
+    },
+    {
+     "id": "c4",
+     "text": "Benzene is actually all around us because it's in fossil fuels.",
+     "role": "supporting_fact",
+     "selected": true,
+     "stance": "ENDORSES",
+     "framing": "direct",
+     "stance_confidence": "high",
+     "post_check": null,
+     "verdict": "SUPPORTED",
+     "conflict": "none",
+     "not_applicable": null,
+     "adjustment": null,
+     "context": {},
+     "scope": "universal"
+    },
+    {
+     "id": "c5",
+     "text": "It's at a thousand parts per million in petrol and it evaporates into the air",
+     "role": "supporting_fact",
+     "selected": false,
+     "stance": "ENDORSES",
+     "framing": "direct",
+     "stance_confidence": "high",
+     "post_check": null,
+     "verdict": null,
+     "conflict": null,
+     "not_applicable": null,
+     "adjustment": null,
+     "context": {},
+     "scope": "universal"
+    },
+    {
+     "id": "c6",
+     "text": "[Benzene is] also in natural gas and paints and furniture.",
+     "role": "supporting_fact",
+     "selected": false,
+     "stance": "ENDORSES",
+     "framing": "direct",
+     "stance_confidence": "high",
+     "post_check": null,
+     "verdict": null,
+     "conflict": null,
+     "not_applicable": null,
+     "adjustment": null,
+     "context": {},
+     "scope": "universal"
+    },
+    {
+     "id": "c7",
+     "text": "it is a known carcinogen and there's no safe level",
+     "role": "supporting_fact",
+     "selected": false,
+     "stance": "ENDORSES",
+     "framing": "direct",
+     "stance_confidence": "high",
+     "post_check": null,
+     "verdict": null,
+     "conflict": null,
+     "not_applicable": null,
+     "adjustment": null,
+     "context": {
+      "subject": "benzene"
+     },
+     "scope": "universal"
+    },
+    {
+     "id": "c8",
+     "text": "any amount is dangerous",
+     "role": "quoted_or_opposing",
+     "selected": false,
+     "stance": "REFUTES",
+     "framing": "myth_then_correction",
+     "stance_confidence": "high",
+     "post_check": null,
+     "verdict": null,
+     "conflict": null,
+     "not_applicable": null,
+     "adjustment": null,
+     "context": {
+      "subject": "benzene"
+     },
+     "scope": "universal"
+    },
+    {
+     "id": "c9",
+     "text": "little bits will add up to increase your risk of cancer",
+     "role": "supporting_fact",
+     "selected": false,
+     "stance": "ENDORSES",
+     "framing": "direct",
+     "stance_confidence": "high",
+     "post_check": null,
+     "verdict": null,
+     "conflict": null,
+     "not_applicable": null,
+     "adjustment": null,
+     "context": {
+      "subject": "benzene"
+     },
+     "scope": "universal"
+    },
+    {
+     "id": "c10",
+     "text": "even though we all breathe in benzene all the time, the vast majority of us don't end up with benzene-related cancers.",
+     "role": "supporting_fact",
+     "selected": false,
+     "stance": "ENDORSES",
+     "framing": "direct",
+     "stance_confidence": "high",
+     "post_check": null,
+     "verdict": null,
+     "conflict": null,
+     "not_applicable": null,
+     "adjustment": null,
+     "context": {},
+     "scope": "universal"
+    },
+    {
+     "id": "c11",
+     "text": "Benzene doesn't get through skin easily",
+     "role": "supporting_fact",
+     "selected": false,
+     "stance": "ENDORSES",
+     "framing": "direct",
+     "stance_confidence": "high",
+     "post_check": null,
+     "verdict": null,
+     "conflict": null,
+     "not_applicable": null,
+     "adjustment": null,
+     "context": {},
+     "scope": "universal"
+    },
+    {
+     "id": "c12",
+     "text": "Benzoyl peroxide: worst case scenario application 0.5-1.0g (1-2 finger tip units) 10-20 ug* in 1 application of 20 ppm product 1-2 ug* in application of 2 ppm product",
+     "role": "supporting_fact",
+     "selected": false,
+     "stance": "ENDORSES",
+     "framing": "direct",
+     "stance_confidence": "high",
+     "post_check": null,
+     "verdict": null,
+     "conflict": null,
+     "not_applicable": null,
+     "adjustment": null,
+     "context": {
+      "exposure": "breathed in if all benzene evaporated"
+     },
+     "scope": "specific"
+    },
+    {
+     "id": "c13",
+     "text": "Cooking ... 100 ug produced per meal* (gas stove with one burner on high, one burner on low and oven at 350 F for 30 min)",
+     "role": "supporting_fact",
+     "selected": false,
+     "stance": "ENDORSES",
+     "framing": "direct",
+     "stance_confidence": "high",
+     "post_check": null,
+     "verdict": null,
+     "conflict": null,
+     "not_applicable": null,
+     "adjustment": null,
+     "context": {},
+     "scope": "universal"
+    },
+    {
+     "id": "c14",
+     "text": "Petrol station ... While refueling: 150 to 4900 ug/m3 air (average 1767) ... 9.4 to 306 ug inhaled in 5 min (average 110 ug)",
+     "role": "supporting_fact",
+     "selected": false,
+     "stance": "ENDORSES",
+     "framing": "direct",
+     "stance_confidence": "high",
+     "post_check": null,
+     "verdict": null,
+     "conflict": null,
+     "not_applicable": null,
+     "adjustment": null,
+     "context": {},
+     "scope": "universal"
+    },
+    {
+     "id": "c15",
+     "text": "Obviously reducing benzene is a good idea.",
+     "role": "supporting_fact",
+     "selected": false,
+     "stance": "ENDORSES",
+     "framing": "direct",
+     "stance_confidence": "high",
+     "post_check": null,
+     "verdict": null,
+     "conflict": null,
+     "not_applicable": null,
+     "adjustment": null,
+     "context": {},
+     "scope": "universal"
+    },
+    {
+     "id": "c16",
+     "text": "Inside house ... Average 2.0 to 4.07 ug/m3 air ... 31 to 63 ug inhaled per day",
+     "role": "supporting_fact",
+     "selected": false,
+     "stance": "ENDORSES",
+     "framing": "direct",
+     "stance_confidence": "high",
+     "post_check": null,
+     "verdict": null,
+     "conflict": null,
+     "not_applicable": null,
+     "adjustment": null,
+     "context": {},
+     "scope": "universal"
+    },
+    {
+     "id": "c17",
+     "text": "Continuous exposure of benzene is worse than a spike (carcinogen-forming metabolic pathway gets saturated)",
+     "role": "supporting_fact",
+     "selected": false,
+     "stance": "ENDORSES",
+     "framing": "direct",
+     "stance_confidence": "high",
+     "post_check": null,
+     "verdict": null,
+     "conflict": null,
+     "not_applicable": null,
+     "adjustment": null,
+     "context": {},
+     "scope": "universal"
+    },
+    {
+     "id": "c18",
+     "text": "there is really no need to freak out",
+     "role": "thesis_or_recommendation",
+     "selected": true,
+     "stance": "ENDORSES",
+     "framing": "direct",
+     "stance_confidence": "high",
+     "post_check": null,
+     "verdict": "INSUFFICIENT_EVIDENCE",
+     "conflict": null,
+     "not_applicable": null,
+     "adjustment": null,
+     "context": {
+      "subject": "benzene in benzoyl peroxide acne products"
+     },
+     "scope": "specific"
+    },
+    {
+     "id": "c19",
+     "text": "Benzoproxide has been used for acne for 60 years and there's no recorded increased cancer in people who use it.",
+     "role": "supporting_fact",
+     "selected": false,
+     "stance": "ENDORSES",
+     "framing": "direct",
+     "stance_confidence": "high",
+     "post_check": null,
+     "verdict": null,
+     "conflict": null,
+     "not_applicable": null,
+     "adjustment": null,
+     "context": {},
+     "scope": "universal"
+    },
+    {
+     "id": "c20",
+     "text": "compared to benzene in sunscreen which also wasn't that scary it looks like less benzene. The concentration was lower in sunscreen, but the amount we use is much higher.",
+     "role": "supporting_fact",
+     "selected": false,
+     "stance": "ENDORSES",
+     "framing": "direct",
+     "stance_confidence": "high",
+     "post_check": null,
+     "verdict": null,
+     "conflict": null,
+     "not_applicable": null,
+     "adjustment": null,
+     "context": {},
+     "scope": "universal"
+    },
+    {
+     "id": "c21",
+     "text": "this study didn't find higher benzene levels in people who use sunscreen.",
+     "role": "supporting_fact",
+     "selected": false,
+     "stance": "ENDORSES",
+     "framing": "direct",
+     "stance_confidence": "high",
+     "post_check": null,
+     "verdict": null,
+     "conflict": null,
+     "not_applicable": null,
+     "adjustment": null,
+     "context": {
+      "subject": "sunscreen use",
+      "population": "adults in the United States",
+      "outcome": "blood concentrations of benzene"
+     },
+     "scope": "specific"
+    }
+   ],
+   "v65": [
+    {
+     "id": "c1",
+     "text": "if you eat [salt] you're going to give yourself a heart attack and you're going to shut down your kidneys",
+     "role": "thesis_or_recommendation",
+     "selected": true,
+     "stance": "REFUTES",
+     "framing": "myth_then_correction",
+     "stance_confidence": "low",
+     "post_check": null,
+     "verdict": "MIXED",
+     "conflict": "material",
+     "not_applicable": null,
+     "adjustment": null,
+     "context": {
+      "subject": "salt"
+     },
+     "scope": "universal"
+    },
+    {
+     "id": "c2",
+     "text": "eating too little salt is actually more dangerous than eating too much",
+     "role": "thesis_or_recommendation",
+     "selected": true,
+     "stance": "REFUTES",
+     "framing": "myth_then_correction",
+     "stance_confidence": "high",
+     "post_check": null,
+     "verdict": "CONTRADICTED",
+     "conflict": "minor",
+     "not_applicable": null,
+     "adjustment": null,
+     "context": {
+      "subject": "salt"
+     },
+     "scope": "universal"
+    },
+    {
+     "id": "c3",
+     "text": "[Spot urine sodium samples are] not the most accurate way to do it",
+     "role": "supporting_fact",
+     "selected": true,
+     "stance": "ENDORSES",
+     "framing": "direct",
+     "stance_confidence": "high",
+     "post_check": null,
+     "verdict": "INSUFFICIENT_EVIDENCE",
+     "conflict": "none",
+     "not_applicable": null,
+     "adjustment": null,
+     "context": {
+      "subject": "spot urine sodium samples to estimate dietary sodium"
+     },
+     "scope": "specific"
+    },
+    {
+     "id": "c4",
+     "text": "the gold standard is to measure urine sodium over a 24-hour collection period, and then do that multiple times",
+     "role": "supporting_fact",
+     "selected": true,
+     "stance": "ENDORSES",
+     "framing": "direct",
+     "stance_confidence": "high",
+     "post_check": null,
+     "verdict": "INSUFFICIENT_EVIDENCE",
+     "conflict": "none",
+     "not_applicable": null,
+     "adjustment": null,
+     "context": {},
+     "scope": "universal"
+    },
+    {
+     "id": "c5",
+     "text": "those who had lower salt intake and those that had very high salt intake were both groups having higher risk of developing cardiovascular disease",
+     "role": "supporting_fact",
+     "selected": false,
+     "stance": "ENDORSES",
+     "framing": "direct",
+     "stance_confidence": "high",
+     "post_check": null,
+     "verdict": null,
+     "conflict": null,
+     "not_applicable": null,
+     "adjustment": null,
+     "context": {
+      "subject": "salt intake in the Lancet 2018 PURE study"
+     },
+     "scope": "specific"
+    },
+    {
+     "id": "c6",
+     "text": "this was not the strongest study to begin with",
+     "role": "supporting_fact",
+     "selected": false,
+     "stance": "ENDORSES",
+     "framing": "direct",
+     "stance_confidence": "high",
+     "post_check": null,
+     "verdict": null,
+     "conflict": null,
+     "not_applicable": null,
+     "adjustment": null,
+     "context": {
+      "subject": "PURE study"
+     },
+     "scope": "specific"
+    },
+    {
+     "id": "c7",
+     "text": "Eating less than 3,000 milligrams per day of salt resulted in more cardiac events than eating above the threshold they told us was dangerous",
+     "role": "thesis_or_recommendation",
+     "selected": true,
+     "stance": "REFUTES",
+     "framing": "myth_then_correction",
+     "stance_confidence": "high",
+     "post_check": null,
+     "verdict": "INSUFFICIENT_EVIDENCE",
+     "conflict": null,
+     "not_applicable": null,
+     "adjustment": null,
+     "context": {
+      "subject": "salt",
+      "amount": "less than 3,000 milligrams per day"
+     },
+     "scope": "universal"
+    },
+    {
+     "id": "c8",
+     "text": "Heart disease \u2026 takes up more medical expense than anything",
+     "role": "aside",
+     "selected": false,
+     "stance": "ENDORSES",
+     "framing": "direct",
+     "stance_confidence": "low",
+     "post_check": null,
+     "verdict": null,
+     "conflict": null,
+     "not_applicable": null,
+     "adjustment": null,
+     "context": {},
+     "scope": "universal"
+    },
+    {
+     "id": "c9",
+     "text": "[Heart disease] kills us at higher rates than anything else",
+     "role": "aside",
+     "selected": false,
+     "stance": "QUOTES",
+     "framing": "quoted_other",
+     "stance_confidence": "low",
+     "post_check": null,
+     "verdict": null,
+     "conflict": null,
+     "not_applicable": null,
+     "adjustment": null,
+     "context": {},
+     "scope": "universal"
+    },
+    {
+     "id": "c10",
+     "text": "Without sodium, we develop insulin resistance, destroying our thyroid, slowing our metabolism and making it harder to gain muscle.",
+     "role": "quoted_or_opposing",
+     "selected": false,
+     "stance": "REFUTES",
+     "framing": "myth_then_correction",
+     "stance_confidence": "high",
+     "post_check": null,
+     "verdict": null,
+     "conflict": null,
+     "not_applicable": null,
+     "adjustment": null,
+     "context": {
+      "subject": "sodium"
+     },
+     "scope": "universal"
+    },
+    {
+     "id": "c11",
+     "text": "doctors are making guideline recommendations that are purposely making people sick",
+     "role": "quoted_or_opposing",
+     "selected": false,
+     "stance": "REFUTES",
+     "framing": "myth_then_correction",
+     "stance_confidence": "high",
+     "post_check": null,
+     "verdict": null,
+     "conflict": null,
+     "not_applicable": null,
+     "adjustment": null,
+     "context": {},
+     "scope": "universal"
+    },
+    {
+     "id": "c12",
+     "text": "Ideal salt consumption ends up being about 5,000 milligrams per day.",
+     "role": "quoted_or_opposing",
+     "selected": false,
+     "stance": "ENDORSES",
+     "framing": "direct",
+     "stance_confidence": "high",
+     "post_check": null,
+     "verdict": null,
+     "conflict": null,
+     "not_applicable": null,
+     "adjustment": null,
+     "context": {
+      "amount": "about 5,000 milligrams per day"
+     },
+     "scope": "universal"
+    },
+    {
+     "id": "c13",
+     "text": "Most guidelines suggest consuming salt in moderation, not completely eliminating it.",
+     "role": "supporting_fact",
+     "selected": false,
+     "stance": "ENDORSES",
+     "framing": "direct",
+     "stance_confidence": "high",
+     "post_check": null,
+     "verdict": null,
+     "conflict": null,
+     "not_applicable": null,
+     "adjustment": null,
+     "context": {
+      "subject": "salt"
+     },
+     "scope": "universal"
+    }
+   ],
+   "v11": [
+    {
+     "id": "c1",
+     "text": "seed oils being bad",
+     "role": "thesis_or_recommendation",
+     "selected": true,
+     "stance": "REFUTES",
+     "framing": "myth_then_correction",
+     "stance_confidence": "high",
+     "post_check": null,
+     "verdict": "CONTRADICTED",
+     "conflict": "minor",
+     "not_applicable": null,
+     "adjustment": null,
+     "context": {
+      "subject": "seed oils"
+     },
+     "scope": "universal"
+    },
+    {
+     "id": "c2",
+     "text": "saturated fats, which are totally fine",
+     "role": "supporting_fact",
+     "selected": true,
+     "stance": "ENDORSES",
+     "framing": "direct",
+     "stance_confidence": "high",
+     "post_check": null,
+     "verdict": "MIXED",
+     "conflict": "material",
+     "not_applicable": null,
+     "adjustment": null,
+     "context": {
+      "subject": "saturated fats"
+     },
+     "scope": "universal"
+    },
+    {
+     "id": "c3",
+     "text": "in almost every study, the people are months later healthier",
+     "role": "supporting_fact",
+     "selected": true,
+     "stance": "ENDORSES",
+     "framing": "direct",
+     "stance_confidence": "high",
+     "post_check": null,
+     "verdict": "INSUFFICIENT_EVIDENCE",
+     "conflict": "none",
+     "not_applicable": null,
+     "adjustment": null,
+     "context": {
+      "population": "people who eat a lot of saturated fats, replacing some fraction with seed oils"
+     },
+     "scope": "specific"
+    },
+    {
+     "id": "c4",
+     "text": "inferring that seed oil should be bad for you based on various cooking process modifications",
+     "role": "supporting_fact",
+     "selected": true,
+     "stance": "REFUTES",
+     "framing": "myth_then_correction",
+     "stance_confidence": "high",
+     "post_check": null,
+     "verdict": "INSUFFICIENT_EVIDENCE",
+     "conflict": "none",
+     "not_applicable": null,
+     "adjustment": null,
+     "context": {},
+     "scope": "universal"
+    },
+    {
+     "id": "c5",
+     "text": "inference \u2026 never beats actual empirical randomized control trials",
+     "role": "supporting_fact",
+     "selected": false,
+     "stance": "ENDORSES",
+     "framing": "direct",
+     "stance_confidence": "high",
+     "post_check": null,
+     "verdict": null,
+     "conflict": null,
+     "not_applicable": null,
+     "adjustment": null,
+     "context": {},
+     "scope": "universal"
+    },
+    {
+     "id": "c6",
+     "text": "seed oils are super great for your health. They're totally fine",
+     "role": "thesis_or_recommendation",
+     "selected": true,
+     "stance": "ENDORSES",
+     "framing": "direct",
+     "stance_confidence": "high",
+     "post_check": null,
+     "verdict": "MIXED",
+     "conflict": "material",
+     "not_applicable": null,
+     "adjustment": null,
+     "context": {
+      "subject": "seed oils"
+     },
+     "scope": "universal"
+    }
+   ],
+   "v39": [
+    {
+     "id": "c1",
+     "text": "seed oils are unhealthy, leads to inflammation, heart disease, obesity",
+     "role": "thesis_or_recommendation",
+     "selected": true,
+     "stance": "REFUTES",
+     "framing": "myth_then_correction",
+     "stance_confidence": "high",
+     "post_check": null,
+     "verdict": "INSUFFICIENT_EVIDENCE",
+     "conflict": "none",
+     "not_applicable": null,
+     "adjustment": null,
+     "context": {
+      "subject": "seed oils",
+      "outcome": "inflammation, heart disease, obesity"
+     },
+     "scope": "universal"
+    },
+    {
+     "id": "c2",
+     "text": "since specific components in seed oils can be part of inflammatory processes in the body, \u2026 if you eat seed oils it leads to inflammation",
+     "role": "supporting_fact",
+     "selected": false,
+     "stance": "REFUTES",
+     "framing": "myth_then_correction",
+     "stance_confidence": "high",
+     "post_check": null,
+     "verdict": null,
+     "conflict": null,
+     "not_applicable": null,
+     "adjustment": null,
+     "context": {
+      "subject": "seed oils",
+      "exposure": "eat seed oils",
+      "outcome": "inflammation"
+     },
+     "scope": "universal"
+    },
+    {
+     "id": "c3",
+     "text": "carbs make you fat",
+     "role": "thesis_or_recommendation",
+     "selected": true,
+     "stance": "REFUTES",
+     "framing": "list_item",
+     "stance_confidence": "high",
+     "post_check": null,
+     "verdict": "INSUFFICIENT_EVIDENCE",
+     "conflict": "minor",
+     "not_applicable": null,
+     "adjustment": null,
+     "context": {},
+     "scope": "universal"
+    },
+    {
+     "id": "c4",
+     "text": "It is not carbs or fat that make you fat, it is how many calories you're eating.",
+     "role": "supporting_fact",
+     "selected": false,
+     "stance": "ENDORSES",
+     "framing": "direct",
+     "stance_confidence": "high",
+     "post_check": null,
+     "verdict": null,
+     "conflict": null,
+     "not_applicable": null,
+     "adjustment": null,
+     "context": {},
+     "scope": "universal"
+    },
+    {
+     "id": "c5",
+     "text": "It might be easier to overeat processed carbs",
+     "role": "supporting_fact",
+     "selected": false,
+     "stance": "ENDORSES",
+     "framing": "direct",
+     "stance_confidence": "high",
+     "post_check": null,
+     "verdict": null,
+     "conflict": null,
+     "not_applicable": null,
+     "adjustment": null,
+     "context": {},
+     "scope": "universal"
+    },
+    {
+     "id": "c6",
+     "text": "if you're eating whole foods that contain lots of fiber and complex carbs, it's going to be harder to overeat those because they are more filling",
+     "role": "supporting_fact",
+     "selected": false,
+     "stance": "ENDORSES",
+     "framing": "direct",
+     "stance_confidence": "high",
+     "post_check": null,
+     "verdict": null,
+     "conflict": null,
+     "not_applicable": null,
+     "adjustment": null,
+     "context": {},
+     "scope": "universal"
+    },
+    {
+     "id": "c7",
+     "text": "Carbs are an essential part of your diet.",
+     "role": "supporting_fact",
+     "selected": false,
+     "stance": "ENDORSES",
+     "framing": "direct",
+     "stance_confidence": "high",
+     "post_check": null,
+     "verdict": null,
+     "conflict": null,
+     "not_applicable": null,
+     "adjustment": null,
+     "context": {},
+     "scope": "universal"
+    },
+    {
+     "id": "c8",
+     "text": "The butter should be eaten as a snack and it is healthy for you to do so.",
+     "role": "thesis_or_recommendation",
+     "selected": true,
+     "stance": "REFUTES",
+     "framing": "list_item",
+     "stance_confidence": "high",
+     "post_check": null,
+     "verdict": "CONTRADICTED",
+     "conflict": "none",
+     "not_applicable": null,
+     "adjustment": null,
+     "context": {
+      "subject": "butter"
+     },
+     "scope": "universal"
+    },
+    {
+     "id": "c9",
+     "text": "Saturated fats are fine to eat in moderation, especially if you're an active person with a generally healthy lifestyle",
+     "role": "supporting_fact",
+     "selected": false,
+     "stance": "ENDORSES",
+     "framing": "direct",
+     "stance_confidence": "high",
+     "post_check": null,
+     "verdict": null,
+     "conflict": null,
+     "not_applicable": null,
+     "adjustment": null,
+     "context": {
+      "amount": "in moderation",
+      "population": "active person with a generally healthy lifestyle"
+     },
+     "scope": "specific"
+    },
+    {
+     "id": "c10",
+     "text": "it probably is not optimal to increase your intake to extreme amounts",
+     "role": "supporting_fact",
+     "selected": false,
+     "stance": "ENDORSES",
+     "framing": "direct",
+     "stance_confidence": "high",
+     "post_check": null,
+     "verdict": null,
+     "conflict": null,
+     "not_applicable": null,
+     "adjustment": null,
+     "context": {
+      "subject": "saturated fats"
+     },
+     "scope": "universal"
+    },
+    {
+     "id": "c11",
+     "text": "You can gain fat in a calorie deficit due to hormonal problems or endocrine dysfunction.",
+     "role": "thesis_or_recommendation",
+     "selected": true,
+     "stance": "REFUTES",
+     "framing": "list_item",
+     "stance_confidence": "high",
+     "post_check": null,
+     "verdict": "INSUFFICIENT_EVIDENCE",
+     "conflict": "none",
+     "not_applicable": null,
+     "adjustment": null,
+     "context": {},
+     "scope": "universal"
+    },
+    {
+     "id": "c12",
+     "text": "these problems may increase how much you want to eat or decrease how much you burn",
+     "role": "supporting_fact",
+     "selected": false,
+     "stance": "ENDORSES",
+     "framing": "direct",
+     "stance_confidence": "high",
+     "post_check": null,
+     "verdict": null,
+     "conflict": null,
+     "not_applicable": null,
+     "adjustment": null,
+     "context": {
+      "subject": "hormonal problems or endocrine dysfunction"
+     },
+     "scope": "specific"
+    },
+    {
+     "id": "c13",
+     "text": "Fat gain or loss is still a function of how many calories you are eating and burning.",
+     "role": "supporting_fact",
+     "selected": false,
+     "stance": "ENDORSES",
+     "framing": "direct",
+     "stance_confidence": "high",
+     "post_check": null,
+     "verdict": null,
+     "conflict": null,
+     "not_applicable": null,
+     "adjustment": null,
+     "context": {},
+     "scope": "universal"
+    },
+    {
+     "id": "c14",
+     "text": "vegetables are bad for you",
+     "role": "thesis_or_recommendation",
+     "selected": true,
+     "stance": "REFUTES",
+     "framing": "list_item",
+     "stance_confidence": "high",
+     "post_check": null,
+     "verdict": "CONTRADICTED",
+     "conflict": "none",
+     "not_applicable": null,
+     "adjustment": null,
+     "context": {},
+     "scope": "universal"
+    },
+    {
+     "id": "c15",
+     "text": "Some vegetables do contain anti-nutrients that may bind up specific minerals and stop them from being absorbed",
+     "role": "supporting_fact",
+     "selected": false,
+     "stance": "ENDORSES",
+     "framing": "direct",
+     "stance_confidence": "high",
+     "post_check": null,
+     "verdict": null,
+     "conflict": null,
+     "not_applicable": null,
+     "adjustment": null,
+     "context": {},
+     "scope": "universal"
+    },
+    {
+     "id": "c16",
+     "text": "you're still getting a net positive amount of nutrients from eating them",
+     "role": "supporting_fact",
+     "selected": false,
+     "stance": "ENDORSES",
+     "framing": "direct",
+     "stance_confidence": "high",
+     "post_check": null,
+     "verdict": null,
+     "conflict": null,
+     "not_applicable": null,
+     "adjustment": null,
+     "context": {
+      "subject": "vegetables"
+     },
+     "scope": "universal"
+    },
+    {
+     "id": "c17",
+     "text": "you're also getting a lot of fiber and tons of antioxidant anti-inflammatory phytochemicals that you just can't get from other foods",
+     "role": "supporting_fact",
+     "selected": false,
+     "stance": "ENDORSES",
+     "framing": "direct",
+     "stance_confidence": "high",
+     "post_check": null,
+     "verdict": null,
+     "conflict": null,
+     "not_applicable": null,
+     "adjustment": null,
+     "context": {
+      "subject": "vegetables"
+     },
+     "scope": "universal"
+    },
+    {
+     "id": "c18",
+     "text": "you should entirely cut out certain foods or start eating a ton of other foods",
+     "role": "quoted_or_opposing",
+     "selected": false,
+     "stance": "REFUTES",
+     "framing": "myth_then_correction",
+     "stance_confidence": "high",
+     "post_check": null,
+     "verdict": null,
+     "conflict": null,
+     "not_applicable": null,
+     "adjustment": null,
+     "context": {},
+     "scope": "universal"
+    },
+    {
+     "id": "c19",
+     "text": "you are probably best off to have a diverse diet with lots of different types of foods",
+     "role": "thesis_or_recommendation",
+     "selected": false,
+     "stance": "ENDORSES",
+     "framing": "direct",
+     "stance_confidence": "high",
+     "post_check": null,
+     "verdict": null,
+     "conflict": null,
+     "not_applicable": null,
+     "adjustment": null,
+     "context": {},
+     "scope": "universal"
+    }
+   ],
+   "v23": [
+    {
+     "id": "c1",
+     "text": "[Gluten] can cause everything from osteoporosis to autism",
+     "role": "quoted_or_opposing",
+     "selected": true,
+     "stance": "REFUTES",
+     "framing": "myth_then_correction",
+     "stance_confidence": "high",
+     "post_check": null,
+     "verdict": "INSUFFICIENT_EVIDENCE",
+     "conflict": "none",
+     "not_applicable": null,
+     "adjustment": null,
+     "context": {
+      "subject": "gluten",
+      "outcome": "osteoporosis to autism"
+     },
+     "scope": "universal"
+    },
+    {
+     "id": "c2",
+     "text": "The COVID vaccine introduction has had a catastrophic negative effect",
+     "role": "quoted_or_opposing",
+     "selected": true,
+     "stance": "REFUTES",
+     "framing": "myth_then_correction",
+     "stance_confidence": "high",
+     "post_check": null,
+     "verdict": "MIXED",
+     "conflict": "material",
+     "not_applicable": null,
+     "adjustment": "contradicted_to_mixed",
+     "context": {
+      "subject": "the COVID vaccine introduction"
+     },
+     "scope": "universal"
+    },
+    {
+     "id": "c3",
+     "text": "this food kills 11 million",
+     "role": "quoted_or_opposing",
+     "selected": true,
+     "stance": "REFUTES",
+     "framing": "myth_then_correction",
+     "stance_confidence": "low",
+     "post_check": null,
+     "verdict": "INSUFFICIENT_EVIDENCE",
+     "conflict": "none",
+     "not_applicable": null,
+     "adjustment": null,
+     "context": {},
+     "scope": "universal"
+    },
+    {
+     "id": "c4",
+     "text": "the BBC found that each contained an average of 14 harmful health claims",
+     "role": "supporting_fact",
+     "selected": false,
+     "stance": "ENDORSES",
+     "framing": "direct",
+     "stance_confidence": "high",
+     "post_check": null,
+     "verdict": null,
+     "conflict": null,
+     "not_applicable": null,
+     "adjustment": null,
+     "context": {
+      "subject": "15 health-related podcast episodes on his podcast"
+     },
+     "scope": "specific"
+    },
+    {
+     "id": "c5",
+     "text": "[Proven cancer treatments are] toxic",
+     "role": "quoted_or_opposing",
+     "selected": true,
+     "stance": "REFUTES",
+     "framing": "myth_then_correction",
+     "stance_confidence": "high",
+     "post_check": null,
+     "verdict": "INSUFFICIENT_EVIDENCE",
+     "conflict": "none",
+     "not_applicable": null,
+     "adjustment": null,
+     "context": {
+      "subject": "proven cancer treatments"
+     },
+     "scope": "universal"
+    },
+    {
+     "id": "c6",
+     "text": "you can reverse autism through diet",
+     "role": "quoted_or_opposing",
+     "selected": true,
+     "stance": "REFUTES",
+     "framing": "myth_then_correction",
+     "stance_confidence": "high",
+     "post_check": null,
+     "verdict": "CONTRADICTED",
+     "conflict": "minor",
+     "not_applicable": null,
+     "adjustment": null,
+     "context": {
+      "outcome": "reverse autism"
+     },
+     "scope": "universal"
+    }
+   ],
+   "v114": [
+    {
+     "id": "c1",
+     "text": "Eliminar toda Ia sal sube la presion arterial,Y se tiene incidencia a infarto de meocardio",
+     "role": "thesis_or_recommendation",
+     "selected": true,
+     "stance": "ENDORSES",
+     "framing": "screen_header",
+     "stance_confidence": "high",
+     "post_check": null,
+     "verdict": "INSUFFICIENT_EVIDENCE",
+     "conflict": "minor",
+     "not_applicable": null,
+     "adjustment": null,
+     "context": {
+      "subject": "Eliminar toda Ia sal",
+      "outcome": "presion arterial, infarto de meocardio"
+     },
+     "scope": "universal"
+    },
+    {
+     "id": "c2",
+     "text": "La causa de hipertension prediabetes, el es Ja azucar de los carbohidratos refinados",
+     "role": "thesis_or_recommendation",
+     "selected": true,
+     "stance": "ENDORSES",
+     "framing": "screen_header",
+     "stance_confidence": "high",
+     "post_check": null,
+     "verdict": "INSUFFICIENT_EVIDENCE",
+     "conflict": "none",
+     "not_applicable": null,
+     "adjustment": null,
+     "context": {
+      "subject": "azucar de los carbohidratos refinados",
+      "outcome": "hipertension prediabetes"
+     },
+     "scope": "universal"
+    },
+    {
+     "id": "c3",
+     "text": "La sal es vida, el cuerpo [no] puede fabricar, sinembargo el azucar si",
+     "role": "supporting_fact",
+     "selected": true,
+     "stance": "ENDORSES",
+     "framing": "screen_header",
+     "stance_confidence": "high",
+     "post_check": null,
+     "verdict": "INSUFFICIENT_EVIDENCE",
+     "conflict": null,
+     "not_applicable": null,
+     "adjustment": null,
+     "context": {},
+     "scope": "universal"
+    }
+   ]
+  },
+  "specific_claims": [
+   {
+    "video": "v135",
+    "claim": "c2",
+    "text": "This is 10 times more than a limit the FDA has used before",
+    "context": {
+     "amount": "2 ppm"
+    },
+    "verdict": "INSUFFICIENT_EVIDENCE"
+   },
+   {
+    "video": "v135",
+    "claim": "c3",
+    "text": "it's less scary than some people are making it sound",
+    "context": {
+     "subject": "benzene in benzoyl peroxide acne products"
+    },
+    "verdict": "INSUFFICIENT_EVIDENCE"
+   },
+   {
+    "video": "v135",
+    "claim": "c12",
+    "text": "Benzoyl peroxide: worst case scenario application 0.5-1.0g (1-2 finger tip units) 10-20 ug* in 1 application of 20 ppm product 1-2 ug* in application of 2 ppm product",
+    "context": {
+     "exposure": "breathed in if all benzene evaporated"
+    },
+    "verdict": null
+   },
+   {
+    "video": "v135",
+    "claim": "c18",
+    "text": "there is really no need to freak out",
+    "context": {
+     "subject": "benzene in benzoyl peroxide acne products"
+    },
+    "verdict": "INSUFFICIENT_EVIDENCE"
+   },
+   {
+    "video": "v135",
+    "claim": "c21",
+    "text": "this study didn't find higher benzene levels in people who use sunscreen.",
+    "context": {
+     "subject": "sunscreen use",
+     "population": "adults in the United States",
+     "outcome": "blood concentrations of benzene"
+    },
+    "verdict": null
+   },
+   {
+    "video": "v95",
+    "claim": "c1",
+    "text": "At least 10 nurses from one maternity ward at a Massachusetts hospital have been diagnosed with brain tumors.",
+    "context": {
+     "population": "nurses from one maternity ward at a Massachusetts hospital"
+    },
+    "verdict": "INSUFFICIENT_EVIDENCE"
+   },
+   {
+    "video": "v95",
+    "claim": "c2",
+    "text": "this investigation found no environmental risks which could be linked to the development of a brain tumor",
+    "context": {
+     "subject": "the hospital's comprehensive environmental assessments"
+    },
+    "verdict": "INSUFFICIENT_EVIDENCE"
+   },
+   {
+    "video": "v95",
+    "claim": "c3",
+    "text": "none of these tumors have been proven to be cancerous",
+    "context": {
+     "population": "the nurses' brain tumors"
+    },
+    "verdict": "INSUFFICIENT_EVIDENCE"
+   },
+   {
+    "video": "v95",
+    "claim": "c13",
+    "text": "I do think that there is some type of commonality in an environmental exposure that may or may not be identified",
+    "context": {
+     "outcome": "cluster of brain tumors"
+    },
+    "verdict": "INSUFFICIENT_EVIDENCE"
+   },
+   {
+    "video": "v65",
+    "claim": "c3",
+    "text": "[Spot urine sodium samples are] not the most accurate way to do it",
+    "context": {
+     "subject": "spot urine sodium samples to estimate dietary sodium"
+    },
+    "verdict": "INSUFFICIENT_EVIDENCE"
+   },
+   {
+    "video": "v65",
+    "claim": "c5",
+    "text": "those who had lower salt intake and those that had very high salt intake were both groups having higher risk of developing cardiovascular disease",
+    "context": {
+     "subject": "salt intake in the Lancet 2018 PURE study"
+    },
+    "verdict": null
+   },
+   {
+    "video": "v65",
+    "claim": "c6",
+    "text": "this was not the strongest study to begin with",
+    "context": {
+     "subject": "PURE study"
+    },
+    "verdict": null
+   },
+   {
+    "video": "v176",
+    "claim": "c1",
+    "text": "He gives you a scripture to overcome",
+    "context": {
+     "subject": "scripture, second to Timothy 1 verse 7",
+     "outcome": "panic attack / anxiety attack"
+    },
+    "verdict": "INSUFFICIENT_EVIDENCE"
+   },
+   {
+    "video": "v109",
+    "claim": "c5",
+    "text": "el cual si no est\u00e1 llevado de la mano con un m\u00e9dico especialista, puede llegar a darte un tumor en la gl\u00e1ndula tiroidea, pancreatitis, convulsiones, puedes desarrollar diabetes tipo 2, derrames cerebrales",
+    "context": {
+     "exposure": "si lo consumes por ti sola, sin m\u00e9dico especialista (automedicaci\u00f3n)"
+    },
+    "verdict": "INSUFFICIENT_EVIDENCE"
+   },
+   {
+    "video": "v109",
+    "claim": "c7",
+    "text": "vas a regresar a tu peso en el que estabas",
+    "context": {
+     "exposure": "si no van de la mano de dieta y ejercicio"
+    },
+    "verdict": null
+   },
+   {
+    "video": "v11",
+    "claim": "c3",
+    "text": "in almost every study, the people are months later healthier",
+    "context": {
+     "population": "people who eat a lot of saturated fats, replacing some fraction with seed oils"
+    },
+    "verdict": "INSUFFICIENT_EVIDENCE"
+   },
+   {
+    "video": "v39",
+    "claim": "c9",
+    "text": "Saturated fats are fine to eat in moderation, especially if you're an active person with a generally healthy lifestyle",
+    "context": {
+     "amount": "in moderation",
+     "population": "active person with a generally healthy lifestyle"
+    },
+    "verdict": null
+   },
+   {
+    "video": "v39",
+    "claim": "c12",
+    "text": "these problems may increase how much you want to eat or decrease how much you burn",
+    "context": {
+     "subject": "hormonal problems or endocrine dysfunction"
+    },
+    "verdict": null
+   },
+   {
+    "video": "v23",
+    "claim": "c4",
+    "text": "the BBC found that each contained an average of 14 harmful health claims",
+    "context": {
+     "subject": "15 health-related podcast episodes on his podcast"
+    },
+    "verdict": null
+   },
+   {
+    "video": "v94",
+    "claim": "c1",
+    "text": "Sanidad admite ahora que s\u00ed que m\u00e1s de 35.000 vacunados murieron a causa del coronavirus",
+    "context": {
+     "population": "vacunados"
+    },
+    "verdict": "INSUFFICIENT_EVIDENCE"
+   },
+   {
+    "video": "v94",
+    "claim": "c3",
+    "text": "7,5 millones de personas vacunadas se terminaron contagiando del COVID y fallecieron m\u00e1s de 31.000 personas",
+    "context": {
+     "population": "personas vacunadas"
+    },
+    "verdict": "INSUFFICIENT_EVIDENCE"
+   },
+   {
+    "video": "v94",
+    "claim": "c4",
+    "text": "si nosotros nos met\u00edamos en la p\u00e1gina de sanidad ya se nos advert\u00eda de que hab\u00eda riesgos asociados a la vacuna",
+    "context": {
+     "subject": "la vacuna"
+    },
+    "verdict": "INSUFFICIENT_EVIDENCE"
+   },
+   {
+    "video": "v87",
+    "claim": "c1",
+    "text": "do not buy this water for your babies. It is very dangerous.",
+    "context": {
+     "subject": "This water has fluoride",
+     "population": "babies"
+    },
+    "verdict": "INSUFFICIENT_EVIDENCE"
+   },
+   {
+    "video": "v87",
+    "claim": "c3",
+    "text": "Fluoride therefore can cross the blood brain barrier.",
+    "context": {
+     "subject": "Fluoride",
+     "population": "infants"
+    },
+    "verdict": "SUPPORTED"
+   },
+   {
+    "video": "v87",
+    "claim": "c4",
+    "text": "In infants, you do not want fluoride in the brain of a developing brain that's a really really bad idea.",
+    "context": {
+     "population": "infants"
+    },
+    "verdict": "INSUFFICIENT_EVIDENCE"
+   }
+  ],
+  "recall": {
+   "v135": {
+    "gold_claims_with_records": 5,
+    "gold_claims_with_a_record_kept": 0,
+    "pool_records": 31
+   },
+   "v95": {
+    "gold_claims_with_records": 2,
+    "gold_claims_with_a_record_kept": 1,
+    "pool_records": 34
+   },
+   "v65": {
+    "gold_claims_with_records": 1,
+    "gold_claims_with_a_record_kept": 1,
+    "pool_records": 40
+   },
+   "v176": {
+    "gold_claims_with_records": 0,
+    "gold_claims_with_a_record_kept": 0,
+    "pool_records": 1
+   },
+   "v69": {
+    "gold_claims_with_records": 6,
+    "gold_claims_with_a_record_kept": 1,
+    "pool_records": 41
+   },
+   "v109": {
+    "gold_claims_with_records": 10,
+    "gold_claims_with_a_record_kept": 0,
+    "pool_records": 30
+   },
+   "v150": {
+    "gold_claims_with_records": 0,
+    "gold_claims_with_a_record_kept": 0,
+    "pool_records": 0
+   },
+   "v11": {
+    "gold_claims_with_records": 3,
+    "gold_claims_with_a_record_kept": 2,
+    "pool_records": 50
+   },
+   "v39": {
+    "gold_claims_with_records": 3,
+    "gold_claims_with_a_record_kept": 1,
+    "pool_records": 33
+   },
+   "v23": {
+    "gold_claims_with_records": 2,
+    "gold_claims_with_a_record_kept": 1,
+    "pool_records": 50
+   },
+   "v120": {
+    "gold_claims_with_records": 0,
+    "gold_claims_with_a_record_kept": 0,
+    "pool_records": 20
+   },
+   "v92": {
+    "gold_claims_with_records": 0,
+    "gold_claims_with_a_record_kept": 0,
+    "pool_records": 49
+   },
+   "v114": {
+    "gold_claims_with_records": 4,
+    "gold_claims_with_a_record_kept": 1,
+    "pool_records": 20
+   },
+   "v71": {
+    "gold_claims_with_records": 5,
+    "gold_claims_with_a_record_kept": 0,
+    "pool_records": 50
+   },
+   "v88": {
+    "gold_claims_with_records": 2,
+    "gold_claims_with_a_record_kept": 2,
+    "pool_records": 23
+   },
+   "v122": {
+    "gold_claims_with_records": 8,
+    "gold_claims_with_a_record_kept": 1,
+    "pool_records": 42
+   },
+   "v94": {
+    "gold_claims_with_records": 0,
+    "gold_claims_with_a_record_kept": 0,
+    "pool_records": 30
+   },
+   "v78": {
+    "gold_claims_with_records": 2,
+    "gold_claims_with_a_record_kept": 0,
+    "pool_records": 30
+   },
+   "v87": {
+    "gold_claims_with_records": 3,
+    "gold_claims_with_a_record_kept": 2,
+    "pool_records": 41
+   },
+   "v21": {
+    "gold_claims_with_records": 4,
+    "gold_claims_with_a_record_kept": 1,
+    "pool_records": 36
+   }
+  }
+ }
+}
