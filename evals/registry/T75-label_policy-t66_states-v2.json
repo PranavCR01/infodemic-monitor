@@ -1,0 +1,21 @@
+{
+  "schema_version": "1",
+  "date": "2026-11-29",
+  "task": "T75",
+  "split": "tune",
+  "ci95": null,
+  "cost_usd": 0.0,
+  "report_path": "evals/reports/T75/report.md",
+  "models": [],
+  "run_id": "T75-label_policy-t66_states-v2",
+  "run_group": "T75-label-policy-replay",
+  "pipeline_step": "judge_classification",
+  "synthetic": true,
+  "golden_set_ref": "in-repo research/claim-level/dataset (tune rows only); T66 stored states (pipeline 3372ef3)",
+  "variant": "label_policy_v2_recorded",
+  "metric_name": "video_label_accuracy",
+  "value": 0.6667,
+  "n_items": 18,
+  "n_unit": "T66 finished tune videos (stored states)",
+  "notes": "SYNTHETIC (hand-written role answers for all 162 claims and T74's hand-written verify/stance answers). Tune split. 12/18 vs v1 11/18; no v1-correct video lost; gain v114 comes from T74's stance answer. v11, v23, v65 no longer decided by peripheral claims but still wrong. Roles written after reading T72's material for these same videos: a fit, not generalisation. No CI."
+}

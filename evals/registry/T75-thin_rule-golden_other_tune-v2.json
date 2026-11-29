@@ -1,0 +1,21 @@
+{
+  "schema_version": "1",
+  "date": "2026-11-29",
+  "task": "T75",
+  "split": "tune",
+  "ci95": null,
+  "cost_usd": 0.0,
+  "report_path": "evals/reports/T75/report.md",
+  "models": [],
+  "run_id": "T75-thin_rule-golden_other_tune-v2",
+  "run_group": "T75-label-policy-replay",
+  "pipeline_step": "judge_classification",
+  "synthetic": false,
+  "golden_set_ref": "in-repo research/claim-level/dataset (tune rows only, golden claims); T38 frozen evidence (tune)",
+  "variant": "label_policy_v2_plus_thin",
+  "metric_name": "video_label_accuracy",
+  "value": 0.8,
+  "n_items": 30,
+  "n_unit": "in-scope tune videos outside T66's 18 (golden claims)",
+  "notes": "T67 change 2 (THIN_CONTRADICTION_RULE) on top of v2: 24/30 vs 26/30 (v119, v177 worse; none better). On T66 18 it makes v88 worse. Recommendation: off; v2 keeps it off. No CI."
+}

@@ -454,7 +454,7 @@ def check_consistency(state: PipelineState, limits: ValidationLimits = DEFAULT_L
         return []
     views, _ = claim_views(state, limits.budgets)
     checkable = [c for c in state.get("claims") or [] if isinstance(c, GraphClaim) and c.requires_verification]
-    d = decide(views, has_claims=bool(checkable))
+    d = decide(views, has_claims=bool(checkable), video_frame=state.get("video_frame"))  # T75
     issues = []
     if final.classification != d.label:
         issues.append(ValidationIssue(

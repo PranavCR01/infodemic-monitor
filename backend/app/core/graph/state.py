@@ -228,6 +228,22 @@ class VideoFrame(_Record):
     prompt_version: Optional[str] = None
 
 
+CLAIM_ROLES = ("thesis_or_recommendation", "supporting_fact", "aside", "quoted_or_opposing")
+
+
+class ClaimRole(_Record):
+    """T75 (switch ``routing.CLAIM_SELECTION``): a claim's place in the video's argument and
+    whether it is check-worthy (health-harm relevant), from extraction (prompt extract_v6),
+    and what selection did with it. ``selected`` False: not searched or verified, shown as
+    not checked. ``rank`` is the claim's place in the selection order (1 = first)."""
+
+    claim_id: str
+    role: Literal["thesis_or_recommendation", "supporting_fact", "aside", "quoted_or_opposing"]
+    check_worthy: bool
+    selected: bool = True
+    rank: Optional[int] = None
+
+
 class StanceDetail(_Record):
     """T74 (switch ``routing.VERIFY_V5``): the stance step's structured answers next to a
     ``StanceResult``. ``low_confidence`` sends the claim to review; ``post_check`` names the
@@ -430,6 +446,7 @@ CHECKPOINT_TYPES: tuple[type, ...] = (
     StanceResult,
     VideoFrame,
     StanceDetail,
+    ClaimRole,
     EvidenceRecord,
     VerificationResult,
     CriticResult,
@@ -486,6 +503,10 @@ class PipelineState(TypedDict, total=False):
     # additive: written by analyze_stance only when the switch is on.
     video_frame: VideoFrame
     stance_details: dict[str, StanceDetail]
+    # Claim selection (T75, switch ``routing.CLAIM_SELECTION``): per claim, its role, whether it
+    # is check-worthy and whether it was selected for verification. Optional and additive:
+    # written by extract_claims only when the switch is on.
+    claim_roles: dict[str, ClaimRole]
 
     # Retrieval loop (§6–§8).
     retrieval_queries: dict[str, list[str]]

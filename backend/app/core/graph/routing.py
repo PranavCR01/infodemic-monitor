@@ -6,6 +6,7 @@ every claim reaches a terminal state. Routers only read state; they never write 
 from __future__ import annotations
 
 from dataclasses import dataclass
+from typing import Optional
 
 from app.core.claim_category import is_evidence_meta
 from app.core.graph.state import CriticDecision, PipelineState, Verdict, VerificationResult
@@ -50,7 +51,14 @@ PERSIST_RESULT = "persist_result"
 
 
 def verifiable_claim_ids(state: PipelineState) -> list[str]:
-    return [c.claim_id for c in state.get("claims", []) if c.requires_verification]
+    """Claims that go through retrieval and verification. T75 (``CLAIM_SELECTION``, off): a
+    claim extraction stored as not selected (``claim_roles[cid].selected`` False) is left
+    out; a claim with no role record is kept (older states behave as before)."""
+    ids = [c.claim_id for c in state.get("claims", []) if c.requires_verification]
+    if CLAIM_SELECTION:
+        roles = state.get("claim_roles") or {}
+        ids = [cid for cid in ids if cid not in roles or roles[cid].selected]
+    return ids
 
 
 def _decision(state: PipelineState, claim_id: str) -> CriticDecision | None:
@@ -284,6 +292,115 @@ SOFTENED_LIMITATION = "softened_by_context"  # contradicted as stated, not as me
 # is MIXED, non-applicable evidence is INSUFFICIENT (code post-checks in verifier.py), one
 # video-level frame, whole-video stance with myth/list/header rules. OFF: byte-identical.
 VERIFY_V5 = False
+
+# T75 (design §4, §9): claim selection and central-claim aggregation. Both OFF: byte-identical.
+# CLAIM_SELECTION (§4): extraction (prompt extract_v6) gives each claim a structured ``role``
+# (thesis_or_recommendation / supporting_fact / aside / quoted_or_opposing) and a
+# ``check_worthy`` flag (health-harm relevant); code ranks them and only the top
+# ``claim_selection.MAX_VERIFIED`` (3-5) are searched and verified. The rest are stored in
+# ``claim_roles`` as not selected and shown as "not checked".
+CLAIM_SELECTION = False
+# CENTRAL_AGGREGATION (§9): only central (thesis / supporting) claims decide a label; MISINFO
+# also needs the claim to be check-worthy, with no material evidence conflict and applicable
+# evidence; a contradicted peripheral claim raises ``partly_inaccurate:<cid>`` and never decides;
+# the video frame (T74) disagreeing with the label raises ``frame_disagrees`` (review only).
+CENTRAL_AGGREGATION = False
+
+
+# ------------------------------------------------------------------ label policy (T75)
+
+# One named setting for the whole rule combination (``label_policy`` in config/routing.yaml),
+# so the live combination is explicit. Each entry lists every switch it sets: module, name,
+# value. ``v1`` is today's shipped behaviour (the module defaults, checked by a test); ``v2``
+# turns every newer rule on. ``RETRIEVAL_V2`` (T73) is set only when that switch exists in
+# this module (T73 runs in parallel; the coordinator merges its line). Turning v2 on is a lead
+# decision and also needs the v2 prompts in routing.yaml (checked when the nodes are built).
+LABEL_POLICY_SWITCHES: tuple[tuple[str, str, str], ...] = (
+    # (module, switch, what it is)
+    ("routing", "KEEP_VERDICT_WHEN_CRITIC_BUDGET_EXHAUSTED", "T67 change 1"),
+    ("judge", "THIN_CONTRADICTION_RULE", "T67 change 2"),
+    ("judge", "ANALYSIS_INCOMPLETE_RULE", "T67 change 3"),
+    ("routing", "CONTEXT_MISMATCH_RULE", "T69"),
+    ("routing", "CLAIM_CONTEXT", "T70"),
+    ("routing", "RETRIEVAL_V2", "T73 (only when present)"),
+    ("routing", "VERIFY_V5", "T74"),
+    ("routing", "CLAIM_SELECTION", "T75 (a)"),
+    ("routing", "CENTRAL_AGGREGATION", "T75 (b)"),
+)
+LABEL_POLICIES: dict[str, dict[str, bool]] = {
+    "v1": {
+        "KEEP_VERDICT_WHEN_CRITIC_BUDGET_EXHAUSTED": True, "THIN_CONTRADICTION_RULE": False,
+        "ANALYSIS_INCOMPLETE_RULE": True, "CONTEXT_MISMATCH_RULE": False, "CLAIM_CONTEXT": False,
+        "RETRIEVAL_V2": False, "VERIFY_V5": False, "CLAIM_SELECTION": False, "CENTRAL_AGGREGATION": False,
+    },
+    # T67 change 2 (THIN_CONTRADICTION_RULE) stays off in v2: on the T75 replay it fixes no
+    # video and makes three gold-MISINFO labels worse even with central aggregation on (T66 v88;
+    # golden v119 and v177: well-cited Spanish and non-intervention contradictions read as thin).
+    # Central aggregation already stops v65's thin peripheral claim (evals/reports/T75/report.md).
+    "v2": {
+        "KEEP_VERDICT_WHEN_CRITIC_BUDGET_EXHAUSTED": True, "THIN_CONTRADICTION_RULE": False,
+        "ANALYSIS_INCOMPLETE_RULE": True, "CONTEXT_MISMATCH_RULE": True, "CLAIM_CONTEXT": True,
+        "RETRIEVAL_V2": True, "VERIFY_V5": True, "CLAIM_SELECTION": True, "CENTRAL_AGGREGATION": True,
+    },
+}
+DEFAULT_LABEL_POLICY = "v1"
+# The prompts each policy needs in routing.yaml (the nodes check their own when built).
+LABEL_POLICY_PROMPTS: dict[str, dict[str, str]] = {
+    "v1": {},
+    "v2": {"extract_claims": "extract_v6", "analyze_stance": "stance_v3", "verify_claims": "verify_v5"},
+}
+
+
+def _switch_modules() -> dict:
+    import sys
+
+    from app.core.graph import judge  # noqa: F401  (import here: judge imports this module)
+
+    return {"routing": sys.modules[__name__], "judge": sys.modules["app.core.graph.judge"]}
+
+
+def label_policy_values(name: str) -> dict[str, bool]:
+    """The switch values a policy sets (unknown name: ``ValueError``)."""
+    if name not in LABEL_POLICIES:
+        raise ValueError(f"unknown label_policy {name!r}; known: {sorted(LABEL_POLICIES)}")
+    return dict(LABEL_POLICIES[name])
+
+
+def apply_label_policy(name: str) -> dict[str, bool]:
+    """Set every switch the policy names; returns what was set. ``RETRIEVAL_V2`` is set only
+    when the switch exists (T73). Called once, when the production graph is built."""
+    values = label_policy_values(name)
+    mods = _switch_modules()
+    applied: dict[str, bool] = {}
+    for module, switch, _what in LABEL_POLICY_SWITCHES:
+        mod = mods[module]
+        if not hasattr(mod, switch):
+            continue  # T73's RETRIEVAL_V2 before it is merged
+        setattr(mod, switch, values[switch])
+        applied[switch] = values[switch]
+    return applied
+
+
+def current_label_policy() -> dict[str, bool]:
+    """The live value of every policy switch present in the code."""
+    mods = _switch_modules()
+    return {switch: getattr(mods[m], switch) for m, switch, _ in LABEL_POLICY_SWITCHES if hasattr(mods[m], switch)}
+
+
+def matching_label_policy() -> Optional[str]:
+    """The policy whose switches all equal the live values, or None (a hand-mixed combination)."""
+    live = current_label_policy()
+    for name, values in LABEL_POLICIES.items():
+        if all(values[k] == v for k, v in live.items()):
+            return name
+    return None
+
+
+def check_label_policy_prompts(name: str, prompts: dict[str, str]) -> list[str]:
+    """Steps whose routed prompt is not the one the policy needs (empty: fine)."""
+    need = LABEL_POLICY_PROMPTS.get(name, {})
+    return [f"{step} routes to {prompts.get(step)!r}, label_policy {name} needs {want!r}"
+            for step, want in need.items() if prompts.get(step) != want]
 
 
 def context_mismatch_rule_on() -> bool:

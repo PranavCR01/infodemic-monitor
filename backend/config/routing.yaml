@@ -11,6 +11,17 @@
 version: routing_v1
 status: provisional
 
+# T75: the label rules, as one named setting, so the live combination is explicit.
+#   v1: today's shipped behaviour (T67 changes 1 and 3 on; T67 change 2, T69 CONTEXT_MISMATCH_RULE,
+#       T70 CLAIM_CONTEXT, T73 RETRIEVAL_V2, T74 VERIFY_V5 and T75's claim selection and
+#       central-claim aggregation off).
+#   v2: every newer rule on except T67 change 2 (see evals/reports/T75/report.md). Needs
+#       extract_claims -> extract_v6, analyze_stance -> stance_v3, verify_claims -> verify_v5
+#       below (the service refuses to start otherwise). Switching to v2 is a lead decision.
+# The table is app/core/graph/routing.py LABEL_POLICIES. v1 is left out of the routing hash,
+# so pipeline_version is unchanged; v2 is part of it.
+label_policy: v1
+
 routing:
   # T61 PROPOSAL (for the lead): model from T38 (sonnet beat haiku, +0.059 claim F1, no CI),
   # prompt from T61 (extract_v3 vs v2 on sonnet, tune @ 92a731e: strict claim F1 +0.091,

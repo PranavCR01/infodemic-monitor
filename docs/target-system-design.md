@@ -185,6 +185,15 @@ The output format is enforced with a forced tool call and a Pydantic schema, so 
 
 Measured offline only (`evals/reports/T70/`): the code is checked on production rows with hand-written model replies; what the models do with it needs the paid tune run (proposed, $30 cap).
 
+**Claim selection (T75, built but OFF: switch `routing.CLAIM_SELECTION`, part of `label_policy: v2`).** T72 found about half of the extracted claims have no gold counterpart, and peripheral ones decided labels (v23, v65). With the switch on (prompt `extract_v6`):
+
+- **Two structured answers per claim:** `role` (`thesis_or_recommendation` / `supporting_fact` / `aside` / `quoted_or_opposing`) and `check_worthy` (health-harm relevant: someone could act on it or be misled by it about their health; false for trivia, motives, media figures, opinions). In a debunk or list video each debunked or listed claim is a main point; the opposing view a speaker answers while stating their own point is `quoted_or_opposing`.
+- **Code selects** (`claim_selection.select_claims`): check-worthy first, then thesis, supporting, quoted, aside, then video order. At most **5** claims are searched and verified; with fewer than 3 check-worthy, central claims fill up to 3.
+- **The rest are logged, not checked:** stored in `claim_roles` with `selected = false`, shown in the API as `verification_status: "not_selected"` with their role.
+- A claim with no role record counts as central and check-worthy, so nothing is softened without a structured answer.
+
+Measured offline only (`evals/reports/T75/`): hand-written role answers on T66's 18 videos; a paid run of `extract_v6` is proposed.
+
 **Safety net after extraction (code).** A deduplication step catches the same claim extracted twice, for example said at 0:04 and repeated at 0:14. It compares claims by meaning (embedding similarity) within one video. When unsure, it keeps them separate, because a wrong merge hides a claim while a duplicate only adds noise.
 
 **Probe: long videos.** The fused timeline is passed in windows of a few minutes with a small overlap, and the deduplication step merges claims found twice at window edges. Short-form videos usually fit in one pass.
@@ -592,6 +601,19 @@ The second value is the `misinfo_basis`, the third the deciding claims, and the 
 - T69's context-mismatch rule also runs under this switch, for claims judged in context. Universal claims never carry its code.
 
 On the v135 production rows, with mocked replies, the result is NO-MISINFO + review when the verifier judges the claim as meant or flags the setting, and MISINFO when it ignores the context. On the stored T66 states and golden claims no label changes. If every endorsed contradiction were softened (a counterfactual upper bound), 12 of the 18 gold-MISINFO tune videos (golden claims) could get a milder label, each sent to review (`evals/reports/T70/`).
+
+**Central-claim aggregation (T75, built but OFF: switch `routing.CENTRAL_AGGREGATION`, part of `label_policy: v2`).** With T74's calibrated verdicts, v11 and v65 went MISINFO → DEBUNKING on a peripheral refuted claim. With the switch on:
+
+- **Only central claims decide** (role thesis or supporting, from §4's selection; no role record counts as central).
+- **MISINFO** (every basis) needs a central, endorsed, **check-worthy** claim. Contradicted MISINFO also needs no material evidence conflict (T74's `evidence_conflict:material`) and applicable evidence (no `evidence_not_applicable` or T69 mismatch code); otherwise `contested_contradiction:<claim>` or `evidence_not_applicable:<claim>`.
+- **A contradicted peripheral (or not check-worthy) claim alone** never gives MISINFO: it raises `partly_inaccurate:<claim>` (review).
+- **DEBUNKING** needs the speaker to refute a central, check-worthy claim the evidence contradicts, under the same two conditions.
+- **The video frame (T74) is a supporting signal, never the decider:** MISINFO in a myth-busting, satire or news video, or DEBUNKING in a promoting or testimonial video, adds `frame_disagrees` (review); the label is unchanged.
+- Flags collected from every claim (`denies_supported`, `unproven_claim`, `possible_debunk`, `mixed_evidence`) still are.
+
+**One label-policy setting (T75).** `label_policy` in `config/routing.yaml` names the whole rule combination: `v1` (today: T67 changes 1 and 3 on; T67 change 2, T69, T70, T73 `RETRIEVAL_V2`, T74 and T75 off) or `v2` (all on except T67 change 2, which still makes three gold-MISINFO labels worse). v2 needs `extract_v6`, `stance_v3` and `verify_v5` routed, checked at start-up; v1 leaves the routing hash and every output byte-identical, v2 is part of `pipeline_version`.
+
+On the offline replay (`evals/reports/T75/`): the 18 T66 videos go 11/18 (v1) → 12/18 (v2, hand-written answers), none lost; v11, v23 and v65 are no longer decided by peripheral claims but are still wrong (central verdict and retrieval errors). With gold verdicts, v1 gets 14/18 and v2 16/18. Three MISINFO videos get a milder label (v11, v23, v65), none of them gold MISINFO. On the other 30 tune videos' golden claims no label changes.
 
 **Probe: why MISINFO for an unproven claim?** In the golden set, 39 videos were rated false by fact-checkers while no study tested the specific claim ("sea moss cures thyroid disease"). Fact-checkers and WHO treat promoting an untested cure as misinformation, because the burden of proof is on the claim. Calling those videos CANNOT RECOGNIZE would hide the most common kind of health misinformation. The label is kept honest by three limits: it applies only to endorsed efficacy claims (never to harm or mechanism claims), only after the full retrieval budget finds nothing, and it is shown as "MISINFO (unproven)", never as "false", and always reviewed.
 

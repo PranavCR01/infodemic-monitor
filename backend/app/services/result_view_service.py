@@ -203,13 +203,22 @@ def video_frame_view(db: Session, job_id: str):
     rows = db.query(ClaimRow).filter(ClaimRow.job_id == job_id).order_by(ClaimRow.start_seconds,
                                                                          ClaimRow.claim_id).all()
     for c in rows:
-        _, payload = _split_v5(c.search_trail)
+        _, payload = _split_v5(_split_selection(c.search_trail)[0])
         if payload and isinstance(payload.get("video_frame"), dict):
             try:
                 return VideoFrameView.model_validate(payload["video_frame"])
             except ValueError:
                 return None
     return None
+
+
+def _split_selection(raw: Optional[dict]) -> tuple[Optional[dict], Optional[dict]]:
+    """T75: the stored search-trail JSON may carry the claim's role and selection."""
+    if not isinstance(raw, dict) or "claim_selection" not in raw:
+        return raw, None
+    rest = {k: v for k, v in raw.items() if k != "claim_selection"}
+    payload = raw.get("claim_selection")
+    return (rest or None), (payload if isinstance(payload, dict) else None)
 
 
 def _split_trail(raw: Optional[dict]) -> tuple[Optional[dict], Optional[dict]]:
@@ -293,7 +302,8 @@ def claim_view(c: ClaimRow, index: dict[str, SegmentView], severity: Optional[di
     quote = speaker_quote(c, index)
     from app.core.graph import verifier as vf
 
-    trail_v5, v5_raw = _split_v5(c.search_trail)
+    trail_sel, selection_raw = _split_selection(c.search_trail)
+    trail_v5, v5_raw = _split_v5(trail_sel)
     trail_raw, context_raw = _split_trail(trail_v5)
     raw_limitations = list(c.verification.limitations or []) if c.verification else []
     # T69/T70/T74 structured codes are for code, not readers (absent unless a switch was on).
@@ -311,6 +321,14 @@ def claim_view(c: ClaimRow, index: dict[str, SegmentView], severity: Optional[di
             t70["stance_detail"] = StanceDetailView.model_validate(v5_raw["stance_detail"])
         except ValueError:
             pass
+    if selection_raw is not None:  # T75 (switch CLAIM_SELECTION)
+        from app.core.graph import claim_selection as cs
+
+        sel = cs.payload_role(selection_raw)
+        if sel is not None:
+            t70["role"] = sel.role
+            t70["check_worthy"] = sel.check_worthy
+            t70["verification_status"] = "checked" if sel.selected else cs.NOT_SELECTED_STATUS
     if rt.CLAIM_CONTEXT or context_raw is not None:
         context = claim_context_view(context_raw, raw_limitations)
         t70["context"] = context
