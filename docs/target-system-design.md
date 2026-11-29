@@ -271,6 +271,15 @@ Every model helper is optional: with no route in `config/routing.yaml` (or switc
 
 Measured on the tune split with live PubMed and no model calls: `evals/reports/T73/report.md`.
 
+**Retrieval v3: the claim's referent in its query, no degenerate queries (T81, switch `RETRIEVAL_V3`, off; only with `RETRIEVAL_V2` on).** On T78's real-model tune run, 50 of the 64 records the golden set cites for matched claims were never retrieved; 4 were dropped by the reranker; none was kept and left uncited. The verifier cites what it gets, so the query is what fails. The largest single cause was a claim whose subject is elsewhere in the video and which T70 marked universal: no context reaches the planner, so "There's no amount that's been shown to be protective" (context: alcohol, cancer) was searched as `there's protective none`. With the switch on:
+
+- **Referent fill.** A universal claim's grounded `subject` and `outcome` may fill a side the claim leaves empty, by v2's rules (nothing the claim names is replaced). This does not narrow the claim: its population, exposure and amount are still never used, no route facet comes with the subject, and the verifier and judge still see the claim as stated. A specific claim is planned as in v2.
+- **Topic referent.** When no claim of the video, no context and the claim itself name an intervention, the video topic's intervention fills it, only if the topic names exactly one that it does not deny ("automedicar con Ozempic (semaglutida)" gives semaglutide; "not plaque, cholesterol or calcium" gives none).
+- **Degenerate free text is not run.** A keyword or claim-words rung that is stop words and pronouns only, a fragment naming no lexicon concept, or untranslated non-English is dropped; fragments and untranslated rungs are kept only when nothing else is left. A rung rebuilt from the intervention AND up to two of the claim's own leftover words joins the first round. The trail's plan has a `v3` block with the referents used and the rungs rejected.
+- **Reranking** scores against the same completed question, and still keeps at most 10. Tier 1 is not searched deeper: at 50 PMIDs instead of 20 more gold records were retrieved but fewer kept, since the extra syntheses pushed gold records past the cap (`query_v3.TIER1_DEPTH` stays 20).
+
+Measured on the tune split with live PubMed and no model calls: `evals/reports/T81/report.md`. Whether a universal claim's subject may reach retrieval is a change to the §4 scope guardrail for retrieval only; turning the switch on is the lead's decision.
+
 ### Calling PubMed
 
 - **ESearch** with `sort=relevance` returns matching paper IDs (PMIDs). Without that flag PubMed returns the newest papers first, which is how "vaccines cause autism" once returned unrelated 2026 genetics papers.

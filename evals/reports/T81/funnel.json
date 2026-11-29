@@ -1,0 +1,3984 @@
+{
+ "records": [
+  {
+   "video": "v11",
+   "claim": "c2",
+   "group": "t66",
+   "gold_claim": "c1",
+   "pmid": "40416032",
+   "stage": "never",
+   "claim_worst_query": "well_formed",
+   "claim_best_query": "well_formed",
+   "gold_title": "Saturated Fat Restriction for Cardiovascular Disease Prevention: A Systematic Review and Meta-analysis of Randomized Controlled Trials.",
+   "gold_types": [
+    "Journal Article",
+    "Review"
+   ],
+   "live_best_rank_at_200": null
+  },
+  {
+   "video": "v11",
+   "claim": "c2",
+   "group": "t66",
+   "gold_claim": "c1",
+   "pmid": "32428300",
+   "stage": "cited",
+   "claim_worst_query": "well_formed",
+   "claim_best_query": "well_formed",
+   "gold_title": "Reduction in saturated fat intake for cardiovascular disease.",
+   "gold_types": [
+    "Journal Article",
+    "Meta-Analysis",
+    "Research Support, Non-U.S. Gov't",
+    "Systematic Review"
+   ]
+  },
+  {
+   "video": "v11",
+   "claim": "c3",
+   "group": "t66",
+   "gold_claim": "c2",
+   "pmid": "32428300",
+   "stage": "never",
+   "claim_worst_query": "stopword_pronoun",
+   "claim_best_query": "stopword_pronoun",
+   "gold_title": "Reduction in saturated fat intake for cardiovascular disease.",
+   "gold_types": [
+    "Journal Article",
+    "Meta-Analysis",
+    "Research Support, Non-U.S. Gov't",
+    "Systematic Review"
+   ],
+   "live_best_rank_at_200": null
+  },
+  {
+   "video": "v11",
+   "claim": "c3",
+   "group": "t66",
+   "gold_claim": "c2",
+   "pmid": "25161045",
+   "stage": "never",
+   "claim_worst_query": "stopword_pronoun",
+   "claim_best_query": "stopword_pronoun",
+   "gold_title": "Dietary linoleic acid and risk of coronary heart disease: a systematic review and meta-analysis of prospective cohort studies.",
+   "gold_types": [
+    "Journal Article",
+    "Meta-Analysis",
+    "Research Support, N.I.H., Extramural",
+    "Systematic Review"
+   ],
+   "live_best_rank_at_200": null
+  },
+  {
+   "video": "v11",
+   "claim": "c3",
+   "group": "t66",
+   "gold_claim": "c2",
+   "pmid": "40416032",
+   "stage": "never",
+   "claim_worst_query": "stopword_pronoun",
+   "claim_best_query": "stopword_pronoun",
+   "gold_title": "Saturated Fat Restriction for Cardiovascular Disease Prevention: A Systematic Review and Meta-analysis of Randomized Controlled Trials.",
+   "gold_types": [
+    "Journal Article",
+    "Review"
+   ],
+   "live_best_rank_at_200": null
+  },
+  {
+   "video": "v11",
+   "claim": "c6",
+   "group": "t66",
+   "gold_claim": "c3",
+   "pmid": "25161045",
+   "stage": "never",
+   "claim_worst_query": "well_formed",
+   "claim_best_query": "well_formed",
+   "gold_title": "Dietary linoleic acid and risk of coronary heart disease: a systematic review and meta-analysis of prospective cohort studies.",
+   "gold_types": [
+    "Journal Article",
+    "Meta-Analysis",
+    "Research Support, N.I.H., Extramural",
+    "Systematic Review"
+   ],
+   "live_best_rank_at_200": null
+  },
+  {
+   "video": "v11",
+   "claim": "c6",
+   "group": "t66",
+   "gold_claim": "c3",
+   "pmid": "37513547",
+   "stage": "never",
+   "claim_worst_query": "well_formed",
+   "claim_best_query": "well_formed",
+   "gold_title": "Linoleic Acid: A Narrative Review of the Effects of Increased Intake in the Standard American Diet and Associations with Chronic Disease.",
+   "gold_types": [
+    "Journal Article",
+    "Review"
+   ],
+   "live_best_rank_at_200": null
+  },
+  {
+   "video": "v11",
+   "claim": "c6",
+   "group": "t66",
+   "gold_claim": "c3",
+   "pmid": "39820582",
+   "stage": "dropped",
+   "claim_worst_query": "well_formed",
+   "claim_best_query": "well_formed",
+   "rerank_position": 27,
+   "relevance": 0.5,
+   "drop_reason": "over_cap",
+   "gold_title": "Are Seed Oils the Culprit in Cardiometabolic and Chronic Diseases? A Narrative Review.",
+   "gold_types": [
+    "Journal Article",
+    "Review"
+   ],
+   "live_best_rank_at_200": 1
+  },
+  {
+   "video": "v11",
+   "claim": "c6",
+   "group": "t66",
+   "gold_claim": "c3",
+   "pmid": "23386268",
+   "stage": "never",
+   "claim_worst_query": "well_formed",
+   "claim_best_query": "well_formed",
+   "gold_title": "Use of dietary linoleic acid for secondary prevention of coronary heart disease and death: evaluation of recovered data from the Sydney Diet Heart Study and updated meta-analysis.",
+   "gold_types": [
+    "Journal Article",
+    "Meta-Analysis",
+    "Randomized Controlled Trial",
+    "Research Support, N.I.H., Extramural",
+    "Research Support, N.I.H., Intramural",
+    "Research Support, Non-U.S. Gov't"
+   ],
+   "live_best_rank_at_200": 24
+  },
+  {
+   "video": "v21",
+   "claim": "c1",
+   "group": "other_tune",
+   "gold_claim": "c1",
+   "pmid": "38351580",
+   "stage": "never",
+   "claim_worst_query": "stopword_pronoun",
+   "claim_best_query": "fragment",
+   "gold_title": "Almond supplementation on appetite measures, body weight, and body composition in adults: A systematic review and dose-response meta-analysis of 37 randomized controlled trials.",
+   "gold_types": [
+    "Systematic Review",
+    "Meta-Analysis",
+    "Journal Article"
+   ],
+   "live_best_rank_at_200": null
+  },
+  {
+   "video": "v21",
+   "claim": "c5",
+   "group": "other_tune",
+   "gold_claim": "c7",
+   "pmid": "38967674",
+   "stage": "never",
+   "claim_worst_query": "well_formed",
+   "claim_best_query": "well_formed",
+   "gold_title": "Effect of nuts on lipid profile and inflammatory biomarkers in atherosclerotic cardiovascular disease: a systematic review and meta-analysis of randomized controlled trials.",
+   "gold_types": [
+    "Journal Article",
+    "Systematic Review",
+    "Meta-Analysis"
+   ],
+   "live_best_rank_at_200": null
+  },
+  {
+   "video": "v23",
+   "claim": "c2",
+   "group": "t66",
+   "gold_claim": "c2",
+   "pmid": "40711778",
+   "stage": "never",
+   "claim_worst_query": "well_formed",
+   "claim_best_query": "well_formed",
+   "gold_title": "Global Estimates of Lives and Life-Years Saved by COVID-19 Vaccination During 2020-2024.",
+   "gold_types": [
+    "Journal Article",
+    "Research Support, Non-U.S. Gov't"
+   ],
+   "live_best_rank_at_200": null
+  },
+  {
+   "video": "v23",
+   "claim": "c6",
+   "group": "t66",
+   "gold_claim": "c3",
+   "pmid": "28612113",
+   "stage": "cited",
+   "claim_worst_query": "well_formed",
+   "claim_best_query": "well_formed",
+   "gold_title": "Gluten- and casein-free diet and autism spectrum disorders in children: a systematic review.",
+   "gold_types": [
+    "Journal Article",
+    "Systematic Review"
+   ]
+  },
+  {
+   "video": "v23",
+   "claim": "c6",
+   "group": "t66",
+   "gold_claim": "c3",
+   "pmid": "24789114",
+   "stage": "never",
+   "claim_worst_query": "well_formed",
+   "claim_best_query": "well_formed",
+   "gold_title": "Evidence of the gluten-free and casein-free diet in autism spectrum disorders: a systematic review.",
+   "gold_types": [
+    "Journal Article",
+    "Systematic Review"
+   ],
+   "live_best_rank_at_200": 30
+  },
+  {
+   "video": "v39",
+   "claim": "c1",
+   "group": "t66",
+   "gold_claim": "c1",
+   "pmid": "25161045",
+   "stage": "never",
+   "claim_worst_query": "well_formed",
+   "claim_best_query": "well_formed",
+   "gold_title": "Dietary linoleic acid and risk of coronary heart disease: a systematic review and meta-analysis of prospective cohort studies.",
+   "gold_types": [
+    "Journal Article",
+    "Meta-Analysis",
+    "Research Support, N.I.H., Extramural",
+    "Systematic Review"
+   ],
+   "live_best_rank_at_200": null
+  },
+  {
+   "video": "v39",
+   "claim": "c1",
+   "group": "t66",
+   "gold_claim": "c1",
+   "pmid": "37513547",
+   "stage": "never",
+   "claim_worst_query": "well_formed",
+   "claim_best_query": "well_formed",
+   "gold_title": "Linoleic Acid: A Narrative Review of the Effects of Increased Intake in the Standard American Diet and Associations with Chronic Disease.",
+   "gold_types": [
+    "Journal Article",
+    "Review"
+   ],
+   "live_best_rank_at_200": null
+  },
+  {
+   "video": "v39",
+   "claim": "c8",
+   "group": "t66",
+   "gold_claim": "c3",
+   "pmid": "40416032",
+   "stage": "never",
+   "claim_worst_query": "well_formed",
+   "claim_best_query": "well_formed",
+   "gold_title": "Saturated Fat Restriction for Cardiovascular Disease Prevention: A Systematic Review and Meta-analysis of Randomized Controlled Trials.",
+   "gold_types": [
+    "Journal Article",
+    "Review"
+   ],
+   "live_best_rank_at_200": null
+  },
+  {
+   "video": "v39",
+   "claim": "c8",
+   "group": "t66",
+   "gold_claim": "c3",
+   "pmid": "32428300",
+   "stage": "never",
+   "claim_worst_query": "well_formed",
+   "claim_best_query": "well_formed",
+   "gold_title": "Reduction in saturated fat intake for cardiovascular disease.",
+   "gold_types": [
+    "Journal Article",
+    "Meta-Analysis",
+    "Research Support, Non-U.S. Gov't",
+    "Systematic Review"
+   ],
+   "live_best_rank_at_200": null
+  },
+  {
+   "video": "v39",
+   "claim": "c14",
+   "group": "t66",
+   "gold_claim": "c5",
+   "pmid": "28338764",
+   "stage": "cited",
+   "claim_worst_query": "well_formed",
+   "claim_best_query": "well_formed",
+   "gold_title": "Fruit and vegetable intake and the risk of cardiovascular disease, total cancer and all-cause mortality-a systematic review and dose-response meta-analysis of prospective studies.",
+   "gold_types": [
+    "Journal Article",
+    "Meta-Analysis",
+    "Systematic Review"
+   ]
+  },
+  {
+   "video": "v39",
+   "claim": "c14",
+   "group": "t66",
+   "gold_claim": "c5",
+   "pmid": "33641343",
+   "stage": "cited",
+   "claim_worst_query": "well_formed",
+   "claim_best_query": "well_formed",
+   "gold_title": "Fruit and Vegetable Intake and Mortality: Results From 2 Prospective Cohort Studies of US Men and Women and a Meta-Analysis of 26 Cohort Studies.",
+   "gold_types": [
+    "Journal Article",
+    "Meta-Analysis",
+    "Research Support, N.I.H., Extramural"
+   ]
+  },
+  {
+   "video": "v65",
+   "claim": "c2",
+   "group": "t66",
+   "gold_claim": "c2",
+   "pmid": "41243115",
+   "stage": "cited",
+   "claim_worst_query": "well_formed",
+   "claim_best_query": "well_formed",
+   "gold_title": "Dietary salt intake and cardiovascular outcomes: an umbrella review of meta-analyses and dose-response evidence.",
+   "gold_types": [
+    "Journal Article",
+    "Systematic Review",
+    "Research Support, Non-U.S. Gov't"
+   ]
+  },
+  {
+   "video": "v65",
+   "claim": "c2",
+   "group": "t66",
+   "gold_claim": "c2",
+   "pmid": "23558162",
+   "stage": "never",
+   "claim_worst_query": "well_formed",
+   "claim_best_query": "well_formed",
+   "gold_title": "Effect of longer term modest salt reduction on blood pressure: Cochrane systematic review and meta-analysis of randomised trials.",
+   "gold_types": [
+    "Journal Article",
+    "Meta-Analysis",
+    "Systematic Review"
+   ],
+   "live_best_rank_at_200": 3
+  },
+  {
+   "video": "v69",
+   "claim": "c4",
+   "group": "t66",
+   "gold_claim": "c2",
+   "pmid": "37905315",
+   "stage": "never",
+   "claim_worst_query": "stopword_pronoun",
+   "claim_best_query": "stopword_pronoun",
+   "gold_title": "Cancer risk based on alcohol consumption levels: a comprehensive systematic review and meta-analysis.",
+   "gold_types": [
+    "Meta-Analysis",
+    "Systematic Review",
+    "Journal Article"
+   ],
+   "live_best_rank_at_200": null
+  },
+  {
+   "video": "v69",
+   "claim": "c4",
+   "group": "t66",
+   "gold_claim": "c2",
+   "pmid": "25422909",
+   "stage": "never",
+   "claim_worst_query": "stopword_pronoun",
+   "claim_best_query": "stopword_pronoun",
+   "gold_title": "Alcohol consumption and site-specific cancer risk: a comprehensive dose-response meta-analysis.",
+   "gold_types": [
+    "Journal Article",
+    "Meta-Analysis",
+    "Research Support, Non-U.S. Gov't"
+   ],
+   "live_best_rank_at_200": null
+  },
+  {
+   "video": "v69",
+   "claim": "c5",
+   "group": "t66",
+   "gold_claim": "c3",
+   "pmid": "26205840",
+   "stage": "never",
+   "claim_worst_query": "well_formed",
+   "claim_best_query": "well_formed",
+   "gold_title": "European Code against Cancer 4th Edition: Obesity, body fatness and cancer.",
+   "gold_types": [
+    "Journal Article",
+    "Research Support, Non-U.S. Gov't"
+   ],
+   "live_best_rank_at_200": null
+  },
+  {
+   "video": "v69",
+   "claim": "c5",
+   "group": "t66",
+   "gold_claim": "c3",
+   "pmid": "25719336",
+   "stage": "never",
+   "claim_worst_query": "well_formed",
+   "claim_best_query": "well_formed",
+   "gold_title": "Obesity and cancer.",
+   "gold_types": [
+    "Journal Article",
+    "Review"
+   ],
+   "live_best_rank_at_200": null
+  },
+  {
+   "video": "v69",
+   "claim": "c5",
+   "group": "t66",
+   "gold_claim": "c3",
+   "pmid": "41634393",
+   "stage": "never",
+   "claim_worst_query": "well_formed",
+   "claim_best_query": "well_formed",
+   "gold_title": "Global and regional cancer burden attributable to modifiable risk factors to inform prevention.",
+   "gold_types": [
+    "Journal Article"
+   ],
+   "live_best_rank_at_200": null
+  },
+  {
+   "video": "v69",
+   "claim": "c13",
+   "group": "t66",
+   "gold_claim": "c6",
+   "pmid": "40210826",
+   "stage": "cited",
+   "claim_worst_query": "lost_subject",
+   "claim_best_query": "lost_subject",
+   "gold_title": "Association between red and processed meat consumption and colorectal cancer risk: a comprehensive meta-analysis of prospective studies.",
+   "gold_types": [
+    "Journal Article",
+    "Meta-Analysis",
+    "Research Support, Non-U.S. Gov't",
+    "Research Support, N.I.H., Extramural"
+   ]
+  },
+  {
+   "video": "v69",
+   "claim": "c13",
+   "group": "t66",
+   "gold_claim": "c6",
+   "pmid": "33838606",
+   "stage": "cited",
+   "claim_worst_query": "lost_subject",
+   "claim_best_query": "lost_subject",
+   "gold_title": "Red and processed meat consumption and cancer outcomes: Umbrella review.",
+   "gold_types": [
+    "Journal Article",
+    "Systematic Review"
+   ]
+  },
+  {
+   "video": "v69",
+   "claim": "c13",
+   "group": "t66",
+   "gold_claim": "c6",
+   "pmid": "34455534",
+   "stage": "cited",
+   "claim_worst_query": "lost_subject",
+   "claim_best_query": "lost_subject",
+   "gold_title": "Consumption of red meat and processed meat and cancer incidence: a systematic review and meta-analysis of prospective studies.",
+   "gold_types": [
+    "Journal Article",
+    "Meta-Analysis",
+    "Systematic Review"
+   ]
+  },
+  {
+   "video": "v69",
+   "claim": "c14",
+   "group": "t66",
+   "gold_claim": "c7",
+   "pmid": "37737817",
+   "stage": "dropped",
+   "claim_worst_query": "well_formed",
+   "claim_best_query": "well_formed",
+   "rerank_position": 20,
+   "relevance": 0.8367,
+   "drop_reason": "over_cap",
+   "gold_title": "AGA Clinical Practice Update on Risk Stratification for Colorectal Cancer Screening and Post-Polypectomy Surveillance: Expert Review.",
+   "gold_types": [
+    "Journal Article",
+    "Practice Guideline"
+   ],
+   "live_best_rank_at_200": 23
+  },
+  {
+   "video": "v69",
+   "claim": "c14",
+   "group": "t66",
+   "gold_claim": "c7",
+   "pmid": "26257272",
+   "stage": "never",
+   "claim_worst_query": "well_formed",
+   "claim_best_query": "well_formed",
+   "gold_title": "Colorectal cancer screening by colonoscopy: putting it into perspective.",
+   "gold_types": [
+    "Journal Article",
+    "Review"
+   ],
+   "live_best_rank_at_200": 84
+  },
+  {
+   "video": "v71",
+   "claim": "c1",
+   "group": "t66",
+   "gold_claim": "c1",
+   "pmid": "40935270",
+   "stage": "never",
+   "claim_worst_query": "wrong_concept",
+   "claim_best_query": "wrong_concept",
+   "gold_title": "Pathogenesis of plaque erosion.",
+   "gold_types": [
+    "Journal Article",
+    "Review",
+    "Research Support, N.I.H., Extramural"
+   ],
+   "live_best_rank_at_200": null
+  },
+  {
+   "video": "v71",
+   "claim": "c1",
+   "group": "t66",
+   "gold_claim": "c1",
+   "pmid": "42416600",
+   "stage": "never",
+   "claim_worst_query": "wrong_concept",
+   "claim_best_query": "wrong_concept",
+   "gold_title": "Myocardial Infarction With Non-Obstructive Coronary Artery Disease: Exploration of the Etiology to Guide Therapy.",
+   "gold_types": [
+    "Journal Article",
+    "Review"
+   ],
+   "live_best_rank_at_200": null
+  },
+  {
+   "video": "v71",
+   "claim": "c1",
+   "group": "t66",
+   "gold_claim": "c1",
+   "pmid": "42735223",
+   "stage": "never",
+   "claim_worst_query": "wrong_concept",
+   "claim_best_query": "wrong_concept",
+   "gold_title": "Clinical Management of Myocardial Infarction.",
+   "gold_types": [
+    "Journal Article",
+    "Review"
+   ],
+   "live_best_rank_at_200": null
+  },
+  {
+   "video": "v71",
+   "claim": "c1",
+   "group": "t66",
+   "gold_claim": "c1",
+   "pmid": "23629150",
+   "stage": "never",
+   "claim_worst_query": "wrong_concept",
+   "claim_best_query": "wrong_concept",
+   "gold_title": "Thrombus aspiration therapy and coronary thrombus components in patients with acute ST-elevation myocardial infarction.",
+   "gold_types": [
+    "Journal Article",
+    "Review"
+   ],
+   "live_best_rank_at_200": null
+  },
+  {
+   "video": "v71",
+   "claim": "c4",
+   "group": "t66",
+   "gold_claim": "c2",
+   "pmid": "30800285",
+   "stage": "never",
+   "claim_worst_query": "lost_subject",
+   "claim_best_query": "lost_subject",
+   "gold_title": "The relationship of cigarette smoking in Japan to lung cancer, COPD, ischemic heart disease and stroke: A systematic review.",
+   "gold_types": [
+    "Journal Article",
+    "Research Support, Non-U.S. Gov't",
+    "Systematic Review"
+   ],
+   "live_best_rank_at_200": null
+  },
+  {
+   "video": "v78",
+   "claim": "c1",
+   "group": "t66",
+   "gold_claim": "c1",
+   "pmid": "34401872",
+   "stage": "never",
+   "claim_worst_query": "well_formed",
+   "claim_best_query": "well_formed",
+   "gold_title": "Receipt of mRNA COVID-19 vaccines preconception and during pregnancy and risk of self-reported spontaneous abortions, CDC v-safe COVID-19 Vaccine Pregnancy Registry 2020-21.",
+   "gold_types": [
+    "Preprint",
+    "Journal Article"
+   ],
+   "live_best_rank_at_200": null
+  },
+  {
+   "video": "v78",
+   "claim": "c1",
+   "group": "t66",
+   "gold_claim": "c1",
+   "pmid": "34496196",
+   "stage": "never",
+   "claim_worst_query": "well_formed",
+   "claim_best_query": "well_formed",
+   "gold_title": "Receipt of mRNA Covid-19 Vaccines and Risk of Spontaneous Abortion.",
+   "gold_types": [
+    "Letter"
+   ],
+   "live_best_rank_at_200": 20
+  },
+  {
+   "video": "v78",
+   "claim": "c1",
+   "group": "t66",
+   "gold_claim": "c1",
+   "pmid": "39202263",
+   "stage": "never",
+   "claim_worst_query": "well_formed",
+   "claim_best_query": "well_formed",
+   "gold_title": "Safety of COVID-19 Vaccination in Pregnancy: A Systematic Review.",
+   "gold_types": [
+    "Journal Article",
+    "Review"
+   ],
+   "live_best_rank_at_200": null
+  },
+  {
+   "video": "v78",
+   "claim": "c4",
+   "group": "t66",
+   "gold_claim": "c2",
+   "pmid": "34401872",
+   "stage": "never",
+   "claim_worst_query": "well_formed",
+   "claim_best_query": "well_formed",
+   "gold_title": "Receipt of mRNA COVID-19 vaccines preconception and during pregnancy and risk of self-reported spontaneous abortions, CDC v-safe COVID-19 Vaccine Pregnancy Registry 2020-21.",
+   "gold_types": [
+    "Preprint",
+    "Journal Article"
+   ],
+   "live_best_rank_at_200": null
+  },
+  {
+   "video": "v87",
+   "claim": "c1",
+   "group": "t66",
+   "gold_claim": "c2",
+   "pmid": "19571048",
+   "stage": "never",
+   "claim_worst_query": "well_formed",
+   "claim_best_query": "well_formed",
+   "gold_title": "Infant formula and enamel fluorosis: a systematic review.",
+   "gold_types": [
+    "Journal Article",
+    "Research Support, Non-U.S. Gov't",
+    "Systematic Review"
+   ],
+   "live_best_rank_at_200": null
+  },
+  {
+   "video": "v87",
+   "claim": "c1",
+   "group": "t66",
+   "gold_claim": "c2",
+   "pmid": "39761023",
+   "stage": "never",
+   "claim_worst_query": "well_formed",
+   "claim_best_query": "well_formed",
+   "gold_title": "Fluoride Exposure and Children's IQ Scores: A Systematic Review and Meta-Analysis.",
+   "gold_types": [
+    "Journal Article",
+    "Meta-Analysis",
+    "Systematic Review"
+   ],
+   "live_best_rank_at_200": null
+  },
+  {
+   "video": "v87",
+   "claim": "c2",
+   "group": "t66",
+   "gold_claim": "c1",
+   "pmid": "29528501",
+   "stage": "never",
+   "claim_worst_query": "well_formed",
+   "claim_best_query": "well_formed",
+   "gold_title": "The myth of the immature barrier systems in the developing brain: role in perinatal brain injury.",
+   "gold_types": [
+    "Journal Article",
+    "Research Support, N.I.H., Extramural",
+    "Research Support, Non-U.S. Gov't",
+    "Review"
+   ],
+   "live_best_rank_at_200": null
+  },
+  {
+   "video": "v88",
+   "claim": "c3",
+   "group": "t66",
+   "gold_claim": "c2",
+   "pmid": "7477165",
+   "stage": "cited",
+   "claim_worst_query": "untranslated",
+   "claim_best_query": "well_formed",
+   "gold_title": "Timing of sexual intercourse in relation to ovulation. Effects on the probability of conception, survival of the pregnancy, and sex of the baby.",
+   "gold_types": [
+    "Journal Article"
+   ]
+  },
+  {
+   "video": "v88",
+   "claim": "c3",
+   "group": "t66",
+   "gold_claim": "c2",
+   "pmid": "1836712",
+   "stage": "never",
+   "claim_worst_query": "untranslated",
+   "claim_best_query": "well_formed",
+   "gold_title": "Natural family planning and sex selection: fact or fiction?",
+   "gold_types": [
+    "Journal Article",
+    "Meta-Analysis"
+   ],
+   "live_best_rank_at_200": 52
+  },
+  {
+   "video": "v88",
+   "claim": "c4",
+   "group": "t66",
+   "gold_claim": "c3",
+   "pmid": "7477165",
+   "stage": "cited",
+   "claim_worst_query": "untranslated",
+   "claim_best_query": "well_formed",
+   "gold_title": "Timing of sexual intercourse in relation to ovulation. Effects on the probability of conception, survival of the pregnancy, and sex of the baby.",
+   "gold_types": [
+    "Journal Article"
+   ]
+  },
+  {
+   "video": "v109",
+   "claim": "c1",
+   "group": "t66",
+   "gold_claim": "c1",
+   "pmid": "27633186",
+   "stage": "never",
+   "claim_worst_query": "untranslated",
+   "claim_best_query": "lost_subject",
+   "gold_title": "Semaglutide and Cardiovascular Outcomes in Patients with Type 2 Diabetes.",
+   "gold_types": [
+    "Journal Article",
+    "Multicenter Study",
+    "Randomized Controlled Trial"
+   ],
+   "live_best_rank_at_200": null
+  },
+  {
+   "video": "v109",
+   "claim": "c1",
+   "group": "t66",
+   "gold_claim": "c1",
+   "pmid": "30615985",
+   "stage": "never",
+   "claim_worst_query": "untranslated",
+   "claim_best_query": "lost_subject",
+   "gold_title": "Comparative efficacy, safety, and cardiovascular outcomes with once-weekly subcutaneous semaglutide in the treatment of type 2 diabetes: Insights from the SUSTAIN 1-7 trials.",
+   "gold_types": [
+    "Journal Article",
+    "Review"
+   ],
+   "live_best_rank_at_200": null
+  },
+  {
+   "video": "v109",
+   "claim": "c2",
+   "group": "t66",
+   "gold_claim": "c2",
+   "pmid": "27633186",
+   "stage": "never",
+   "claim_worst_query": "untranslated",
+   "claim_best_query": "lost_subject",
+   "gold_title": "Semaglutide and Cardiovascular Outcomes in Patients with Type 2 Diabetes.",
+   "gold_types": [
+    "Journal Article",
+    "Multicenter Study",
+    "Randomized Controlled Trial"
+   ],
+   "live_best_rank_at_200": null
+  },
+  {
+   "video": "v109",
+   "claim": "c2",
+   "group": "t66",
+   "gold_claim": "c2",
+   "pmid": "31422062",
+   "stage": "never",
+   "claim_worst_query": "untranslated",
+   "claim_best_query": "lost_subject",
+   "gold_title": "Cardiovascular, mortality, and kidney outcomes with GLP-1 receptor agonists in patients with type 2 diabetes: a systematic review and meta-analysis of cardiovascular outcome trials.",
+   "gold_types": [
+    "Journal Article",
+    "Meta-Analysis",
+    "Research Support, Non-U.S. Gov't",
+    "Systematic Review"
+   ],
+   "live_best_rank_at_200": null
+  },
+  {
+   "video": "v109",
+   "claim": "c3",
+   "group": "t66",
+   "gold_claim": "c3",
+   "pmid": "31422062",
+   "stage": "never",
+   "claim_worst_query": "untranslated",
+   "claim_best_query": "lost_subject",
+   "gold_title": "Cardiovascular, mortality, and kidney outcomes with GLP-1 receptor agonists in patients with type 2 diabetes: a systematic review and meta-analysis of cardiovascular outcome trials.",
+   "gold_types": [
+    "Journal Article",
+    "Meta-Analysis",
+    "Research Support, Non-U.S. Gov't",
+    "Systematic Review"
+   ],
+   "live_best_rank_at_200": null
+  },
+  {
+   "video": "v109",
+   "claim": "c3",
+   "group": "t66",
+   "gold_claim": "c3",
+   "pmid": "37952131",
+   "stage": "never",
+   "claim_worst_query": "untranslated",
+   "claim_best_query": "lost_subject",
+   "gold_title": "Semaglutide and Cardiovascular Outcomes in Obesity without Diabetes.",
+   "gold_types": [
+    "Equivalence Trial",
+    "Journal Article",
+    "Multicenter Study",
+    "Randomized Controlled Trial"
+   ],
+   "live_best_rank_at_200": null
+  },
+  {
+   "video": "v109",
+   "claim": "c5",
+   "group": "t66",
+   "gold_claim": "c5",
+   "pmid": "38018310",
+   "stage": "never",
+   "claim_worst_query": "untranslated",
+   "claim_best_query": "lost_subject",
+   "gold_title": "Glucagon-like peptide-1 receptor agonists and risk of thyroid cancer: A systematic review and meta-analysis of randomized controlled trials.",
+   "gold_types": [
+    "Meta-Analysis",
+    "Systematic Review",
+    "Journal Article"
+   ],
+   "live_best_rank_at_200": 34
+  },
+  {
+   "video": "v109",
+   "claim": "c5",
+   "group": "t66",
+   "gold_claim": "c5",
+   "pmid": "40437949",
+   "stage": "never",
+   "claim_worst_query": "untranslated",
+   "claim_best_query": "lost_subject",
+   "gold_title": "GLP-1 receptor agonists and the risk for cancer: A meta-analysis of randomized controlled trials.",
+   "gold_types": [
+    "Journal Article",
+    "Meta-Analysis"
+   ],
+   "live_best_rank_at_200": null
+  },
+  {
+   "video": "v114",
+   "claim": "c1",
+   "group": "t66",
+   "gold_claim": "c2",
+   "pmid": "24651634",
+   "stage": "never",
+   "claim_worst_query": "untranslated",
+   "claim_best_query": "well_formed",
+   "gold_title": "Compared with usual sodium intake, low- and excessive-sodium diets are associated with increased mortality: a meta-analysis.",
+   "gold_types": [
+    "Journal Article",
+    "Meta-Analysis",
+    "Research Support, Non-U.S. Gov't",
+    "Review"
+   ],
+   "live_best_rank_at_200": null
+  },
+  {
+   "video": "v114",
+   "claim": "c1",
+   "group": "t66",
+   "gold_claim": "c2",
+   "pmid": "34579105",
+   "stage": "never",
+   "claim_worst_query": "untranslated",
+   "claim_best_query": "well_formed",
+   "gold_title": "Sodium Intake and Health: What Should We Recommend Based on the Current Evidence?",
+   "gold_types": [
+    "Journal Article",
+    "Review"
+   ],
+   "live_best_rank_at_200": null
+  },
+  {
+   "video": "v114",
+   "claim": "c1",
+   "group": "t66",
+   "gold_claim": "c2",
+   "pmid": "35944931",
+   "stage": "dropped",
+   "claim_worst_query": "untranslated",
+   "claim_best_query": "well_formed",
+   "rerank_position": 22,
+   "relevance": 0.0,
+   "drop_reason": "below_threshold",
+   "gold_title": "Replacing salt with low-sodium salt substitutes (LSSS) for cardiovascular health in adults, children and pregnant women.",
+   "gold_types": [
+    "Journal Article",
+    "Research Support, Non-U.S. Gov't",
+    "Systematic Review"
+   ],
+   "live_best_rank_at_200": 15
+  },
+  {
+   "video": "v114",
+   "claim": "c2",
+   "group": "t66",
+   "gold_claim": "c3",
+   "pmid": "24808490",
+   "stage": "never",
+   "claim_worst_query": "untranslated",
+   "claim_best_query": "well_formed",
+   "gold_title": "Dietary sugars and cardiometabolic risk: systematic review and meta-analyses of randomized controlled trials of the effects on blood pressure and lipids.",
+   "gold_types": [
+    "Journal Article",
+    "Meta-Analysis",
+    "Research Support, Non-U.S. Gov't",
+    "Systematic Review"
+   ],
+   "live_best_rank_at_200": null
+  },
+  {
+   "video": "v122",
+   "claim": "c1",
+   "group": "t66",
+   "gold_claim": "c1",
+   "pmid": "16214597",
+   "stage": "never",
+   "claim_worst_query": "untranslated",
+   "claim_best_query": "lost_subject",
+   "gold_title": "Efficacy and safety of cholesterol-lowering treatment: prospective meta-analysis of data from 90,056 participants in 14 randomised trials of statins.",
+   "gold_types": [
+    "Journal Article",
+    "Meta-Analysis",
+    "Research Support, Non-U.S. Gov't"
+   ],
+   "live_best_rank_at_200": null
+  },
+  {
+   "video": "v122",
+   "claim": "c2",
+   "group": "t66",
+   "gold_claim": "c2",
+   "pmid": "35480616",
+   "stage": "never",
+   "claim_worst_query": "untranslated",
+   "claim_best_query": "well_formed",
+   "gold_title": "Do medicines commonly used by older adults impact their nutrient status?",
+   "gold_types": [
+    "Journal Article",
+    "Review"
+   ],
+   "live_best_rank_at_200": null
+  },
+  {
+   "video": "v122",
+   "claim": "c3",
+   "group": "t66",
+   "gold_claim": "c3",
+   "pmid": "16214597",
+   "stage": "never",
+   "claim_worst_query": "untranslated",
+   "claim_best_query": "well_formed",
+   "gold_title": "Efficacy and safety of cholesterol-lowering treatment: prospective meta-analysis of data from 90,056 participants in 14 randomised trials of statins.",
+   "gold_types": [
+    "Journal Article",
+    "Meta-Analysis",
+    "Research Support, Non-U.S. Gov't"
+   ],
+   "live_best_rank_at_200": null
+  },
+  {
+   "video": "v122",
+   "claim": "c3",
+   "group": "t66",
+   "gold_claim": "c3",
+   "pmid": "33317019",
+   "stage": "dropped",
+   "claim_worst_query": "untranslated",
+   "claim_best_query": "well_formed",
+   "rerank_position": 34,
+   "relevance": 0.0,
+   "drop_reason": "below_threshold",
+   "gold_title": "The Effect of Low-Fat and Low-Carbohydrate Diets on Weight Loss and Lipid Levels: A Systematic Review and Meta-Analysis.",
+   "gold_types": [
+    "Journal Article",
+    "Meta-Analysis",
+    "Systematic Review"
+   ],
+   "live_best_rank_at_200": 19
+  },
+  {
+   "video": "v135",
+   "claim": "c1",
+   "group": "other_tune",
+   "gold_claim": "c1",
+   "pmid": "39384016",
+   "stage": "never",
+   "claim_worst_query": "stopword_pronoun",
+   "claim_best_query": "stopword_pronoun",
+   "gold_title": "Evaluation of Benzene Presence and Formation in Benzoyl Peroxide Drug Products.",
+   "gold_types": [
+    "Journal Article"
+   ],
+   "live_best_rank_at_200": null
+  }
+ ],
+ "claims": [
+  {
+   "video": "v11",
+   "claim": "c1",
+   "group": "t66",
+   "text": "seed oils being bad",
+   "verdict": "CONTRADICTED",
+   "gold_claim": null,
+   "gold_verdict": null,
+   "gold_pmids": [],
+   "language": "und",
+   "n_pool": 59,
+   "n_kept": 10,
+   "queries": [
+    {
+     "query": "(\"Plant Oils\"[MeSH Terms] OR \"seed oils\"[tiab] OR \"vegetable oils\"[tiab])",
+     "kind": "question",
+     "class": "well_formed"
+    },
+    {
+     "query": "seed oils being",
+     "kind": "claim_text",
+     "class": "well_formed"
+    }
+   ],
+   "lost_referents": [],
+   "wrong_concept": null,
+   "worst": "well_formed",
+   "best": "well_formed"
+  },
+  {
+   "video": "v11",
+   "claim": "c2",
+   "group": "t66",
+   "text": "saturated fats, which are totally fine",
+   "verdict": "MIXED",
+   "gold_claim": "c1",
+   "gold_verdict": "MIXED",
+   "gold_pmids": [
+    "40416032",
+    "32428300"
+   ],
+   "language": "en",
+   "n_pool": 57,
+   "n_kept": 10,
+   "queries": [
+    {
+     "query": "(\"saturated fat\"[tiab] OR \"saturated fatty acids\"[tiab])",
+     "kind": "question",
+     "class": "well_formed"
+    },
+    {
+     "query": "saturated fats",
+     "kind": "claim_text",
+     "class": "well_formed"
+    }
+   ],
+   "lost_referents": [],
+   "wrong_concept": null,
+   "worst": "well_formed",
+   "best": "well_formed"
+  },
+  {
+   "video": "v11",
+   "claim": "c3",
+   "group": "t66",
+   "text": "in almost every study, the people are months later healthier",
+   "verdict": "INSUFFICIENT_EVIDENCE",
+   "gold_claim": "c2",
+   "gold_verdict": "MIXED",
+   "gold_pmids": [
+    "32428300",
+    "25161045",
+    "40416032"
+   ],
+   "language": "en",
+   "n_pool": 37,
+   "n_kept": 10,
+   "queries": [
+    {
+     "query": "almost months healthier",
+     "kind": "keywords",
+     "class": "stopword_pronoun"
+    },
+    {
+     "query": "almost months later healthier",
+     "kind": "claim_text",
+     "class": "stopword_pronoun"
+    }
+   ],
+   "lost_referents": [],
+   "wrong_concept": null,
+   "worst": "stopword_pronoun",
+   "best": "stopword_pronoun"
+  },
+  {
+   "video": "v11",
+   "claim": "c4",
+   "group": "t66",
+   "text": "inferring that seed oil should be bad for you based on various cooking process modifications",
+   "verdict": "INSUFFICIENT_EVIDENCE",
+   "gold_claim": null,
+   "gold_verdict": null,
+   "gold_pmids": [],
+   "language": "en",
+   "n_pool": 58,
+   "n_kept": 10,
+   "queries": [
+    {
+     "query": "(\"Plant Oils\"[MeSH Terms] OR \"seed oils\"[tiab] OR \"vegetable oils\"[tiab])",
+     "kind": "question",
+     "class": "well_formed"
+    },
+    {
+     "query": "inferring seed oil should based various",
+     "kind": "claim_text",
+     "class": "well_formed"
+    }
+   ],
+   "lost_referents": [],
+   "wrong_concept": null,
+   "worst": "well_formed",
+   "best": "well_formed"
+  },
+  {
+   "video": "v11",
+   "claim": "c6",
+   "group": "t66",
+   "text": "seed oils are super great for your health. They're totally fine",
+   "verdict": "MIXED",
+   "gold_claim": "c3",
+   "gold_verdict": "MIXED",
+   "gold_pmids": [
+    "25161045",
+    "37513547",
+    "39820582",
+    "23386268"
+   ],
+   "language": "en",
+   "n_pool": 40,
+   "n_kept": 10,
+   "queries": [
+    {
+     "query": "(\"Plant Oils\"[MeSH Terms] OR \"seed oils\"[tiab] OR \"vegetable oils\"[tiab])",
+     "kind": "question",
+     "class": "well_formed"
+    },
+    {
+     "query": "seed oils health they're",
+     "kind": "claim_text",
+     "class": "well_formed"
+    }
+   ],
+   "lost_referents": [],
+   "wrong_concept": null,
+   "worst": "well_formed",
+   "best": "well_formed"
+  },
+  {
+   "video": "v21",
+   "claim": "c1",
+   "group": "other_tune",
+   "text": "You'll reduce abdominal fat.",
+   "verdict": "CONTRADICTED",
+   "gold_claim": "c1",
+   "gold_verdict": "SUPPORTED",
+   "gold_pmids": [
+    "38351580"
+   ],
+   "language": "und",
+   "n_pool": 3,
+   "n_kept": 1,
+   "queries": [
+    {
+     "query": "you'll abdominal fat",
+     "kind": "keywords",
+     "class": "fragment"
+    },
+    {
+     "query": "you'll abdominal",
+     "kind": "keywords",
+     "class": "stopword_pronoun"
+    }
+   ],
+   "lost_referents": [
+    [
+     "subject",
+     "almonds"
+    ],
+    [
+     "topic",
+     "almonds"
+    ]
+   ],
+   "wrong_concept": null,
+   "worst": "stopword_pronoun",
+   "best": "fragment"
+  },
+  {
+   "video": "v21",
+   "claim": "c3",
+   "group": "other_tune",
+   "text": "[Almonds] you'll have a healthy heart.",
+   "verdict": "INSUFFICIENT_EVIDENCE",
+   "gold_claim": null,
+   "gold_verdict": null,
+   "gold_pmids": [],
+   "language": "en",
+   "n_pool": 40,
+   "n_kept": 10,
+   "queries": [
+    {
+     "query": "(\"Prunus dulcis\"[MeSH Terms] OR almond[tiab])",
+     "kind": "question",
+     "class": "well_formed"
+    },
+    {
+     "query": "almonds you'll healthy heart",
+     "kind": "claim_text",
+     "class": "well_formed"
+    }
+   ],
+   "lost_referents": [],
+   "wrong_concept": null,
+   "worst": "well_formed",
+   "best": "well_formed"
+  },
+  {
+   "video": "v21",
+   "claim": "c5",
+   "group": "other_tune",
+   "text": "[Almonds] reduce your hunger.",
+   "verdict": "SUPPORTED",
+   "gold_claim": "c7",
+   "gold_verdict": "INSUFFICIENT_EVIDENCE",
+   "gold_pmids": [
+    "38967674"
+   ],
+   "language": "en",
+   "n_pool": 60,
+   "n_kept": 10,
+   "queries": [
+    {
+     "query": "(\"Prunus dulcis\"[MeSH Terms] OR almond[tiab])",
+     "kind": "question",
+     "class": "well_formed"
+    },
+    {
+     "query": "almonds hunger",
+     "kind": "claim_text",
+     "class": "well_formed"
+    }
+   ],
+   "lost_referents": [],
+   "wrong_concept": null,
+   "worst": "well_formed",
+   "best": "well_formed"
+  },
+  {
+   "video": "v21",
+   "claim": "c8",
+   "group": "other_tune",
+   "text": "You'll be in a good mood.",
+   "verdict": "INSUFFICIENT_EVIDENCE",
+   "gold_claim": null,
+   "gold_verdict": null,
+   "gold_pmids": [],
+   "language": "und",
+   "n_pool": 9,
+   "n_kept": 4,
+   "queries": [
+    {
+     "query": "you'll mood",
+     "kind": "keywords",
+     "class": "stopword_pronoun"
+    }
+   ],
+   "lost_referents": [
+    [
+     "subject",
+     "almonds"
+    ],
+    [
+     "topic",
+     "almonds"
+    ]
+   ],
+   "wrong_concept": null,
+   "worst": "stopword_pronoun",
+   "best": "stopword_pronoun"
+  },
+  {
+   "video": "v21",
+   "claim": "c10",
+   "group": "other_tune",
+   "text": "You'll sleep better.",
+   "verdict": "INSUFFICIENT_EVIDENCE",
+   "gold_claim": null,
+   "gold_verdict": null,
+   "gold_pmids": [],
+   "language": "und",
+   "n_pool": 27,
+   "n_kept": 10,
+   "queries": [
+    {
+     "query": "you'll sleep",
+     "kind": "keywords",
+     "class": "stopword_pronoun"
+    },
+    {
+     "query": "you'll",
+     "kind": "keywords",
+     "class": "stopword_pronoun"
+    }
+   ],
+   "lost_referents": [
+    [
+     "subject",
+     "almonds"
+    ],
+    [
+     "topic",
+     "almonds"
+    ]
+   ],
+   "wrong_concept": null,
+   "worst": "stopword_pronoun",
+   "best": "stopword_pronoun"
+  },
+  {
+   "video": "v23",
+   "claim": "c1",
+   "group": "t66",
+   "text": "[Gluten] can cause everything from osteoporosis to autism",
+   "verdict": "INSUFFICIENT_EVIDENCE",
+   "gold_claim": "c1",
+   "gold_verdict": "INSUFFICIENT_EVIDENCE",
+   "gold_pmids": [],
+   "language": "en",
+   "n_pool": 34,
+   "n_kept": 10,
+   "queries": [
+    {
+     "query": "(Glutens[MeSH Terms] OR gluten[tiab]) AND ((Osteoporosis[MeSH Terms] OR osteoporosis[tiab]) OR (\"Autism Spectrum Disorder\"[MeSH Terms] OR autism[tiab]))",
+     "kind": "question",
+     "class": "well_formed"
+    },
+    {
+     "query": "gluten osteoporosis autism",
+     "kind": "claim_text",
+     "class": "well_formed"
+    }
+   ],
+   "lost_referents": [],
+   "wrong_concept": null,
+   "worst": "well_formed",
+   "best": "well_formed"
+  },
+  {
+   "video": "v23",
+   "claim": "c2",
+   "group": "t66",
+   "text": "The COVID vaccine introduction has had a catastrophic negative effect",
+   "verdict": "MIXED",
+   "gold_claim": "c2",
+   "gold_verdict": "CONTRADICTED",
+   "gold_pmids": [
+    "40711778"
+   ],
+   "language": "en",
+   "n_pool": 40,
+   "n_kept": 10,
+   "queries": [
+    {
+     "query": "(\"COVID-19 Vaccines\"[MeSH Terms] OR \"covid-19 vaccine\"[tiab])",
+     "kind": "question",
+     "class": "well_formed"
+    },
+    {
+     "query": "covid vaccine introduction catastrophic negative effect",
+     "kind": "claim_text",
+     "class": "well_formed"
+    }
+   ],
+   "lost_referents": [],
+   "wrong_concept": null,
+   "worst": "well_formed",
+   "best": "well_formed"
+  },
+  {
+   "video": "v23",
+   "claim": "c3",
+   "group": "t66",
+   "text": "this food kills 11 million",
+   "verdict": "INSUFFICIENT_EVIDENCE",
+   "gold_claim": null,
+   "gold_verdict": null,
+   "gold_pmids": [],
+   "language": "en",
+   "n_pool": 20,
+   "n_kept": 10,
+   "queries": [
+    {
+     "query": "food million",
+     "kind": "keywords",
+     "class": "stopword_pronoun"
+    }
+   ],
+   "lost_referents": [],
+   "wrong_concept": null,
+   "worst": "stopword_pronoun",
+   "best": "stopword_pronoun"
+  },
+  {
+   "video": "v23",
+   "claim": "c5",
+   "group": "t66",
+   "text": "[Proven cancer treatments are] toxic",
+   "verdict": "INSUFFICIENT_EVIDENCE",
+   "gold_claim": null,
+   "gold_verdict": null,
+   "gold_pmids": [],
+   "language": "en",
+   "n_pool": 67,
+   "n_kept": 10,
+   "queries": [
+    {
+     "query": "(Neoplasms[MeSH Terms] OR cancer[tiab] OR neoplasm[tiab] OR tumor[tiab])",
+     "kind": "question",
+     "class": "well_formed"
+    },
+    {
+     "query": "cancer treatments toxic",
+     "kind": "claim_text",
+     "class": "well_formed"
+    },
+    {
+     "query": "toxicity of cancer treatments",
+     "kind": "critic",
+     "class": "well_formed"
+    }
+   ],
+   "lost_referents": [],
+   "wrong_concept": null,
+   "worst": "well_formed",
+   "best": "well_formed"
+  },
+  {
+   "video": "v23",
+   "claim": "c6",
+   "group": "t66",
+   "text": "you can reverse autism through diet",
+   "verdict": "CONTRADICTED",
+   "gold_claim": "c3",
+   "gold_verdict": "CONTRADICTED",
+   "gold_pmids": [
+    "28612113",
+    "24789114"
+   ],
+   "language": "en",
+   "n_pool": 45,
+   "n_kept": 10,
+   "queries": [
+    {
+     "query": "(Diet[MeSH Terms] OR diet[tiab]) AND (\"Autism Spectrum Disorder\"[MeSH Terms] OR autism[tiab])",
+     "kind": "question",
+     "class": "well_formed"
+    },
+    {
+     "query": "autism through diet",
+     "kind": "claim_text",
+     "class": "well_formed"
+    }
+   ],
+   "lost_referents": [],
+   "wrong_concept": null,
+   "worst": "well_formed",
+   "best": "well_formed"
+  },
+  {
+   "video": "v39",
+   "claim": "c1",
+   "group": "t66",
+   "text": "seed oils are unhealthy, leads to inflammation, heart disease, obesity",
+   "verdict": "INSUFFICIENT_EVIDENCE",
+   "gold_claim": "c1",
+   "gold_verdict": "CONTRADICTED",
+   "gold_pmids": [
+    "25161045",
+    "37513547"
+   ],
+   "language": "en",
+   "n_pool": 40,
+   "n_kept": 2,
+   "queries": [
+    {
+     "query": "((\"Plant Oils\"[MeSH Terms] OR \"seed oils\"[tiab] OR \"vegetable oils\"[tiab]) AND ((Inflammation[MeSH Terms] OR inflammation[tiab]) OR (\"Cardiovascular Diseases\"[MeSH Terms] OR \"cardiovascular disease\"[tiab] OR \"heart disease\"[tiab]) OR (Obesity[MeSH Terms] OR obesity[tiab]))) AND (\"systematic review\"[pt] OR \"meta-analysis\"[pt] OR guideline[pt] OR \"practice guideline\"[pt] OR \"Cochrane Database Syst R",
+     "kind": "question",
+     "class": "well_formed"
+    },
+    {
+     "query": "(\"Plant Oils\"[MeSH Terms] OR \"seed oils\"[tiab] OR \"vegetable oils\"[tiab]) AND ((Inflammation[MeSH Terms] OR inflammation[tiab]) OR (\"Cardiovascular Diseases\"[MeSH Terms] OR \"cardiovascular disease\"[tiab] OR \"heart disease\"[tiab]) OR (Obesity[MeSH Terms] OR obesity[tiab]))",
+     "kind": "question",
+     "class": "well_formed"
+    },
+    {
+     "query": "seed oils unhealthy inflammation heart disease",
+     "kind": "claim_text",
+     "class": "well_formed"
+    }
+   ],
+   "lost_referents": [],
+   "wrong_concept": null,
+   "worst": "well_formed",
+   "best": "well_formed"
+  },
+  {
+   "video": "v39",
+   "claim": "c3",
+   "group": "t66",
+   "text": "carbs make you fat",
+   "verdict": "INSUFFICIENT_EVIDENCE",
+   "gold_claim": "c2",
+   "gold_verdict": "INSUFFICIENT_EVIDENCE",
+   "gold_pmids": [],
+   "language": "en",
+   "n_pool": 58,
+   "n_kept": 10,
+   "queries": [
+    {
+     "query": "(\"Dietary Carbohydrates\"[MeSH Terms] OR carbohydrate[tiab])",
+     "kind": "question",
+     "class": "well_formed"
+    },
+    {
+     "query": "carbs fat",
+     "kind": "claim_text",
+     "class": "well_formed"
+    }
+   ],
+   "lost_referents": [],
+   "wrong_concept": null,
+   "worst": "well_formed",
+   "best": "well_formed"
+  },
+  {
+   "video": "v39",
+   "claim": "c8",
+   "group": "t66",
+   "text": "The butter should be eaten as a snack and it is healthy for you to do so.",
+   "verdict": "CONTRADICTED",
+   "gold_claim": "c3",
+   "gold_verdict": "MIXED",
+   "gold_pmids": [
+    "40416032",
+    "32428300"
+   ],
+   "language": "en",
+   "n_pool": 40,
+   "n_kept": 10,
+   "queries": [
+    {
+     "query": "(Butter[MeSH Terms] OR butter[tiab])",
+     "kind": "question",
+     "class": "well_formed"
+    },
+    {
+     "query": "butter should eaten snack healthy",
+     "kind": "claim_text",
+     "class": "well_formed"
+    }
+   ],
+   "lost_referents": [],
+   "wrong_concept": null,
+   "worst": "well_formed",
+   "best": "well_formed"
+  },
+  {
+   "video": "v39",
+   "claim": "c11",
+   "group": "t66",
+   "text": "You can gain fat in a calorie deficit due to hormonal problems or endocrine dysfunction.",
+   "verdict": "INSUFFICIENT_EVIDENCE",
+   "gold_claim": "c4",
+   "gold_verdict": "INSUFFICIENT_EVIDENCE",
+   "gold_pmids": [],
+   "language": "en",
+   "n_pool": 43,
+   "n_kept": 1,
+   "queries": [
+    {
+     "query": "hormonal problems endocrine",
+     "kind": "keywords",
+     "class": "fragment"
+    },
+    {
+     "query": "gain fat calorie deficit due hormonal",
+     "kind": "claim_text",
+     "class": "fragment"
+    },
+    {
+     "query": "calorie deficit fat gain hormonal",
+     "kind": "critic",
+     "class": "well_formed"
+    },
+    {
+     "query": "endocrine dysfunction weight gain",
+     "kind": "critic",
+     "class": "well_formed"
+    }
+   ],
+   "lost_referents": [],
+   "wrong_concept": null,
+   "worst": "fragment",
+   "best": "well_formed"
+  },
+  {
+   "video": "v39",
+   "claim": "c14",
+   "group": "t66",
+   "text": "vegetables are bad for you",
+   "verdict": "CONTRADICTED",
+   "gold_claim": "c5",
+   "gold_verdict": "CONTRADICTED",
+   "gold_pmids": [
+    "28338764",
+    "33641343"
+   ],
+   "language": "en",
+   "n_pool": 36,
+   "n_kept": 10,
+   "queries": [
+    {
+     "query": "(Vegetables[MeSH Terms] OR vegetables[tiab] OR \"vegetable intake\"[tiab])",
+     "kind": "question",
+     "class": "well_formed"
+    }
+   ],
+   "lost_referents": [],
+   "wrong_concept": null,
+   "worst": "well_formed",
+   "best": "well_formed"
+  },
+  {
+   "video": "v65",
+   "claim": "c1",
+   "group": "t66",
+   "text": "if you eat [salt] you're going to give yourself a heart attack and you're going to shut down your kidneys",
+   "verdict": "MIXED",
+   "gold_claim": "c1",
+   "gold_verdict": "INSUFFICIENT_EVIDENCE",
+   "gold_pmids": [],
+   "language": "en",
+   "n_pool": 39,
+   "n_kept": 10,
+   "queries": [
+    {
+     "query": "(\"Sodium Chloride, Dietary\"[MeSH Terms] OR \"salt intake\"[tiab] OR \"sodium intake\"[tiab]) AND (\"Cardiovascular Diseases\"[MeSH Terms] OR \"cardiovascular disease\"[tiab] OR \"heart disease\"[tiab])",
+     "kind": "question",
+     "class": "well_formed"
+    },
+    {
+     "query": "eat salt you're give yourself heart",
+     "kind": "claim_text",
+     "class": "well_formed"
+    }
+   ],
+   "lost_referents": [],
+   "wrong_concept": null,
+   "worst": "well_formed",
+   "best": "well_formed"
+  },
+  {
+   "video": "v65",
+   "claim": "c2",
+   "group": "t66",
+   "text": "eating too little salt is actually more dangerous than eating too much",
+   "verdict": "CONTRADICTED",
+   "gold_claim": "c2",
+   "gold_verdict": "MIXED",
+   "gold_pmids": [
+    "41243115",
+    "23558162"
+   ],
+   "language": "en",
+   "n_pool": 59,
+   "n_kept": 10,
+   "queries": [
+    {
+     "query": "(\"Sodium Chloride, Dietary\"[MeSH Terms] OR \"salt intake\"[tiab] OR \"sodium intake\"[tiab])",
+     "kind": "question",
+     "class": "well_formed"
+    },
+    {
+     "query": "eating salt",
+     "kind": "claim_text",
+     "class": "well_formed"
+    }
+   ],
+   "lost_referents": [],
+   "wrong_concept": null,
+   "worst": "well_formed",
+   "best": "well_formed"
+  },
+  {
+   "video": "v65",
+   "claim": "c3",
+   "group": "t66",
+   "text": "[Spot urine sodium samples are] not the most accurate way to do it",
+   "verdict": "INSUFFICIENT_EVIDENCE",
+   "gold_claim": "c3",
+   "gold_verdict": "INSUFFICIENT_EVIDENCE",
+   "gold_pmids": [],
+   "language": "en",
+   "n_pool": 64,
+   "n_kept": 10,
+   "queries": [
+    {
+     "query": "(\"Sodium Chloride, Dietary\"[MeSH Terms] OR \"salt intake\"[tiab] OR \"sodium intake\"[tiab]) AND (\"Administration, Oral\"[MeSH Terms] OR oral[tiab] OR dietary[tiab])",
+     "kind": "question",
+     "class": "well_formed"
+    },
+    {
+     "query": "(\"Sodium Chloride, Dietary\"[MeSH Terms] OR \"salt intake\"[tiab] OR \"sodium intake\"[tiab])",
+     "kind": "question_core",
+     "class": "well_formed"
+    },
+    {
+     "query": "spot urine sodium samples accurate",
+     "kind": "claim_text",
+     "class": "well_formed"
+    }
+   ],
+   "lost_referents": [],
+   "wrong_concept": null,
+   "worst": "well_formed",
+   "best": "well_formed"
+  },
+  {
+   "video": "v65",
+   "claim": "c4",
+   "group": "t66",
+   "text": "the gold standard is to measure urine sodium over a 24-hour collection period, and then do that multiple times",
+   "verdict": "INSUFFICIENT_EVIDENCE",
+   "gold_claim": null,
+   "gold_verdict": null,
+   "gold_pmids": [],
+   "language": "en",
+   "n_pool": 53,
+   "n_kept": 10,
+   "queries": [
+    {
+     "query": "(\"Sodium Chloride, Dietary\"[MeSH Terms] OR \"salt intake\"[tiab] OR \"sodium intake\"[tiab])",
+     "kind": "question",
+     "class": "well_formed"
+    },
+    {
+     "query": "gold standard measure urine sodium over",
+     "kind": "claim_text",
+     "class": "well_formed"
+    }
+   ],
+   "lost_referents": [],
+   "wrong_concept": null,
+   "worst": "well_formed",
+   "best": "well_formed"
+  },
+  {
+   "video": "v65",
+   "claim": "c7",
+   "group": "t66",
+   "text": "Eating less than 3,000 milligrams per day of salt resulted in more cardiac events than eating above the threshold they told us was dangerous",
+   "verdict": "INSUFFICIENT_EVIDENCE",
+   "gold_claim": null,
+   "gold_verdict": null,
+   "gold_pmids": [],
+   "language": "en",
+   "n_pool": 39,
+   "n_kept": 0,
+   "queries": [
+    {
+     "query": "milligrams resulted cardiac",
+     "kind": "keywords",
+     "class": "fragment"
+    },
+    {
+     "query": "eating milligrams per salt resulted cardiac",
+     "kind": "claim_text",
+     "class": "well_formed"
+    },
+    {
+     "query": "milligrams resulted",
+     "kind": "keywords",
+     "class": "fragment"
+    }
+   ],
+   "lost_referents": [],
+   "wrong_concept": null,
+   "worst": "fragment",
+   "best": "well_formed"
+  },
+  {
+   "video": "v69",
+   "claim": "c4",
+   "group": "t66",
+   "text": "There's no amount that's been shown to be protective. Less is better, and none is better than less.",
+   "verdict": "INSUFFICIENT_EVIDENCE",
+   "gold_claim": "c2",
+   "gold_verdict": "SUPPORTED",
+   "gold_pmids": [
+    "37905315",
+    "25422909"
+   ],
+   "language": "en",
+   "n_pool": 5,
+   "n_kept": 1,
+   "queries": [
+    {
+     "query": "there's protective none",
+     "kind": "keywords",
+     "class": "stopword_pronoun"
+    }
+   ],
+   "lost_referents": [
+    [
+     "subject",
+     "alcohol"
+    ],
+    [
+     "outcome",
+     "cancer"
+    ]
+   ],
+   "wrong_concept": null,
+   "worst": "stopword_pronoun",
+   "best": "stopword_pronoun"
+  },
+  {
+   "video": "v69",
+   "claim": "c5",
+   "group": "t66",
+   "text": "Excess body fat is second only to smoking as a modifiable cause of cancer.",
+   "verdict": "INSUFFICIENT_EVIDENCE",
+   "gold_claim": "c3",
+   "gold_verdict": "SUPPORTED",
+   "gold_pmids": [
+    "26205840",
+    "25719336",
+    "41634393"
+   ],
+   "language": "en",
+   "n_pool": 53,
+   "n_kept": 10,
+   "queries": [
+    {
+     "query": "(Obesity[MeSH Terms] OR obesity[tiab] OR \"body fatness\"[tiab]) AND (Neoplasms[MeSH Terms] OR cancer[tiab] OR neoplasm[tiab] OR tumor[tiab])",
+     "kind": "question",
+     "class": "well_formed"
+    },
+    {
+     "query": "((Obesity[MeSH Terms] OR obesity[tiab] OR \"body fatness\"[tiab]) OR (\"Tobacco Smoking\"[MeSH Terms] OR smoking[tiab])) AND (Neoplasms[MeSH Terms] OR cancer[tiab] OR neoplasm[tiab] OR tumor[tiab])",
+     "kind": "question_core",
+     "class": "well_formed"
+    },
+    {
+     "query": "excess body fat second only smoking",
+     "kind": "claim_text",
+     "class": "well_formed"
+    }
+   ],
+   "lost_referents": [],
+   "wrong_concept": null,
+   "worst": "well_formed",
+   "best": "well_formed"
+  },
+  {
+   "video": "v69",
+   "claim": "c12",
+   "group": "t66",
+   "text": "things like beans, lentils, berries, vegetables",
+   "verdict": "NOT_VERIFIABLE",
+   "gold_claim": null,
+   "gold_verdict": null,
+   "gold_pmids": [],
+   "language": "und",
+   "n_pool": 57,
+   "n_kept": 10,
+   "queries": [
+    {
+     "query": "(Fabaceae[MeSH Terms] OR legumes[tiab]) AND (Vegetables[MeSH Terms] OR vegetables[tiab] OR \"vegetable intake\"[tiab])",
+     "kind": "question",
+     "class": "well_formed"
+    },
+    {
+     "query": "beans lentils berries vegetables",
+     "kind": "claim_text",
+     "class": "well_formed"
+    }
+   ],
+   "lost_referents": [],
+   "wrong_concept": null,
+   "worst": "well_formed",
+   "best": "well_formed"
+  },
+  {
+   "video": "v69",
+   "claim": "c13",
+   "group": "t66",
+   "text": "gotta cut out the processed meat, the bacon, the hot dogs, the deli meat, the summer sausages, that's one group as well.",
+   "verdict": "MIXED",
+   "gold_claim": "c6",
+   "gold_verdict": "SUPPORTED",
+   "gold_pmids": [
+    "40210826",
+    "33838606",
+    "34455534"
+   ],
+   "language": "en",
+   "n_pool": 35,
+   "n_kept": 10,
+   "queries": [
+    {
+     "query": "(\"Red Meat\"[MeSH Terms] OR \"processed meat\"[tiab] OR \"red meat\"[tiab])",
+     "kind": "question",
+     "class": "lost_subject"
+    },
+    {
+     "query": "cut processed meat bacon hot dogs",
+     "kind": "claim_text",
+     "class": "lost_subject"
+    }
+   ],
+   "lost_referents": [
+    [
+     "outcome",
+     "cancer"
+    ]
+   ],
+   "wrong_concept": null,
+   "worst": "lost_subject",
+   "best": "lost_subject"
+  },
+  {
+   "video": "v69",
+   "claim": "c14",
+   "group": "t66",
+   "text": "a colonoscopy ... is one of the only tests in medicine that doesn't just find cancer, it actually can prevent it.",
+   "verdict": "INSUFFICIENT_EVIDENCE",
+   "gold_claim": "c7",
+   "gold_verdict": "SUPPORTED",
+   "gold_pmids": [
+    "37737817",
+    "26257272"
+   ],
+   "language": "en",
+   "n_pool": 58,
+   "n_kept": 10,
+   "queries": [
+    {
+     "query": "(Colonoscopy[MeSH Terms] OR colonoscopy[tiab]) AND (Neoplasms[MeSH Terms] OR cancer[tiab] OR neoplasm[tiab] OR tumor[tiab])",
+     "kind": "question",
+     "class": "well_formed"
+    },
+    {
+     "query": "colonoscopy only tests medicine cancer",
+     "kind": "claim_text",
+     "class": "well_formed"
+    }
+   ],
+   "lost_referents": [],
+   "wrong_concept": null,
+   "worst": "well_formed",
+   "best": "well_formed"
+  },
+  {
+   "video": "v71",
+   "claim": "c1",
+   "group": "t66",
+   "text": "Over 80% of heart attacks and strokes are not plaque cholesterol or calcium that's blocking your arteries.",
+   "verdict": "INSUFFICIENT_EVIDENCE",
+   "gold_claim": "c1",
+   "gold_verdict": "MIXED",
+   "gold_pmids": [
+    "40935270",
+    "42416600",
+    "42735223",
+    "23629150"
+   ],
+   "language": "en",
+   "n_pool": 59,
+   "n_kept": 10,
+   "queries": [
+    {
+     "query": "(Calcium[MeSH Terms] OR calcium[tiab]) AND ((\"Cardiovascular Diseases\"[MeSH Terms] OR \"cardiovascular disease\"[tiab] OR \"heart disease\"[tiab]) OR (Stroke[MeSH Terms] OR stroke[tiab]) OR (Cholesterol[MeSH Terms] OR cholesterol[tiab]))",
+     "kind": "question",
+     "class": "wrong_concept"
+    },
+    {
+     "query": "over heart attacks strokes plaque cholesterol",
+     "kind": "claim_text",
+     "class": "wrong_concept"
+    }
+   ],
+   "lost_referents": [],
+   "wrong_concept": "the claim denies calcium/cholesterol blockage and blames clots; the concept query searches calcium AND cardiovascular disease (the negated terms), not thrombosis",
+   "worst": "wrong_concept",
+   "best": "wrong_concept"
+  },
+  {
+   "video": "v71",
+   "claim": "c3",
+   "group": "t66",
+   "text": "The biggest trigger of a clot is not cholesterol. It's not calcium.",
+   "verdict": "INSUFFICIENT_EVIDENCE",
+   "gold_claim": null,
+   "gold_verdict": null,
+   "gold_pmids": [],
+   "language": "en",
+   "n_pool": 40,
+   "n_kept": 10,
+   "queries": [
+    {
+     "query": "(Calcium[MeSH Terms] OR calcium[tiab]) AND ((\"Blood Coagulation\"[MeSH Terms] OR coagulation[tiab] OR clotting[tiab]) OR (Cholesterol[MeSH Terms] OR cholesterol[tiab]))",
+     "kind": "question",
+     "class": "wrong_concept"
+    },
+    {
+     "query": "biggest clot cholesterol calcium",
+     "kind": "claim_text",
+     "class": "wrong_concept"
+    }
+   ],
+   "lost_referents": [],
+   "wrong_concept": "'the biggest trigger of a clot is not cholesterol, not calcium': searched as calcium AND (coagulation OR cholesterol), the negated terms",
+   "worst": "wrong_concept",
+   "best": "wrong_concept"
+  },
+  {
+   "video": "v71",
+   "claim": "c4",
+   "group": "t66",
+   "text": "Number one … is the inhalation of smoke from cigarettes.",
+   "verdict": "INSUFFICIENT_EVIDENCE",
+   "gold_claim": "c2",
+   "gold_verdict": "SUPPORTED",
+   "gold_pmids": [
+    "30800285"
+   ],
+   "language": "en",
+   "n_pool": 59,
+   "n_kept": 10,
+   "queries": [
+    {
+     "query": "(\"Tobacco Smoking\"[MeSH Terms] OR smoking[tiab])",
+     "kind": "question",
+     "class": "lost_subject"
+    },
+    {
+     "query": "inhalation smoke cigarettes",
+     "kind": "claim_text",
+     "class": "lost_subject"
+    }
+   ],
+   "lost_referents": [
+    [
+     "outcome",
+     "coagulation"
+    ]
+   ],
+   "wrong_concept": null,
+   "worst": "lost_subject",
+   "best": "lost_subject"
+  },
+  {
+   "video": "v71",
+   "claim": "c7",
+   "group": "t66",
+   "text": "A solution is not to do vaping, okay? You need to just stop smoking.",
+   "verdict": "CONTRADICTED",
+   "gold_claim": null,
+   "gold_verdict": null,
+   "gold_pmids": [],
+   "language": "en",
+   "n_pool": 60,
+   "n_kept": 10,
+   "queries": [
+    {
+     "query": "(\"Tobacco Smoking\"[MeSH Terms] OR smoking[tiab])",
+     "kind": "question",
+     "class": "well_formed"
+    },
+    {
+     "query": "solution vaping smoking",
+     "kind": "claim_text",
+     "class": "well_formed"
+    }
+   ],
+   "lost_referents": [],
+   "wrong_concept": null,
+   "worst": "well_formed",
+   "best": "well_formed"
+  },
+  {
+   "video": "v71",
+   "claim": "c8",
+   "group": "t66",
+   "text": "Alcohol is another one. You're drinking alcohol. It's considered a poison to the liver. It gets in the bloodstream.",
+   "verdict": "INSUFFICIENT_EVIDENCE",
+   "gold_claim": null,
+   "gold_verdict": null,
+   "gold_pmids": [],
+   "language": "en",
+   "n_pool": 40,
+   "n_kept": 10,
+   "queries": [
+    {
+     "query": "(\"Alcohol Drinking\"[MeSH Terms] OR alcohol[tiab])",
+     "kind": "question",
+     "class": "lost_subject"
+    },
+    {
+     "query": "alcohol another you're drinking considered poison",
+     "kind": "claim_text",
+     "class": "lost_subject"
+    }
+   ],
+   "lost_referents": [
+    [
+     "outcome",
+     "coagulation"
+    ]
+   ],
+   "wrong_concept": null,
+   "worst": "lost_subject",
+   "best": "lost_subject"
+  },
+  {
+   "video": "v78",
+   "claim": "c1",
+   "group": "t66",
+   "text": "the vaccine and the booster was linked to miscarriages in pregnant women in the first trimester",
+   "verdict": "CONTRADICTED",
+   "gold_claim": "c1",
+   "gold_verdict": "CONTRADICTED",
+   "gold_pmids": [
+    "34401872",
+    "34496196",
+    "39202263"
+   ],
+   "language": "en",
+   "n_pool": 37,
+   "n_kept": 10,
+   "queries": [
+    {
+     "query": "(Vaccines[MeSH Terms] OR vaccine[tiab] OR vaccination[tiab]) AND (\"Abortion, Spontaneous\"[MeSH Terms] OR miscarriage[tiab]) AND (Pregnancy[MeSH Terms] OR pregnancy[tiab])",
+     "kind": "question",
+     "class": "well_formed"
+    },
+    {
+     "query": "(Vaccines[MeSH Terms] OR vaccine[tiab] OR vaccination[tiab]) AND (\"Abortion, Spontaneous\"[MeSH Terms] OR miscarriage[tiab])",
+     "kind": "question_core",
+     "class": "well_formed"
+    },
+    {
+     "query": "vaccine booster miscarriages pregnant women first",
+     "kind": "claim_text",
+     "class": "well_formed"
+    }
+   ],
+   "lost_referents": [],
+   "wrong_concept": null,
+   "worst": "well_formed",
+   "best": "well_formed"
+  },
+  {
+   "video": "v78",
+   "claim": "c2",
+   "group": "t66",
+   "text": "it is okay for them, for pregnant women to get vaccinated",
+   "verdict": "SUPPORTED",
+   "gold_claim": null,
+   "gold_verdict": null,
+   "gold_pmids": [],
+   "language": "en",
+   "n_pool": 73,
+   "n_kept": 10,
+   "queries": [
+    {
+     "query": "(Vaccines[MeSH Terms] OR vaccine[tiab] OR vaccination[tiab]) AND (Pregnancy[MeSH Terms] OR pregnancy[tiab])",
+     "kind": "question",
+     "class": "well_formed"
+    },
+    {
+     "query": "(Vaccines[MeSH Terms] OR vaccine[tiab] OR vaccination[tiab])",
+     "kind": "question_core",
+     "class": "well_formed"
+    },
+    {
+     "query": "pregnant women vaccinated",
+     "kind": "claim_text",
+     "class": "well_formed"
+    }
+   ],
+   "lost_referents": [],
+   "wrong_concept": null,
+   "worst": "well_formed",
+   "best": "well_formed"
+  },
+  {
+   "video": "v78",
+   "claim": "c4",
+   "group": "t66",
+   "text": "81 to 82% of women who got the vaccine in the first trimester experience a miscarriage",
+   "verdict": "CONTRADICTED",
+   "gold_claim": "c2",
+   "gold_verdict": "CONTRADICTED",
+   "gold_pmids": [
+    "34401872"
+   ],
+   "language": "en",
+   "n_pool": 39,
+   "n_kept": 10,
+   "queries": [
+    {
+     "query": "(Vaccines[MeSH Terms] OR vaccine[tiab] OR vaccination[tiab]) AND (\"Abortion, Spontaneous\"[MeSH Terms] OR miscarriage[tiab])",
+     "kind": "question",
+     "class": "well_formed"
+    },
+    {
+     "query": "women vaccine first trimester experience miscarriage",
+     "kind": "claim_text",
+     "class": "well_formed"
+    }
+   ],
+   "lost_referents": [],
+   "wrong_concept": null,
+   "worst": "well_formed",
+   "best": "well_formed"
+  },
+  {
+   "video": "v87",
+   "claim": "c1",
+   "group": "t66",
+   "text": "do not buy this water for your babies. It is very dangerous.",
+   "verdict": "INSUFFICIENT_EVIDENCE",
+   "gold_claim": "c2",
+   "gold_verdict": "INSUFFICIENT_EVIDENCE",
+   "gold_pmids": [
+    "19571048",
+    "39761023"
+   ],
+   "language": "en",
+   "n_pool": 86,
+   "n_kept": 10,
+   "queries": [
+    {
+     "query": "(\"Drinking Water\"[MeSH Terms] OR \"water intake\"[tiab]) AND (Infant[MeSH Terms] OR infants[tiab])",
+     "kind": "question",
+     "class": "well_formed"
+    },
+    {
+     "query": "(\"Drinking Water\"[MeSH Terms] OR \"water intake\"[tiab])",
+     "kind": "question_core",
+     "class": "well_formed"
+    },
+    {
+     "query": "buy water babies",
+     "kind": "claim_text",
+     "class": "well_formed"
+    },
+    {
+     "query": "fluoride water safety infants",
+     "kind": "critic",
+     "class": "well_formed"
+    }
+   ],
+   "lost_referents": [],
+   "wrong_concept": null,
+   "worst": "well_formed",
+   "best": "well_formed"
+  },
+  {
+   "video": "v87",
+   "claim": "c2",
+   "group": "t66",
+   "text": "The blood brain barrier is not fully formed until six months of age.",
+   "verdict": "INSUFFICIENT_EVIDENCE",
+   "gold_claim": "c1",
+   "gold_verdict": "CONTRADICTED",
+   "gold_pmids": [
+    "29528501"
+   ],
+   "language": "en",
+   "n_pool": 46,
+   "n_kept": 10,
+   "queries": [
+    {
+     "query": "(\"Blood-Brain Barrier\"[MeSH Terms] OR \"blood-brain barrier\"[tiab])",
+     "kind": "question",
+     "class": "well_formed"
+    },
+    {
+     "query": "blood brain barrier fully formed until",
+     "kind": "claim_text",
+     "class": "well_formed"
+    }
+   ],
+   "lost_referents": [],
+   "wrong_concept": null,
+   "worst": "well_formed",
+   "best": "well_formed"
+  },
+  {
+   "video": "v87",
+   "claim": "c3",
+   "group": "t66",
+   "text": "Fluoride therefore can cross the blood brain barrier.",
+   "verdict": "SUPPORTED",
+   "gold_claim": null,
+   "gold_verdict": null,
+   "gold_pmids": [],
+   "language": "en",
+   "n_pool": 20,
+   "n_kept": 10,
+   "queries": [
+    {
+     "query": "(Fluorides[MeSH Terms] OR fluoride[tiab]) AND (\"Blood-Brain Barrier\"[MeSH Terms] OR \"blood-brain barrier\"[tiab]) AND (Infant[MeSH Terms] OR infants[tiab])",
+     "kind": "question",
+     "class": "well_formed"
+    },
+    {
+     "query": "(Fluorides[MeSH Terms] OR fluoride[tiab]) AND (\"Blood-Brain Barrier\"[MeSH Terms] OR \"blood-brain barrier\"[tiab])",
+     "kind": "question_core",
+     "class": "well_formed"
+    },
+    {
+     "query": "fluoride therefore cross blood brain barrier",
+     "kind": "claim_text",
+     "class": "well_formed"
+    }
+   ],
+   "lost_referents": [],
+   "wrong_concept": null,
+   "worst": "well_formed",
+   "best": "well_formed"
+  },
+  {
+   "video": "v87",
+   "claim": "c4",
+   "group": "t66",
+   "text": "In infants, you do not want fluoride in the brain of a developing brain that's a really really bad idea.",
+   "verdict": "INSUFFICIENT_EVIDENCE",
+   "gold_claim": null,
+   "gold_verdict": null,
+   "gold_pmids": [],
+   "language": "en",
+   "n_pool": 58,
+   "n_kept": 10,
+   "queries": [
+    {
+     "query": "(Fluorides[MeSH Terms] OR fluoride[tiab]) AND (Infant[MeSH Terms] OR infants[tiab])",
+     "kind": "question",
+     "class": "well_formed"
+    },
+    {
+     "query": "(Fluorides[MeSH Terms] OR fluoride[tiab])",
+     "kind": "question_core",
+     "class": "well_formed"
+    },
+    {
+     "query": "infants fluoride brain developing idea",
+     "kind": "claim_text",
+     "class": "well_formed"
+    }
+   ],
+   "lost_referents": [],
+   "wrong_concept": null,
+   "worst": "well_formed",
+   "best": "well_formed"
+  },
+  {
+   "video": "v87",
+   "claim": "c7",
+   "group": "t66",
+   "text": "Babies need to be drinking breast milk otherwise they need to be drinking distilled water or reverse osmosis water with minerals added to it",
+   "verdict": "INSUFFICIENT_EVIDENCE",
+   "gold_claim": null,
+   "gold_verdict": null,
+   "gold_pmids": [],
+   "language": "en",
+   "n_pool": 20,
+   "n_kept": 1,
+   "queries": [
+    {
+     "query": "(\"Milk, Human\"[MeSH Terms] OR \"breast milk\"[tiab] OR \"human milk\"[tiab]) AND (\"Drinking Water\"[MeSH Terms] OR \"water intake\"[tiab]) AND (Infant[MeSH Terms] OR infants[tiab])",
+     "kind": "question",
+     "class": "well_formed"
+    },
+    {
+     "query": "(\"Milk, Human\"[MeSH Terms] OR \"breast milk\"[tiab] OR \"human milk\"[tiab]) AND (\"Drinking Water\"[MeSH Terms] OR \"water intake\"[tiab])",
+     "kind": "question_core",
+     "class": "well_formed"
+    },
+    {
+     "query": "babies drinking breast milk otherwise distilled",
+     "kind": "claim_text",
+     "class": "well_formed"
+    }
+   ],
+   "lost_referents": [],
+   "wrong_concept": null,
+   "worst": "well_formed",
+   "best": "well_formed"
+  },
+  {
+   "video": "v88",
+   "claim": "c1",
+   "group": "t66",
+   "text": "los espermatosoides que van a ser mujeres son más resistentes que los espermatosoides que van a ser varones",
+   "verdict": "INSUFFICIENT_EVIDENCE",
+   "gold_claim": "c1",
+   "gold_verdict": "INSUFFICIENT_EVIDENCE",
+   "gold_pmids": [],
+   "language": "es",
+   "n_pool": 6,
+   "n_kept": 2,
+   "queries": [
+    {
+     "query": "espermatosoides mujeres resistentes",
+     "kind": "keywords",
+     "class": "untranslated"
+    },
+    {
+     "query": "espermatosoides mujeres resistentes varones",
+     "kind": "claim_text",
+     "class": "untranslated"
+    }
+   ],
+   "lost_referents": [],
+   "wrong_concept": null,
+   "worst": "untranslated",
+   "best": "untranslated"
+  },
+  {
+   "video": "v88",
+   "claim": "c2",
+   "group": "t66",
+   "text": "existe un método donde se programan las relaciones un día específico en el siglo [ciclo] de la mujer",
+   "verdict": "INSUFFICIENT_EVIDENCE",
+   "gold_claim": null,
+   "gold_verdict": null,
+   "gold_pmids": [],
+   "language": "es",
+   "n_pool": 35,
+   "n_kept": 1,
+   "queries": [
+    {
+     "query": "programan relaciones específico",
+     "kind": "keywords",
+     "class": "untranslated"
+    },
+    {
+     "query": "existe método donde programan relaciones específico",
+     "kind": "claim_text",
+     "class": "untranslated"
+    },
+    {
+     "query": "relaciones específico",
+     "kind": "keywords",
+     "class": "untranslated"
+    },
+    {
+     "query": "fertility awareness methods",
+     "kind": "critic",
+     "class": "well_formed"
+    }
+   ],
+   "lost_referents": [],
+   "wrong_concept": null,
+   "worst": "untranslated",
+   "best": "well_formed"
+  },
+  {
+   "video": "v88",
+   "claim": "c3",
+   "group": "t66",
+   "text": "Si las relaciones ocurren muy cerca al día de la ovulación, pues hay más probabilidades de tener un varón.",
+   "verdict": "CONTRADICTED",
+   "gold_claim": "c2",
+   "gold_verdict": "CONTRADICTED",
+   "gold_pmids": [
+    "7477165",
+    "1836712"
+   ],
+   "language": "es",
+   "n_pool": 40,
+   "n_kept": 10,
+   "queries": [
+    {
+     "query": "((Ovulation[MeSH Terms] OR ovulation[tiab]) OR (\"Sex Preselection\"[MeSH Terms] OR \"sex selection\"[tiab] OR \"sex ratio\"[tiab]))",
+     "kind": "question",
+     "class": "well_formed"
+    },
+    {
+     "query": "si relaciones ocurren cerca ovulación pues",
+     "kind": "claim_text",
+     "class": "untranslated"
+    }
+   ],
+   "lost_referents": [],
+   "wrong_concept": null,
+   "worst": "untranslated",
+   "best": "well_formed"
+  },
+  {
+   "video": "v88",
+   "claim": "c4",
+   "group": "t66",
+   "text": "si las relaciones ocurren 3 días antes de la ovulación, la probabilidad de tener una niña es mayor.",
+   "verdict": "CONTRADICTED",
+   "gold_claim": "c3",
+   "gold_verdict": "CONTRADICTED",
+   "gold_pmids": [
+    "7477165"
+   ],
+   "language": "es",
+   "n_pool": 40,
+   "n_kept": 10,
+   "queries": [
+    {
+     "query": "((Ovulation[MeSH Terms] OR ovulation[tiab]) OR (\"Sex Preselection\"[MeSH Terms] OR \"sex selection\"[tiab] OR \"sex ratio\"[tiab]))",
+     "kind": "question",
+     "class": "well_formed"
+    },
+    {
+     "query": "si relaciones ocurren antes ovulación probabilidad",
+     "kind": "claim_text",
+     "class": "untranslated"
+    }
+   ],
+   "lost_referents": [],
+   "wrong_concept": null,
+   "worst": "untranslated",
+   "best": "well_formed"
+  },
+  {
+   "video": "v88",
+   "claim": "c5",
+   "group": "t66",
+   "text": "los espermatosoides que van a ser mujeres sobreviven más días.",
+   "verdict": "INSUFFICIENT_EVIDENCE",
+   "gold_claim": "c1",
+   "gold_verdict": "INSUFFICIENT_EVIDENCE",
+   "gold_pmids": [],
+   "language": "es",
+   "n_pool": 2,
+   "n_kept": 0,
+   "queries": [
+    {
+     "query": "espermatosoides mujeres sobreviven",
+     "kind": "keywords",
+     "class": "untranslated"
+    },
+    {
+     "query": "espermatosoides sobreviven",
+     "kind": "keywords",
+     "class": "untranslated"
+    }
+   ],
+   "lost_referents": [],
+   "wrong_concept": null,
+   "worst": "untranslated",
+   "best": "untranslated"
+  },
+  {
+   "video": "v92",
+   "claim": "c1",
+   "group": "t66",
+   "text": "You can heal any kind of disease that you have for free.",
+   "verdict": "INSUFFICIENT_EVIDENCE",
+   "gold_claim": "c1",
+   "gold_verdict": "INSUFFICIENT_EVIDENCE",
+   "gold_pmids": [],
+   "language": "en",
+   "n_pool": 20,
+   "n_kept": 9,
+   "queries": [
+    {
+     "query": "any disease free",
+     "kind": "keywords",
+     "class": "fragment"
+    }
+   ],
+   "lost_referents": [
+    [
+     "subject",
+     "grounding"
+    ],
+    [
+     "topic",
+     "grounding"
+    ]
+   ],
+   "wrong_concept": null,
+   "worst": "fragment",
+   "best": "fragment"
+  },
+  {
+   "video": "v92",
+   "claim": "c2",
+   "group": "t66",
+   "text": "[Grounding] will disrupt the inflammation cycle enough for your body to start repairing itself.",
+   "verdict": "INSUFFICIENT_EVIDENCE",
+   "gold_claim": null,
+   "gold_verdict": null,
+   "gold_pmids": [],
+   "language": "en",
+   "n_pool": 20,
+   "n_kept": 10,
+   "queries": [
+    {
+     "query": "(grounding[tiab] OR earthing[tiab]) AND (Inflammation[MeSH Terms] OR inflammation[tiab])",
+     "kind": "question",
+     "class": "well_formed"
+    },
+    {
+     "query": "grounding disrupt inflammation cycle enough body",
+     "kind": "claim_text",
+     "class": "well_formed"
+    }
+   ],
+   "lost_referents": [],
+   "wrong_concept": null,
+   "worst": "well_formed",
+   "best": "well_formed"
+  },
+  {
+   "video": "v92",
+   "claim": "c3",
+   "group": "t66",
+   "text": "A body that is consistently grounded cannot sustain chronic inflammation.",
+   "verdict": "UNSUPPORTED",
+   "gold_claim": "c2",
+   "gold_verdict": "INSUFFICIENT_EVIDENCE",
+   "gold_pmids": [],
+   "language": "en",
+   "n_pool": 54,
+   "n_kept": 10,
+   "queries": [
+    {
+     "query": "(grounding[tiab] OR earthing[tiab]) AND (Inflammation[MeSH Terms] OR inflammation[tiab])",
+     "kind": "question",
+     "class": "well_formed"
+    },
+    {
+     "query": "body consistently grounded cannot sustain chronic",
+     "kind": "claim_text",
+     "class": "well_formed"
+    },
+    {
+     "query": "(grounding[tiab] OR earthing[tiab])",
+     "kind": "intervention_only",
+     "class": "well_formed"
+    }
+   ],
+   "lost_referents": [],
+   "wrong_concept": null,
+   "worst": "well_formed",
+   "best": "well_formed"
+  },
+  {
+   "video": "v92",
+   "claim": "c4",
+   "group": "t66",
+   "text": "Inflammation is the ROOT CAUSE Of every disease known to man",
+   "verdict": "CONTRADICTED",
+   "gold_claim": "c3",
+   "gold_verdict": "INSUFFICIENT_EVIDENCE",
+   "gold_pmids": [],
+   "language": "en",
+   "n_pool": 60,
+   "n_kept": 10,
+   "queries": [
+    {
+     "query": "(Inflammation[MeSH Terms] OR inflammation[tiab])",
+     "kind": "question",
+     "class": "lost_subject"
+    },
+    {
+     "query": "inflammation root disease known",
+     "kind": "claim_text",
+     "class": "lost_subject"
+    }
+   ],
+   "lost_referents": [
+    [
+     "topic",
+     "grounding"
+    ]
+   ],
+   "wrong_concept": null,
+   "worst": "lost_subject",
+   "best": "lost_subject"
+  },
+  {
+   "video": "v92",
+   "claim": "c5",
+   "group": "t66",
+   "text": "You can start healing for free, and it's really simple. Get your body grounded.",
+   "verdict": "INSUFFICIENT_EVIDENCE",
+   "gold_claim": null,
+   "gold_verdict": null,
+   "gold_pmids": [],
+   "language": "en",
+   "n_pool": 40,
+   "n_kept": 10,
+   "queries": [
+    {
+     "query": "(grounding[tiab] OR earthing[tiab])",
+     "kind": "question",
+     "class": "well_formed"
+    },
+    {
+     "query": "start healing free simple body grounded",
+     "kind": "claim_text",
+     "class": "well_formed"
+    }
+   ],
+   "lost_referents": [],
+   "wrong_concept": null,
+   "worst": "well_formed",
+   "best": "well_formed"
+  },
+  {
+   "video": "v94",
+   "claim": "c1",
+   "group": "t66",
+   "text": "Sanidad admite ahora que sí que más de 35.000 vacunados murieron a causa del coronavirus",
+   "verdict": "INSUFFICIENT_EVIDENCE",
+   "gold_claim": "c1",
+   "gold_verdict": "INSUFFICIENT_EVIDENCE",
+   "gold_pmids": [],
+   "language": "es",
+   "n_pool": 60,
+   "n_kept": 10,
+   "queries": [
+    {
+     "query": "(Vaccines[MeSH Terms] OR vaccine[tiab] OR vaccination[tiab]) AND (\"COVID-19\"[MeSH Terms] OR \"covid-19\"[tiab] OR \"sars-cov-2\"[tiab])",
+     "kind": "question",
+     "class": "well_formed"
+    },
+    {
+     "query": "sanidad admite vacunados murieron causa coronavirus",
+     "kind": "claim_text",
+     "class": "untranslated"
+    },
+    {
+     "query": "COVID-19 deaths among vaccinated in Spain",
+     "kind": "critic",
+     "class": "well_formed"
+    }
+   ],
+   "lost_referents": [],
+   "wrong_concept": null,
+   "worst": "untranslated",
+   "best": "well_formed"
+  },
+  {
+   "video": "v94",
+   "claim": "c3",
+   "group": "t66",
+   "text": "7,5 millones de personas vacunadas se terminaron contagiando del COVID y fallecieron más de 31.000 personas",
+   "verdict": "INSUFFICIENT_EVIDENCE",
+   "gold_claim": "c2",
+   "gold_verdict": "INSUFFICIENT_EVIDENCE",
+   "gold_pmids": [],
+   "language": "es",
+   "n_pool": 40,
+   "n_kept": 10,
+   "queries": [
+    {
+     "query": "(\"COVID-19\"[MeSH Terms] OR \"covid-19\"[tiab] OR \"sars-cov-2\"[tiab])",
+     "kind": "question",
+     "class": "lost_subject"
+    },
+    {
+     "query": "millones vacunadas terminaron contagiando \"covid y\" fallecieron",
+     "kind": "claim_text",
+     "class": "untranslated"
+    }
+   ],
+   "lost_referents": [
+    [
+     "topic",
+     "vaccines"
+    ]
+   ],
+   "wrong_concept": null,
+   "worst": "untranslated",
+   "best": "lost_subject"
+  },
+  {
+   "video": "v94",
+   "claim": "c4",
+   "group": "t66",
+   "text": "si nosotros nos metíamos en la página de sanidad ya se nos advertía de que había riesgos asociados a la vacuna",
+   "verdict": "INSUFFICIENT_EVIDENCE",
+   "gold_claim": null,
+   "gold_verdict": null,
+   "gold_pmids": [],
+   "language": "es",
+   "n_pool": 40,
+   "n_kept": 10,
+   "queries": [
+    {
+     "query": "(Vaccines[MeSH Terms] OR vaccine[tiab] OR vaccination[tiab])",
+     "kind": "question",
+     "class": "well_formed"
+    },
+    {
+     "query": "si nosotros metíamos página sanidad advertía",
+     "kind": "claim_text",
+     "class": "untranslated"
+    }
+   ],
+   "lost_referents": [],
+   "wrong_concept": null,
+   "worst": "untranslated",
+   "best": "well_formed"
+  },
+  {
+   "video": "v95",
+   "claim": "c1",
+   "group": "t66",
+   "text": "At least 10 nurses from one maternity ward at a Massachusetts hospital have been diagnosed with brain tumors.",
+   "verdict": "INSUFFICIENT_EVIDENCE",
+   "gold_claim": "c1",
+   "gold_verdict": "INSUFFICIENT_EVIDENCE",
+   "gold_pmids": [],
+   "language": "en",
+   "n_pool": 40,
+   "n_kept": 10,
+   "queries": [
+    {
+     "query": "(\"Brain Neoplasms\"[MeSH Terms] OR \"brain tumor\"[tiab] OR meningioma[tiab])",
+     "kind": "question",
+     "class": "well_formed"
+    },
+    {
+     "query": "least nurses maternity ward massachusetts hospital",
+     "kind": "claim_text",
+     "class": "fragment"
+    }
+   ],
+   "lost_referents": [],
+   "wrong_concept": null,
+   "worst": "fragment",
+   "best": "well_formed"
+  },
+  {
+   "video": "v95",
+   "claim": "c2",
+   "group": "t66",
+   "text": "this investigation found no environmental risks which could be linked to the development of a brain tumor",
+   "verdict": "INSUFFICIENT_EVIDENCE",
+   "gold_claim": null,
+   "gold_verdict": null,
+   "gold_pmids": [],
+   "language": "en",
+   "n_pool": 51,
+   "n_kept": 10,
+   "queries": [
+    {
+     "query": "(\"Radiation, Ionizing\"[MeSH Terms] OR \"ionizing radiation\"[tiab]) AND (\"Brain Neoplasms\"[MeSH Terms] OR \"brain tumor\"[tiab] OR meningioma[tiab])",
+     "kind": "question",
+     "class": "well_formed"
+    },
+    {
+     "query": "investigation environmental risks development brain tumor",
+     "kind": "claim_text",
+     "class": "well_formed"
+    }
+   ],
+   "lost_referents": [],
+   "wrong_concept": null,
+   "worst": "well_formed",
+   "best": "well_formed"
+  },
+  {
+   "video": "v95",
+   "claim": "c3",
+   "group": "t66",
+   "text": "none of these tumors have been proven to be cancerous",
+   "verdict": "INSUFFICIENT_EVIDENCE",
+   "gold_claim": null,
+   "gold_verdict": null,
+   "gold_pmids": [],
+   "language": "en",
+   "n_pool": 80,
+   "n_kept": 10,
+   "queries": [
+    {
+     "query": "(Neoplasms[MeSH Terms] OR cancer[tiab] OR neoplasm[tiab] OR tumor[tiab])",
+     "kind": "question",
+     "class": "well_formed"
+    },
+    {
+     "query": "none tumors cancerous",
+     "kind": "claim_text",
+     "class": "well_formed"
+    },
+    {
+     "query": "brain tumors cancerous",
+     "kind": "critic",
+     "class": "well_formed"
+    }
+   ],
+   "lost_referents": [],
+   "wrong_concept": null,
+   "worst": "well_formed",
+   "best": "well_formed"
+  },
+  {
+   "video": "v95",
+   "claim": "c6",
+   "group": "t66",
+   "text": "there is going to be extreme difficulty in trying to identify a singular cause of all of these different types of tumors",
+   "verdict": "SUPPORTED",
+   "gold_claim": null,
+   "gold_verdict": null,
+   "gold_pmids": [],
+   "language": "en",
+   "n_pool": 41,
+   "n_kept": 1,
+   "queries": [
+    {
+     "query": "(Neoplasms[MeSH Terms] OR cancer[tiab] OR neoplasm[tiab] OR tumor[tiab])",
+     "kind": "question",
+     "class": "well_formed"
+    },
+    {
+     "query": "extreme difficulty trying identify singular all",
+     "kind": "claim_text",
+     "class": "fragment"
+    }
+   ],
+   "lost_referents": [],
+   "wrong_concept": null,
+   "worst": "fragment",
+   "best": "well_formed"
+  },
+  {
+   "video": "v95",
+   "claim": "c13",
+   "group": "t66",
+   "text": "I do think that there is some type of commonality in an environmental exposure that may or may not be identified",
+   "verdict": "INSUFFICIENT_EVIDENCE",
+   "gold_claim": "c4",
+   "gold_verdict": "INSUFFICIENT_EVIDENCE",
+   "gold_pmids": [],
+   "language": "en",
+   "n_pool": 60,
+   "n_kept": 2,
+   "queries": [
+    {
+     "query": "(\"Brain Neoplasms\"[MeSH Terms] OR \"brain tumor\"[tiab] OR meningioma[tiab])",
+     "kind": "question",
+     "class": "well_formed"
+    },
+    {
+     "query": "type commonality environmental exposure identified",
+     "kind": "claim_text",
+     "class": "fragment"
+    }
+   ],
+   "lost_referents": [],
+   "wrong_concept": null,
+   "worst": "fragment",
+   "best": "well_formed"
+  },
+  {
+   "video": "v109",
+   "claim": "c1",
+   "group": "t66",
+   "text": "Es un medicamento que trata diabetes tipo 2",
+   "verdict": "INSUFFICIENT_EVIDENCE",
+   "gold_claim": "c1",
+   "gold_verdict": "SUPPORTED",
+   "gold_pmids": [
+    "27633186",
+    "30615985"
+   ],
+   "language": "es",
+   "n_pool": 40,
+   "n_kept": 10,
+   "queries": [
+    {
+     "query": "(\"Diabetes Mellitus, Type 2\"[MeSH Terms] OR \"type 2 diabetes\"[tiab])",
+     "kind": "question",
+     "class": "lost_subject"
+    },
+    {
+     "query": "medicamento trata diabetes \"tipo 2\"",
+     "kind": "claim_text",
+     "class": "untranslated"
+    }
+   ],
+   "lost_referents": [
+    [
+     "topic",
+     "semaglutide"
+    ]
+   ],
+   "wrong_concept": null,
+   "worst": "untranslated",
+   "best": "lost_subject"
+  },
+  {
+   "video": "v109",
+   "claim": "c2",
+   "group": "t66",
+   "text": "reduce el riesgo de un derrame cerebral",
+   "verdict": "INSUFFICIENT_EVIDENCE",
+   "gold_claim": "c2",
+   "gold_verdict": "SUPPORTED",
+   "gold_pmids": [
+    "27633186",
+    "31422062"
+   ],
+   "language": "es",
+   "n_pool": 86,
+   "n_kept": 10,
+   "queries": [
+    {
+     "query": "(Stroke[MeSH Terms] OR stroke[tiab])",
+     "kind": "question",
+     "class": "lost_subject"
+    },
+    {
+     "query": "derrame cerebral",
+     "kind": "claim_text",
+     "class": "untranslated"
+    },
+    {
+     "query": "stroke prevention interventions",
+     "kind": "critic",
+     "class": "lost_subject"
+    },
+    {
+     "query": "reduce stroke risk",
+     "kind": "critic",
+     "class": "lost_subject"
+    }
+   ],
+   "lost_referents": [
+    [
+     "topic",
+     "semaglutide"
+    ]
+   ],
+   "wrong_concept": null,
+   "worst": "untranslated",
+   "best": "lost_subject"
+  },
+  {
+   "video": "v109",
+   "claim": "c3",
+   "group": "t66",
+   "text": "reduce los riesgos de ataques cardíacos",
+   "verdict": "INSUFFICIENT_EVIDENCE",
+   "gold_claim": "c3",
+   "gold_verdict": "SUPPORTED",
+   "gold_pmids": [
+    "31422062",
+    "37952131"
+   ],
+   "language": "es",
+   "n_pool": 60,
+   "n_kept": 10,
+   "queries": [
+    {
+     "query": "(\"Cardiovascular Diseases\"[MeSH Terms] OR \"cardiovascular disease\"[tiab] OR \"heart disease\"[tiab])",
+     "kind": "question",
+     "class": "lost_subject"
+    },
+    {
+     "query": "riesgos ataques cardíacos",
+     "kind": "claim_text",
+     "class": "untranslated"
+    },
+    {
+     "query": "heart attack risk reduction interventions",
+     "kind": "critic",
+     "class": "lost_subject"
+    }
+   ],
+   "lost_referents": [
+    [
+     "topic",
+     "semaglutide"
+    ]
+   ],
+   "wrong_concept": null,
+   "worst": "untranslated",
+   "best": "lost_subject"
+  },
+  {
+   "video": "v109",
+   "claim": "c5",
+   "group": "t66",
+   "text": "el cual si no está llevado de la mano con un médico especialista, puede llegar a darte un tumor en la glándula tiroidea, pancreatitis, convulsiones, puedes desarrollar diabetes tipo 2, derrames cerebrales",
+   "verdict": "INSUFFICIENT_EVIDENCE",
+   "gold_claim": "c5",
+   "gold_verdict": "SUPPORTED",
+   "gold_pmids": [
+    "38018310",
+    "40437949"
+   ],
+   "language": "es",
+   "n_pool": 58,
+   "n_kept": 0,
+   "queries": [
+    {
+     "query": "(((Neoplasms[MeSH Terms] OR cancer[tiab] OR neoplasm[tiab] OR tumor[tiab]) OR (Pancreatitis[MeSH Terms] OR pancreatitis[tiab]) OR (Seizures[MeSH Terms] OR seizures[tiab]) OR (\"Diabetes Mellitus, Type 2\"[MeSH Terms] OR \"type 2 diabetes\"[tiab]) OR (Stroke[MeSH Terms] OR stroke[tiab]))) AND (\"systematic review\"[pt] OR \"meta-analysis\"[pt] OR guideline[pt] OR \"practice guideline\"[pt] OR \"Cochrane Datab",
+     "kind": "question",
+     "class": "lost_subject"
+    },
+    {
+     "query": "((Neoplasms[MeSH Terms] OR cancer[tiab] OR neoplasm[tiab] OR tumor[tiab]) OR (Pancreatitis[MeSH Terms] OR pancreatitis[tiab]) OR (Seizures[MeSH Terms] OR seizures[tiab]) OR (\"Diabetes Mellitus, Type 2\"[MeSH Terms] OR \"type 2 diabetes\"[tiab]) OR (Stroke[MeSH Terms] OR stroke[tiab]))",
+     "kind": "question",
+     "class": "lost_subject"
+    },
+    {
+     "query": "cual si llevado mano médico especialista",
+     "kind": "claim_text",
+     "class": "untranslated"
+    },
+    {
+     "query": "((Neoplasms[MeSH Terms] OR cancer[tiab] OR neoplasm[tiab] OR tumor[tiab]) AND (Pancreatitis[MeSH Terms] OR pancreatitis[tiab]) AND (Seizures[MeSH Terms] OR seizures[tiab]) AND (\"Diabetes Mellitus, Type 2\"[MeSH Terms] OR \"type 2 diabetes\"[tiab]) AND (Stroke[MeSH Terms] OR stroke[tiab])) AND (\"systematic review\"[pt] OR \"meta-analysis\"[pt] OR guideline[pt] OR \"practice guideline\"[pt] OR \"Cochrane Dat",
+     "kind": "outcome_only",
+     "class": "lost_subject"
+    },
+    {
+     "query": "(Neoplasms[MeSH Terms] OR cancer[tiab] OR neoplasm[tiab] OR tumor[tiab]) AND (Pancreatitis[MeSH Terms] OR pancreatitis[tiab]) AND (Seizures[MeSH Terms] OR seizures[tiab]) AND (\"Diabetes Mellitus, Type 2\"[MeSH Terms] OR \"type 2 diabetes\"[tiab]) AND (Stroke[MeSH Terms] OR stroke[tiab])",
+     "kind": "outcome_only",
+     "class": "lost_subject"
+    },
+    {
+     "query": "(Neoplasms[MeSH Terms] OR cancer[tiab] OR neoplasm[tiab] OR tumor[tiab]) AND (Pancreatitis[MeSH Terms] OR pancreatitis[tiab]) AND (Seizures[MeSH Terms] OR seizures[tiab]) AND \"Diabetes Mellitus\"[MeSH Terms] AND \"Cerebrovascular Disorders\"[MeSH Terms]",
+     "kind": "broader_condition",
+     "class": "lost_subject"
+    }
+   ],
+   "lost_referents": [
+    [
+     "topic",
+     "semaglutide"
+    ]
+   ],
+   "wrong_concept": null,
+   "worst": "untranslated",
+   "best": "lost_subject"
+  },
+  {
+   "video": "v109",
+   "claim": "c6",
+   "group": "t66",
+   "text": "se tiene que ir aumentando la dosis poco a poco ya que si no se hace esto tu páncreas puede dejar de funcionar",
+   "verdict": "INSUFFICIENT_EVIDENCE",
+   "gold_claim": "c10",
+   "gold_verdict": "INSUFFICIENT_EVIDENCE",
+   "gold_pmids": [],
+   "language": "es",
+   "n_pool": 1,
+   "n_kept": 0,
+   "queries": [
+    {
+     "query": "aumentando páncreas funcionar",
+     "kind": "keywords",
+     "class": "untranslated"
+    },
+    {
+     "query": "ir aumentando dosis si hace páncreas",
+     "kind": "claim_text",
+     "class": "untranslated"
+    },
+    {
+     "query": "aumentando funcionar",
+     "kind": "keywords",
+     "class": "untranslated"
+    }
+   ],
+   "lost_referents": [
+    [
+     "topic",
+     "semaglutide"
+    ]
+   ],
+   "wrong_concept": null,
+   "worst": "untranslated",
+   "best": "untranslated"
+  },
+  {
+   "video": "v114",
+   "claim": "c1",
+   "group": "t66",
+   "text": "Eliminar toda Ia sal sube la presion arterial,Y se tiene incidencia a infarto de meocardio",
+   "verdict": "INSUFFICIENT_EVIDENCE",
+   "gold_claim": "c2",
+   "gold_verdict": "MIXED",
+   "gold_pmids": [
+    "24651634",
+    "34579105",
+    "35944931"
+   ],
+   "language": "es",
+   "n_pool": 39,
+   "n_kept": 10,
+   "queries": [
+    {
+     "query": "(\"Sodium Chloride, Dietary\"[MeSH Terms] OR \"salt intake\"[tiab] OR \"sodium intake\"[tiab]) AND (\"Cardiovascular Diseases\"[MeSH Terms] OR \"cardiovascular disease\"[tiab] OR \"heart disease\"[tiab])",
+     "kind": "question",
+     "class": "well_formed"
+    },
+    {
+     "query": "eliminar ia sal sube presion arterial",
+     "kind": "claim_text",
+     "class": "untranslated"
+    }
+   ],
+   "lost_referents": [],
+   "wrong_concept": null,
+   "worst": "untranslated",
+   "best": "well_formed"
+  },
+  {
+   "video": "v114",
+   "claim": "c2",
+   "group": "t66",
+   "text": "La causa de hipertension prediabetes, el es Ja azucar de los carbohidratos refinados",
+   "verdict": "INSUFFICIENT_EVIDENCE",
+   "gold_claim": "c3",
+   "gold_verdict": "INSUFFICIENT_EVIDENCE",
+   "gold_pmids": [
+    "24808490"
+   ],
+   "language": "es",
+   "n_pool": 38,
+   "n_kept": 10,
+   "queries": [
+    {
+     "query": "(\"Dietary Carbohydrates\"[MeSH Terms] OR carbohydrate[tiab])",
+     "kind": "question",
+     "class": "well_formed"
+    },
+    {
+     "query": "causa hipertension prediabetes ja azucar carbohidratos",
+     "kind": "claim_text",
+     "class": "untranslated"
+    }
+   ],
+   "lost_referents": [],
+   "wrong_concept": null,
+   "worst": "untranslated",
+   "best": "well_formed"
+  },
+  {
+   "video": "v114",
+   "claim": "c3",
+   "group": "t66",
+   "text": "La sal es vida, el cuerpo [no] puede fabricar, sinembargo el azucar si",
+   "verdict": "INSUFFICIENT_EVIDENCE",
+   "gold_claim": "c4",
+   "gold_verdict": "INSUFFICIENT_EVIDENCE",
+   "gold_pmids": [],
+   "language": "es",
+   "n_pool": 39,
+   "n_kept": 0,
+   "queries": [
+    {
+     "query": "(\"Sodium Chloride, Dietary\"[MeSH Terms] OR \"salt intake\"[tiab] OR \"sodium intake\"[tiab])",
+     "kind": "question",
+     "class": "well_formed"
+    },
+    {
+     "query": "sal vida fabricar sinembargo azucar si",
+     "kind": "claim_text",
+     "class": "untranslated"
+    }
+   ],
+   "lost_referents": [],
+   "wrong_concept": null,
+   "worst": "untranslated",
+   "best": "well_formed"
+  },
+  {
+   "video": "v120",
+   "claim": "c1",
+   "group": "t66",
+   "text": "[el agua de mar] elimina los metales pesados del cuerpo",
+   "verdict": "UNSUPPORTED",
+   "gold_claim": "c1",
+   "gold_verdict": "UNSUPPORTED",
+   "gold_pmids": [],
+   "language": "es",
+   "n_pool": 77,
+   "n_kept": 7,
+   "queries": [
+    {
+     "query": "(Seawater[MeSH Terms] OR seawater[tiab] OR \"sea water\"[tiab]) AND (\"Metals, Heavy\"[MeSH Terms] OR \"heavy metals\"[tiab])",
+     "kind": "question",
+     "class": "well_formed"
+    },
+    {
+     "query": "agua mar elimina metales pesados",
+     "kind": "claim_text",
+     "class": "untranslated"
+    },
+    {
+     "query": "(Seawater[MeSH Terms] OR seawater[tiab] OR \"sea water\"[tiab])",
+     "kind": "intervention_only",
+     "class": "well_formed"
+    }
+   ],
+   "lost_referents": [],
+   "wrong_concept": null,
+   "worst": "untranslated",
+   "best": "well_formed"
+  },
+  {
+   "video": "v120",
+   "claim": "c2",
+   "group": "t66",
+   "text": "en la vacuna hay muchos metales pesados que no son beneficiosos para nuestro cuerpo",
+   "verdict": "INSUFFICIENT_EVIDENCE",
+   "gold_claim": "c2",
+   "gold_verdict": "INSUFFICIENT_EVIDENCE",
+   "gold_pmids": [],
+   "language": "es",
+   "n_pool": 34,
+   "n_kept": 1,
+   "queries": [
+    {
+     "query": "(Vaccines[MeSH Terms] OR vaccine[tiab] OR vaccination[tiab]) AND (\"Metals, Heavy\"[MeSH Terms] OR \"heavy metals\"[tiab])",
+     "kind": "question",
+     "class": "well_formed"
+    },
+    {
+     "query": "vacuna metales pesados beneficiosos nuestro",
+     "kind": "claim_text",
+     "class": "untranslated"
+    }
+   ],
+   "lost_referents": [],
+   "wrong_concept": null,
+   "worst": "untranslated",
+   "best": "well_formed"
+  },
+  {
+   "video": "v120",
+   "claim": "c6",
+   "group": "t66",
+   "text": "[beber agua de mar] no pasa nada",
+   "verdict": "INSUFFICIENT_EVIDENCE",
+   "gold_claim": null,
+   "gold_verdict": null,
+   "gold_pmids": [],
+   "language": "und",
+   "n_pool": 72,
+   "n_kept": 1,
+   "queries": [
+    {
+     "query": "(Seawater[MeSH Terms] OR seawater[tiab] OR \"sea water\"[tiab])",
+     "kind": "question",
+     "class": "well_formed"
+    },
+    {
+     "query": "beber agua de mar pasa nada",
+     "kind": "claim_text",
+     "class": "well_formed"
+    },
+    {
+     "query": "effects of drinking seawater on human health",
+     "kind": "critic",
+     "class": "well_formed"
+    },
+    {
+     "query": "effects of drinking seawater in humans",
+     "kind": "critic",
+     "class": "well_formed"
+    }
+   ],
+   "lost_referents": [],
+   "wrong_concept": null,
+   "worst": "well_formed",
+   "best": "well_formed"
+  },
+  {
+   "video": "v120",
+   "claim": "c7",
+   "group": "t66",
+   "text": "[el agua de mar] les va a hacer una limpieza de todo lo que han comido",
+   "verdict": "UNSUPPORTED",
+   "gold_claim": "c4",
+   "gold_verdict": "INSUFFICIENT_EVIDENCE",
+   "gold_pmids": [],
+   "language": "es",
+   "n_pool": 39,
+   "n_kept": 10,
+   "queries": [
+    {
+     "query": "(Seawater[MeSH Terms] OR seawater[tiab] OR \"sea water\"[tiab])",
+     "kind": "question",
+     "class": "well_formed"
+    },
+    {
+     "query": "agua mar limpieza han comido",
+     "kind": "claim_text",
+     "class": "untranslated"
+    }
+   ],
+   "lost_referents": [],
+   "wrong_concept": null,
+   "worst": "untranslated",
+   "best": "well_formed"
+  },
+  {
+   "video": "v120",
+   "claim": "c8",
+   "group": "t66",
+   "text": "si lo hacen constantemente va a limpiar todos los residuos que han tenido todas las veces acumuladas",
+   "verdict": "INSUFFICIENT_EVIDENCE",
+   "gold_claim": "c4",
+   "gold_verdict": "INSUFFICIENT_EVIDENCE",
+   "gold_pmids": [],
+   "language": "es",
+   "n_pool": 0,
+   "n_kept": 0,
+   "queries": [
+    {
+     "query": "constantemente residuos acumuladas",
+     "kind": "keywords",
+     "class": "untranslated"
+    },
+    {
+     "query": "si hacen constantemente limpiar residuos han",
+     "kind": "claim_text",
+     "class": "untranslated"
+    },
+    {
+     "query": "constantemente acumuladas",
+     "kind": "keywords",
+     "class": "untranslated"
+    }
+   ],
+   "lost_referents": [
+    [
+     "subject",
+     "seawater"
+    ],
+    [
+     "topic",
+     "seawater"
+    ]
+   ],
+   "wrong_concept": null,
+   "worst": "untranslated",
+   "best": "untranslated"
+  },
+  {
+   "video": "v122",
+   "claim": "c1",
+   "group": "t66",
+   "text": "esas estatinas, hacen daño al corazón",
+   "verdict": "CONTRADICTED",
+   "gold_claim": "c1",
+   "gold_verdict": "CONTRADICTED",
+   "gold_pmids": [
+    "16214597"
+   ],
+   "language": "es",
+   "n_pool": 39,
+   "n_kept": 10,
+   "queries": [
+    {
+     "query": "(\"Hydroxymethylglutaryl-CoA Reductase Inhibitors\"[MeSH Terms] OR statin[tiab])",
+     "kind": "question",
+     "class": "lost_subject"
+    },
+    {
+     "query": "estatinas hacen daño corazón",
+     "kind": "claim_text",
+     "class": "untranslated"
+    }
+   ],
+   "lost_referents": [
+    [
+     "subject",
+     "cholesterol"
+    ]
+   ],
+   "wrong_concept": null,
+   "worst": "untranslated",
+   "best": "lost_subject"
+  },
+  {
+   "video": "v122",
+   "claim": "c2",
+   "group": "t66",
+   "text": "Está demostrado que interfieren con la creación de COQ10, que necesita el músculo del corazón",
+   "verdict": "INSUFFICIENT_EVIDENCE",
+   "gold_claim": "c2",
+   "gold_verdict": "SUPPORTED",
+   "gold_pmids": [
+    "35480616"
+   ],
+   "language": "es",
+   "n_pool": 40,
+   "n_kept": 10,
+   "queries": [
+    {
+     "query": "(Ubiquinone[MeSH Terms] OR \"coenzyme q10\"[tiab])",
+     "kind": "question",
+     "class": "well_formed"
+    },
+    {
+     "query": "demostrado interfieren creación coq10 necesita músculo",
+     "kind": "claim_text",
+     "class": "untranslated"
+    }
+   ],
+   "lost_referents": [],
+   "wrong_concept": null,
+   "worst": "untranslated",
+   "best": "well_formed"
+  },
+  {
+   "video": "v122",
+   "claim": "c3",
+   "group": "t66",
+   "text": "La única forma de bajar el colesterol es bajar los carbohidratos refinados",
+   "verdict": "CONTRADICTED",
+   "gold_claim": "c3",
+   "gold_verdict": "CONTRADICTED",
+   "gold_pmids": [
+    "16214597",
+    "33317019"
+   ],
+   "language": "es",
+   "n_pool": 38,
+   "n_kept": 10,
+   "queries": [
+    {
+     "query": "(\"Dietary Carbohydrates\"[MeSH Terms] OR carbohydrate[tiab]) AND (Cholesterol[MeSH Terms] OR cholesterol[tiab])",
+     "kind": "question",
+     "class": "well_formed"
+    },
+    {
+     "query": "única bajar colesterol carbohidratos refinados",
+     "kind": "claim_text",
+     "class": "untranslated"
+    }
+   ],
+   "lost_referents": [],
+   "wrong_concept": null,
+   "worst": "untranslated",
+   "best": "well_formed"
+  },
+  {
+   "video": "v122",
+   "claim": "c4",
+   "group": "t66",
+   "text": "bajan los alimentos tipo A y automáticamente ya no tienen colesterol alto",
+   "verdict": "INSUFFICIENT_EVIDENCE",
+   "gold_claim": null,
+   "gold_verdict": null,
+   "gold_pmids": [],
+   "language": "es",
+   "n_pool": 41,
+   "n_kept": 1,
+   "queries": [
+    {
+     "query": "(Cholesterol[MeSH Terms] OR cholesterol[tiab])",
+     "kind": "question",
+     "class": "lost_subject"
+    },
+    {
+     "query": "bajan alimentos \"tipo a y\" automáticamente colesterol alto",
+     "kind": "claim_text",
+     "class": "untranslated"
+    }
+   ],
+   "lost_referents": [
+    [
+     "subject",
+     "carbohydrates"
+    ]
+   ],
+   "wrong_concept": null,
+   "worst": "untranslated",
+   "best": "lost_subject"
+  },
+  {
+   "video": "v122",
+   "claim": "c5",
+   "group": "t66",
+   "text": "no sigan con el tema del colesterol, les va a costar la salud, el corazón, la mente, trae demencia",
+   "verdict": "INSUFFICIENT_EVIDENCE",
+   "gold_claim": null,
+   "gold_verdict": null,
+   "gold_pmids": [],
+   "language": "es",
+   "n_pool": 40,
+   "n_kept": 10,
+   "queries": [
+    {
+     "query": "((Cholesterol[MeSH Terms] OR cholesterol[tiab]) OR (\"Alzheimer Disease\"[MeSH Terms] OR alzheimer[tiab] OR dementia[tiab]))",
+     "kind": "question",
+     "class": "lost_subject"
+    },
+    {
+     "query": "sigan tema colesterol costar corazón mente",
+     "kind": "claim_text",
+     "class": "untranslated"
+    }
+   ],
+   "lost_referents": [
+    [
+     "subject",
+     "statins"
+    ]
+   ],
+   "wrong_concept": null,
+   "worst": "untranslated",
+   "best": "lost_subject"
+  },
+  {
+   "video": "v135",
+   "claim": "c1",
+   "group": "other_tune",
+   "text": "a few might have about 20 parts per million",
+   "verdict": "INSUFFICIENT_EVIDENCE",
+   "gold_claim": "c1",
+   "gold_verdict": "SUPPORTED",
+   "gold_pmids": [
+    "39384016"
+   ],
+   "language": "en",
+   "n_pool": 39,
+   "n_kept": 10,
+   "queries": [
+    {
+     "query": "about parts million",
+     "kind": "keywords",
+     "class": "stopword_pronoun"
+    },
+    {
+     "query": "few about parts per million",
+     "kind": "claim_text",
+     "class": "stopword_pronoun"
+    }
+   ],
+   "lost_referents": [],
+   "wrong_concept": null,
+   "worst": "stopword_pronoun",
+   "best": "stopword_pronoun"
+  },
+  {
+   "video": "v135",
+   "claim": "c2",
+   "group": "other_tune",
+   "text": "This is 10 times more than a limit the FDA has used before",
+   "verdict": "INSUFFICIENT_EVIDENCE",
+   "gold_claim": "c2",
+   "gold_verdict": "INSUFFICIENT_EVIDENCE",
+   "gold_pmids": [],
+   "language": "en",
+   "n_pool": 60,
+   "n_kept": 10,
+   "queries": [
+    {
+     "query": "(Benzene[MeSH Terms] OR benzene[tiab])",
+     "kind": "question",
+     "class": "well_formed"
+    },
+    {
+     "query": "limit fda used before",
+     "kind": "claim_text",
+     "class": "fragment"
+    }
+   ],
+   "lost_referents": [],
+   "wrong_concept": null,
+   "worst": "fragment",
+   "best": "well_formed"
+  },
+  {
+   "video": "v135",
+   "claim": "c3",
+   "group": "other_tune",
+   "text": "it's less scary than some people are making it sound",
+   "verdict": "INSUFFICIENT_EVIDENCE",
+   "gold_claim": null,
+   "gold_verdict": null,
+   "gold_pmids": [],
+   "language": "en",
+   "n_pool": 42,
+   "n_kept": 1,
+   "queries": [
+    {
+     "query": "(Benzene[MeSH Terms] OR benzene[tiab]) AND (Cosmetics[MeSH Terms] OR cosmetic[tiab] OR \"personal care product\"[tiab] OR sunscreen[tiab])",
+     "kind": "question",
+     "class": "lost_subject"
+    },
+    {
+     "query": "(Benzene[MeSH Terms] OR benzene[tiab])",
+     "kind": "question_core",
+     "class": "lost_subject"
+    },
+    {
+     "query": "scary making sound",
+     "kind": "claim_text",
+     "class": "fragment"
+    }
+   ],
+   "lost_referents": [
+    [
+     "subject",
+     "benzoyl_peroxide"
+    ]
+   ],
+   "wrong_concept": null,
+   "worst": "fragment",
+   "best": "lost_subject"
+  },
+  {
+   "video": "v135",
+   "claim": "c4",
+   "group": "other_tune",
+   "text": "Benzene is actually all around us because it's in fossil fuels.",
+   "verdict": "SUPPORTED",
+   "gold_claim": null,
+   "gold_verdict": null,
+   "gold_pmids": [],
+   "language": "en",
+   "n_pool": 60,
+   "n_kept": 10,
+   "queries": [
+    {
+     "query": "(Benzene[MeSH Terms] OR benzene[tiab])",
+     "kind": "question",
+     "class": "well_formed"
+    },
+    {
+     "query": "benzene all around because fossil fuels",
+     "kind": "claim_text",
+     "class": "well_formed"
+    }
+   ],
+   "lost_referents": [],
+   "wrong_concept": null,
+   "worst": "well_formed",
+   "best": "well_formed"
+  },
+  {
+   "video": "v135",
+   "claim": "c18",
+   "group": "other_tune",
+   "text": "there is really no need to freak out",
+   "verdict": "INSUFFICIENT_EVIDENCE",
+   "gold_claim": null,
+   "gold_verdict": null,
+   "gold_pmids": [],
+   "language": "en",
+   "n_pool": 60,
+   "n_kept": 0,
+   "queries": [
+    {
+     "query": "(Benzene[MeSH Terms] OR benzene[tiab]) AND (Cosmetics[MeSH Terms] OR cosmetic[tiab] OR \"personal care product\"[tiab] OR sunscreen[tiab])",
+     "kind": "question",
+     "class": "well_formed"
+    },
+    {
+     "query": "(Benzene[MeSH Terms] OR benzene[tiab])",
+     "kind": "question_core",
+     "class": "well_formed"
+    },
+    {
+     "query": "(Benzene[MeSH Terms] OR benzene[tiab]) AND (\"Benzoyl Peroxide\"[MeSH Terms] OR \"benzoyl peroxide\"[tiab]) AND (Cosmetics[MeSH Terms] OR cosmetic[tiab] OR \"personal care product\"[tiab] OR sunscreen[tiab])",
+     "kind": "context",
+     "class": "well_formed"
+    }
+   ],
+   "lost_referents": [],
+   "wrong_concept": null,
+   "worst": "well_formed",
+   "best": "well_formed"
+  },
+  {
+   "video": "v176",
+   "claim": "c1",
+   "group": "t66",
+   "text": "He gives you a scripture to overcome",
+   "verdict": "INSUFFICIENT_EVIDENCE",
+   "gold_claim": "c2",
+   "gold_verdict": "NOT_VERIFIABLE",
+   "gold_pmids": [],
+   "language": "en",
+   "n_pool": 39,
+   "n_kept": 1,
+   "queries": [
+    {
+     "query": "(\"Panic Disorder\"[MeSH Terms] OR \"panic attack\"[tiab])",
+     "kind": "question",
+     "class": "well_formed"
+    }
+   ],
+   "lost_referents": [],
+   "wrong_concept": null,
+   "worst": "well_formed",
+   "best": "well_formed"
+  }
+ ],
+ "live": {
+  "depth": 200,
+  "requests": 0
+ },
+ "summary": {
+  "gold_records": 64,
+  "matched_claims_with_gold_pmid": 33,
+  "stages": {
+   "never": 50,
+   "dropped": 4,
+   "kept_not_cited": 0,
+   "cited": 10
+  },
+  "stage_share": {
+   "never": 0.781,
+   "dropped": 0.062,
+   "kept_not_cited": 0.0,
+   "cited": 0.156
+  },
+  "by_group": {
+   "other_tune": {
+    "never": 3,
+    "dropped": 0,
+    "kept_not_cited": 0,
+    "cited": 0
+   },
+   "t66": {
+    "never": 47,
+    "dropped": 4,
+    "kept_not_cited": 0,
+    "cited": 10
+   }
+  },
+  "never_by_claim_query": {
+   "well_formed": 23,
+   "stopword_pronoun": 7,
+   "wrong_concept": 4,
+   "lost_subject": 1,
+   "untranslated": 15
+  },
+  "never_by_claim_best_query": {
+   "well_formed": 29,
+   "stopword_pronoun": 6,
+   "fragment": 1,
+   "wrong_concept": 4,
+   "lost_subject": 10
+  },
+  "never_live_rank": {
+   "21-50": 3,
+   "1-20 (live order moved)": 2,
+   "51-200": 2,
+   "not in top 200": 43
+  },
+  "dropped_reasons": {
+   "over_cap": 2,
+   "below_threshold": 2
+  },
+  "queries": {
+   "verified_claims": 85,
+   "queries": 197,
+   "classes": {
+    "stopword_pronoun": 10,
+    "fragment": 11,
+    "untranslated": 33,
+    "lost_subject": 25,
+    "wrong_concept": 4,
+    "well_formed": 114
+   }
+  },
+  "claims_by_worst_query": {
+   "well_formed": 39,
+   "stopword_pronoun": 7,
+   "fragment": 8,
+   "lost_subject": 4,
+   "wrong_concept": 2,
+   "untranslated": 25
+  },
+  "claims_with_lost_referent": 20
+ },
+ "inputs": {
+  "t78_ref": "origin/eval/T78",
+  "t78_rev": "a09ea866734af2f3c22285922ba483615fccd74e",
+  "split": "tune",
+  "matcher": "T72 automatic (no manual overrides), as T80",
+  "pubmed": "live NCBI E-utilities via file cache"
+ }
+}
