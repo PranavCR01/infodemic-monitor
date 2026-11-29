@@ -1,33 +1,52 @@
 # WHO Infodemic Monitor: evaluation and test results
 
-Compiled 2026-11-29 on `langgraph-build` at 28eca55. Every number below is quoted as its report
-states it, with the report path. Paths are relative to this file (`evals/`) unless they start with
+Compiled 2026-11-29. First pass on `langgraph-build` at 28eca55; updated the same day after
+merging `langgraph-build` at f2a21a1, with the draft-PR branches `eval/T76` (#167), `eval/T78`
+(#168), `eval/T80` (#170), `auto/T82` (#173) and `auto/T83` (#174) read with `git show`. Reports on
+those branches are cited as `<branch>:evals/reports/...`; they are not merged. Every number below
+is quoted as its report states it, with the report path. Paths are relative to this file (`evals/`) unless they start with
 `backend/`, `research/`, `automation/` or `context/`, which are relative to the repository root.
 The production observations in section 4.12 come from the project coordinator and are not in the
 repository.
 
 ## 1. Top summary
 
-- **One live end-to-end run exists: T66.** 18 of the 48 in-scope tune videos finished before the
-  $25 cap. Video-label accuracy was 0.389 (7/18), 95% CI [0.167, 0.611]. Replaying the same stored
-  runs with the rule shipped in T67 (change 1, switched on by the lead at merge) gives 11/18. Every
-  later label-rule result (T69, T70, T74, T75) is an offline replay of those same 18 videos.
-- **The held-out test split has never been evaluated.** Every number here is from the tune split or
-  from synthetic fixtures. Gold labels are model-drafted and mostly not yet reviewed by a person.
-- **Confidence is low.** Samples are small (18 videos end to end), several gates used hand-written
-  model replies, and the label rules after T67 were designed on the videos they are scored on.
-- **Main known error sources (T72, offline).** Central claims get the wrong verdict, mostly
-  INSUFFICIENT_EVIDENCE: for 23 of 26 such claims none of gold's cited records was retrieved (by
-  ID, an upper bound). The system's INSUFFICIENT_EVIDENCE share is 0.67, against 0.33 in gold.
-- **Component status:**
-  - extraction: extract_v3 live, strict F1 0.528 on tune (T61); over-extracts.
-  - stance: stance_v1 live; stance_v2 showed no difference (T61).
-  - retrieval: rules plus find_study live; retrieval v2 built, switched off (T73).
+- **With real models, label_policy v2 scored 9/18 against v1's 11/18** on T66's 18 tune videos
+  (T78, $18.11, one run each, no CIs). The offline and synthetic gains did not hold: T75's replay on
+  hand-written answers had predicted 12/18. v2 newly softened one gold-MISINFO video (v87, MISINFO
+  → NO_MISINFO). Production stays on label_policy v1.
+- **Without OCR inputs the two policies are level only in the replay.** T83 re-ran the judge
+  replays with on-screen text removed: v1 11/18 and v2 11/18 on T66's stored states (v2's one-video
+  lead came from OCR on v114). The real-model v2 run stays 9/18 with OCR claims removed (T83,
+  table B). These are lower bounds on OCR's effect; a fair no-OCR number needs a new paid run.
+- **Retrieval is the bottleneck.** In T78, 57 of 85 verified claims (67%) came back
+  INSUFFICIENT_EVIDENCE, the same share T72 measured for v1. Of the 60 gold-cited records behind
+  31 speech-sourced matched claims, 47 (78%) were never retrieved (T81). The free replay T80
+  found the judge rules explain almost none of v2's drop; the losses come from extraction,
+  selection, retrieval and verdicts.
+- **The held-out test split has not been evaluated.** T76, a safety check on a 50-video test
+  sample, aborted after 2 videos ($1.08): 1 MISINFO video softened, 1 of 2 matching gold. T76b
+  ($30 cap approved) is held and has not run.
+- **Gold is model-drafted and mostly unreviewed; samples are small.** The confidence in any number
+  here is low.
+- **Lead decision, 2026-11-29 19:00 UTC:** OCR is not used, and videos with no audio are out of
+  scope. Earlier evals (T66, T76, T78) fused the golden set's stored OCR text, a configuration
+  production does not run.
+- **Component status** (`langgraph-build` at f2a21a1):
+  - extraction: extract_v3 live (strict F1 0.528 on tune, T61); extract_v6 tried in T78 and did
+    worse in specific ways (roles, merged claims).
+  - stance: stance_v1 live; stance_v3 fixed v114's stance in T78.
+  - retrieval: rules plus find_study live; RETRIEVAL_V2 and RETRIEVAL_V3 built, off. V3 lifts real
+    claims with a gold record kept from 7/31 to 12/31 (T81). T84 (model-written queries, Europe
+    PMC, bigger pools, Haiku, $2 cap proposed) is queued, not run.
   - reranker: lexical, kept over MedCPT (T60).
-  - verifier: Opus with verify_v3 live; verify_v5 built, off, never run on a real model (T74).
-  - critic: GPT-4o live; the model critic has never been measured.
-  - judge: label_policy v1 live; v2 built, untested on unseen videos (T75).
-  - vision OCR: off (`OCR_PROVIDER=none`), model choice not measured (T68g blocked).
+  - verifier: Opus with verify_v3 live; verify_v5 used in T78 (5 `material` answers, all MIXED);
+    verify_v6 built, off, only synthetic replies (T79).
+  - critic: GPT-4o live; never measured. T67 change 1 (keep verdict when the critic budget runs
+    out) kept the verdicts that broke v71 and v87 in T78 (T80).
+  - judge: label_policy v1 live; v2 now has CENTRAL_AGGREGATION off (#171).
+  - OCR: not used (`OCR_PROVIDER=none`); T68g cancelled. No-audio out-of-scope rule built, off
+    (T82); eval runners now default to no OCR (T83, awaiting merge).
 
 ## 2. Read me first
 
@@ -35,8 +54,13 @@ repository.
   models and prompts and to design label rules. Scores on it overstate what the system would do on
   new videos.
 - **The test split was never evaluated end to end.** T14 (graph vs single-call baseline on held-out
-  data) is blocked, waiting for the human-reviewed golden set. T76 (a paid run on a 50-video test
-  sample) is queued as `todo` and needs the lead's approval (`automation/BUILD_QUEUE.md`).
+  data) is blocked, waiting for the human-reviewed golden set. T76, a paid safety check on a
+  50-video test sample, aborted after 2 videos and is "not an accuracy claim"
+  (`eval/T76:evals/reports/T76/report.md`). Its re-run T76b is held. This document quotes no
+  test-split label beyond what the T76 report itself states.
+- **Most paid evals fed OCR text that production does not use.** T66, T76 and T78 fused the golden
+  set's stored OCR text into the inputs (queue log, 2026-11-29 19:00 UTC). T83 shows the size of
+  that effect only as a lower bound.
 - **Gold is model-drafted.** All 181 videos in `research/claim-level/dataset/videos.csv` have
   annotator `labelling_pipeline_v1`. Their `review_status` is 165 `pending`, 9 `verified` and 7
   `corrected`. On the 55 tune videos it is 45 pending, 5 corrected and 5 verified. T72 notes that
@@ -47,8 +71,11 @@ repository.
 - **Sample sizes are small.** End to end: 18 videos, so one video is about 6 points. Stance
   macro-F1 rests on 16 REFUTES, 3 QUOTES and 1 UNCLEAR gold claims (T61). The reranker set has 9
   claims with a strictly relevant record (T60). Few experiments report confidence intervals.
-- **Replays reuse stored states.** T67–T75 re-apply code to T66's stored pipeline states, which
-  came from code at 3372ef3. They do not re-run extraction, retrieval or verification.
+- **Replays reuse stored states.** T67–T75 and T83 re-apply code to T66's stored pipeline states,
+  which came from code at 3372ef3; T80 and T83 do the same on T78's states. They do not re-run
+  extraction, retrieval or verification.
+- **The 18 T66 videos are a design set.** T72–T75 were designed from them, and T78 re-ran them.
+  T78's result on them is fit plus real-model behaviour, not generalisation (T78 §4).
 - **Gold versions changed between experiments.** T38 used golden commit 0fbc68a; T43/T45 used
   948b1c2; T61 and later used 92a731e. T38 and T61 numbers are therefore not comparable (T61
   README says so).
@@ -86,10 +113,19 @@ the report states as spent.
 | T73 | 2026-11-29 | Does retrieval v2 find the gold-cited studies? | Tune: 74 gold claims (40 on T72's videos, 34 other); 26 T72 system claims | live PubMed, no model | Claims with a gold PMID kept: v1 10/74 → v2 + context 30/74; on other tune videos 6 → 9 of 34 | $0 | Large gain only on the videos v2 was designed from | `reports/T73/report.md` |
 | T74 | 2026-11-29 | Does verify_v5 / stance_v3 code calibrate CONTRADICTED and fix stance? | A: 18 stored states; B: 48 golden tune videos | replay + synthetic replies | Code only: 0 of 162 verdicts change, 11/18. With hand-written replies: 12/18. B: 0 gold verdicts overridden. | $0 | Effect depends entirely on unmeasured model answers | `reports/T74/report.md` |
 | T75 | 2026-11-29 | Does claim selection plus central aggregation (label_policy v2) help? | A: 18 stored states; B: 30 other golden tune videos | replay + synthetic roles | v1 11/18, v2 12/18; gold-verdict counterfactual 14 → 16; B 26/30 both; selected-claim precision 0.667, recall 0.632 | $0 | Roles hand-written after reading T72's material for the same 18 videos | `reports/T75/report.md` |
+| T76 | 2026-11-29 | Safety check of label_policy v2 on held-out videos | Test sample, 50 videos planned, 2 finished | live | Aborted after video 2 (judge explanation-template fallback). 1 MISINFO video softened; 1 of 2 matches gold. | $1.08 (cap $30) | 2 videos; "safety check, not an accuracy claim" | `eval/T76:evals/reports/T76/report.md` (draft #167) |
+| T78 | 2026-11-29 | label_policy v2 with real models vs v1 | Tune: T66's 18 + v21 + v135 = 20 videos | live | v2 9/18 vs v1 11/18 (T75 replay); 11/20 on all 20. Fixed v95; broke v69, v71, v87. 67% of verified claims INSUFFICIENT. | $18.11 (cap $30) | One run, no CIs, design-set videos, OCR inputs | `eval/T78:evals/reports/T78/report.md` (draft #168) |
+| T79 | 2026-11-29 | OCR quote-check fix; sign/diagnostic verifier rule | 38 stored tune states (T66 + T78); sign replay on 2 tune videos + synthetic cases | replay + synthetic replies | 8 of 28 stored quote flags cleared, 20 still flagged; sign rule changes verdicts only on hand-written replies | $0 | verify_v6 model behaviour unmeasured | `reports/T79/report.md` (#169, merged) |
+| T80 | 2026-11-29 | What in v2 caused the drop? | T78's 20 stored states | replay | R0 9/18 (reproduces T78); CENTRAL_AGGREGATION off 10/18; v1 rules on T78 verdicts 10/18; gold verdicts v1 14 / v2 13 | $0 | Cannot isolate upstream effects without model calls | `eval/T80:evals/reports/T80/report.md` (draft #170) |
+| #171 | 2026-11-29 | (lead decision, no eval) | — | — | CENTRAL_AGGREGATION off in label_policy v2; v1 unchanged | $0 | Based on T80 | `backend/app/core/graph/routing.py` |
+| T81 | 2026-11-29 | Where are gold records lost, and does RETRIEVAL_V3 help? | T78's real claims: 31 speech-sourced matched claims, 60 gold PMIDs; 73 gold claim texts | live PubMed, no model | Funnel: 47 never retrieved (78%), 3 dropped, 0 kept-not-cited, 10 kept and cited. V3: claims with gold kept 7/31 → 12/31; gold texts 29/73 → 29/73 | $0 | Group (ii) has only 3 real claims | `reports/T81/report.md` (#172, merged) |
+| T82 | 2026-11-29 | Which videos have no usable speech? | Tune, 55 videos | replay | 4 of 55 out of scope (v100, v110, v144, v146); none with real speech caught | $0 | Lyrics (v114, v160) stay in scope by design | `auto/T82:evals/reports/T82/README.md` (#173) |
+| T83 | 2026-11-29 | How do the numbers move without OCR? | T66's 18 and T78's 20 stored states, 44 scored tune videos in scope | replay | T66 states: v1 11/18 → 11/18, v2 (shipped) 12/18 → 11/18 (v114). T78 states: R0 9/18 → 9/18, R1 10/18 → 10/18 | $0 | Lower bound only; stored states used OCR upstream | `auto/T83:evals/reports/T83/report.md` (#174) |
 | Production demo | 2026-11-28/29 | Live system on three tune videos | v39, v78, v71 (tune) | live (production) | 3/3 labels match gold (see 4.12) | $4.97 | Coordinator data, not in repo; videos are among T66's 18 | coordinator |
 
 Tasks with no evaluation numbers are left out. Also left out: the golden-set relabelling tasks
-(T42, T44, T46, T47), which appear in section 4.1.
+(T42, T44, T46, T47), which appear in section 4.1. T84 (retrieval v4) and T76b are queued and have
+not run.
 
 ## 4. Results by area
 
@@ -198,8 +234,22 @@ T45 fixed the tokeniser: claims failing self-grounding went from 4 to 0.
 - T75 meaning matcher: precision 72/162 = 0.444, recall 0.947.
 - T75 selection (≤5 per video, synthetic roles): precision 0.667, recall 0.632.
 
-**Not measured on a model.** extract_v5 (T70 context) and extract_v6 (T75 roles) exist only with
-hand-written replies.
+**extract_v6 with a real model** (T78, 20 tune videos; `eval/T78:evals/reports/T78/report.md` §3):
+
+- 183 claims extracted. Roles: supporting_fact 99, thesis_or_recommendation 59,
+  quoted_or_opposing 15, aside 10. check_worthy: 165 true, 18 false.
+- 85 claims selected; the 5-claim cap binds on 15 of 20 videos.
+- Role assignment for refuted myths was inconsistent between similar videos. In v23 the model
+  tagged 5 of 6 refuted myths quoted_or_opposing; in v39 it tagged them thesis. 12 of the 24
+  REFUTES claims in T78 are quoted_or_opposing (T80).
+- extract_v6 merged "not vaping" and "just stop smoking" in v71 into one claim, which the verifier
+  then contradicted (T80).
+- Selection ranks by role and then video order, so late, harm-relevant facts lose their slot
+  (v135 c11 at rank 9 of 21, v69, v87; T80).
+- 25 claims had scope `specific`; T78 found none that narrowed a sweeping claim to escape a
+  contradiction. v87 c3 is borderline.
+
+**Not measured on a model:** extract_v5 alone (T70 context, only inside T78's v2 combination).
 
 ### 4.3 Stance
 
@@ -224,7 +274,12 @@ hand-written replies.
   (T66, T72).
 
 **T74.** stance_v3 sees the whole video and adds structured framing fields. On hand-written replies
-it turns v114 into ENDORSES, which makes the label correct. Real-model behaviour is unmeasured.
+it turns v114 into ENDORSES, which makes the label correct.
+
+**stance_v3 with a real model** (T78 §3). It read v114's on-screen header correctly (all ENDORSES,
+`screen_header`), but the label stayed wrong because every verdict was INSUFFICIENT. On v23, v39,
+v11 and v65 the stances look right per the report; v65's REFUTES reading is called debatable.
+v114's stance depended on on-screen text, so without OCR there is nothing left to read (T83).
 
 **Unit level** (T04, synthetic, 27 examples): the keyword heuristic scored macro-F1 0.58. No LLM
 row was ever recorded.
@@ -296,6 +351,45 @@ retrieved / kept:
 - Decision: keep lexical. The synthetic T05 set (P@5 strict 0.383 → 0.533 over PubMed order) only
   shows the mechanics.
 
+**Retrieval v2 with real claims** (T78, T80):
+
+- Gold-record recall in the kept pool: 13/51 gold claims on T66's 18 videos, 14/60 on all 20
+  (T78 §3, its own measure).
+- On the 33 matched claims with a gold-cited PMID, the PMID was retrieved for 11/33 (33%) and kept
+  for 7/33 (21%) (T80).
+- T73's offline gain (4 → 21 of 40 kept on gold texts) did not carry over to real extracted claims.
+
+**Funnel and retrieval v3** (T81, `reports/T81/report.md`; screen-only claims excluded by the lead's
+no-OCR decision):
+
+| stage of each gold-cited PMID | (i) T66's 18 | (ii) v21, v135 | all, 31 claims |
+|---|---|---|---|
+| never retrieved | 44 | 3 | 47 (78%) |
+| retrieved, dropped by reranker | 3 | 0 | 3 (5%) |
+| kept, not cited | 0 | 0 | 0 (0%) |
+| kept and cited | 10 | 0 | 10 (17%) |
+
+- The verifier cited every gold record it was given.
+- 21 of the 47 never-retrieved records come from a degenerate best query, a lost subject or a
+  wrong concept. 26 sit behind well-formed queries, and 40 of 47 are not in the top 200 of any
+  query the claim ran: these are concept and indexing gaps (seed oils vs linoleic acid, butter vs
+  saturated fat).
+- RETRIEVAL_V3 (off) fills a universal claim's empty side from its T70 subject/outcome or the
+  topic's single intervention. It needs a lead decision on the §4 scope guardrail.
+
+| config | real (i), 28 | real (ii), 3 | real all, 31 (records of 60) | gold text all, 73 |
+|---|---|---|---|---|
+| v2_ctx (T78's retrieval) | 9 / 7 | 0 / 0 | 9 / 7 (11) | 33 / 29 |
+| v3_ctx (built, off) | 14 / 12 | 0 / 0 | 14 / 12 (18) | 33 / 29 |
+| v3_ctx_depth50 (not adopted) | 15 / 10 | 1 / 1 | 16 / 11 (18) | 37 / 29 |
+
+Cells are claims with a gold PMID retrieved / kept. V3 gains 5 claims and loses 0 on real input.
+Including screen-only claims, real input goes 7/33 → 12/33. A paid verify replay (~$5, cap $8; or
+~$13, cap $18) is proposed, not run.
+
+**T84** (model-written queries, Europe PMC and bigger pools behind RETRIEVAL_V4, Haiku only,
+proposed cap $2) is queued as `todo` and has not run.
+
 **End to end.** T66 recorded retrieval gaps as 0 primary causes, but the report calls this weak
 evidence. T72 later found that for 23 of 26 decisive central claims left INSUFFICIENT, none of
 gold's cited records was retrieved (checked by ID, so an upper bound).
@@ -328,6 +422,21 @@ and Sonnet and 2 for terra. No CIs.
   INSUFFICIENT.
 - On golden claims: 0 gold verdicts overridden (18 + 30 videos).
 
+**verify_v5 with a real model** (T78 §3, 85 verified claims):
+
+- Verdicts: INSUFFICIENT_EVIDENCE 57 (67%), CONTRADICTED 14, MIXED 5, SUPPORTED 5, UNSUPPORTED 3,
+  NOT_VERIFIABLE 1.
+- evidence_conflict: none 62, minor 11, material 5, missing 7. All 5 material answers ended MIXED.
+- Code post-check adjustments: 1 (v23 c2, contradicted_to_mixed). `evidence_not_applicable`: 0.
+- Of 55 verified claims matched to gold, 29 got the gold verdict and 34 were INSUFFICIENT (T80).
+- T80's gold-verdict counterfactual lifts v1 rules from 10 to 14 and v2 rules from 9 to 13 on the
+  18: verdicts are worth about 4 videos, the rule difference 1.
+
+**verify_v6** (T79, switch `VERIFY_V6` off, not in any label_policy). It types "X is a sign of Y"
+claims and demands specificity evidence. Shown only on hand-written replies: e.g. v177's
+"main signs" sentence SUPPORTED → CONTRADICTED, v86's wound-healing sign SUPPORTED →
+INSUFFICIENT_EVIDENCE.
+
 **Unit level** (T06, synthetic): heuristic accuracy 0.85, macro-F1 0.87, "inflated by
 construction".
 
@@ -346,6 +455,10 @@ construction".
 - In T66 the critic cost $3.76 on the finished videos (T66 §4). T18 put it at 19% of spend.
 - T70 notes that the critic does not see claim context. In production it pushed back on the v135
   skin verdict.
+- **T78/T80:** `budget_exhausted` fired in 18 of 20 videos. Change 1 kept the two verdicts that
+  broke v71 and v87 over the critic's objection. Turning change 1 off on T78's states gives 8/18
+  (S_keep_off): it costs v23, v78, v88, v122 and v135 and gains only v65 and v11. T80 calls change
+  1 "load-bearing in both directions". In T78 the critic cost $2.64.
 
 ### 4.7 Judge and label rules (offline replays)
 
@@ -396,16 +509,61 @@ replays.
 
 T72 adds that the rules, fed gold inputs, reproduce every gold label.
 
-**Shipped state on this branch.**
+**T80: which v2 switch caused the drop** (free replay on T78's 20 states,
+`eval/T80:evals/reports/T80/report.md`):
 
-- `label_policy: v1`.
+| configuration | correct / 18 | correct / 20 |
+|---|---|---|
+| v1 on T66's states (reference) | 11 | — |
+| R0: v2 as T78 ran it | 9 | 11 |
+| R1: CENTRAL_AGGREGATION off | 10 (+v23) | 12 |
+| R2: + CLAIM_SELECTION off (lower bound, = R1 by construction) | 10 | 12 |
+| R3: v1 rules on T78's verdicts, post-check undone | 10 | 12 |
+| R4: R1 + post-check undone | 10 | 12 |
+| gold verdicts on matched claims, v1 / v2 rules | 14 / 13 | 15 / 14 |
+
+- All three v2 losses (v69, v71, v87) and the gain (v95) are unchanged under every judge-level
+  configuration. They come from extraction, selection, retrieval and verdicts.
+- The only judge-layer effect is v23, from CENTRAL_AGGREGATION (refuted myths tagged
+  quoted_or_opposing leave no central claim). T80 rates CENTRAL_AGGREGATION "harmful",
+  CLAIM_SELECTION "harmful to neutral", the VERIFY_V5 post-check and the context rules "neutral".
+- **#171** (merged 2026-11-29 18:55 UTC) turned CENTRAL_AGGREGATION off in label_policy v2; v1 is
+  unchanged.
+
+**T83: the same replays without OCR** (`auto/T83:evals/reports/T83/report.md`):
+
+| harness, configuration | with OCR | OCR out |
+|---|---|---|
+| T75 v1 on T66's states (shipped v1) | 11/18 | 11/18 |
+| T67 config b | 11/18 | 11/18 |
+| T75 v2, CENTRAL_AGGREGATION on | 12/18 | 11/18 (v114 lost) |
+| v2 as shipped now (aggregation off, #171) on T66's states | 12/18 | 11/18 (v114 lost) |
+| T72 gold verdicts, v1 | 14/18 | 14/18 |
+| T75 gold verdicts, v2 (aggregation on / off) | 16 / 14 | 16 / 14 |
+| T80 R0 (v2 as T78 ran it) | 9/18 | 9/18 |
+| T80 R1 | 10/18 | 10/18 |
+| T80 on all 20: R0 / R1 | 11/20 / 12/20 | 11/20 / 12/20 |
+
+- Only v114 changes label: its three claims came only from the screen, and its speech is five
+  sung words.
+- T83 calls this "a lower bound on how much OCR mattered, not a no-OCR measurement": 17 of T66's 18
+  and 19 of T78's 20 videos had on-screen text in their input.
+- Under T83's scope, v36's scored gold changes MISINFO → CANNOT_RECOGNIZE (12 screen-only claims
+  left out), and 4 no-audio videos are excluded, leaving 44 scored tune videos.
+
+**Shipped state on this branch** (`langgraph-build` at f2a21a1).
+
+- `label_policy: v1`. label_policy v2 is not used in production.
 - T67 change 1 on, change 2 off, change 3 on.
-- CONTEXT_MISMATCH_RULE, CLAIM_CONTEXT, RETRIEVAL_V2, VERIFY_V5, CLAIM_SELECTION and
-  CENTRAL_AGGREGATION are all off.
+- CONTEXT_MISMATCH_RULE, CLAIM_CONTEXT, RETRIEVAL_V2, RETRIEVAL_V3, VERIFY_V5, VERIFY_V6,
+  CLAIM_SELECTION, CENTRAL_AGGREGATION and OCR_QUOTE_MATCH are all off. NO_AUDIO_OUT_OF_SCOPE
+  (T82) is not yet merged.
 - Each switch-off change was shown byte-identical by fingerprints:
   - T70: 10/10;
   - T74: 12/12;
-  - T75: 17/17.
+  - T75: 17/17;
+  - T79 and T81: identical outputs against their base;
+  - T82: off identical; on differs only on the 4 no-speech tune videos.
 
 ### 4.8 End to end (T66) and the T72 counterfactuals
 
@@ -448,6 +606,41 @@ with hand-written replies give 12/18. The T72 and T75 counterfactuals with gold 
 (v1) and 16/18 (v2). All of these are replays of the same 18 videos that the later rules were
 designed on.
 
+**T78: label_policy v2 with real models** (`eval/T78:evals/reports/T78/report.md`, draft #168,
+do not merge):
+
+- Setup: `langgraph-build` at 7d35595, v2 as a run-local override (extract_v6, stance_v3,
+  verify_v5; RETRIEVAL_V2, CLAIM_CONTEXT, VERIFY_V5, CLAIM_SELECTION, CENTRAL_AGGREGATION and
+  CONTEXT_MISMATCH_RULE on). 20 tune videos: v135, T66's 18, v21. Inputs were the committed golden
+  copy with stored transcripts plus OCR; OCR segment counts differ from T66 on 5 videos.
+- 20/20 finished; 557 guarded calls, 0 refused; one explanation-template fallback (v120).
+
+| | v1 (T75 replay) | T66 stored | v2 (T78, real models) |
+|---|---|---|---|
+| agree with gold, T66's 18 | 11/18 | 7/18 | 9/18 |
+| v21 (gold MISINFO) | n/a | n/a | MISINFO ✓ |
+| v135 (gold NO_MISINFO) | n/a | n/a | NO_MISINFO ✓ |
+| all 20 | | | 11/20 |
+
+- Fixed vs v1: v95. Broken vs v1: v69, v71, v87. Changed but wrong both times: v65, v109, v11,
+  v23, v114.
+- MISINFO softened: 3 gold-MISINFO videos are milder than gold under v2 (v87, v109, v114). v87
+  (MISINFO → NO_MISINFO) is new in v2, so T75's acceptance bar of "0 gold-MISINFO softened" is
+  failed.
+- 19 of 20 videos went to review; `budget_exhausted` appears in 18 of 20.
+- v135's skin claim was not selected, so it was not judged at all. The T70 trigger is "fixed" by
+  claim selection, and claim context remains untested on it.
+- T78's own conclusion: "On this evidence v2 should not ship as is."
+
+**T76: safety check on held-out videos** (`eval/T76:evals/reports/T76/report.md`, draft #167). v2
+as a run-local override on 28eca55, 50-video test sample in seeded order, gold-MISINFO videos
+first. It aborted after video 2 under the lead's rule, because the second video's judge
+explanation fell back to the template. 2 finished, 48 not run, 0 errored. The report gives
+agreement as a raw count only, 1 of 2, and "MISINFO softened: 1" (v18, decided by one SUPPORTED
+sign claim). The lead later ruled that template fallbacks are recorded and do not abort
+(2026-11-29 18:35 UTC). T76b (49 videos, v18 excluded because it was inspected) has a fresh $30
+cap and is held.
+
 ### 4.9 On-screen text (OCR)
 
 - **T68** (synthetic: the vision replies are mocked fixtures marked `synthetic: true`, kinds
@@ -465,8 +658,20 @@ designed on.
   - The weak point is the card/document boundary on v36.
 - **T68g** (vision model comparison):
   - Approved with a hard cap of $2.00. Estimate $0.52 expected, $1.86 upper bound for 30 frames.
-  - Blocked in phase 1 because the tune MP4s are not in the environment. $0 spent.
+  - Blocked in phase 1 because the tune MP4s are not in the environment, then cancelled on
+    2026-11-29 after the no-OCR decision. $0 spent.
   - Its GPT-6.x prices are assumptions.
+- **Lead decision, 2026-11-29 19:00 UTC:** do not use OCR; videos with no audio are out of scope.
+  T68g was cancelled ($0 spent). OCR_QUOTE_MATCH stays off.
+- **T79 OCR quote check** (switch `OCR_QUOTE_MATCH`, off, recommended on): over 38 stored tune states,
+  8 of 28 stored quote flags clear, 20 stay flagged, all judged genuine misquotes or text from
+  outside the screen. Labels never read the flag.
+- **T82 no-audio rule** (switch `NO_AUDIO_OUT_OF_SCOPE`, off, recommended on; #173 awaiting
+  merge): 4 of 55 tune videos have no usable speech (v100, v110, v144, v146) and would end as
+  CANNOT_RECOGNIZE `out_of_scope:no_audio` with no model call. None with real speech is caught;
+  song lyrics (v114, v160) stay in scope.
+- **T83 evals without OCR** (#174 awaiting merge): eval runners load speech only by default; see
+  4.7 for the re-baseline.
 - **Status:**
   - `OCR_PROVIDER` defaults to `"none"` (`backend/app/core/config.py`).
   - The queue log (2026-11-27 05:50 UTC) says vision OCR is "not covered by the T66/T67 gates, so
@@ -518,6 +723,8 @@ designed on.
 | T18 (10 transcripts, OCR off) | graph | median $0.41, mean $0.54, max $1.24 | median 76 s, mean 90 s, max 184 s |
 | T18 | single-call baseline (gpt-4o) | median $0.0026 | median 1.5 s |
 | T66 (18 tune videos) | graph, routing as merged | median $0.76, p90 $2.30, max $3.07 (v71), total $20.43 | median 111 s, p90 311 s, max 411 s (v71) |
+| T78 (20 tune videos, label_policy v2) | graph, v2 run-local override | mean $0.906, min $0.020 (v150), max $1.344 (v65); total $18.11; $16.09 on T66's 18 | not given |
+| T76 (2 test-sample videos, v2) | graph, v2 run-local override | mean $0.538, min $0.432, max $0.645 | not given |
 | Production demo (coordinator) | 3 videos | $4.97 total ($2.66 for v39 + v78, $2.31 for v71) | not given |
 
 **Cost by step:**
@@ -530,6 +737,11 @@ designed on.
   - judge $0.16;
   - find_study $0.09, plus $0.57 in web-search fees.
 - T18 shares: verify 67%, critic 19%, stance 11%.
+- T78 by model: Opus (verify) $10.24, Sonnet (extract, stance, explain) $4.91, gpt-4o (critic)
+  $2.64, Haiku $0.05, web-search fees $0.28. T78 says v2 is about 21% cheaper than T66 on the same
+  18 videos, because selection verifies at most 5 claims.
+- T81 retrieval v3 sends 2.76 esearch requests per real claim against 2.91 for v2; at the keyless
+  NCBI rate a 5-claim video's first round is about 10 s (about 3 s with a key).
 - Cost is driven by the number of claims × verify revisions (T66). Model calls per video: median
   34.5.
 
@@ -588,25 +800,34 @@ These have not been checked against repository files, except where noted.
 
 ## 5. What is NOT known yet
 
-- **Real-model behaviour of the new prompts:**
-  - verify_v5, stance_v3 and extract_v6, and also extract_v5 and verify_v4. Every gate for them
-    (T70, T74, T75) used hand-written replies.
-  - In particular, how often the verifier answers `material` conflict or a context mismatch, and
-    how often extraction marks a universal claim `specific` (T70's residual softening risk).
-  - The proposed paid tune runs (T70 cap $30, T74 cap $35, T75 folded into a phase-2 run) have not
-    been approved or run.
-- **The effect of label_policy v2 on unseen videos.** v2's 12/18 is on the 18 videos its roles and
-  replies were written for. On the other 30 tune videos only golden claims were replayed (26/30,
-  no change), and those cannot exercise selection or peripheral claims.
-- **Held-out (test-split) accuracy.** It has never been measured. T14 is blocked on the
-  human-reviewed golden set, and T76 is queued and unapproved. No paired comparison against the
-  single-call baseline exists either: T18 stored no baseline predictions.
+- **Real-model behaviour of the new prompts, beyond one run.** T78 ran extract_v6, stance_v3 and
+  verify_v5 once, together, on 20 tune videos that are mostly the design set. Not known:
+  - run-to-run variance (no repeats, no CIs);
+  - each prompt's effect on its own (T80 cannot isolate upstream effects without model calls; a
+    paid R2 with every claim verified is proposed, not run);
+  - verify_v6 (T79) and claim context on v135's skin claim (it was never selected);
+  - how often a universal claim is marked `specific` across more videos.
+- **The effect of label_policy v2 on unseen videos.** On the design set it scored 9/18 against
+  v1's 11/18 with real models (T78). With CENTRAL_AGGREGATION now off (#171), the T80 replay
+  gives 10/18, but v2-as-shipped has not been run with real models. On other tune videos only v21
+  and v135 ran.
+- **A fair no-OCR number.** T83's replay is a lower bound; 17 of T66's 18 and 19 of T78's 20 stored
+  states used on-screen text upstream. A new paid run is needed (size guide: T78's $18.11 for 20
+  videos). v36's first no-OCR number also needs one.
+- **Held-out (test-split) accuracy.** Never measured. T76 aborted after 2 videos; T76b is held. T14
+  is blocked on the human-reviewed golden set. No paired comparison against the single-call
+  baseline exists: T18 stored no baseline predictions.
+- **Whether better retrieval turns into better verdicts.** RETRIEVAL_V3 puts 5 more real claims in
+  front of the verifier with a gold record (T81); whether their verdicts follow is unmeasured (paid
+  verify replay proposed, ~$5–$13). T84 (model-written queries, Europe PMC, bigger pools) has not
+  run. 40 of the 47 never-retrieved gold records are not in the top 200 of any query.
 - **Sonnet vs Opus with confidence intervals.** T38's verify margin (+0.069 macro-F1) and
   extraction margin (+0.059) have no CIs, because the runner kept no per-item outputs. T43 says the
   extraction margin is comparable to the likely CI half-width (±0.06–0.07). Gold has also changed
   since (21 tune claims). No re-run on the current gold has been done for verify.
-- **OCR model choice.** T68g (Haiku/Sonnet/GPT-6.x on 20–30 labelled frames) is blocked on access
-  to the videos. Vision OCR's effect on labels has not been measured offline.
+- **OCR model choice:** no longer pursued. The lead decided not to use OCR (2026-11-29), and T68g
+  was cancelled without spend. On-screen-only misinformation (e.g. v36's cards) is therefore not
+  covered, and no-audio videos are out of scope.
 - **Also unmeasured:**
   - the model critic's accuracy (T07's LLM row);
   - confidence calibration (T15, waiting on T14);
@@ -636,25 +857,30 @@ report gives it.
 | T61 extract, no OCR (run 3, incomplete) | 2026-11-26 | $1.0172 | $2.1411 | $4.1731 (remaining) | same |
 | *T61 subtotal* | | *$6.8442* | *$7.9680* | *$10 overall* | |
 | T66 end to end (incl. $1.53 v95 smoke and $2.48 on unfinished v21) | 2026-11-26 | $22.91 | $22.91 | $25 | `reports/T66/README.md`, `reports/T66/spend.json` |
-| **Total, repository-recorded evaluation spend** | | **$51.55** | **$52.88** | | sum of the rows above |
+| T76 safety check, test sample (aborted after 2 videos) | 2026-11-29 | $1.08 ($1.076825) | $1.08 | $30 (guard $29.50) | `eval/T76:evals/reports/T76/report.md`, `spend.json` |
+| T78 combined tune run, label_policy v2 (20 videos) | 2026-11-29 | $18.11 ($18.112275) | $18.11 | $30 | `eval/T78:evals/reports/T78/report.md`, `spend.json` |
+| **Total, recorded evaluation spend** | | **$70.74** | **$72.07** | | sum of the rows above |
 
 The booked total uses the booked figure where one exists, and the actual figure elsewhere.
 
 **Production spend** (coordinator, not an evaluation run, no cap stated): the demo runs of
-2026-11-28/29 cost $4.97. With it, the total is $56.52 actual.
+2026-11-28/29 cost $4.97. With it, the total is $75.71 actual.
+
+The T76 and T78 rows come from unmerged draft-PR branches (#167, #168).
 
 **Approved or proposed, $0 spent:**
 
 | run | status | estimate | cap |
 |---|---|---|---|
-| T68g vision OCR comparison | approved; blocked, no videos | $0.52 expected, $1.86 upper | $2.00 |
-| T70 claim-context tune run | proposed | $24.27 (≈ $26 cross-check) | $30 proposed |
-| T74 verify_v5/stance_v3 tune run | proposed | ≈ $28.8 | $35 proposed, or +$8 in a combined run |
-| T75 extract_v6 | proposed, to fold into phase 2 | < $0.10 extra for extraction | — |
-| T76 safety check, 50-video test sample | queued (`todo`) | — | $30 (revised; earlier $35 tune + $150 held-out) |
+| T68g vision OCR comparison | cancelled 2026-11-29 (no OCR) | $0.52 expected, $1.86 upper | $2.00 |
+| T70 / T74 / T75 separate tune runs | superseded by the combined T78 run | — | — |
+| T76b re-run of T76 without v18 (49 videos) | approved, held by the lead; not run | — | $30 (fresh cap set 2026-11-29 18:40 UTC) |
+| T81 verify replay with retrieval v3 | proposed | ~$5 (31 claims) or ~$13 (85 claims) | $8 or $18 suggested |
+| T84 retrieval v4 (Haiku query writing, Europe PMC) | queued (`todo`) | — | $2 proposed |
+| T83 fair no-OCR re-run | named as needed, not proposed with a cap | size guide $18.11 (T78) | — |
 
 Free runs ($0, no model calls): T04–T07, T24, T25, T43, T45, T49, T50 (rules only), T60, T64, T67,
-T68, T69, T70, T72, T73, T74, T75.
+T68, T69, T70, T72, T73, T74, T75, T79, T80, T81, T82, T83.
 
 ## 7. Numbers that differ between sources
 
@@ -688,3 +914,24 @@ T68, T69, T70, T72, T73, T74, T75.
 - **Coordinator cost figures.** The coordinator describes median $0.76 / p90 $2.30 as production
   cost per video. In the repository these come from the T66 tune-split evaluation run, not
   production jobs.
+- **"v1 11/18 vs v2 11/18 without OCR".** The queue log (19:40 UTC) and the coordinator's summary
+  pair these numbers with the real-model result. In `auto/T83:evals/reports/T83/report.md`, 11 vs
+  11 is the judge replay on T66's stored states, where v2 uses T75's hand-written answers. The
+  real-model v2 run (T78's states) stays 9/18 with OCR claims removed. This document states it
+  that way.
+- **T81 funnel totals.** `reports/T81/report.md` gives 47/3/0/10 of 60 records and 7/31 → 12/31
+  claims for speech-sourced claims, and 50/4/0/10 and 7/33 → 12/33 including screen-only claims.
+  The queue log at 19:55 UTC quotes the second set as the headline; the 19:35 UTC line and the
+  coordinator quote the first.
+- **T81 well-formed count.** The T81 headline says 26 of the 47 never-retrieved records sit behind
+  well-formed queries. Its "Left for a person" item 4 speaks of "the remaining 29 never-retrieved
+  records", and the T84 queue row says "29 of 50". The report does not reconcile 26 and 29.
+- **Gold-record recall on T78's states.** T78 §3 reports 13/51 gold claims (18 videos) and 14/60
+  (20 videos) with a gold PMID in the kept pool. T80 reports 7/33 matched claims (21%). T81 reports
+  7/31 speech-sourced claims. These use different claim sets and matchers.
+- **T78 headline vs T75's prediction.** T75 predicted v2 = 12/18 from hand-written replies; T78
+  measured 9/18 with real models. Not a reporting error, but the main reason the offline gates
+  should not be read as forecasts.
+- **v87's deciding claim under v1.** T78 §1 says v87 lost c6 "fluoride does a lot of damage to
+  bones and teeth". T80 says the claim that decided v87 under v1 was the speaker refuting
+  "fluoride is good for your teeth" (T78 c5), and that c6 would not have changed the label.
