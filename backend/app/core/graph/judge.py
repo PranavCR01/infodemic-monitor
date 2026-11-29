@@ -132,6 +132,8 @@ import re
 from dataclasses import dataclass, field
 from typing import Any, Callable, Iterable, Optional, Protocol, Sequence
 
+from app.core.extraction import speech_scope
+from app.core.extraction.speech_scope import NO_AUDIO_REASON, NO_AUDIO_TEXT
 from app.core.graph import routing as r
 from app.core.graph.routing import DEFAULT_BUDGETS, Budgets
 from app.core.graph.state import (
@@ -176,6 +178,7 @@ RULE_REFUTED_UNSETTLED = "refuted_unsettled"
 RULE_NOTHING_JUDGED = "nothing_judged"
 RULE_NO_CLAIMS = "no_claims"
 RULE_ANALYSIS_INCOMPLETE = "analysis_incomplete"  # T67 (3): checked before rule 1
+RULE_OUT_OF_SCOPE_NO_AUDIO = NO_AUDIO_REASON  # T82: no usable speech; checked before everything
 
 # Review flags (prefixes; per-claim flags end in ``:<claim_id>``).
 FLAG_MIXED_VIDEO = "mixed_video"
@@ -1102,6 +1105,8 @@ def judge(
     max_chars: int = DEFAULT_MAX_BLOCK_CHARS,
     budgets: Budgets = DEFAULT_BUDGETS,
 ) -> tuple[FinalClassification, list[NodeError]]:
+    if speech_scope.out_of_scope_result(state):
+        return out_of_scope_classification(state), []
     views, errors = claim_views(state, budgets)
     checkable = [c for c in state.get("claims") or [] if c.requires_verification]
     d = decide(views, has_claims=bool(checkable), video_frame=state.get("video_frame"))
@@ -1129,6 +1134,28 @@ def judge(
         prompt_version=version,
     )
     return final, errors
+
+
+def out_of_scope_classification(state: PipelineState) -> FinalClassification:
+    """T82 (switch ``routing.NO_AUDIO_OUT_OF_SCOPE``): the video has no usable speech
+    (``speech_scope.has_usable_speech``), so it is outside what the monitor analyses.
+    CANNOT_RECOGNIZE by rule ``out_of_scope:no_audio``, a fixed explanation, no claims, no
+    review flags and no model call. Not sent to review: there is nothing a reviewer could
+    check that the monitor analyses (decision recorded in context/MULTI_AGENT.md)."""
+    return FinalClassification(
+        video_id=state["video_id"],
+        classification=MisinfoLabel.CANNOT_RECOGNIZE,
+        claim_ids=[],
+        evidence_ids=[],
+        explanation=NO_AUDIO_TEXT,
+        limitations=[],
+        confidence=None,
+        decision_rule=RULE_OUT_OF_SCOPE_NO_AUDIO,
+        review_flags=[],
+        misinfo_basis=None,
+        model=None,
+        prompt_version=None,
+    )
 
 
 def resolve_prompt_version(caller: StepCaller, prompt_version: Optional[str]) -> str:

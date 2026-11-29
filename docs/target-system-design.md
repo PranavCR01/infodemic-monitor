@@ -97,7 +97,7 @@ Two models read the video separately, and both outputs carry timestamps so they 
 
 **Probe: what if one side is empty?**
 
-- **No speech** (music only, silent video with captions): the pipeline runs on on-screen text alone. This is exactly the case OCR exists for.
+- **No speech** (music only, silent video with captions): out of scope (lead decision 2026-11-29: OCR is not used). With `routing.NO_AUDIO_OUT_OF_SCOPE` on (T82; off by default until the lead turns it on), a video whose transcript has no usable speech skips extraction, retrieval and verification (no model call) and ends as CANNOT RECOGNIZE with the reason `out_of_scope:no_audio`: "This video has no speech, so it is outside what the monitor analyses." It is not sent to review. "No usable speech" is one code rule, `speech_scope.has_usable_speech`: fewer than 3 words once Whisper's known silence output ("You", "Thank you.", sound tags, repeated loops) is removed, or, when the video's length is known, fewer than 3 words a minute. It reads speech only; on-screen text never decides it. On the tune split it marks 4 of 55 videos, all without speech (evals/reports/T82). With the switch off, such a video runs as before.
 - **No on-screen text:** the pipeline runs on speech alone.
 - **Neither:** no claims can be extracted, and the video ends as CANNOT RECOGNIZE with the reason "no readable content".
 
@@ -137,6 +137,8 @@ Fusion is plain code. It lines speech and on-screen text up by time so later ste
 - **Interface** (platform UI, @handles, watermarks). Dropped.
 
 Frames are sampled after each scene change (`ffmpeg select='gt(scene,0.3)'`), with long takes filled by even spacing, capped at `OCR_MAX_FRAMES`; with no detected cut, sampling is even. This departs from "fusion keeps usernames and watermarks" below: with vision OCR the model, not fusion, drops interface text.
+
+**No usable speech (T82).** With `routing.NO_AUDIO_OUT_OF_SCOPE` on, the graph routes from fusion straight to the judge when the transcript has no usable speech (section 2). Fusion still runs, but its output is not sent to extraction.
 
 **Probe: who decides that a caption and a sentence are the same claim?** Not fusion. "HOT WATER = NO FLU" and "Drinking hot water cures the flu" share almost no words, so no string comparison can match them. Fusion only puts them side by side; claim extraction (an LLM) decides they're one claim, and validation checks that the pieces it merged overlap in time.
 
@@ -685,6 +687,8 @@ Whether a case is "weak" is decided by a written code rule. The rule combines si
 - **Study type:** only lab, animal or single-case studies; no human trials or systematic reviews. A lookup on PubMed's publication type.
 - **Effort:** the search budget ran out.
 - **Conflict:** the verifier listed both supporting and contradicting papers. Both lists being non-empty is a fact code can check.
+
+- **Speech (T82):** whether the transcript holds usable speech (`speech_scope.has_usable_speech`, section 2). With `routing.NO_AUDIO_OUT_OF_SCOPE` on, a video without it is out of scope (CANNOT RECOGNIZE, `out_of_scope:no_audio`) before any model runs, and it is not reviewed.
 
 ### Judgments from the LLM steps
 
