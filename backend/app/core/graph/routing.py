@@ -364,10 +364,14 @@ LABEL_POLICIES: dict[str, dict[str, bool]] = {
     # video and makes three gold-MISINFO labels worse even with central aggregation on (T66 v88;
     # golden v119 and v177: well-cited Spanish and non-intervention contradictions read as thin).
     # Central aggregation already stops v65's thin peripheral claim (evals/reports/T75/report.md).
+    # CENTRAL_AGGREGATION (T75 b) is OFF in v2 by the lead's decision (2026-11-29): on T78's
+    # real-model tune states it was the only judge-layer switch that changed a label, and it lost
+    # v23 (refuted myths tagged quoted_or_opposing left no central claim); T80 replay R1 10/18 vs
+    # R0 9/18 (evals/reports/T80 on eval/T80, PR #170). The switch and its code stay.
     "v2": {
         "KEEP_VERDICT_WHEN_CRITIC_BUDGET_EXHAUSTED": True, "THIN_CONTRADICTION_RULE": False,
         "ANALYSIS_INCOMPLETE_RULE": True, "CONTEXT_MISMATCH_RULE": True, "CLAIM_CONTEXT": True,
-        "RETRIEVAL_V2": True, "VERIFY_V5": True, "CLAIM_SELECTION": True, "CENTRAL_AGGREGATION": True,
+        "RETRIEVAL_V2": True, "VERIFY_V5": True, "CLAIM_SELECTION": True, "CENTRAL_AGGREGATION": False,
     },
 }
 DEFAULT_LABEL_POLICY = "v1"
