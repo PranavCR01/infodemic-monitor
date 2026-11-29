@@ -34,36 +34,40 @@ word-level ASR errors, not the spacing defect. Relaxing speech matching would ne
 which is a different and riskier change.
 
 **Re-validation over stored tune states** (`scripts/t79_quote_revalidation.py`, output
-`quote_revalidation.json`). 23 finished tune videos: T66's 18 (langgraph-build) and T78's 5
-(read with `git show` from origin/eval/T78 @ 981b4ab, which had 5 of 20 videos finished at the time;
-tune only). Segments are not stored, so they are rebuilt from the tune transcripts the way the runs
-built them. With the switch off, the rebuild reproduces all 16 stored flags, plus one extra
-(T66 v65 c18, a small difference in how the OCR lines were rebuilt; it is cleared too).
+`quote_revalidation.json`). 38 finished tune videos: T66's 18 (langgraph-build) and T78's 20
+(read with `git show` from origin/eval/T78 @ a09ea86, T78's final results; tune only). Segments
+are not stored, so they are rebuilt from the tune transcripts the way the runs built them. With the
+switch off, the rebuild reproduces all 28 stored flags, plus one extra (T66 v65 c18, a small
+difference in how the OCR lines were rebuilt; it is cleared too).
 
-- Stored flags: **16**. Cleared with the switch on: **5**. Still flagged: **11**.
+- Stored flags: **28**. Cleared with the switch on: **8**. Still flagged: **20**.
 
-| Run | Video | Claim | Quote | Why it now passes | Fabrication? |
-|---|---|---|---|---|---|
-| T66 | v122 | c6 | "pueden causar una infinidad de síntomas musculares" | OCR has "sintomas" (accent lost) | no: verbatim screen text |
-| T66 | v122 | c8 | "inhiben la absorcion de la vitamina B12, disminuyen la absorcion de la vitamina " | accent / spacing in the OCR line | no: verbatim screen text |
-| T66 | v122 | c9 | "también bloquean la coenzima Q10, siendo esta la que disminuye el riesgo de muer" | OCR "tambien", "Q1O" | no: verbatim screen text |
-| T66 | v65 | c17 | "DOCTORS DONT... THEIR PATIENTS" | elided; the screen interleaves the creator handle ("DOCTORS DONT allergy THEIR PATIENTS") | no: the elision drops the handle |
-| T78 | v65 | c12 | "5000mg Daily" | OCR "5ooomg daily" (0 read as o) | no: verbatim screen text |
-| (rebuild only) | v65 | c18 | "MOST GUIDELINES SUGGEST MODERATION" | verbatim in one OCR line | no |
+| Run | Video | Quote | Why it now passes | Fabrication? |
+|---|---|---|---|---|
+| T66 | v122 | "pueden causar una infinidad de síntomas musculares" | OCR has "sintomas" (accent lost) | no: verbatim screen text |
+| T66 | v122 | "inhiben la absorcion de la vitamina B12, disminuyen la absorcion de la vitamina " | accent / spacing in the OCR line | no: verbatim screen text |
+| T66 | v122 | "también bloquean la coenzima Q10, siendo esta la que disminuye el riesgo de muer" | OCR "tambien", "Q1O" | no: verbatim screen text |
+| T66 | v65 | "DOCTORS DONT... THEIR PATIENTS" | elided; the screen interleaves the creator handle between the two halves | no: the elision drops the handle |
+| T78 | v122 | "la coenzima Q10 que este fármaco bloquea, reduce la presión arterial, protege la" | accents, "Q1O" | no: verbatim screen text |
+| T78 | v122 | "pueden causar una infinidad de síntomas musculares" | accent lost | no: verbatim screen text |
+| T78 | v122 | "El tratamiento con estatinas se asoció con un 46 % más de riesgo de la diabetes " | accents, "46 %" spacing | no: verbatim screen text |
+| T78 | v65 | "5000mg Daily" | OCR "5ooomg daily" (0 read as o) | no: verbatim screen text |
+| (rebuild only) | v65 | "MOST GUIDELINES SUGGEST MODERATION" | verbatim in one OCR line | no |
 
-The 11 that still fail, all correctly in my reading:
+The 20 that still fail are, in my reading, all genuine misquotes or text from outside the screen.
+None is a spacing or line-split case:
 
-- v114 c1 "they lied to us": a translation of "NOS MINTIERON", not a quote.
-- v114 c3 "... el cuerpo [no] puede fabricar ...": the model inserted "[no]".
-- v122 c7 "... riesgo de diabetes tip": the screen says "de la diabetes" (a word dropped).
-- v39 c13 "5. that vegetables are bad for you": the model added the list number.
-- v65 c16 "IDEAL SALT CONSUMPTION 5000mg Daily.": a creator handle sits between the two halves on
-  screen. A contiguous match fails, and that is the conservative outcome.
-- v87 c7 "has basically been disproven": the speech says "that's basically been disproven".
-- v88 c5 "espermatozoides" vs Whisper "espermatosoides" (speech; unchanged by design).
-- v92 c1 "... Think about it": the OCR reads "thank about it" (a letter error, not spacing).
-- T78 v135 c3, v69 c16, v95 c3: speech ASR word differences, or an OCR line merging another
-  column's word ("none of them are hospital cancerous").
+- translations ("they lied to us" for "NOS MINTIERON");
+- editorial insertions ("[no]", "5." list numbers);
+- dropped, changed or rounded words ("de diabetes" for "de la diabetes", "has been disproven" for
+  "that's basically been disproven", "82%" for "82.6%", "poco a poco" without "la dosis");
+- quotes that run from the screen into speech (v39 c8);
+- ASR errors ("making a sound", "espermatosoides", "siglo");
+- OCR letter errors ("thank about it");
+- OCR lines with a handle or another column's word in the middle (v65 c16 "IDEAL SALT CONSUMPTION
+  ... 5000mg", v95 "none of them are hospital cancerous").
+
+A contiguous match fails on these, and that is the conservative outcome.
 
 **Does this defect trigger the explanation-template fallback?** No, not directly. The judge has
 two ways to end up with the template:
@@ -77,7 +81,7 @@ two ways to end up with the template:
    is quote_membership.** This is the path T76 v20 took, judging by its error message.
 2. §10 repair: a `quote_membership:judge_classification` issue (a quote in the judge's own
    explanation) is repairable, so the judge re-runs with the template. No NodeError is recorded;
-   only `validation_attempts` = 2 shows it. On the tune states this never happened (all 16 flags
+   only `validation_attempts` = 2 shows it. On the tune states this never happened (all 28 flags
    are on stance rationales). The fix also clears this path for screen quotes (unit test).
 
 **Similar exact-match risk found (not fixed; for the lead).** `check_explanation` matches on the
@@ -89,7 +93,7 @@ case-sensitive capitals, which is exactly what on-screen cards use. Reproduced i
 - On an unproven-basis video, any quote of the video containing "false": rejected, "an unproven
   claim is described as false".
 
-On the tune states, 2 template fallbacks happened (T66 v120 and v21), both "an unproven claim is
+In the T66 states, 2 template fallbacks happened (v120 and v21), both "an unproven claim is
 described as false". The rejected text isn't stored, so I can't tell whether the word came from a
 quote. A follow-up could exempt spans that pass the quote check from these three patterns. That
 changes the explanation step, so it is left to the lead.
@@ -168,16 +172,16 @@ needs a paid run, which is not proposed here.
     transcript unchanged, switch/prompt agreement, repair and rejection, and idempotence.
 - **Switch off is byte-identical** (`scripts/t79_off_fingerprint.py`, output
   `off_fingerprints.json`): run in this tree and with `FP_BACKEND` at origin/langgraph-build
-  @ 093de10. The two outputs are identical, and the base run was confirmed to import the base
+  @ d493a71 (no backend change since 093de10). The two outputs are identical, and the base run was confirmed to import the base
   code. The fingerprints cover:
   - T75's harness: full mocked graph runs on the sample and the v135 production transcript (every
     model request, state, classification, persistence, result API); judge replays on T66 states
     and golden tune claims; routing hashes;
-  - `validate()` on all 23 rebuilt tune states;
+  - `validate()` on all rebuilt tune states;
   - verifier v5 requests and results (VERIFY_V5 on, V6 off) on four synthetic cases.
 - **Suites**:
-  - Python 3.13: 2461 passed, 199 skipped.
-  - /usr/bin/python3.11: 2462 passed, 198 skipped.
+  - Python 3.13: 2464 passed, 199 skipped.
+  - /usr/bin/python3.11: 2465 passed, 198 skipped.
   - Skips: Postgres/pgvector tests (no `LIBRARY_TEST_PG_DSN`) and OCRmyPDF/Tesseract (not
     installed). CI runs those.
 - **Frontend**: not touched, and no new review code (the sign codes are limitation codes hidden

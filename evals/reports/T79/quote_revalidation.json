@@ -1,10 +1,10 @@
 {
  "tune_only": true,
- "videos": 23,
- "stored_flags": 16,
- "flags_off": 17,
- "flags_on": 11,
- "stored_flags_cleared": 5,
+ "videos": 38,
+ "stored_flags": 28,
+ "flags_off": 29,
+ "flags_on": 20,
+ "stored_flags_cleared": 8,
  "off_matches_stored": false,
  "mismatch": [
   {
@@ -17,7 +17,7 @@
   }
  ],
  "t78_ref": "origin/eval/T78",
- "t78_commit": "981b4abbafb39ab0a0c5847be658a42396bc5b87",
+ "t78_commit": "a09ea866734af2f3c22285922ba483615fccd74e",
  "rows": [
   {
    "run": "T66",
@@ -230,6 +230,74 @@
   },
   {
    "run": "T78",
+   "video_id": "v109",
+   "stored_flags": 1,
+   "flags_off": 1,
+   "flags_on": 1,
+   "cleared": [],
+   "still_flagged": [
+    "quote_membership:analyze_stance:c6: stance rationale quotes 'se tiene que ir aumentando poco a poco ya que si no se hace esto tu páncreas pue', which is not in the video"
+   ]
+  },
+  {
+   "run": "T78",
+   "video_id": "v11",
+   "stored_flags": 1,
+   "flags_off": 1,
+   "flags_on": 1,
+   "cleared": [],
+   "still_flagged": [
+    "quote_membership:analyze_stance:c4: stance rationale quotes 'inference never beats actual randomized control trials... seed oils are super gr', which is not in the video"
+   ]
+  },
+  {
+   "run": "T78",
+   "video_id": "v114",
+   "stored_flags": 0,
+   "flags_off": 0,
+   "flags_on": 0,
+   "cleared": [],
+   "still_flagged": []
+  },
+  {
+   "run": "T78",
+   "video_id": "v120",
+   "stored_flags": 0,
+   "flags_off": 0,
+   "flags_on": 0,
+   "cleared": [],
+   "still_flagged": []
+  },
+  {
+   "run": "T78",
+   "video_id": "v122",
+   "stored_flags": 3,
+   "flags_off": 3,
+   "flags_on": 0,
+   "cleared": [
+    {
+     "issue": "quote_membership:analyze_stance:c10: stance rationale quotes 'la coenzima Q10 que este fármaco bloquea, reduce la presión arterial, protege la', which is not in the video",
+     "was_stored": true,
+     "quote": "la coenzima Q10 que este fármaco bloquea, reduce la presión arterial, protege la",
+     "ocr_window": "paraqueseentiendalacoenzimaqloqueestefarmacobloqueareducelapresionarterialprotegelasaludcardiacaenayudaalasgralmitocondriasaobtenerenergiafortaleceelsistemainmuneentremuchosotrosbeneficiosmas"
+    },
+    {
+     "issue": "quote_membership:analyze_stance:c6: stance rationale quotes 'pueden causar una infinidad de síntomas musculares', which is not in the video",
+     "was_stored": true,
+     "quote": "pueden causar una infinidad de síntomas musculares",
+     "ocr_window": "elcorazonlamentetraedemenciaporfavorprotejanalossuyoslasestatinaspuedencausarunainfinidaddesintomasmuscularesdolorrigidezfatigaaumentodelasensibilidaddebilidadcalambrespesadez"
+    },
+    {
+     "issue": "quote_membership:analyze_stance:c7: stance rationale quotes 'El tratamiento con estatinas se asoció con un 46 % más de riesgo de la diabetes ', which is not in the video",
+     "was_stored": true,
+     "quote": "El tratamiento con estatinas se asoció con un 46 % más de riesgo de la diabetes ",
+     "ocr_window": "eltratamientoconestatinasseasocioconun46masderiesgodeladiabetestipo2ademasinhibenlaabsorciondelavitaminabl2disminuyenlaabsorciondelavitaminakyacidofolicoloquepuedeinduciranemiaseinterferenciasconanticoagulantes"
+    }
+   ],
+   "still_flagged": []
+  },
+  {
+   "run": "T78",
    "video_id": "v135",
    "stored_flags": 1,
    "flags_off": 1,
@@ -241,12 +309,51 @@
   },
   {
    "run": "T78",
+   "video_id": "v150",
+   "stored_flags": 0,
+   "flags_off": 0,
+   "flags_on": 0,
+   "cleared": [],
+   "still_flagged": []
+  },
+  {
+   "run": "T78",
    "video_id": "v176",
    "stored_flags": 0,
    "flags_off": 0,
    "flags_on": 0,
    "cleared": [],
    "still_flagged": []
+  },
+  {
+   "run": "T78",
+   "video_id": "v21",
+   "stored_flags": 0,
+   "flags_off": 0,
+   "flags_on": 0,
+   "cleared": [],
+   "still_flagged": []
+  },
+  {
+   "run": "T78",
+   "video_id": "v23",
+   "stored_flags": 0,
+   "flags_off": 0,
+   "flags_on": 0,
+   "cleared": [],
+   "still_flagged": []
+  },
+  {
+   "run": "T78",
+   "video_id": "v39",
+   "stored_flags": 2,
+   "flags_off": 2,
+   "flags_on": 2,
+   "cleared": [],
+   "still_flagged": [
+    "quote_membership:analyze_stance:c8: stance rationale quotes 'probably not optimal', which is not in the video",
+    "quote_membership:analyze_stance:c8: stance rationale quotes 'you have fallen for health influencer propaganda if you believe any of these fiv', which is not in the video"
+   ]
   },
   {
    "run": "T78",
@@ -273,6 +380,70 @@
    "cleared": [],
    "still_flagged": [
     "quote_membership:analyze_stance:c16: stance rationale quotes 'the number one fear of people under 50 with their health is cancer,', which is not in the video"
+   ]
+  },
+  {
+   "run": "T78",
+   "video_id": "v71",
+   "stored_flags": 0,
+   "flags_off": 0,
+   "flags_on": 0,
+   "cleared": [],
+   "still_flagged": []
+  },
+  {
+   "run": "T78",
+   "video_id": "v78",
+   "stored_flags": 1,
+   "flags_off": 1,
+   "flags_on": 1,
+   "cleared": [],
+   "still_flagged": [
+    "quote_membership:analyze_stance:c1: stance rationale quotes '82% miscarriage rate', which is not in the video"
+   ]
+  },
+  {
+   "run": "T78",
+   "video_id": "v87",
+   "stored_flags": 1,
+   "flags_off": 1,
+   "flags_on": 1,
+   "cleared": [],
+   "still_flagged": [
+    "quote_membership:analyze_stance:c6: stance rationale quotes 'has been disproven', which is not in the video"
+   ]
+  },
+  {
+   "run": "T78",
+   "video_id": "v88",
+   "stored_flags": 1,
+   "flags_off": 1,
+   "flags_on": 1,
+   "cleared": [],
+   "still_flagged": [
+    "quote_membership:analyze_stance:c2: stance rationale quotes 'existe un método donde se programan las relaciones un día específico en el ciclo', which is not in the video"
+   ]
+  },
+  {
+   "run": "T78",
+   "video_id": "v92",
+   "stored_flags": 1,
+   "flags_off": 1,
+   "flags_on": 1,
+   "cleared": [],
+   "still_flagged": [
+    "quote_membership:analyze_stance:c4: stance rationale quotes 'Inflammation is the ROOT CAUSE Of every disease known to man... Think about it', which is not in the video"
+   ]
+  },
+  {
+   "run": "T78",
+   "video_id": "v94",
+   "stored_flags": 1,
+   "flags_off": 1,
+   "flags_on": 1,
+   "cleared": [],
+   "still_flagged": [
+    "quote_membership:analyze_stance:c2: stance rationale quotes 'lo estaba denunciando... finalmente Sanidad...', which is not in the video"
    ]
   },
   {

@@ -12,10 +12,10 @@
   "pipeline_step": "validate_result",
   "synthetic": false,
   "variant": "ocr_quote_match_on",
-  "golden_set_ref": "in-repo research/claim-level/dataset tune transcripts; T66 stored states (langgraph-build) + T78 stored states (origin/eval/T78 @ 981b4ab, 5 tune videos)",
+  "golden_set_ref": "in-repo research/claim-level/dataset tune transcripts; T66 stored states (langgraph-build) + T78 stored states (origin/eval/T78 @ a09ea86, 20 tune videos)",
   "metric_name": "quote_membership_flags_cleared",
-  "value": 5,
-  "n_items": 16,
-  "n_unit": "stored quote_membership flags on 23 finished tune videos (T66 18 + T78 5)",
-  "notes": "Count. Switch off reproduces 16 stored flags plus 1 from the segment rebuild (v65 c18, also cleared). Each cleared quote is a contiguous stretch of real on-screen text (accent loss x3, 0/o, elision across an interleaved handle); 11 still fail (translations, editorial insertions, ASR/OCR word errors). No CI."
+  "value": 8,
+  "n_items": 28,
+  "n_unit": "stored quote_membership flags on 38 finished tune videos (T66 18 + T78 20)",
+  "notes": "Count. Switch off reproduces the 28 stored flags plus 1 from the segment rebuild (v65 c18, also cleared). Each cleared quote is a contiguous stretch of real on-screen text (accent loss, 0/o and 1/l, spacing, elision across an interleaved handle); 20 still fail (translations, insertions, dropped or rounded words, ASR/OCR word errors, screen-to-speech quotes). No CI."
 }

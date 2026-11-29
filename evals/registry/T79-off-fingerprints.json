@@ -12,10 +12,10 @@
   "pipeline_step": "validate_result",
   "synthetic": false,
   "variant": "switches_off",
-  "golden_set_ref": "origin/langgraph-build @ 093de10 (base); tune stored states as above",
+  "golden_set_ref": "origin/langgraph-build @ d493a71 (base); tune stored states: T66 + T78 @ a09ea86",
   "metric_name": "fingerprints_identical",
   "value": 1,
   "n_items": 1,
-  "n_unit": "whole fingerprint document (T75 harness + validation on 23 tune states + verifier v5 requests/results)",
+  "n_unit": "whole fingerprint document (T75 harness + validation on 38 tune states + verifier v5 requests/results)",
   "notes": "Boolean (1 = identical). scripts/t79_off_fingerprint.py run in this tree and with FP_BACKEND at the base; outputs identical. No CI."
 }
