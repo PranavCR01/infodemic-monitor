@@ -69,6 +69,17 @@ REASON_TEXT: dict[str, str] = {
     # T70: per claim; the claim did not decide the label (switch off by default)
     "softened_by_context": "The evidence contradicts {claim} as worded, but not as the video means it in "
                            "context, so it did not decide the label. Check the context it was judged in.",
+    # T75 (label_policy v2; switches CENTRAL_AGGREGATION): the claim did not decide the label.
+    # The frontend's wording (lib/vocabulary.ts) is T77's; until it has these, it shows this text.
+    "partly_inaccurate": "The video is partly inaccurate: the evidence contradicts {claim}, which is a "
+                         "side point rather than one of the video's main claims, so it did not decide the label.",
+    "contested_contradiction": "Credible sources disagree about {claim}, so the evidence against it did "
+                               "not decide the label.",
+    "evidence_not_applicable": "The evidence against {claim} is about a different population or setting, "
+                               "so it did not decide the label.",
+    # T75: video-level; the label is unchanged
+    "frame_disagrees": "How the video presents its claims as a whole does not fit the label. Check the "
+                       "speaker's stance on the claims that decided it.",
     # guardrails (§15)
     "prompt_injection_suspected": "Text in {source} looks like an attempt to instruct the system.",
     "guardrail": "A safety check stopped part of the analysis{on_claim}.",

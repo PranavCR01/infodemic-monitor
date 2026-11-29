@@ -1,0 +1,21 @@
+{
+  "schema_version": "1",
+  "date": "2026-11-29",
+  "task": "T75",
+  "split": "tune",
+  "ci95": null,
+  "cost_usd": 0.0,
+  "report_path": "evals/reports/T75/report.md",
+  "models": [],
+  "run_id": "T75-claim_selection-t66_states-selected_recall",
+  "run_group": "T75-label-policy-replay",
+  "pipeline_step": "extract_claims",
+  "synthetic": true,
+  "golden_set_ref": "in-repo research/claim-level/dataset (tune rows only); T66 stored states (pipeline 3372ef3)",
+  "variant": "selected_recorded_roles",
+  "metric_name": "central_claim_recall_meaning",
+  "value": 0.632,
+  "n_items": 76,
+  "n_unit": "gold claims of the 18 videos",
+  "notes": "SYNTHETIC roles. Gold claims matched by a selected claim, meaning_match. All 162 claims: 0.947. The loss is mostly the cap of 5 on videos with 5-11 gold claims. No CI."
+}

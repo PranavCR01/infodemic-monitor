@@ -1,0 +1,21 @@
+{
+  "schema_version": "1",
+  "date": "2026-11-29",
+  "task": "T75",
+  "split": "tune",
+  "ci95": null,
+  "cost_usd": 0.0,
+  "report_path": "evals/reports/T75/report.md",
+  "models": [],
+  "run_id": "T75-label_policy-golden_other_tune-v2",
+  "run_group": "T75-label-policy-replay",
+  "pipeline_step": "judge_classification",
+  "synthetic": false,
+  "golden_set_ref": "in-repo research/claim-level/dataset (tune rows only, golden claims); T38 frozen evidence (tune)",
+  "variant": "label_policy_v2_no_roles",
+  "metric_name": "video_label_accuracy",
+  "value": 0.8667,
+  "n_items": 30,
+  "n_unit": "in-scope tune videos outside T66's 18 (golden claims)",
+  "notes": "Gold stances and verdicts, no role answers (every claim central and check-worthy), T74 code-only post-check: 26/30, same as v1, 0 label changes. Shows the v2 rules do not break gold-consistent labels; cannot show anything about selection or roles. No CI."
+}

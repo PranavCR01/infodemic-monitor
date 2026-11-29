@@ -42,7 +42,7 @@ from app.core.guardrails.outputs import _Out, grounding_overlap
 MIN_GROUNDING = 0.5  # same threshold as a claim's own grounding (claims.MIN_GROUNDING)
 MAX_ITEM_CHARS = 200
 MAX_TOPIC_CHARS = 200
-CONTEXT_PROMPTS = frozenset({"extract_v5"})  # extraction prompts that ask for context
+CONTEXT_PROMPTS = frozenset({"extract_v5", "extract_v6"})  # extraction prompts that ask for context (v6: T75)
 VERIFY_CONTEXT_PROMPTS = frozenset({"verify_v4"})  # verifier prompts that read it
 
 FIELD_LABELS = {

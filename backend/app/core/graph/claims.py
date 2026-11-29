@@ -58,6 +58,7 @@ from typing import Any, Callable, Iterable, Optional, Protocol, Sequence
 
 from app.core.claim_category import EVIDENCE_META, resolve_claim_category
 from app.core.graph import claim_context as cx
+from app.core.graph import claim_selection as cs
 from app.core.graph import routing as r
 from app.core.graph.stance import load_prompt
 from app.core.graph.state import ClaimContext, FusedSegment, GraphClaim, NodeError, PipelineState, VideoTopic
@@ -96,7 +97,7 @@ LEGACY_CATEGORIES = (
 # the model only from extract_v4 on.
 CATEGORIES = (*LEGACY_CATEGORIES[:-1], EVIDENCE_META, "other")
 # Prompt versions that describe evidence_meta and so get it in the tool's enum.
-EVIDENCE_META_PROMPTS = frozenset({"extract_v4", "extract_v5"})
+EVIDENCE_META_PROMPTS = frozenset({"extract_v4", "extract_v5", "extract_v6"})
 
 
 def extract_tool(categories: Sequence[str] = LEGACY_CATEGORIES) -> dict:
@@ -205,8 +206,11 @@ def build_prompt(
     segments: Sequence[FusedSegment], blocks: dict[str, dict], system_prompt: str,
     *, repair_note: Optional[str] = None, max_chars: int = DEFAULT_MAX_BLOCK_CHARS,
     context_mode: bool = False, topic: Optional[VideoTopic] = None, ask_topic: bool = False,
+    selection_mode: bool = False,
 ) -> GuardedPrompt:
     extra = cx.topic_instruction(topic, ask_topic=ask_topic) if context_mode else ""
+    if selection_mode:  # T75
+        extra += cs.ROLE_INSTRUCTION
     prompt = extraction_prompt(segments, task=_instructions(blocks, repair_note, extra), max_chars=max_chars)
     update: dict = {"system": guarded_system_prompt(system_prompt), "citable_ids": frozenset(blocks)}
     if context_mode and topic is not None and not ask_topic:
@@ -351,13 +355,18 @@ def extract_window(
     segments: Sequence[FusedSegment], piece_ids: set[str], caller: StepCaller,
     system_prompt: str, *, max_chars: int = DEFAULT_MAX_BLOCK_CHARS, max_repairs: int = MAX_REPAIRS,
     tool: Optional[dict] = None, context: Optional["WindowContext"] = None,
+    roles: Optional[list] = None,
 ) -> tuple[list[GraphClaim], list[NodeError], bool]:
     """Claims from one window. Returns ``(claims, errors, unavailable)``; claim IDs are
     provisional and renumbered by the node.
 
     ``context`` (T70, switch on with extract_v5): the tool also asks for each claim's
     context (and, in the first window, the video topic); the grounded results are put on
-    ``context.contexts`` (aligned with the returned claims) and ``context.topic``."""
+    ``context.contexts`` (aligned with the returned claims) and ``context.topic``.
+
+    ``roles`` (T75, switch CLAIM_SELECTION on with extract_v6): the tool also asks for each
+    claim's ``role`` and ``check_worthy``; ``(role, check_worthy)`` is appended to ``roles``
+    for every returned claim, aligned with them."""
     blocks = block_sources(segments, piece_ids)
     errors: list[NodeError] = []
     repair_note: Optional[str] = None
@@ -366,12 +375,17 @@ def extract_window(
     if context is not None:
         tool = cx.extract_tool_v5(tool or EXTRACT_TOOL, ask_topic=not context.topic_asked)
         schema = cx.ExtractionOutputV5
+    if roles is not None:
+        tool = cs.extract_tool_v6(tool or EXTRACT_TOOL)
+        schema = cs.ExtractionOutputV6
     for attempt in range(max_repairs + 1):
         if context is None:
-            prompt = build_prompt(segments, blocks, system_prompt, repair_note=repair_note, max_chars=max_chars)
+            prompt = build_prompt(segments, blocks, system_prompt, repair_note=repair_note, max_chars=max_chars,
+                                  selection_mode=roles is not None)
         else:
             prompt = build_prompt(segments, blocks, system_prompt, repair_note=repair_note, max_chars=max_chars,
-                                  context_mode=True, topic=context.topic, ask_topic=not context.topic_asked)
+                                  context_mode=True, topic=context.topic, ask_topic=not context.topic_asked,
+                                  selection_mode=roles is not None)
         try:
             result = caller.call(STEP, build_request(prompt, tool), system=prompt.system)
         except Exception as exc:  # routing / provider errors
@@ -406,6 +420,8 @@ def extract_window(
             ctx = cx.ground_context(f"w{len(claims) + 1}", getattr(item, "context", None), blocks)
             context.contexts.append(ctx)
             context.dropped_items += len(ctx.dropped)
+        if roles is not None:
+            roles.append((item.role, item.check_worthy))
         pieces = list(dict.fromkeys(p for b in cited for p in blocks[b]["pieces"]))
         # T51: a design / quality / quantity statement is evidence_meta whatever the model
         # said; a "the evidence for X is overwhelming" statement is never evidence_meta.
@@ -456,8 +472,10 @@ def make_extract_claims(
     system_prompt = load_prompt(version)
     tool = extract_tool(categories_for(version))
     g = guardrails or load_guardrails()
-    cx.check_prompts(extract_version=version)  # T70: switch on needs extract_v5
+    cx.check_prompts(extract_version=version)  # T70: switch on needs extract_v5 (or v6)
     context_mode = r.CLAIM_CONTEXT and version in cx.CONTEXT_PROMPTS
+    cs.check_prompts(extract_version=version)  # T75: switch on needs extract_v6
+    selection_mode = r.CLAIM_SELECTION and version in cs.SELECTION_PROMPTS
 
     def extract_claims(state: PipelineState) -> dict:
         segments = list(state.get("fused_segments") or [])
@@ -467,12 +485,16 @@ def make_extract_claims(
         found: list[GraphClaim] = []
         contexts: dict[int, ClaimContext] = {}  # id(claim) -> its context (T70)
         wctx = WindowContext() if context_mode else None
+        answers: dict[int, tuple[str, bool]] = {}  # id(claim) -> (role, check_worthy) (T75)
         errors: list[NodeError] = []
         for window in windows(segments, window_seconds, overlap_seconds):
+            window_roles: Optional[list] = [] if selection_mode else None
             claims, errs, unavailable = extract_window(
                 window, piece_ids, caller, system_prompt, max_chars=g.input.max_segment_chars, tool=tool,
-                context=wctx,
+                context=wctx, **({"roles": window_roles} if selection_mode else {}),
             )
+            if window_roles is not None:
+                answers.update({id(c): x for c, x in zip(claims, window_roles)})
             errors += errs
             if unavailable:
                 # Partial claims would under-report the video; the provider falls back.
@@ -482,6 +504,15 @@ def make_extract_claims(
                 wctx.contexts = []
             found += claims
         found.sort(key=lambda c: (c.start_seconds, c.end_seconds))
+        role_answers: dict[str, tuple[str, bool]] = {}  # T75: claim_id -> (role, check_worthy)
+        if selection_mode:
+            # T75: a merged claim gets the most central role of its copies (check-worthy if any is).
+            # Same merge (and so the same c<i> numbering) as both branches below.
+            kept, members = dedup_with_members(found, similarity)
+            for i, (c, group) in enumerate(zip(kept, members), start=1):
+                got = [answers[id(m)] for m in group if id(m) in answers]
+                if got:
+                    role_answers[f"c{i}"] = cs.merge_roles(got)
         if wctx is None:
             found, _merged = dedup_claims(found, similarity)
             found = [c.model_copy(update={"claim_id": f"c{i}"}) for i, c in enumerate(found, start=1)]
@@ -503,6 +534,10 @@ def make_extract_claims(
         if dropped:
             errors.append(_gerr("claims_capped", f"{dropped} claims over the limit"))
         update: dict = {"claims": found}
+        if selection_mode:
+            claim_roles = cs.select_claims(found, role_answers)
+            if claim_roles:
+                update["claim_roles"] = claim_roles
         if wctx is not None:
             kept_ids = {c.claim_id for c in found}
             claim_contexts = {k: v for k, v in claim_contexts.items() if k in kept_ids}

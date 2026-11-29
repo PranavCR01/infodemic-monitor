@@ -136,7 +136,8 @@ class VideoFrameView(BaseModel):
 # T70 fields, left out of the JSON when empty, so results without claim context (the
 # switch off) serialize exactly as before. T74's fields likewise (switch VERIFY_V5).
 _T70_OPTIONAL = ("context", "context_text", "quote_source", "screen_quote",
-                 "evidence_conflict", "verdict_adjustment", "stance_detail")
+                 "evidence_conflict", "verdict_adjustment", "stance_detail",
+                 "role", "check_worthy", "verification_status")
 
 
 class ClaimView(BaseModel):
@@ -188,6 +189,12 @@ class ClaimView(BaseModel):
     evidence_conflict: Optional[Literal["none", "minor", "material"]] = None
     verdict_adjustment: Optional[Literal["contradicted_to_mixed", "contradicted_to_insufficient"]] = None
     stance_detail: Optional[StanceDetailView] = None
+    # T75 (switch CLAIM_SELECTION): the claim's place in the video's argument, whether it is
+    # health-harm relevant, and whether it was checked ("checked") or left unverified by claim
+    # selection ("not_selected": shown as not checked). Omitted from the JSON when None.
+    role: Optional[Literal["thesis_or_recommendation", "supporting_fact", "aside", "quoted_or_opposing"]] = None
+    check_worthy: Optional[bool] = None
+    verification_status: Optional[Literal["checked", "not_selected"]] = None
 
     @model_serializer(mode="wrap")
     def _omit_empty_t70(self, handler):

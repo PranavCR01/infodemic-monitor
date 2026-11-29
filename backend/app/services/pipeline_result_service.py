@@ -143,6 +143,18 @@ def _with_v5(trail: Optional[dict], state: dict, cid: str) -> Optional[dict]:
     return {**(trail or {}), "verify_v5": payload}
 
 
+def _with_selection(trail: Optional[dict], state: dict, cid: str) -> Optional[dict]:
+    """T75: keep the claim's role, check-worthiness and whether selection chose it for
+    verification with its search-trail JSON (as T70/T74 do: no migration). Nothing is added
+    when the run has no role records (the switch was off), so those rows are unchanged."""
+    from app.core.graph import claim_selection as cs
+
+    payload = cs.selection_payload((state.get("claim_roles") or {}).get(cid))
+    if payload is None:
+        return trail
+    return {**(trail or {}), "claim_selection": payload}
+
+
 def _write_claim_level(db: Session, job_id: str, state: dict) -> None:
     from app.core.graph.judge import claim_label
     from app.services.search_trail import build_search_trail
@@ -174,9 +186,9 @@ def _write_claim_level(db: Session, job_id: str, state: dict) -> None:
             claim_kind=claim.claim_kind,
             label=claim_label(stance.stance if stance else None, verdict.verdict).value if verdict else None,
             deciding=cid in deciding,
-            search_trail=_with_v5(_with_claim_context(
+            search_trail=_with_selection(_with_v5(_with_claim_context(
                 _with_source_meta(build_search_trail(state, cid), _evidence_for_claim(state, cid)), state, cid),
-                state, cid),
+                state, cid), state, cid),
         )
         db.add(row)
         if stance is not None:

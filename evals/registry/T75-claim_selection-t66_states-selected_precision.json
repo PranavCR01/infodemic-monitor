@@ -1,0 +1,21 @@
+{
+  "schema_version": "1",
+  "date": "2026-11-29",
+  "task": "T75",
+  "split": "tune",
+  "ci95": null,
+  "cost_usd": 0.0,
+  "report_path": "evals/reports/T75/report.md",
+  "models": [],
+  "run_id": "T75-claim_selection-t66_states-selected_precision",
+  "run_group": "T75-label-policy-replay",
+  "pipeline_step": "extract_claims",
+  "synthetic": true,
+  "golden_set_ref": "in-repo research/claim-level/dataset (tune rows only); T66 stored states (pipeline 3372ef3)",
+  "variant": "selected_recorded_roles",
+  "metric_name": "central_claim_precision_meaning",
+  "value": 0.667,
+  "n_items": 72,
+  "n_unit": "selected system claims (of 162)",
+  "notes": "SYNTHETIC roles. Selected (<=5 per video) T66 claims matching a gold claim, meaning_match (deterministic, one-to-one). All 162 claims: 0.444. No CI."
+}

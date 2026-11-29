@@ -36,6 +36,11 @@ REQUIRED_STEPS: tuple[str, ...] = (
 )
 
 FallbackTrigger = Literal["timeout", "5xx", "rate_limit", "connection"]
+# T75: the named label-rule combination (``app.core.graph.routing.LABEL_POLICIES``). "v1" is
+# today's shipped behaviour and leaves the routing hash unchanged; any other value is part
+# of the hash, so pipeline_version names the policy a result was produced under.
+LabelPolicy = Literal["v1", "v2"]
+DEFAULT_LABEL_POLICY = "v1"
 
 DEFAULT_ROUTING_PATH = Path(__file__).resolve().parents[3] / "config" / "routing.yaml"
 
@@ -157,6 +162,7 @@ class RoutingConfig(BaseModel):
     models: dict[str, ModelSettings] = Field(default_factory=dict)
     # Extra output tokens per call, by step, added to a reasoning model's cap.
     reasoning_allowance: dict[str, int] = Field(default_factory=dict)
+    label_policy: LabelPolicy = DEFAULT_LABEL_POLICY  # T75
 
     @model_validator(mode="after")
     def _check_steps(self) -> "RoutingConfig":
@@ -241,6 +247,8 @@ class RoutingConfig(BaseModel):
             out["models"] = {k: v.model_dump(exclude_none=True) for k, v in self.models.items()}
         if self.reasoning_allowance:
             out["reasoning_allowance"] = dict(self.reasoning_allowance)
+        if self.label_policy != DEFAULT_LABEL_POLICY:  # T75: v1 keeps the hash unchanged
+            out["label_policy"] = self.label_policy
         return out
 
     def config_hash(self) -> str:
@@ -272,6 +280,7 @@ def parse_routing(data: dict) -> RoutingConfig:
         "pricing": data.get("pricing") or {},
         "models": data.get("models") or {},
         "reasoning_allowance": data.get("reasoning_allowance") or {},
+        "label_policy": data.get("label_policy") or DEFAULT_LABEL_POLICY,
     }
     if fallback is not None:
         payload["fallback"] = fallback

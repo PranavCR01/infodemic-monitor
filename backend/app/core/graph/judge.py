@@ -25,6 +25,21 @@ verdict take part.
    not as meant (code ``softened_by_context``) is set aside too, whatever its verdict,
    raising ``softened_by_context:<cid>``: context never changes a label without review.
 
+   Central-claim aggregation (T75, ``routing.CENTRAL_AGGREGATION``, off; part of
+   ``label_policy: v2``): only **central** claims decide (role ``thesis_or_recommendation``
+   or ``supporting_fact`` from extraction's structured ``role``; a claim with no role record
+   counts as central). Rules 1-4 also need the claim to be **check-worthy** (health-harm
+   relevant), and rules 1 and 4 a contradiction with no material evidence conflict
+   (T74's ``evidence_conflict:material``) and applicable evidence (no
+   ``evidence_not_applicable`` / ``evidence_context_mismatch`` code); otherwise the claim is
+   set aside with ``contested_contradiction:<cid>`` or ``evidence_not_applicable:<cid>``. An
+   endorsed contradicted claim that is peripheral or not check-worthy never decides: it raises
+   ``partly_inaccurate:<cid>`` (review). The video frame (T74) is a supporting signal only:
+   MISINFO in a myth-busting / satire / news video, or DEBUNKING in a promoting / testimonial
+   one, raises ``frame_disagrees``; the frame never changes a label. Flags that v1 collects
+   from every claim (``denies_supported``, ``unproven_claim``, ``possible_debunk``,
+   ``mixed_evidence``) still are.
+
 1. ``endorsed_contradicted``: any claim is ENDORSES + CONTRADICTED → MISINFO.
 2. ``refuted_supported``: otherwise any claim is REFUTES + SUPPORTED (the speaker
    denies something true) → MISINFO, always sent to review (reason
@@ -178,6 +193,16 @@ FLAG_THIN_CONTRADICTION = "thin_contradiction"  # T67 (2): per claim; the claim 
 FLAG_ANALYSIS_INCOMPLETE = "analysis_incomplete"  # T67 (3): video-level
 FLAG_CONTEXT_MISMATCH = "contradiction_context_mismatch"  # T69: per claim; the claim can't decide
 FLAG_SOFTENED_BY_CONTEXT = "softened_by_context"  # T70: per claim; the claim can't decide
+# T75 (CENTRAL_AGGREGATION): per claim / video-level; never change a label by themselves.
+FLAG_PARTLY_INACCURATE = "partly_inaccurate"  # a contradicted peripheral or not check-worthy claim
+FLAG_CONTESTED_CONTRADICTION = "contested_contradiction"  # contradicted, but credible sources disagree
+FLAG_EVIDENCE_NOT_APPLICABLE = "evidence_not_applicable"  # contradicted by evidence about another setting
+FLAG_FRAME_DISAGREES = "frame_disagrees"  # video-level: the video frame does not fit the label
+# The frames that do not fit each label (T74's frame is a supporting signal, never the decider).
+FRAME_MISFITS = {
+    "MISINFO": frozenset({"myth_busting", "satire", "news_report"}),
+    "DEBUNKING": frozenset({"promoting", "testimonial"}),
+}
 MAIN_CLAIM_CATEGORIES = frozenset({"treatment_efficacy", "prevention"})
 SIBLING_LIMITATION = "contradicted_by_sibling_claim"  # T64 (b), set by unproven_guard
 # Since T21 these are collected from every claim, not only when their rule fires, and a
@@ -185,7 +210,8 @@ SIBLING_LIMITATION = "contradicted_by_sibling_claim"  # T64 (b), set by unproven
 RULE_REVIEW_FLAGS = frozenset({
     FLAG_DENIES_SUPPORTED, FLAG_POSSIBLE_DEBUNK, FLAG_UNPROVEN, FLAG_MIXED_VIDEO, FLAG_NOTHING_JUDGED,
     FLAG_MAIN_CLAIMS_UNCHECKED, FLAG_THIN_CONTRADICTION, FLAG_ANALYSIS_INCOMPLETE, FLAG_CONTEXT_MISMATCH,
-    FLAG_SOFTENED_BY_CONTEXT,
+    FLAG_SOFTENED_BY_CONTEXT, FLAG_PARTLY_INACCURATE, FLAG_CONTESTED_CONTRADICTION, FLAG_EVIDENCE_NOT_APPLICABLE,
+    FLAG_FRAME_DISAGREES,
 })
 
 # T67 (2), lead 2026-11-26: an ENDORSES / REFUTES + CONTRADICTED claim decides the label
@@ -273,6 +299,10 @@ class ClaimView:
     # T67 (2): the records retrieved for this claim, by ID (for the thin-contradiction
     # check). Empty when the caller built the view without them.
     evidence: tuple[EvidenceRecord, ...] = field(default=(), compare=False)
+    # T75 (CLAIM_SELECTION / CENTRAL_AGGREGATION): extraction's structured answers. None: no
+    # role record (the claim counts as central and check-worthy).
+    role: Optional[str] = None
+    check_worthy: Optional[bool] = None
 
     @property
     def claim_id(self) -> str:
@@ -328,6 +358,7 @@ def claim_views(
     stances: dict[str, StanceResult] = state.get("stance_results") or {}
     verdicts: dict[str, VerificationResult] = r.verdicts_for_judge(state, budgets)
     evidence = _evidence_by_claim(state)
+    roles = state.get("claim_roles") or {}  # T75; empty unless CLAIM_SELECTION was on
     failed = {
         e.claim_id for e in state.get("errors") or []
         if e.node == r.VERIFY_CLAIMS and e.retryable and e.claim_id
@@ -347,6 +378,8 @@ def claim_views(
             position=i,
             stance_rationale=stances[c.claim_id].rationale if c.claim_id in stances else "",
             evidence=tuple(evidence.get(c.claim_id, {}).values()),
+            **({"role": roles[c.claim_id].role, "check_worthy": roles[c.claim_id].check_worthy}
+               if c.claim_id in roles else {}),
         )
         for i, c in enumerate(claims, start=1) if c.claim_id in verdicts
     ]
@@ -476,6 +509,42 @@ def set_aside_reason(view: ClaimView, *, sole_endorsed_contradicted: bool) -> Op
     return None
 
 
+def is_central(view: ClaimView) -> bool:
+    """T75: a thesis or supporting claim, or one with no role record."""
+    from app.core.graph.claim_selection import is_central as central_role
+
+    return central_role(view.role)
+
+
+def is_check_worthy(view: ClaimView) -> bool:
+    """T75: health-harm relevant (no record: True)."""
+    return view.check_worthy is not False
+
+
+def contradiction_not_decisive(view: ClaimView) -> Optional[str]:
+    """T75: why a CONTRADICTED verdict can't decide MISINFO or DEBUNKING even on a central,
+    check-worthy claim: credible sources disagree (T74's ``evidence_conflict:material``), or
+    the evidence is about another population or setting (T74's ``evidence_not_applicable`` or
+    T69's ``evidence_context_mismatch`` code). Structured codes only; prose is never read."""
+    from app.core.graph import verifier as vf
+
+    if view.verdict != Verdict.CONTRADICTED:
+        return None
+    lims = view.verification.limitations or []
+    if vf.evidence_conflict_of(lims) == "material":
+        return FLAG_CONTESTED_CONTRADICTION
+    if context_mismatch_kind(view.verification) is not None or any(
+            isinstance(x, str) and x.partition(":")[0] == vf.NOT_APPLICABLE_LIMITATION for x in lims):
+        return FLAG_EVIDENCE_NOT_APPLICABLE
+    return None
+
+
+def frame_disagrees(label: MisinfoLabel, video_frame: Any) -> bool:
+    """T75: the video frame (T74) does not fit the label. Review only."""
+    frame = getattr(video_frame, "frame", None)
+    return bool(frame) and frame in FRAME_MISFITS.get(label.value, frozenset())
+
+
 def analysis_incomplete(views: Sequence[ClaimView]) -> bool:
     """T67 (3): the verifier failed for at least half of the verifiable claims (and one)."""
     checkable = [v for v in views if v.claim.requires_verification]
@@ -483,8 +552,9 @@ def analysis_incomplete(views: Sequence[ClaimView]) -> bool:
     return bool(failed) and len(failed) >= ANALYSIS_INCOMPLETE_SHARE * len(checkable)
 
 
-def decide(views: Sequence[ClaimView], *, has_claims: Optional[bool] = None) -> Decision:
-    """Apply the §9 rules in order. Pure: no state, no model."""
+def decide(views: Sequence[ClaimView], *, has_claims: Optional[bool] = None, video_frame: Any = None) -> Decision:
+    """Apply the §9 rules in order. Pure: no state, no model. ``video_frame`` (T74's
+    ``state["video_frame"]``) is read only with ``routing.CENTRAL_AGGREGATION`` on."""
     views = list(views)
     has_claims = bool(views) if has_claims is None else has_claims
 
@@ -512,6 +582,23 @@ def decide(views: Sequence[ClaimView], *, has_claims: Optional[bool] = None) -> 
                      and v.claim_id not in thin_ids]
     judged = [v for v in views if v.verdict in JUDGED_VERDICTS and v.claim_id not in thin_ids]
     refuted_open = [v for v in views if v.stance == Stance.REFUTES and v.verdict in UNSETTLED_VERDICTS]
+    # Flags v1 collects from every claim keep using every claim (T75 narrows only who decides).
+    flag_denied, flag_unproven, flag_refuted_open = denied_true, unproven, refuted_open
+    if r.CENTRAL_AGGREGATION:
+        # T75: only central claims decide; rules 1-4 also need a check-worthy claim, and rules
+        # 1 and 4 an uncontested contradiction from applicable evidence.
+        decisive = {v.claim_id for v in views if is_central(v) and is_check_worthy(v)}
+        undecisive = {v.claim_id: why for v in views if (why := contradiction_not_decisive(v))}
+        inaccurate = [v for v in endorsed_false if v.claim_id not in decisive]
+        set_aside += [(v, why) for v in [*endorsed_false, *refuted_false]
+                      if v.claim_id in decisive and (why := undecisive.get(v.claim_id))]
+        set_aside += [(v, FLAG_PARTLY_INACCURATE) for v in inaccurate]
+        endorsed_false = [v for v in endorsed_false if v.claim_id in decisive and v.claim_id not in undecisive]
+        refuted_false = [v for v in refuted_false if v.claim_id in decisive and v.claim_id not in undecisive]
+        denied_true = [v for v in denied_true if v.claim_id in decisive]
+        unproven = [v for v in unproven if v.claim_id in decisive]
+        judged = [v for v in judged if is_central(v)]
+        refuted_open = [v for v in refuted_open if is_central(v)]
 
     # Review reasons come from every claim, whichever rule decides the label (§9, T21).
     # T64 (b): demoted by a SUPPORTED sibling; no longer decides, still reviewed.
@@ -520,9 +607,9 @@ def decide(views: Sequence[ClaimView], *, has_claims: Optional[bool] = None) -> 
         and SIBLING_LIMITATION in (v.verification.limitations or [])
     ]
     rule_flags: list[str] = [
-        *(f"{FLAG_DENIES_SUPPORTED}:{v.claim_id}" for v in denied_true),
-        *(f"{FLAG_UNPROVEN}:{v.claim_id}" for v in [*unproven, *sibling_demoted]),
-        *(f"{FLAG_POSSIBLE_DEBUNK}:{v.claim_id}" for v in refuted_open),
+        *(f"{FLAG_DENIES_SUPPORTED}:{v.claim_id}" for v in flag_denied),
+        *(f"{FLAG_UNPROVEN}:{v.claim_id}" for v in [*flag_unproven, *sibling_demoted]),
+        *(f"{FLAG_POSSIBLE_DEBUNK}:{v.claim_id}" for v in flag_refuted_open),
         *(f"{why}:{v.claim_id}" for v, why in set_aside),
     ]
     if (endorsed_false or unproven) and refuted_false:
@@ -558,6 +645,8 @@ def decide(views: Sequence[ClaimView], *, has_claims: Optional[bool] = None) -> 
             rule_flags.append(FLAG_NOTHING_JUDGED)
     if label == MisinfoLabel.NO_MISINFO and main_claims_unchecked(views):
         rule_flags.append(FLAG_MAIN_CLAIMS_UNCHECKED)
+    if r.CENTRAL_AGGREGATION and frame_disagrees(label, video_frame):
+        rule_flags.append(FLAG_FRAME_DISAGREES)  # T75: the frame supports, never decides
 
     # Citations: only IDs the deciding verdicts cited AND that were retrieved for that
     # same claim. Anything else is dropped and recorded (sends the run to review).
@@ -672,6 +761,15 @@ _FLAG_TEXT = {
                               "in context, so a person checks the context before it decides the label",
     FLAG_THIN_CONTRADICTION: "the evidence against {ref} is too thin to decide the label on its own "
                              "(fewer than two papers on its topic and no review, trial or guideline)",
+    # T75 (backend text; the frontend's wording lives in lib/vocabulary.ts, T77).
+    FLAG_PARTLY_INACCURATE: "the video is partly inaccurate: the evidence contradicts {ref}, a side "
+                            "point rather than one of the video's main claims, so it does not decide the label",
+    FLAG_CONTESTED_CONTRADICTION: "credible sources disagree about {ref}, so the evidence against it "
+                                  "does not decide the label",
+    FLAG_EVIDENCE_NOT_APPLICABLE: "the evidence against {ref} is about a different population or "
+                                  "setting, so it does not decide the label",
+    FLAG_FRAME_DISAGREES: "how the video presents its claims as a whole does not fit the label; a person "
+                          "should check the speaker's stance",
 }
 
 
@@ -1006,7 +1104,7 @@ def judge(
 ) -> tuple[FinalClassification, list[NodeError]]:
     views, errors = claim_views(state, budgets)
     checkable = [c for c in state.get("claims") or [] if c.requires_verification]
-    d = decide(views, has_claims=bool(checkable))
+    d = decide(views, has_claims=bool(checkable), video_frame=state.get("video_frame"))
     errors += list(d.errors)
     model = version = None
     if caller is not None and system_prompt is not None:
