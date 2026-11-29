@@ -119,6 +119,13 @@ def main(argv=None) -> int:
                              "verdict": _v(vr.get("verdict")),
                              "conflict": conflict_of(vr.get("limitations")),
                              "adjustment": adjustment_of(vr.get("limitations"))})
+        cands = [c for tr in (st.get("find_study_trail") or {}).values() for c in (tr.get("candidates") or [])]
+        cr_ok = sum(1 for c in cands if c.get("via") == "crossref")
+        cr_err = [f"{c.get('doi')}: {c.get('reason')}" for c in cands
+                  if not c.get("pmid") and c.get("doi") and c.get("outcome") == "error"]
+        crossref = "used" if cr_ok else ("blocked" if cr_err else "not needed")
+        template = any("template used" in str(e.get("message", "")) for e in st.get("errors") or [])
+        row.update(crossref=crossref, crossref_ok=cr_ok, crossref_errors=cr_err, explanation_template=template)
         row.update(status=rec["status"], v2=rec["label"], cost=rec["cost_usd"],
                    rule=fr.get("decision_rule"), basis=fr.get("misinfo_basis"),
                    deciding=deciding, review=st.get("requires_human_review"),
