@@ -824,6 +824,15 @@ Evaluation is what turns every design claim in this document into something meas
 | Prompt-injection attempts | Safety |
 | Several claims per video | Extraction and deduplication |
 
+### Eval inputs mirror production: no OCR, no-audio videos out of scope
+
+Production runs without on-screen text (`OCR_PROVIDER` off since 2026-11-28), and videos with no audio are out of scope (lead decision 2026-11-29). Eval runs are given what production is given:
+
+- **No OCR input.** The shared input loader (`app.evaluation.dataset`: `load_dataset`, `transcript_input`, `load_inputs`) gives the system the speech only: no `visual_text`, no OCR segments. The flag `include_ocr` (default off) fuses the golden set's stored OCR text back in, and exists only to compare with runs made before this change. Each run records it in `effective_config.inputs.include_ocr`.
+- **Every eval number recorded before T83 (2026-11-29) was made with the stored EasyOCR text fused into the inputs.** That covers T66 and the runs that reused its runner (T70, T76, T78), and every judge replay on their stored states (T67, T72, T74, T75, T79, T80). Those numbers measured a configuration production does not run. The offline re-baseline (`evals/reports/T83`) takes OCR-only claims out of the stored states, but it cannot redo extraction, stance or verification; a fair no-OCR number for a video that had on-screen text needs a new run.
+- **Scope.** A video with no usable speech (`app.core.extraction.speech_scope.has_usable_speech`, T82's rule for production's out-of-scope result) is left out of the scored videos and listed in the run's scope report with `out_of_scope:no_audio` (`effective_config.inputs.exclude_no_audio`, default on). Gold claims that appear only on screen (`claim_source = screen`) are reported separately and left out of the headline numbers; a video that loses claims this way is scored against a label re-derived from its remaining claims by the §9 rules (`app.evaluation.scope`). The rules are the same for both splits; they were set from the tune split only.
+- The hard-case rows above for screen-only claims and speech/screen disagreement stay in the set and are reported separately; they are not part of the headline numbers while OCR is off.
+
 ### Metrics for each step
 
 | Step | Metric |
@@ -848,13 +857,14 @@ Evaluation is what turns every design claim in this document into something meas
 ```yaml
 benchmark: infodemic_v2
 dataset: {version: "2026-11", hash: <sha>}
+inputs: {include_ocr: false, exclude_no_audio: true}
 pipeline: {routing: routing_v3.yaml, code_revision: <git sha>}
 metrics: [macro_f1, per_class_precision, per_class_recall, stance_debunk_recall,
           citation_validity, citation_support, calibration_error, latency, cost]
 save: {predictions: true, traces: true}
 ```
 
-Every run stores its config hash, the git revision, the dataset hash, model and prompt versions, every prediction and every trace, so any number can be reproduced and any error traced back to the step that caused it.
+Every run stores its config hash, the git revision, the dataset hash, model and prompt versions, every prediction and every trace, so any number can be reproduced and any error traced back to the step that caused it. It also stores its effective config (every default filled in, including `inputs.include_ocr` and `inputs.exclude_no_audio`) and the scope report: the no-audio videos left out and the screen-only gold claims not scored.
 
 **The baseline** is today's single-call classifier on the same dataset. A change ships only if it beats the baseline on the metrics that matter for its step without making the final label or cost worse.
 

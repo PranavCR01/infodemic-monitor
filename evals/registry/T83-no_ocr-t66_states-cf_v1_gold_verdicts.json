@@ -1,0 +1,21 @@
+{
+  "schema_version": "1",
+  "date": "2026-11-29",
+  "task": "T83",
+  "split": "tune",
+  "ci95": null,
+  "cost_usd": 0.0,
+  "report_path": "evals/reports/T83/report.md",
+  "models": [],
+  "synthetic": false,
+  "pipeline_step": "judge_classification",
+  "metric_name": "video_label_accuracy",
+  "n_items": 17,
+  "run_id": "T83-no_ocr-t66_states-cf_v1_gold_verdicts",
+  "run_group": "T83-no-ocr-rebaseline-t66-states",
+  "variant": "gold_verdicts_v1_no_ocr",
+  "value": 0.8235,
+  "golden_set_ref": "in-repo research/claim-level/dataset (tune rows only); T66 stored states (pipeline 3372ef3)",
+  "n_unit": "T66's 18 finished tune videos minus v114 (no usable speech)",
+  "notes": "14/17. T72 counterfactual: gold verdicts on matched claims (screen-only gold claims not matched), v1 rules; was 14/18. Inputs WITHOUT OCR (T83): OCR-only claims removed from the stored states and screen-only gold claims left out (gold re-derived by §9 where a video lost claims); v114 excluded as no usable speech (T82 rule via shim). The states were made from inputs WITH stored OCR text, so extraction, stance and verification still saw it: a lower bound on OCR's effect, not a no-OCR measurement. Deterministic code, network blocked, $0. No CI."
+}
