@@ -280,6 +280,12 @@ SETTING_MATCH_LIMITATION = "setting_match"  # stored as "setting_match:<same|par
 SOFTENED_LIMITATION = "softened_by_context"  # contradicted as stated, not as meant
 
 
+# T74 (design §5, §7): verifier and stance v5 (prompts verify_v5, stance_v3): contested evidence
+# is MIXED, non-applicable evidence is INSUFFICIENT (code post-checks in verifier.py), one
+# video-level frame, whole-video stance with myth/list/header rules. OFF: byte-identical.
+VERIFY_V5 = False
+
+
 def context_mismatch_rule_on() -> bool:
     """T69's set-aside reads the mismatch code under its own switch or under T70's."""
     return CONTEXT_MISMATCH_RULE or CLAIM_CONTEXT

@@ -61,6 +61,14 @@ How it fits:
   and stores it as the limitation code ``setting_match:<v>``; a claim contradicted as
   stated but not as meant gets ``softened_by_context`` (the judge sets it aside and it is
   reviewed). A universal claim gets no context and keeps no context-derived code.
+- **Verifier v5 (T74, switch ``routing.VERIFY_V5``, off; prompt ``verify_v5``).** The tool
+  asks two structured questions for every verdict: ``evidence_conflict`` (none / minor /
+  material) and T70's ``evidence_context`` (applicability). Code then post-checks the verdict
+  (:func:`apply_v5_post_check`), never reading prose: a CONTRADICTED verdict whose evidence
+  is about another population or setting becomes INSUFFICIENT_EVIDENCE
+  (``evidence_not_applicable:<kind>``); one with a material conflict (the model's answer, or a
+  credible record cited on each side) becomes MIXED, or INSUFFICIENT_EVIDENCE when no
+  supporting record is cited. Every verdict keeps ``evidence_conflict:<v>``.
 - **Loop-aware.** Only ``routing.claims_to_verify`` claims are (re)judged; others keep
   their verdict. A REVISE_VERIFICATION re-run counts against the revision budget and
   shows the critic's notes; a RETRIEVE_MORE re-run judges the new evidence.
@@ -128,6 +136,7 @@ __all__ = [
     "VerifierToolOutput", "InvalidVerification", "PromptNotFoundError",
     "build_prompt", "build_request", "check_citations", "parse_verification",
     "verify_claim", "make_verify_claims",
+    "V5_PROMPTS", "apply_v5_post_check", "evidence_conflict_of", "verdict_adjustment_of", "is_v5_code",
 ]
 
 
@@ -153,6 +162,9 @@ class VerifierToolOutput(VerificationOutput):
     # ``routing.CLAIM_CONTEXT`` on, for a claim judged in context. ``partial`` above is
     # also T70-only; with the switch off both are rejected as before (``check_switches``).
     contradicted_as_stated: Optional[bool] = None
+    # T74: do credible sources that test the claim disagree? Asked only with
+    # ``routing.VERIFY_V5`` on (prompt verify_v5); rejected otherwise (``check_switches``).
+    evidence_conflict: Optional[Literal["none", "minor", "material"]] = None
 
     @field_validator("limitations")
     @classmethod
@@ -247,11 +259,34 @@ CONTRADICTED_AS_STATED_PROPERTY: dict = {
 }
 
 
-def verify_tool(*, context_mode: bool = False, in_context: bool = False) -> dict:
+# T74: the structured conflict question (switch VERIFY_V5, prompt verify_v5).
+EVIDENCE_CONFLICT_VALUES = ("none", "minor", "material")
+EVIDENCE_CONFLICT_PROPERTY: dict = {
+    "type": "string",
+    "enum": list(EVIDENCE_CONFLICT_VALUES),
+    "description": "Do credible sources that test the claim disagree? none: they agree, or one paper "
+                   "tests it; minor: only weak designs disagree, or only on size; material: credible "
+                   "sources (systematic review, randomised trial, guideline) disagree on direction, or "
+                   "a guideline or review says the question is contested.",
+}
+
+
+def verify_tool(*, context_mode: bool = False, in_context: bool = False, v5: bool = False) -> dict:
     """The ``record_verdict`` tool for the current switches: ``VERIFY_TOOL`` unchanged,
     plus ``evidence_context`` when ``routing.CONTEXT_MISMATCH_RULE`` is on (T69). With
     T70's ``context_mode`` the field takes ``partial`` too and is required, and a claim
-    judged ``in_context`` must also answer ``contradicted_as_stated``."""
+    judged ``in_context`` must also answer ``contradicted_as_stated``. T74's ``v5`` asks
+    ``evidence_conflict`` and ``evidence_context`` (with ``partial``) for every verdict."""
+    if v5:
+        schema = dict(VERIFY_TOOL["input_schema"])
+        props = {**schema["properties"], "evidence_context": CLAIM_CONTEXT_EVIDENCE_PROPERTY,
+                 "evidence_conflict": EVIDENCE_CONFLICT_PROPERTY}
+        required = [*schema["required"], "evidence_context", "evidence_conflict"]
+        if context_mode and in_context:
+            props["contradicted_as_stated"] = CONTRADICTED_AS_STATED_PROPERTY
+            required.append("contradicted_as_stated")
+        schema["properties"], schema["required"] = props, required
+        return {**VERIFY_TOOL, "input_schema": schema}
     if context_mode:
         schema = dict(VERIFY_TOOL["input_schema"])
         props = {**schema["properties"], "evidence_context": CLAIM_CONTEXT_EVIDENCE_PROPERTY}
@@ -274,6 +309,12 @@ CONTEXT_INSTRUCTION = (
     "Answer evidence_context and contradicted_as_stated.\n"
 )
 AS_STATED_INSTRUCTION = "Scope: UNIVERSAL. Judge the claim exactly as stated. Answer evidence_context.\n"
+# T74 (VERIFY_V5): asked for every verdict, after T70's scope line when that switch is on too.
+V5_INSTRUCTION = (
+    "Answer evidence_conflict and evidence_context for every verdict. Credible sources in conflict "
+    "give MIXED, never CONTRADICTED; evidence about a different population or setting gives "
+    "INSUFFICIENT_EVIDENCE, never CONTRADICTED.\n"
+)
 
 
 class StepCaller(Protocol):
@@ -325,6 +366,7 @@ def _instructions(
     allow_unsupported: bool = False,
     context_mode: bool = False,
     in_context: bool = False,
+    v5: bool = False,
 ) -> str:
     unsupported = (
         "UNSUPPORTED is allowed for this claim (a treatment or prevention claim): use it if no "
@@ -353,8 +395,10 @@ def _instructions(
         )
     if context_mode:  # T70 (replaces T69's line: the same field, asked for every verdict)
         text += CONTEXT_INSTRUCTION.format(cid=_meta(claim.claim_id)) if in_context else AS_STATED_INSTRUCTION
-    elif r.CONTEXT_MISMATCH_RULE:
+    elif r.CONTEXT_MISMATCH_RULE and not v5:
         text += EVIDENCE_CONTEXT_INSTRUCTION  # T69
+    if v5:
+        text += V5_INSTRUCTION  # T74
     return text + f"\nCall {TOOL_NAME} with your verdict."
 
 
@@ -370,14 +414,17 @@ def build_prompt(
     context_mode: bool = False,
     context: Optional[ClaimContext] = None,
     topic: Optional[VideoTopic] = None,
+    v5: bool = False,
 ) -> GuardedPrompt:
     """The fenced prompt: T10's verification builder with our instructions, plus the
     critic's notes on a revision (fenced: they are a model's words about untrusted text).
     T70: a claim judged in context gets its context fenced right after the claim."""
     in_context = context_mode and cx.is_specific(context)
     prompt = verification_prompt(
-        claim, evidence, task=_instructions(claim, evidence, repair_note, allow_unsupported,
-                                            context_mode, in_context),
+        claim, evidence, task=(_instructions(claim, evidence, repair_note, allow_unsupported,
+                                             context_mode, in_context, v5=True) if v5 else
+                               _instructions(claim, evidence, repair_note, allow_unsupported,
+                                             context_mode, in_context)),
         max_chars=max_chars,
     )
     blocks = list(prompt.blocks)
@@ -394,11 +441,13 @@ def build_prompt(
     return prompt.model_copy(update={"system": guarded_system_prompt(system_prompt), "blocks": tuple(blocks)})
 
 
-def build_request(prompt: GuardedPrompt, *, context_mode: bool = False, in_context: bool = False) -> dict:
+def build_request(prompt: GuardedPrompt, *, context_mode: bool = False, in_context: bool = False,
+                  v5: bool = False) -> dict:
     """Provider-neutral request body: one user message plus a forced tool call."""
     return {
         "messages": [{"role": "user", "content": prompt.render()}],
-        "tools": [verify_tool(context_mode=context_mode, in_context=in_context)],
+        "tools": [verify_tool(context_mode=context_mode, in_context=in_context, v5=True) if v5 else
+                  verify_tool(context_mode=context_mode, in_context=in_context)],
         "tool_choice": TOOL_CHOICE,
         "max_tokens": 1024,
         "temperature": 0,
@@ -456,13 +505,19 @@ def check_citations(out: VerifierToolOutput, allowed_ids: Iterable[str]) -> None
 
 
 def parse_verification(raw: Any, allowed_ids: Iterable[str], *, context_mode: bool = False,
-                       in_context: bool = False) -> VerifierToolOutput:
+                       in_context: bool = False, v5: bool = False) -> VerifierToolOutput:
     """Parse and check one answer. Raises ``InvalidVerification``."""
     try:
         out = parse_output(STEP, raw, VerifierToolOutput)
     except OutputViolation as exc:
         raise InvalidVerification("output_rejected", exc.reason) from None
-    check_switches(out, context_mode=context_mode, in_context=in_context)  # type: ignore[arg-type]
+    if v5:
+        check_v5_fields(out, context_mode=context_mode, in_context=in_context)  # type: ignore[arg-type]
+    elif out.evidence_conflict is not None:  # T74 field without its switch: rejected as before T74
+        raise InvalidVerification("output_rejected", "schema violation at evidence_conflict: "
+                                                     "Extra inputs are not permitted")
+    else:
+        check_switches(out, context_mode=context_mode, in_context=in_context)  # type: ignore[arg-type]
     check_citations(out, allowed_ids)  # type: ignore[arg-type]
     return out  # type: ignore[return-value]
 
@@ -486,6 +541,140 @@ def check_switches(out: VerifierToolOutput, *, context_mode: bool, in_context: b
     if not in_context and out.contradicted_as_stated is not None:
         raise InvalidVerification("output_rejected", "contradicted_as_stated is only for a claim judged "
                                                      "in its context")
+
+
+def check_v5_fields(out: VerifierToolOutput, *, context_mode: bool, in_context: bool) -> None:
+    """T74: with VERIFY_V5 on, ``evidence_conflict`` and ``evidence_context`` are required
+    for every verdict (``partial`` allowed); ``contradicted_as_stated`` only for a claim
+    judged in its context (T70, CLAIM_CONTEXT on)."""
+    if out.evidence_conflict is None or out.evidence_context is None:
+        raise InvalidVerification("output_rejected", "evidence_conflict and evidence_context are required")
+    wants_as_stated = context_mode and in_context
+    if wants_as_stated and out.contradicted_as_stated is None:
+        raise InvalidVerification("output_rejected", "contradicted_as_stated is required for a claim "
+                                                     "judged in its context")
+    if not wants_as_stated and out.contradicted_as_stated is not None:
+        raise InvalidVerification("output_rejected", "contradicted_as_stated is only for a claim judged "
+                                                     "in its context")
+
+
+# ------------------------------------------------------------------ v5 post-check (T74)
+
+V5_PROMPTS = frozenset({"verify_v5"})  # verifier prompts that ask the T74 questions
+EVIDENCE_CONFLICT_LIMITATION = "evidence_conflict"  # stored as "evidence_conflict:<none|minor|material>"
+NOT_APPLICABLE_LIMITATION = "evidence_not_applicable"  # "evidence_not_applicable:<kind>"
+ADJUSTED_LIMITATION = "verdict_adjusted"  # "verdict_adjusted:contradicted_to_<mixed|insufficient>"
+ADJUSTMENTS = ("contradicted_to_mixed", "contradicted_to_insufficient")
+# Study designs that count as credible on their own (the §7 "study design" rule, and T67's
+# thin-contradiction set), plus authoritative references (§6).
+CREDIBLE_STUDY_TYPES = frozenset({"systematic_review", "meta_analysis", "rct", "guideline"})
+CREDIBLE_PUBLICATION_TYPES = frozenset({"systematic review", "meta-analysis", "randomized controlled trial",
+                                        "practice guideline", "guideline"})
+MIXED_PREFIX = ("Credible studies that test this claim disagree, so the evidence is recorded as mixed "
+                "rather than as contradicting it. ")
+CONFLICT_INSUFFICIENT_PREFIX = ("Credible sources disagree about this claim and the answer cited only one "
+                                "side, so the evidence is recorded as insufficient rather than as "
+                                "contradicting it. ")
+NOT_APPLICABLE_PREFIX = ("The studies found test a different population or setting from the claim's, so "
+                         "they cannot show it is false. ")
+
+
+def is_credible(record: Optional[EvidenceRecord]) -> bool:
+    """A systematic review, meta-analysis, randomised trial or guideline (study type from
+    PubMed's publication type), or an authoritative reference (§6)."""
+    if record is None:
+        return False
+    if record.source == "reference" or (record.study_type or "") in CREDIBLE_STUDY_TYPES:
+        return True
+    return any((t or "").strip().lower() in CREDIBLE_PUBLICATION_TYPES for t in record.publication_type or ())
+
+
+def code_conflict(result: VerificationResult, evidence: Sequence[EvidenceRecord]) -> bool:
+    """Material conflict found by code alone: a credible record cited on each side."""
+    by_id = {e.evidence_id: e for e in evidence}
+    return (any(is_credible(by_id.get(i)) for i in result.supporting_evidence_ids)
+            and any(is_credible(by_id.get(i)) for i in result.contradicting_evidence_ids))
+
+
+def evidence_conflict_of(limitations: Iterable[str]) -> Optional[str]:
+    """The verifier's evidence_conflict (T74), from its limitation code, or None (switch
+    off, or a result stored before T74). For T75 and the API."""
+    prefix = EVIDENCE_CONFLICT_LIMITATION + ":"
+    for x in limitations or ():
+        if isinstance(x, str) and x.startswith(prefix) and x[len(prefix):] in EVIDENCE_CONFLICT_VALUES:
+            return x[len(prefix):]
+    return None
+
+
+def verdict_adjustment_of(limitations: Iterable[str]) -> Optional[str]:
+    """Which T74 post-check changed the verdict (``contradicted_to_mixed`` /
+    ``contradicted_to_insufficient``), or None."""
+    prefix = ADJUSTED_LIMITATION + ":"
+    for x in limitations or ():
+        if isinstance(x, str) and x.startswith(prefix) and x[len(prefix):] in ADJUSTMENTS:
+            return x[len(prefix):]
+    return None
+
+
+def is_v5_code(text: str) -> bool:
+    """Structured codes T74 stores in ``limitations``: for code, not for readers."""
+    if not isinstance(text, str):
+        return False
+    head, sep, tail = text.partition(":")
+    if not sep:
+        return False
+    if head == EVIDENCE_CONFLICT_LIMITATION:
+        return tail in EVIDENCE_CONFLICT_VALUES
+    if head == NOT_APPLICABLE_LIMITATION:
+        return tail in r.CONTEXT_MISMATCH_KINDS
+    return head == ADJUSTED_LIMITATION and tail in ADJUSTMENTS
+
+
+def apply_v5_post_check(
+    result: VerificationResult,
+    evidence: Sequence[EvidenceRecord],
+    *,
+    evidence_conflict: Optional[str],
+    evidence_context: Optional[str],
+) -> VerificationResult:
+    """T74 (a): the deterministic calibration of a verdict. Code only; it reads the two
+    structured answers and the cited records' metadata, never the explanation.
+
+    1. ``evidence_conflict`` is the model's answer, raised to ``material`` when a credible
+       record is cited on each side (:func:`code_conflict`). Recorded on every verdict as
+       ``evidence_conflict:<v>`` (absent only when the model gave none and code found none).
+    2. Applicability: CONTRADICTED whose evidence is about a different population or
+       exposure setting becomes INSUFFICIENT_EVIDENCE (``evidence_not_applicable:<kind>``).
+    3. Conflict: CONTRADICTED with a material conflict becomes MIXED when a supporting record
+       is cited, else INSUFFICIENT_EVIDENCE. A material conflict is never CONTRADICTED.
+
+    Cited IDs are kept (a reviewer sees the papers). Other verdicts are unchanged apart from
+    the conflict code. Idempotent."""
+    conflict = evidence_conflict if evidence_conflict in EVIDENCE_CONFLICT_VALUES else None
+    if result.verdict in (Verdict.CONTRADICTED, Verdict.MIXED) and code_conflict(result, evidence):
+        conflict = "material"
+    if conflict is None:
+        conflict = evidence_conflict_of(result.limitations)  # a second pass keeps the first answer
+    limitations = [x for x in result.limitations if not is_v5_code(x)]
+    earlier = [x for x in result.limitations if is_v5_code(x) and not x.startswith(EVIDENCE_CONFLICT_LIMITATION + ":")]
+    codes: list[str] = [f"{EVIDENCE_CONFLICT_LIMITATION}:{conflict}"] if conflict else []
+    codes += earlier
+    verdict, explanation = result.verdict, result.explanation
+    if verdict == Verdict.CONTRADICTED and evidence_context in r.CONTEXT_MISMATCH_KINDS:
+        verdict = Verdict.INSUFFICIENT_EVIDENCE
+        explanation = NOT_APPLICABLE_PREFIX + explanation
+        codes += [f"{NOT_APPLICABLE_LIMITATION}:{evidence_context}", f"{ADJUSTED_LIMITATION}:contradicted_to_insufficient"]
+    elif verdict == Verdict.CONTRADICTED and conflict == "material":
+        if result.supporting_evidence_ids:
+            verdict, explanation = Verdict.MIXED, MIXED_PREFIX + explanation
+            codes.append(f"{ADJUSTED_LIMITATION}:contradicted_to_mixed")
+        else:
+            verdict, explanation = Verdict.INSUFFICIENT_EVIDENCE, CONFLICT_INSUFFICIENT_PREFIX + explanation
+            codes.append(f"{ADJUSTED_LIMITATION}:contradicted_to_insufficient")
+    codes = list(dict.fromkeys(codes))
+    return result.model_copy(update={
+        "verdict": verdict, "explanation": explanation[:MAX_EXPLANATION_CHARS], "limitations": [*limitations, *codes],
+    })
 
 
 # ------------------------------------------------------------------ user-facing text (T65)
@@ -536,6 +725,7 @@ def verify_claim(
     context_mode: bool = False,
     context: Optional[ClaimContext] = None,
     topic: Optional[VideoTopic] = None,
+    v5: bool = False,
 ) -> tuple[VerificationResult, list[NodeError]]:
     """Verify one claim. Never raises for model trouble: the safe default is
     INSUFFICIENT_EVIDENCE with the reason recorded.
@@ -576,7 +766,14 @@ def verify_claim(
     repair_note: Optional[str] = None
     model: Optional[str] = None
     for attempt in range(max_repairs + 1):
-        if context_mode:
+        if v5:  # T74 (with T70's context when CLAIM_CONTEXT is on too)
+            prompt = build_prompt(
+                claim, evidence, system_prompt, critic=critic, repair_note=repair_note, max_chars=max_chars,
+                allow_unsupported=allow_unsupported, context_mode=context_mode, context=context, topic=topic,
+                v5=True,
+            )
+            request = build_request(prompt, context_mode=context_mode, in_context=in_context, v5=True)
+        elif context_mode:
             prompt = build_prompt(
                 claim, evidence, system_prompt, critic=critic, repair_note=repair_note, max_chars=max_chars,
                 allow_unsupported=allow_unsupported, context_mode=True, context=context, topic=topic,
@@ -598,8 +795,10 @@ def verify_claim(
             return insufficient("verdict not determined: the verifier model could not be reached", model=model), errors
         model, recorded_version = _record_meta(result)
         try:
-            out = parse_verification(getattr(result, "output", None), allowed,
-                                     context_mode=context_mode, in_context=in_context)
+            out = (parse_verification(getattr(result, "output", None), allowed,
+                                      context_mode=context_mode, in_context=in_context, v5=True) if v5 else
+                   parse_verification(getattr(result, "output", None), allowed,
+                                      context_mode=context_mode, in_context=in_context))
         except InvalidVerification as exc:
             if attempt < max_repairs:
                 repair_note = f"{exc.reason}. Allowed evidence IDs: {', '.join(allowed)}."
@@ -648,6 +847,9 @@ def verify_claim(
                 raw_confidence=out.raw_confidence, model=model,
                 prompt_version=recorded_version or prompt_version,
             ), errors
+        if v5:
+            return _v5_result(claim, out, evidence, in_context, context_mode, model,
+                              recorded_version or prompt_version), errors
         return VerificationResult(
             claim_id=claim.claim_id,
             verdict=out.verdict,
@@ -661,6 +863,29 @@ def verify_claim(
             prompt_version=recorded_version or prompt_version,
         ), errors
     raise AssertionError("unreachable")  # pragma: no cover
+
+
+def _v5_result(claim: GraphClaim, out: VerifierToolOutput, evidence: Sequence[EvidenceRecord], in_context: bool,
+               context_mode: bool, model: Optional[str], version: str) -> VerificationResult:
+    """T74: the parsed answer, with T70's setting codes (derived from evidence_context) and
+    then the deterministic post-check (:func:`apply_v5_post_check`)."""
+    # T69's mismatch code is superseded: the applicability post-check below never lets a
+    # CONTRADICTED verdict about another setting stand, so the judge has nothing to set aside.
+    codes = [c for c in _claim_context_codes(out, in_context and context_mode)
+             if not c.startswith(r.CONTEXT_MISMATCH_LIMITATION + ":")]
+    base = VerificationResult(
+        claim_id=claim.claim_id,
+        verdict=out.verdict,
+        supporting_evidence_ids=list(out.supporting_evidence_ids),
+        contradicting_evidence_ids=list(out.contradicting_evidence_ids),
+        explanation=out.explanation[:MAX_EXPLANATION_CHARS],
+        limitations=[*(s[:MAX_LIMITATION_CHARS] for s in out.limitations), *codes],
+        raw_confidence=out.raw_confidence,
+        model=model,
+        prompt_version=version,
+    )
+    return apply_v5_post_check(base, evidence, evidence_conflict=out.evidence_conflict,
+                               evidence_context=out.evidence_context)
 
 
 def _context_codes(out: VerifierToolOutput) -> list[str]:
@@ -692,6 +917,17 @@ def _claim_context_codes(out: VerifierToolOutput, in_context: bool) -> list[str]
     return codes
 
 
+def check_v5_prompt(version: str) -> bool:
+    """T74: whether the node runs in v5 mode. With ``routing.VERIFY_V5`` on, a prompt that
+    can't ask the v5 questions is a configuration error, caught when the node is built."""
+    if not r.VERIFY_V5:
+        return False
+    if version not in V5_PROMPTS:
+        raise ValueError(f"routing.VERIFY_V5 is on but verify_claims routes to {version!r}; "
+                         f"route it to one of {sorted(V5_PROMPTS)} in config/routing.yaml")
+    return True
+
+
 def resolve_prompt_version(caller: StepCaller, prompt_version: Optional[str]) -> str:
     if prompt_version:
         return prompt_version
@@ -718,8 +954,12 @@ def make_verify_claims(
     """
     version = resolve_prompt_version(caller, prompt_version)
     system_prompt = load_prompt(version)
-    cx.check_prompts(verify_version=version)  # T70: switch on needs verify_v4
-    context_mode = r.CLAIM_CONTEXT and version in cx.VERIFY_CONTEXT_PROMPTS
+    v5 = check_v5_prompt(version)  # T74: switch on needs verify_v5
+    if v5:
+        context_mode = r.CLAIM_CONTEXT  # verify_v5 carries T70's context rules too
+    else:
+        cx.check_prompts(verify_version=version)  # T70: switch on needs verify_v4
+        context_mode = r.CLAIM_CONTEXT and version in cx.VERIFY_CONTEXT_PROMPTS
 
     def verify_claims(state: PipelineState) -> dict:
         claims = {c.claim_id: c for c in state.get("claims", []) or []}
@@ -733,7 +973,15 @@ def make_verify_claims(
             if critic and critic.decision == CriticDecision.REVISE_VERIFICATION:
                 revisions[cid] = revisions.get(cid, 0) + 1
             evidence = list(reranked.get(cid, []))[:MAX_EVIDENCE_PER_CLAIM]
-            if context_mode:
+            if v5:
+                result, errs = verify_claim(
+                    claims[cid], evidence, caller, system_prompt, version,
+                    critic=critic, max_repairs=max_repairs, max_chars=max_chars,
+                    allow_unsupported=r.unproven_eligible(state, cid),
+                    context_mode=context_mode, context=cx.context_of(state, cid) if context_mode else None,
+                    topic=state.get("video_topic") if context_mode else None, v5=True,
+                )
+            elif context_mode:
                 result, errs = verify_claim(
                     claims[cid], evidence, caller, system_prompt, version,
                     critic=critic, max_repairs=max_repairs, max_chars=max_chars,
