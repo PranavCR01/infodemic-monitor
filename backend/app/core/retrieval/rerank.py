@@ -486,6 +486,10 @@ class RerankResult:
     scored: list[ScoredEvidence] = field(default_factory=list)  # every input, best first
     dropped_below_threshold: list[str] = field(default_factory=list)  # evidence IDs
     dropped_over_cap: list[str] = field(default_factory=list)
+    # Retrieval v2 only (T73): records the drift check demoted, and Tier 1 records kept by
+    # the reserve rule in place of lower-ranked ones. Empty in v1.
+    drift_demoted: list[str] = field(default_factory=list)
+    tier1_reserved: list[str] = field(default_factory=list)
 
     @property
     def cleared_threshold(self) -> bool:
@@ -505,13 +509,22 @@ class Reranker:
         self.relevance_model = relevance_model
 
     def score(self, claim_text: str, records: Sequence[EvidenceRecord],
-              claim_kind: Optional[str] = None) -> list[ScoredEvidence]:
+              claim_kind: Optional[str] = None, *, frame: Optional[ClaimFrame] = None,
+              v2: bool = False) -> list[ScoredEvidence]:
+        return self._score(claim_text, records, claim_kind, frame, v2)[0]
+
+    def _score(self, claim_text: str, records: Sequence[EvidenceRecord], claim_kind: Optional[str],
+               frame: Optional[ClaimFrame], v2: bool) -> tuple[list[ScoredEvidence], list[str]]:
         """Every record scored, best first. ``claim_kind`` (§4) decides where
         authoritative references go: ahead of every study for a ``fact_of_record`` (the
         official source outranks any single study), after the studies otherwise (for
         questions of efficacy, studies come first). Within each group the blended
-        score orders, ties in the input order."""
-        frame = frame_claim(claim_text)
+        score orders, ties in the input order.
+
+        ``frame`` (T73, retrieval v2): the claim's question frame (the claim completed from
+        its context) to score against instead of the claim's own frame. ``v2`` turns on the
+        drift check (``drift_factor``). Both default to v1 behaviour."""
+        frame = frame if frame is not None else frame_claim(claim_text)
         studies = [classify_study(r) for r in records]
         breakdowns: list[Optional[RelevanceBreakdown]]
         if self.relevance_model is not None:
@@ -520,9 +533,22 @@ class Reranker:
                 raise ValueError(f"relevance model returned {len(raw)} scores for {len(records)} records")
             rel = [min(1.0, max(0.0, float(x))) for x in raw]
             breakdowns = [None] * len(records)
+        elif v2:
+            breakdowns = [question_relevance(frame, claim_text, r, s) for r, s in zip(records, studies)]
+            rel = [b.score for b in breakdowns]
         else:
             breakdowns = [lexical_relevance(frame, r, s) for r, s in zip(records, studies)]
             rel = [b.score for b in breakdowns]
+        drift: list[str] = []
+        if v2:
+            from app.core.retrieval.question import claim_relation
+
+            relation = claim_relation(claim_text)
+            for i, (rec, st) in enumerate(zip(records, studies)):
+                f = drift_factor(relation, rec, st)
+                if f < 1.0:
+                    rel[i] = rel[i] * f
+                    drift.append(rec.evidence_id)
 
         cfg = self.config
         out = []
@@ -544,23 +570,137 @@ class Reranker:
             return 0 if is_ref == refs_first else 1
 
         out.sort(key=lambda s: (group(s), -s.rank_score, s.original_rank))
-        return out
+        return out, drift
 
     def rerank(self, claim_text: str, records: Sequence[EvidenceRecord],
-               claim_kind: Optional[str] = None) -> RerankResult:
-        scored = self.score(claim_text, records, claim_kind)
+               claim_kind: Optional[str] = None, *, frame: Optional[ClaimFrame] = None,
+               v2: bool = False) -> RerankResult:
+        scored, drift = self._score(claim_text, records, claim_kind, frame, v2)
         cfg = self.config
         above = [s for s in scored if s.relevance >= cfg.min_relevance]
         below = [s.record.evidence_id for s in scored if s.relevance < cfg.min_relevance]
         kept = above[: cfg.max_results]
+        reserved: list[str] = []
+        if v2:
+            kept, reserved = _reserve_tier1(kept, above, cfg.max_results)
         over = [s.record.evidence_id for s in above[cfg.max_results :]]
+        if v2:
+            kept_ids = {id(s) for s in kept}
+            over = [s.record.evidence_id for s in above if id(s) not in kept_ids]
         return RerankResult(
             claim_text=claim_text,
             kept=[s.record for s in kept],
             scored=scored,
             dropped_below_threshold=below,
             dropped_over_cap=over,
+            drift_demoted=drift,
+            tier1_reserved=reserved,
         )
+
+
+# ------------------------------------------------------------- retrieval v2 (T73)
+
+# Drift (T72 v95 c7): a claim that X *causes* Y ("ionizing radiation is the main risk factor
+# for these tumours") drew papers using X to *treat* Y (radiotherapy) and papers on Y's
+# biology, which mention both and score as relevant. For a causal claim, a paper with no
+# risk or epidemiology wording is demoted, more when its title reads as treatment or mechanism.
+DRIFT_FACTOR = 0.5  # treatment / mechanism title, no risk wording
+NO_RISK_FACTOR = 0.8  # no risk or epidemiology wording at all
+TIER1_RESERVED = 3  # Tier 1 records above the threshold always kept, up to this many
+_RISK_WORDING = _cue(r"risks?", r"incidence", r"associations?", r"associated", r"exposures?", r"exposed",
+                     r"odds", r"hazards?", r"etiolog\w*", r"aetiolog\w*", r"causes?", r"causal\w*", r"induced",
+                     r"carcinogen\w*", r"adverse", r"safety", r"side effects?", r"toxicity", r"epidemiolog\w*",
+                     r"cohorts?", r"case-control", r"attributable", r"mortality", r"rate ratio", r"relative risk")
+_TREATMENT_WORDING = _cue(r"radiotherap\w*", r"radiation therapy", r"chemotherap\w*", r"immunotherap\w*",
+                          r"therapeutics?", r"therapy for", r"treatment of", r"treating", r"radiosensiti\w*",
+                          r"tumou?r microenvironment", r"cancer biology", r"signaling", r"signalling",
+                          r"mechanisms?", r"irradiated")
+
+
+def claim_leftover_words(frame: ClaimFrame, claim_text: str, limit: int = 6) -> list[str]:
+    """The claim's own content words that no concept of its question frame covers, stemmed."""
+    covered: set[str] = set()
+    for c in (*frame.intervention, *frame.outcome, *frame.population, *frame.comparator):
+        for t in (c.matched_text, c.label, *c.synonyms):
+            covered |= {_stem(w) for w in normalize_claim(t or "").split()}
+    words = []
+    for w in content_words(normalize_claim(claim_text)):
+        for part in re.split(r"[\s\-/]+", w):
+            st = _stem(part)
+            if len(part) > 2 and st not in covered and st not in words:
+                words.append(st)
+    return words[:limit]
+
+
+@lru_cache(maxsize=2048)
+def _own_concepts(claim_text: str) -> bool:
+    from app.core.retrieval.question import frame_claim_v2
+
+    return frame_claim_v2(claim_text).has_concepts
+
+
+def question_relevance(frame: ClaimFrame, claim_text: str, record: EvidenceRecord,
+                       study: StudyType) -> RelevanceBreakdown:
+    """v2 relevance (T73): v1's lexical score against the question frame, except that a
+    side the frame leaves empty is the claim's own leftover words, so a fragment whose
+    intervention came from context ("the best quality protein ... muscles" in a video about
+    eggs) is not matched by every paper that says "eggs". Only for a claim that names no
+    concept of its own; otherwise the score is v1's against the question frame."""
+    base = lexical_relevance(frame, record, study)
+    if study == StudyType.REFERENCE or not frame.has_concepts:
+        return base
+    if base.intervention is not None and base.outcome is not None:
+        return base
+    if _own_concepts(claim_text):
+        return base  # the claim framed itself: scored as v1 scores it
+    words = claim_leftover_words(frame, claim_text)
+    kw = _word_coverage(words, normalize_claim(record.title), normalize_claim(record.abstract))
+    if kw is None:
+        return base
+    sides = [v for v in (base.intervention, base.outcome, kw) if v is not None]
+    core = math.prod(sides) ** (1 / len(sides))
+    return RelevanceBreakdown(core * base.population, base.intervention, base.outcome, base.population, kw,
+                              base.non_human)
+
+
+def drift_factor(relation: str, record: EvidenceRecord, study: StudyType) -> float:
+    """1.0, or the factor a causal claim's off-relation paper is demoted by."""
+    if relation != "causal" or study == StudyType.REFERENCE:
+        return 1.0
+    title = normalize_claim(record.title)
+    text = f"{title} {normalize_claim(record.abstract)}"
+    if _RISK_WORDING.search(text):
+        return 1.0
+    return NO_RISK_FACTOR * (DRIFT_FACTOR if _TREATMENT_WORDING.search(title) else 1.0)
+
+
+def _reserve_tier1(kept: list[ScoredEvidence], above: list[ScoredEvidence], cap: int
+                   ) -> tuple[list[ScoredEvidence], list[str]]:
+    """Up to ``TIER1_RESERVED`` Tier 1 records above the threshold are always kept: one
+    ranked past the cap replaces the lowest-ranked Tier 2 record kept."""
+    from app.core.retrieval.tiers import TIER_SYNTHESIS, evidence_tier
+
+    def t1(s: ScoredEvidence) -> bool:
+        return evidence_tier(s.record)[0] == TIER_SYNTHESIS
+
+    have = sum(t1(s) for s in kept)
+    ids = {s.record.evidence_id for s in kept}
+    extra = [s for s in above if s.record.evidence_id not in ids and t1(s)]
+    out, reserved = list(kept), []
+    for s in extra:
+        if have >= TIER1_RESERVED:
+            break
+        if len(out) >= cap:
+            drop = next((k for k in reversed(out) if not t1(k)), None)
+            if drop is None:
+                break
+            out.remove(drop)
+        out.append(s)
+        reserved.append(s.record.evidence_id)
+        have += 1
+    order = {id(s): i for i, s in enumerate(above)}
+    out.sort(key=lambda s: order[id(s)])
+    return out, reserved
 
 
 def rerank_evidence(

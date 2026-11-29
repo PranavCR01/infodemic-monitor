@@ -1,0 +1,30 @@
+{
+ "header": {
+  "type": "esearch",
+  "version": "0.3"
+ },
+ "esearchresult": {
+  "count": "39295",
+  "retmax": "10",
+  "retstart": "0",
+  "idlist": [
+   "31949285",
+   "37828085",
+   "30484597",
+   "38928074",
+   "16910772",
+   "26081808",
+   "34861991",
+   "39397001",
+   "33128011",
+   "37202614"
+  ],
+  "translationset": [
+   {
+    "from": "Neoplasms[MeSH Terms]",
+    "to": "\"neoplasms\"[MeSH Terms]"
+   }
+  ],
+  "querytranslation": "(\"radiation, ionizing\"[MeSH Terms] OR \"ionizing radiation\"[Title/Abstract]) AND (\"neoplasms\"[MeSH Terms] OR \"cancer\"[Title/Abstract] OR \"neoplasm\"[Title/Abstract] OR \"tumor\"[Title/Abstract])"
+ }
+}

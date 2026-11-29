@@ -29,6 +29,7 @@ from typing_extensions import TypedDict
 from pydantic import BaseModel, ConfigDict, Field
 
 from app.core.retrieval.schemas import ClaimKind, EvidenceRecord
+from app.core.retrieval.tiers import EvidenceTier, EvidenceTierTrail, FactCheck, RetrievalV2Round, V2Query  # T73
 from app.core.schemas.pipeline import MisinfoLabel
 
 STATE_SCHEMA_VERSION = "1.0.0"
@@ -440,6 +441,12 @@ CHECKPOINT_TYPES: tuple[type, ...] = (
     ReferenceConsulted,
     SearchRound,
     NodeError,
+    # Retrieval v2 (T73)
+    V2Query,
+    FactCheck,
+    RetrievalV2Round,
+    EvidenceTier,
+    EvidenceTierTrail,
 )
 
 
@@ -511,6 +518,12 @@ class PipelineState(TypedDict, total=False):
     # from (``shared_from``) and whether the reranker and the on-topic check kept it.
     # Rebuilt by rerank_evidence every round. Optional and additive.
     shared_study_trail: dict[str, list[SharedStudy]]
+    # Retrieval v2 (T73, switch ``routing.RETRIEVAL_V2``): per claim, each round's bundle of
+    # queries with its tier, and prior fact-checks (Tier 0); written by retrieve_evidence.
+    # The tier of every kept record, abstracts filled by EFetch, drift demotions and Tier 1
+    # reserves; written by rerank_evidence. Both optional and additive: only with the switch on.
+    retrieval_v2_trail: dict[str, list[RetrievalV2Round]]
+    evidence_tiers: dict[str, EvidenceTierTrail]
     verification_results: dict[str, VerificationResult]
     verification_revisions: dict[str, int]
     critic_results: dict[str, CriticResult]

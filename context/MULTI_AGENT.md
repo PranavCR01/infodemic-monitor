@@ -2592,6 +2592,42 @@ Built by the automated build on 2026-11-28 (lead approved; no spend, no migratio
   - The paid run is proposed only: `evals/reports/T70/run_t70.py`, estimate about $24-26 for 20 videos, cap $30 proposed, runner hard cap $35.
 - **Test changes.** New `test_claim_context_t70.py` (46 tests) and `frontend/lib/api/t70.test.tsx` (5 tests). No existing test changed.
 
+## 7an. Retrieval v2: Tiered Evidence and PICO Question Queries (T73; design §6)
+
+Built by the automated build on 2026-11-29 (lead approved; no spend, no migrations). It ships **off** (`routing.RETRIEVAL_V2 = False`). Numbers are in `evals/reports/T73/report.md`.
+
+- **Why the first round matters.** A claim gets a second round only when its first search is empty or the critic asks. So v2 puts its work in round 1, which runs a bundle (`question.V2Plan.bundle`):
+  - Tier 1 (`TIER1_FILTER`: SR / MA / guideline / Cochrane `[ta]`) of the question and of its core;
+  - the question itself;
+  - the bare claim words.
+
+  Later rounds run the next ladder rung at both tiers. `retrieval_queries` and `SearchRound` keep v1's shape: one rung per round. Every bundle query is in the new `retrieval_v2_trail`.
+- **The question** (`question.question_frame`) is the claim's frame completed from T70 context. It uses `cx.context_of`, so context is used only with `CLAIM_CONTEXT` on.
+  - The subject fills a missing intervention or condition, or replaces a generic heading with a narrower one (by `parent_mesh`).
+  - Population, outcome and route fill only what the claim leaves empty.
+  - Outcomes are ORed; two interventions with no outcome are ANDed, as in v1.
+  - `EXTRA_LEXICON` (16 entries) is v2-only, so v1 queries are unchanged. It was grown from the T72 videos, and the ablation shows it helps only them.
+- **Tiers.** Each kept record's tier is recorded in `evidence_tiers` (`tiers.evidence_tier`, a lookup on source, study type and journal), so stored records can be re-tiered.
+  - I did not add a field to `EvidenceRecord`. It would change every dump, the MCP contract and persistence.
+  - Tier 0 fact-checks stay in the trail and are never passed to the verifier as evidence. How the verifier uses them is for T74 / the lead to decide.
+- **Reranker (v2 only).**
+  - Records are scored against the question frame.
+  - A claim with no concepts of its own (all came from context) is scored on its leftover words.
+  - The drift check covers causal claims only: no risk wording ×0.8, and ×0.5 more for a treatment or mechanism title.
+  - Up to 3 Tier 1 records that clear the threshold are always kept.
+  - The v1 call path (`rerank(text, recs, kind)`) is unchanged.
+- **Tier 0** (`fact_check.py`) is built on a hand-written fixture in the API format and is not wired. `fact_checker_from_env` needs both `FACT_CHECK_ENABLED=true` and `GOOGLE_FACT_CHECK_API_KEY`, and nothing calls it yet. The host `factchecktools.googleapis.com` is blocked here (403).
+- **(c) Abstracts.** `abstracts.AbstractFiller` runs in `rerank_evidence` on kept records, by PMID, or by DOI → PMID with a DOI match check. On T66, 0 of the 57 title-only PMIDs gain an abstract: PubMed has none for them.
+- **Off is byte-identical.** `scripts/t73_off_fingerprint.py` was run here and in a worktree of origin/langgraph-build @ 20c03b9: 37/37 fingerprints are identical. They cover the mocked graph for sample and v135 (requests, state, persistence, API views) and plan + rerank over the 18 T66 states.
+- **Measurement** (live PubMed, tune only; `scripts/t73_gold_recall.py`): claims keeping at least one gold-cited PMID.
+  - (i) 18 T72 videos: 4/40 → 21/40.
+  - (ii) other tune: 6/34 → 9/34.
+  - T72's 26 system claims: 2/26 → 8/26 kept, 2 → 9 retrieved (T72's own number was 3/26).
+  - No claim loses a gold record v1 kept.
+  - (ii) was partly seen: 3 generic fixes followed its first measurement, which was 6 → 7.
+- **Cost.** About 4× NCBI requests per claim on the first round. Set `NCBI_API_KEY` before turning v2 on.
+- **Test changes.** New `test_retrieval_v2_t73.py` (44 tests) and fixtures `pubmed_t73` (real, trimmed) and `fact_check_t73` (synthetic). No existing test changed.
+
 ## 8. Team
 
 | Person | Current issue | Notes |
@@ -2614,6 +2650,12 @@ replacement.
 _(Add a dated entry each week with what was done, what was found, and what's next.)_
 
 - **2026-11-29**: T74 (design §5, §7) verifier and stance v5, built and **switched off** (`routing.VERIFY_V5`). No spend, no migration, test split not read, no PubMed calls. verify_v5 asks `evidence_conflict` (none/minor/material) and `evidence_context` for every verdict; a code post-check makes a material conflict MIXED (or INSUFFICIENT without a supporting record) and non-applicable evidence INSUFFICIENT, never CONTRADICTED. stance_v3: one grounded video frame (`video_frame`), whole video in view, myth/list/header rules, `stance_details` with consistency checks; low-confidence stances reviewed. Flag off byte-identical to 20c03b9 (12 fingerprints). Gate with recorded (hand-written) replies: code-only post-check changes 0/162 stored T66 verdicts and 0 gold verdicts (18 + 30 other tune videos); with recorded replies 12/18 (v114 fixed; v11, v65 MISINFO→DEBUNKING via peripheral c1, T75). Paid run proposed only (≈$28.8 standalone, $35 cap; ≈+$8 in the combined phase-2 run). Decisions in §7an. Branch `auto/T74`.
+
+- **2026-11-29**: T73 (design §6) retrieval v2, built and **switched off** (`routing.RETRIEVAL_V2`). No spend, no migration, test split not read.
+  - What it does: PICO question queries from the claim plus its T70 context, the bare claim words as the last rung, and a first-round bundle with a Tier 1 review/guideline filter. Each record's tier is recorded. Cause-vs-treatment drift is demoted, and missing abstracts are filled by EFetch. Tier 0 fact-checks are built on fixtures and disabled.
+  - Off is byte-identical (37/37 fingerprints vs 20c03b9).
+  - Live-PubMed gold recall (claims keeping a gold-cited record): T72 videos 4/40 → 21/40; other tune 6/34 → 9/34; T72's 26 system claims 2 → 8.
+  - Decisions in §7an. Branch `auto/T73`.
 - **2026-11-28**: T70 (design §4, §6, §7, §9) claim context, built and **switched off** (`routing.CLAIM_CONTEXT`). No spend, no migration, test split not read. extract_v5 adds a grounded per-claim context and a one-line topic. The planner adds the context's route and setting facets. verify_v4 judges claims as meant, reusing T69's `evidence_context` (+`partial`; `setting_match` derived) and adding `contradicted_as_stated`; softened claims are set aside and reviewed, and universal claims are judged as stated. The report and API show "In context:" and "On screen:". Flag off is byte-identical to c5fdec5 (fingerprints). Gate, with mocked replies: v135 ×3 NO_MISINFO + review, and still MISINFO if the model ignores the context; vitamin K and T66 unchanged. Paid tune run proposed only (about $26, $30 cap), awaiting the lead. Decisions in §7am. Branch `auto/T70`.
 - **2026-11-28**: T69 (design §7, §9) `contradiction_context_mismatch` label rule, built and
   **switched off** (`routing.CONTEXT_MISMATCH_RULE`). No spend, no migration, test split not
