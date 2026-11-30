@@ -1,0 +1,224 @@
+{
+ "summary": {
+  "n_finished": 1,
+  "finished": [
+   "v95"
+  ],
+  "labels_correct": {
+   "new": 1,
+   "v1_t66_no_ocr": 0,
+   "v1_t66_with_ocr": 0,
+   "t66_stored": 0,
+   "n": 1
+  },
+  "label_changes_vs_v1": [
+   [
+    "v95",
+    "CANNOT_RECOGNIZE",
+    "NO_MISINFO",
+    "NO_MISINFO"
+   ]
+  ],
+  "gold_claims_with_pmids": 2,
+  "gold_kept_matched": {
+   "new": 1,
+   "t66": 0
+  },
+  "gold_kept_video": {
+   "new": 1,
+   "t66": 0
+  },
+  "gold_kept_changes": [
+   [
+    "v95",
+    "c3",
+    false,
+    true
+   ]
+  ],
+  "matched_verdict_changes": [
+   [
+    "v95",
+    "c2",
+    "SUPPORTED",
+    "INSUFFICIENT_EVIDENCE",
+    "SUPPORTED"
+   ],
+   [
+    "v95",
+    "c3",
+    "SUPPORTED",
+    "INSUFFICIENT_EVIDENCE",
+    "SUPPORTED"
+   ]
+  ],
+  "matched_verdict_correct": {
+   "new": 4,
+   "t66": 2
+  },
+  "gold_claims": 4,
+  "gold_claims_matched": {
+   "new": 4,
+   "t66": 4
+  },
+  "insufficient_share": {
+   "new": 0.667,
+   "t66": 0.923
+  },
+  "totals": {
+   "new": {
+    "claims": 12,
+    "judged": 12,
+    "insufficient": 8,
+    "verdict:INSUFFICIENT_EVIDENCE": 8,
+    "verdict:SUPPORTED": 4,
+    "review:budget_exhausted": 7,
+    "review:second_check_disagreed": 4
+   },
+   "t66": {
+    "claims": 13,
+    "judged": 13,
+    "insufficient": 12,
+    "verdict:INSUFFICIENT_EVIDENCE": 12,
+    "verdict:NOT_VERIFIABLE": 1,
+    "review:budget_exhausted": 6,
+    "review:judge": 1
+   }
+  },
+  "cost": {
+   "new_total": 1.685,
+   "t66_total": 1.528,
+   "new_mean": 1.685
+  },
+  "rerank": {
+   "claims": 12,
+   "batches": 37,
+   "batches_not_ok": 3,
+   "fallback_claims": 3,
+   "fallback_reasons": {
+    "fallback:invalid": 3
+   },
+   "batch_invalid_rate": 0.0811,
+   "claim_fallback_rate": 0.25
+  },
+  "judge_template_fallbacks": []
+ },
+ "videos": [
+  {
+   "video_id": "v95",
+   "gold": "NO_MISINFO",
+   "gold_basis": null,
+   "new": "NO_MISINFO",
+   "new_rule": "judged_nothing_false_endorsed",
+   "new_basis": null,
+   "v1_t66_no_ocr": "CANNOT_RECOGNIZE",
+   "v1_t66_with_ocr": "CANNOT_RECOGNIZE",
+   "t66_stored": "CANNOT_RECOGNIZE",
+   "new_correct": true,
+   "v1_correct": false,
+   "cost_usd": 1.685026,
+   "t66_cost_usd": 1.528017,
+   "latency_s": 330.7,
+   "claims_new": 12,
+   "claims_t66": 13,
+   "review_new": true,
+   "review_reasons_new": {
+    "budget_exhausted": 7,
+    "second_check_disagreed": 4
+   },
+   "review_reasons_t66": {
+    "budget_exhausted": 6,
+    "judge": 1
+   },
+   "rerank": {
+    "claims": 12,
+    "status": {
+     "ok": 9,
+     "fallback": 3
+    },
+    "fallback_reasons": {
+     "fallback:invalid": 3
+    },
+    "batches": 37,
+    "batches_not_ok": 3
+   },
+   "judge_template_fallback": false,
+   "node_errors": []
+  }
+ ],
+ "gold_claims": [
+  {
+   "video_id": "v95",
+   "gold_claim": "c1",
+   "gold_text": "At least 10 nurses from one maternity ward at a Massachusetts hospital have been diagnosed with brain tumors",
+   "gold_verdict": "INSUFFICIENT_EVIDENCE",
+   "gold_pmids": [],
+   "new_match": "c1",
+   "new_match_score": 1.0,
+   "new_verdict": "INSUFFICIENT_EVIDENCE",
+   "new_gold_kept_matched": null,
+   "new_gold_kept_video": null,
+   "t66_match": "c1",
+   "t66_match_score": 1.0,
+   "t66_verdict": "INSUFFICIENT_EVIDENCE",
+   "t66_gold_kept_matched": null,
+   "t66_gold_kept_video": null
+  },
+  {
+   "video_id": "v95",
+   "gold_claim": "c2",
+   "gold_text": "The most common types of benign brain tumors include meningiomas ... pituitary macroadenomas ... as well as schwannomas",
+   "gold_verdict": "SUPPORTED",
+   "gold_pmids": [
+    "39371035"
+   ],
+   "new_match": "c4",
+   "new_match_score": 0.8,
+   "new_verdict": "SUPPORTED",
+   "new_gold_kept_matched": false,
+   "new_gold_kept_video": false,
+   "t66_match": "c4",
+   "t66_match_score": 0.8,
+   "t66_verdict": "INSUFFICIENT_EVIDENCE",
+   "t66_gold_kept_matched": false,
+   "t66_gold_kept_video": false
+  },
+  {
+   "video_id": "v95",
+   "gold_claim": "c3",
+   "gold_text": "The most common environmental risk factor for these types of tumors is ionizing radiation",
+   "gold_verdict": "SUPPORTED",
+   "gold_pmids": [
+    "22952197",
+    "25249493"
+   ],
+   "new_match": "c7",
+   "new_match_score": 1.0,
+   "new_verdict": "SUPPORTED",
+   "new_gold_kept_matched": true,
+   "new_gold_kept_video": true,
+   "t66_match": "c7",
+   "t66_match_score": 1.0,
+   "t66_verdict": "INSUFFICIENT_EVIDENCE",
+   "t66_gold_kept_matched": false,
+   "t66_gold_kept_video": false
+  },
+  {
+   "video_id": "v95",
+   "gold_claim": "c4",
+   "gold_text": "I do think that there is some type of commonality in an environmental exposure that may or may not be identified",
+   "gold_verdict": "INSUFFICIENT_EVIDENCE",
+   "gold_pmids": [],
+   "new_match": "c12",
+   "new_match_score": 0.88,
+   "new_verdict": "INSUFFICIENT_EVIDENCE",
+   "new_gold_kept_matched": null,
+   "new_gold_kept_video": null,
+   "t66_match": "c13",
+   "t66_match_score": 0.88,
+   "t66_verdict": "INSUFFICIENT_EVIDENCE",
+   "t66_gold_kept_matched": null,
+   "t66_gold_kept_video": null
+  }
+ ]
+}

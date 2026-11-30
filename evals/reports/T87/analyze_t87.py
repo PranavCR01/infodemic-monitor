@@ -93,12 +93,9 @@ def rerank_stats(rec: dict) -> dict:
     status = Counter(str((t or {}).get("status", "")).split(":")[0] for t in trail.values())
     fallback_reasons = Counter(str(t.get("status")) for t in trail.values() if str(t.get("status", "")).startswith("fallback"))
     batches = invalid = 0
-    for t in trail.values():
-        for call in (t or {}).get("calls") or []:
-            batches += 1
-            s = str(call.get("status", "")) if isinstance(call, dict) else str(call)
-            if s != "ok":
-                invalid += 1
+    for t in trail.values():  # ``calls`` is the batch count; ``errors`` lists each bad batch's status
+        batches += int((t or {}).get("calls") or 0)
+        invalid += len((t or {}).get("errors") or [])
     return {"claims": claims, "status": dict(status), "fallback_reasons": dict(fallback_reasons),
             "batches": batches, "batches_not_ok": invalid}
 
@@ -140,7 +137,7 @@ def main() -> int:
             tot[side]["claims"] += len(cl)
             tot[side]["judged"] += len(judged)
             tot[side]["insufficient"] += sum(1 for c in judged if c["verdict"] == "INSUFFICIENT_EVIDENCE")
-            tot[side].update({f"verdict:{c['verdict']}": 1 for c in judged} and Counter(f"verdict:{c['verdict']}" for c in judged))
+            tot[side].update(Counter(f"verdict:{c['verdict']}" for c in judged))
         tot["new"].update({f"review:{k}": n for k, n in rv_new.items()})
         tot["t66"].update({f"review:{k}": n for k, n in rv_old.items()})
         jl = judge_label(new)
