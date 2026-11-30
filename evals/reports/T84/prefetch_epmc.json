@@ -1,0 +1,20 @@
+{
+ "pass1": {
+  "searches": 644,
+  "requests_sent": 967,
+  "errors": {
+   "ReadTimeout": 58,
+   "HTTPStatusError": 4
+  },
+  "seconds": 2240.2
+ },
+ "pass2_failed_only": {
+  "searches": 62,
+  "requests_sent": 87,
+  "errors": {
+   "ReadTimeout": 2
+  },
+  "seconds": 197.3
+ },
+ "note": "4 workers, one client spacing request starts at 3/s, 15 s timeout, 3 attempts per search"
+}

@@ -299,6 +299,11 @@ RETRIEVAL_V2 = False
 # OFF: byte-identical to before T81. Not in any label policy; turning it on is a lead decision.
 RETRIEVAL_V3 = False
 
+# T84 (design §6): retrieval v4, only with RETRIEVAL_V2 on (extends the v2 or v3 plan). First round adds 3-5 searches written by
+# the search_assist step (Haiku, prompt search_assist_v3; route in routing.yaml switch_routes), run 40 deep on PubMed and Europe
+# PMC (deduplicated by PMID/DOI); rerank also scores the model's concepts. OFF: byte-identical. Not in any label policy.
+RETRIEVAL_V4 = False
+
 
 # T74 (design §5, §7): verifier and stance v5 (prompts verify_v5, stance_v3): contested evidence
 # is MIXED, non-applicable evidence is INSUFFICIENT (code post-checks in verifier.py), one

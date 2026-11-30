@@ -48,6 +48,17 @@ routing:
     retries: 1          # retries on the primary before falling back
     use: {provider: openai, model: gpt-4o-2024-08-06}
 
+# T84: routes read only while a switch in app/core/graph/routing.py is on. They sit outside the
+# `routing:` block on purpose: that block is hashed into pipeline_version, and a switch that is
+# off must leave every output byte-identical. Each v4 plan records the prompt and model it used.
+# If the lead turns a switch on for good, move its route into `routing:` (a hashed change).
+#   search_assist (RETRIEVAL_V4): writes 3-5 PubMed / Europe PMC searches per claim (PICO,
+#                 lay -> technical vocabulary, synthesis, opposite outcome) as structured PICO
+#                 terms; code builds and sanitises the queries (app/core/retrieval/query_v4.py).
+switch_routes:
+  RETRIEVAL_V4:
+    search_assist: {provider: anthropic, model: claude-haiku-5-5, prompt: search_assist_v3}
+
 # Per-model request settings (T39). Only models listed here change their request;
 # every other model is called exactly as before. `reasoning: true` (GPT-5-class models):
 # the OpenAI client calls the Responses API (T41; Chat Completions refuses function tools

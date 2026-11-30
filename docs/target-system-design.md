@@ -282,6 +282,15 @@ Measured on the tune split with live PubMed and no model calls: `evals/reports/T
 
 Measured on the tune split with live PubMed and no model calls: `evals/reports/T81/report.md`. Whether a universal claim's subject may reach retrieval is a change to the §4 scope guardrail for retrieval only; turning the switch on is the lead's decision.
 
+**Retrieval v4: model-written searches, Europe PMC, bigger pools (T84, switch `RETRIEVAL_V4`, off; only with `RETRIEVAL_V2` on, extending the v2 or v3 plan).** After v3, most never-retrieved gold records sat behind well-formed queries: the claim's words are not the words the literature is indexed under ("seed oils" vs linoleic acid, "butter" vs saturated fat). With the switch on, a claim's first search round also runs:
+
+- **Searches written by a cheap model.** The `search_assist` step (Haiku, prompt `search_assist_v3`) gets the claim, its grounded context (a universal claim: only its subject and outcome, as in v3) and the video topic, each fenced as untrusted video text; context grounded only in on-screen text is not sent. It answers with a forced tool call: 3 to 5 searches (`pico`, `technical` lay-to-indexed vocabulary, `synthesis`, `opposite` outcome), each as PICO concepts (MeSH heading + up to 3 title/abstract synonyms). The model never writes query syntax: every term is cleaned (no identifiers, operators or filler) and code builds the queries (concepts of one side OR, sides AND; the synthesis search gets the Tier 1 filter). Invalid output or a failed call leaves the claim with v2/v3's searches; the plan's `v4` block records the status, prompt and model.
+- **Europe PMC** (`www.ebi.ac.uk`, REST search, `SRC:MED`, title/abstract fields) for every model search, after PubMed. Hits already in the pool by PMID or DOI are dropped; the rest are fetched by PubMed EFetch, so every record has the same shape.
+- **Bigger pools:** model searches fetch 40 candidates each, on both sources; v2/v3's own rungs keep their depth.
+- **Reranking** against the claim, its context and the model's intervention/outcome terms (synonyms of the frame's concept on that side, never population). The cap of 10 and the threshold are unchanged.
+
+The route sits in `config/routing.yaml` under `switch_routes.RETRIEVAL_V4`, outside the hashed `routing:` block, so pipeline_version is unchanged while the switch is off. Measured on the tune split (T78's real claims, live PubMed and Europe PMC, Haiku query calls only): `evals/reports/T84/report.md`. Turning the switch on is the lead's decision.
+
 ### Calling PubMed
 
 - **ESearch** with `sort=relevance` returns matching paper IDs (PMIDs). Without that flag PubMed returns the newest papers first, which is how "vaccines cause autism" once returned unrelated 2026 genetics papers.

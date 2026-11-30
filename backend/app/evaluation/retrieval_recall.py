@@ -36,21 +36,36 @@ CONFIGS: dict[str, dict] = {
     # T81: retrieval v3 (on top of v2 + context), and v3 with Tier 1 fetched 50 deep (measured, not adopted).
     "v3_ctx": {"RETRIEVAL_V2": True, "CLAIM_CONTEXT": True, "RETRIEVAL_V3": True},
     "v3_ctx_depth50": {"RETRIEVAL_V2": True, "CLAIM_CONTEXT": True, "RETRIEVAL_V3": True, "tier1_depth": 50},
+    # T84: retrieval v4 on top of v3 + context (model-written searches; needs a query writer). ``v4_ctx`` is v4
+    # as built; the others take one part away each (Europe PMC, rerank on the model's terms, 40-deep pools).
+    "v4_ctx": {"RETRIEVAL_V2": True, "CLAIM_CONTEXT": True, "RETRIEVAL_V3": True, "RETRIEVAL_V4": True},
+    "v4_ctx_pubmed_only": {"RETRIEVAL_V2": True, "CLAIM_CONTEXT": True, "RETRIEVAL_V3": True, "RETRIEVAL_V4": True,
+                           "europepmc": False},
+    "v4_ctx_no_term_rerank": {"RETRIEVAL_V2": True, "CLAIM_CONTEXT": True, "RETRIEVAL_V3": True,
+                              "RETRIEVAL_V4": True, "rerank_with_terms": False},
+    "v4_ctx_depth20": {"RETRIEVAL_V2": True, "CLAIM_CONTEXT": True, "RETRIEVAL_V3": True, "RETRIEVAL_V4": True,
+                       "v4_depth": 20},
 }
 
 
 @contextlib.contextmanager
 def switches(cfg: dict):
     from app.core.retrieval import query_v3 as qv3
+    from app.core.retrieval import query_v4 as qv4
     from app.core.retrieval import question as qmod
 
-    saved = {k: getattr(rt, k) for k in ("RETRIEVAL_V2", "CLAIM_CONTEXT", "RETRIEVAL_V3")}
+    saved = {k: getattr(rt, k) for k in ("RETRIEVAL_V2", "CLAIM_CONTEXT", "RETRIEVAL_V3", "RETRIEVAL_V4")}
     saved_lex = qmod._V2_PATTERNS
     saved_depth = qv3.TIER1_DEPTH
+    saved_v4 = (qv4.V4_DEPTH, qv4.RERANK_WITH_TERMS, qv4.USE_EUROPEPMC)
     try:
         rt.RETRIEVAL_V2 = bool(cfg.get("RETRIEVAL_V2"))
         rt.CLAIM_CONTEXT = bool(cfg.get("CLAIM_CONTEXT"))
         rt.RETRIEVAL_V3 = bool(cfg.get("RETRIEVAL_V3"))
+        rt.RETRIEVAL_V4 = bool(cfg.get("RETRIEVAL_V4"))
+        qv4.V4_DEPTH = int(cfg.get("v4_depth") or saved_v4[0])
+        qv4.RERANK_WITH_TERMS = bool(cfg.get("rerank_with_terms", saved_v4[1]))
+        qv4.USE_EUROPEPMC = bool(cfg.get("europepmc", saved_v4[2]))
         if cfg.get("tier1_depth"):
             qv3.TIER1_DEPTH = int(cfg["tier1_depth"])
         if cfg.get("v1_lexicon"):
@@ -63,6 +78,7 @@ def switches(cfg: dict):
             setattr(rt, k, v)
         qmod._V2_PATTERNS = saved_lex
         qv3.TIER1_DEPTH = saved_depth
+        qv4.V4_DEPTH, qv4.RERANK_WITH_TERMS, qv4.USE_EUROPEPMC = saved_v4
 
 
 def topic_subject(topic: str) -> str:
@@ -110,8 +126,10 @@ class VideoCase:
     topic: Optional[object] = None
 
 
-def run_video(case: VideoCase, retriever, *, budgets=rt.DEFAULT_BUDGETS, max_rounds: int = 5) -> dict:
-    """Run the retrieval nodes over one video's measured claims; return the final state."""
+def run_video(case: VideoCase, retriever, *, budgets=rt.DEFAULT_BUDGETS, max_rounds: int = 5,
+              query_writer=None, europepmc=None) -> dict:
+    """Run the retrieval nodes over one video's measured claims; return the final state.
+    ``query_writer`` / ``europepmc`` (T84) are passed to the nodes only when given."""
     from app.core.graph.retrieval_nodes import make_retrieval_nodes
     from app.core.retrieval.planning import QueryPlanner
 
@@ -132,7 +150,8 @@ def run_video(case: VideoCase, retriever, *, budgets=rt.DEFAULT_BUDGETS, max_rou
         state["claim_contexts"] = ctxs
     if case.topic is not None and rt.CLAIM_CONTEXT:
         state["video_topic"] = case.topic
-    nodes = make_retrieval_nodes(retriever, planner=QueryPlanner(), budgets=budgets)
+    extra = {k: v for k, v in (("query_writer", query_writer), ("europepmc", europepmc)) if v is not None}
+    nodes = make_retrieval_nodes(retriever, planner=QueryPlanner(), budgets=budgets, **extra)
     for _ in range(max_rounds):
         if not rt.claims_to_retrieve(state, budgets):
             break
@@ -161,6 +180,7 @@ def claim_result(case: ClaimCase, state: dict) -> dict:
     v2q = [q.query for rnd in (state.get("retrieval_v2_trail") or {}).get(cid, []) for q in rnd.queries]
     plan = ((state.get("search_trail") or {}).get(cid) or [None])[0]
     v3 = ((getattr(plan, "plan", None) or {}).get("v3")) if plan is not None else None
+    v4 = ((getattr(plan, "plan", None) or {}).get("v4")) if plan is not None else None
     return {
         "video": case.video_id, "claim": cid, "gold_claim": case.gold_claim_id, "group": case.group,
         "gold_verdict": case.verdict, "text": case.text, "gold": case.gold,
@@ -172,6 +192,7 @@ def claim_result(case: ClaimCase, state: dict) -> dict:
         "kept_titles": [f"{e.pmid or e.evidence_id} [{e.study_type}] {e.title[:110]}" for e in kept_recs],
         "abstracts_filled": list(tiers.abstracts_filled) if tiers else [],
         **({"v3": v3} if v3 is not None else {}),
+        **({"v4": v4} if v4 is not None else {}),
     }
 
 

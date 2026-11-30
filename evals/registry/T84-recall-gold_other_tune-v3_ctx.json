@@ -1,0 +1,21 @@
+{
+  "schema_version": "1",
+  "task": "T84",
+  "split": "tune",
+  "ci95": null,
+  "synthetic": false,
+  "report_path": "evals/reports/T84/report.md",
+  "golden_set_ref": "in-repo research/claim-level/dataset (tune split only)",
+  "pipeline_step": "rerank_evidence",
+  "date": "2026-11-30",
+  "run_group": "T84-recall",
+  "run_id": "T84-recall-gold_other_tune-v3_ctx",
+  "variant": "v3_ctx",
+  "models": [],
+  "cost_usd": 0.1097,
+  "metric_name": "claims_with_gold_pmid_kept",
+  "value": 9.0,
+  "n_items": 33,
+  "n_unit": "claims (gold claim texts, other tune videos) with a gold-cited PMID; screen-only excluded",
+  "notes": "Tune split: development numbers. Live NCBI E-utilities through one file cache (2026-11-30); no model call; no verifier, no critic: measures what reaches the verifier. Kept = a gold PMID among the <=10 reranked records. Gold records kept 9 of 50; claims retrieved 10. cost_usd is the whole T84 group's Haiku spend (both prompt versions). Secondary (other tune videos): nothing tuned on them; measured after the T84 bug fix (real input: the first run also gave 1/3 for v4; gold input: the first run reached one video only, see report). No CI."
+}
