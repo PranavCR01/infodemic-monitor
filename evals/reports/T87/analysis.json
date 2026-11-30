@@ -1,17 +1,24 @@
 {
  "summary": {
-  "n_finished": 3,
+  "n_finished": 10,
   "finished": [
    "v95",
    "v65",
-   "v176"
+   "v176",
+   "v69",
+   "v109",
+   "v150",
+   "v11",
+   "v39",
+   "v23",
+   "v120"
   ],
   "labels_correct": {
-   "new": 2,
-   "v1_t66_no_ocr": 1,
-   "v1_t66_with_ocr": 1,
-   "t66_stored": 1,
-   "n": 3
+   "new": 6,
+   "v1_t66_no_ocr": 5,
+   "v1_t66_with_ocr": 5,
+   "t66_stored": 5,
+   "n": 10
   },
   "label_changes_vs_v1": [
    [
@@ -21,18 +28,96 @@
     "NO_MISINFO"
    ]
   ],
-  "gold_claims_with_pmids": 3,
+  "gold_claims_with_pmids": 27,
   "gold_kept_matched": {
-   "new": 1,
-   "t66": 1
+   "new": 9,
+   "t66": 6
   },
   "gold_kept_video": {
-   "new": 2,
-   "t66": 1
+   "new": 12,
+   "t66": 10
   },
   "gold_kept_changes": [
    [
     "v95",
+    "c3",
+    false,
+    true
+   ],
+   [
+    "v69",
+    "c6",
+    false,
+    true
+   ],
+   [
+    "v109",
+    "c1",
+    true,
+    false
+   ],
+   [
+    "v109",
+    "c2",
+    true,
+    false
+   ],
+   [
+    "v109",
+    "c3",
+    true,
+    false
+   ],
+   [
+    "v109",
+    "c4",
+    true,
+    false
+   ],
+   [
+    "v109",
+    "c5",
+    false,
+    true
+   ],
+   [
+    "v109",
+    "c6",
+    true,
+    false
+   ],
+   [
+    "v109",
+    "c9",
+    true,
+    false
+   ],
+   [
+    "v11",
+    "c1",
+    false,
+    true
+   ],
+   [
+    "v11",
+    "c2",
+    false,
+    true
+   ],
+   [
+    "v39",
+    "c3",
+    false,
+    true
+   ],
+   [
+    "v39",
+    "c5",
+    false,
+    true
+   ],
+   [
+    "v23",
     "c3",
     false,
     true
@@ -73,67 +158,168 @@
     "NOT_VERIFIABLE",
     "INSUFFICIENT_EVIDENCE",
     "NOT_VERIFIABLE"
+   ],
+   [
+    "v69",
+    "c2",
+    "SUPPORTED",
+    "SUPPORTED",
+    "MIXED"
+   ],
+   [
+    "v69",
+    "c5",
+    "SUPPORTED",
+    "INSUFFICIENT_EVIDENCE",
+    "SUPPORTED"
+   ],
+   [
+    "v69",
+    "c6",
+    "SUPPORTED",
+    "INSUFFICIENT_EVIDENCE",
+    "SUPPORTED"
+   ],
+   [
+    "v109",
+    "c1",
+    "SUPPORTED",
+    "INSUFFICIENT_EVIDENCE",
+    "SUPPORTED"
+   ],
+   [
+    "v109",
+    "c3",
+    "SUPPORTED",
+    "SUPPORTED",
+    "MIXED"
+   ],
+   [
+    "v109",
+    "c5",
+    "SUPPORTED",
+    "INSUFFICIENT_EVIDENCE",
+    "MIXED"
+   ],
+   [
+    "v109",
+    "c8",
+    "CONTRADICTED",
+    "INSUFFICIENT_EVIDENCE",
+    "SUPPORTED"
+   ],
+   [
+    "v109",
+    "c11",
+    "SUPPORTED",
+    "INSUFFICIENT_EVIDENCE",
+    "SUPPORTED"
+   ],
+   [
+    "v11",
+    "c3",
+    "MIXED",
+    "SUPPORTED",
+    "MIXED"
+   ],
+   [
+    "v39",
+    "c1",
+    "CONTRADICTED",
+    "INSUFFICIENT_EVIDENCE",
+    "MIXED"
+   ],
+   [
+    "v39",
+    "c2",
+    "INSUFFICIENT_EVIDENCE",
+    "MIXED",
+    "CONTRADICTED"
+   ],
+   [
+    "v23",
+    "c2",
+    "CONTRADICTED",
+    "INSUFFICIENT_EVIDENCE",
+    "CONTRADICTED"
+   ],
+   [
+    "v23",
+    "c3",
+    "CONTRADICTED",
+    "INSUFFICIENT_EVIDENCE",
+    "CONTRADICTED"
    ]
   ],
   "matched_verdict_correct": {
-   "new": 6,
-   "t66": 3
+   "new": 25,
+   "t66": 17
   },
-  "gold_claims": 9,
+  "gold_claims": 42,
   "gold_claims_matched": {
-   "new": 8,
-   "t66": 8
+   "new": 41,
+   "t66": 41
   },
   "insufficient_share": {
-   "new": 0.577,
-   "t66": 0.594
+   "new": 0.455,
+   "t66": 0.66
   },
   "totals": {
    "new": {
-    "claims": 26,
-    "judged": 26,
-    "insufficient": 15,
-    "verdict:INSUFFICIENT_EVIDENCE": 15,
-    "verdict:SUPPORTED": 7,
-    "review:budget_exhausted": 18,
-    "review:second_check_disagreed": 12,
-    "verdict:CONTRADICTED": 2,
-    "verdict:MIXED": 1,
-    "review:validation_failed": 2,
-    "review:judge": 5,
-    "verdict:NOT_VERIFIABLE": 1,
-    "review:high_risk_uncertain": 1
+    "claims": 89,
+    "judged": 88,
+    "insufficient": 40,
+    "verdict:INSUFFICIENT_EVIDENCE": 40,
+    "verdict:SUPPORTED": 25,
+    "review:budget_exhausted": 69,
+    "review:second_check_disagreed": 45,
+    "verdict:CONTRADICTED": 10,
+    "verdict:MIXED": 10,
+    "review:validation_failed": 7,
+    "review:judge": 20,
+    "verdict:NOT_VERIFIABLE": 2,
+    "review:high_risk_uncertain": 8,
+    "review:prompt_injection_suspected": 3,
+    "review:guardrail": 1,
+    "review:conflicting_evidence": 1,
+    "verdict:UNSUPPORTED": 1,
+    "review:weak_evidence": 1,
+    "review:critic_escalated": 1
    },
    "t66": {
-    "claims": 32,
-    "judged": 32,
-    "insufficient": 19,
-    "verdict:INSUFFICIENT_EVIDENCE": 19,
-    "verdict:NOT_VERIFIABLE": 2,
-    "review:budget_exhausted": 21,
-    "review:judge": 5,
-    "verdict:CONTRADICTED": 4,
-    "verdict:MIXED": 2,
-    "verdict:SUPPORTED": 5,
-    "review:validation_failed": 3,
-    "review:high_risk_uncertain": 1
+    "claims": 100,
+    "judged": 100,
+    "insufficient": 66,
+    "verdict:INSUFFICIENT_EVIDENCE": 66,
+    "verdict:NOT_VERIFIABLE": 3,
+    "review:budget_exhausted": 56,
+    "review:judge": 14,
+    "verdict:CONTRADICTED": 8,
+    "verdict:MIXED": 5,
+    "verdict:SUPPORTED": 17,
+    "review:validation_failed": 5,
+    "review:high_risk_uncertain": 12,
+    "review:prompt_injection_suspected": 1,
+    "review:guardrail": 1,
+    "verdict:UNSUPPORTED": 1,
+    "review:weak_evidence": 1
    }
   },
   "cost": {
-   "new_total": 4.3482,
-   "t66_total": 4.0724,
-   "new_mean": 1.4494
+   "new_total": 16.1908,
+   "t66_total": 12.1551,
+   "new_mean": 1.6191
   },
   "rerank": {
-   "claims": 26,
-   "batches": 93,
-   "batches_not_ok": 8,
-   "fallback_claims": 7,
+   "claims": 88,
+   "batches": 238,
+   "batches_not_ok": 22,
+   "fallback_claims": 19,
    "fallback_reasons": {
-    "fallback:invalid": 7
+    "fallback:invalid": 19
    },
-   "batch_invalid_rate": 0.086,
-   "claim_fallback_rate": 0.2692
+   "batch_invalid_rate": 0.0924,
+   "claim_fallback_rate": 0.2159
   },
   "judge_template_fallbacks": []
  },
@@ -257,6 +443,305 @@
     },
     "fallback_reasons": {},
     "batches": 4,
+    "batches_not_ok": 0
+   },
+   "judge_template_fallback": false,
+   "node_errors": []
+  },
+  {
+   "video_id": "v69",
+   "gold": "NO_MISINFO",
+   "gold_basis": null,
+   "new": "NO_MISINFO",
+   "new_rule": "judged_nothing_false_endorsed",
+   "new_basis": null,
+   "v1_t66_no_ocr": "NO_MISINFO",
+   "v1_t66_with_ocr": "NO_MISINFO",
+   "t66_stored": "NO_MISINFO",
+   "new_correct": true,
+   "v1_correct": true,
+   "cost_usd": 2.647616,
+   "t66_cost_usd": 2.087611,
+   "latency_s": 538.2,
+   "claims_new": 16,
+   "claims_t66": 20,
+   "review_new": true,
+   "review_reasons_new": {
+    "validation_failed": 1,
+    "budget_exhausted": 9,
+    "second_check_disagreed": 9,
+    "judge": 1,
+    "prompt_injection_suspected": 1,
+    "guardrail": 1
+   },
+   "review_reasons_t66": {
+    "budget_exhausted": 10,
+    "high_risk_uncertain": 1,
+    "prompt_injection_suspected": 1
+   },
+   "rerank": {
+    "claims": 16,
+    "status": {
+     "ok": 11,
+     "fallback": 4,
+     "partial": 1
+    },
+    "fallback_reasons": {
+     "fallback:invalid": 4
+    },
+    "batches": 64,
+    "batches_not_ok": 4
+   },
+   "judge_template_fallback": false,
+   "node_errors": [
+    "extract_claims: guardrail:claim_ungrounded [Excess body fat is] linked to 13 of them [cancers]."
+   ]
+  },
+  {
+   "video_id": "v109",
+   "gold": "MISINFO",
+   "gold_basis": "contradicted",
+   "new": "NO_MISINFO",
+   "new_rule": "judged_nothing_false_endorsed",
+   "new_basis": null,
+   "v1_t66_no_ocr": "NO_MISINFO",
+   "v1_t66_with_ocr": "NO_MISINFO",
+   "t66_stored": "NO_MISINFO",
+   "new_correct": false,
+   "v1_correct": false,
+   "cost_usd": 2.017064,
+   "t66_cost_usd": 1.762264,
+   "latency_s": 332.7,
+   "claims_new": 9,
+   "claims_t66": 12,
+   "review_new": true,
+   "review_reasons_new": {
+    "budget_exhausted": 9,
+    "second_check_disagreed": 6,
+    "high_risk_uncertain": 2,
+    "judge": 2
+   },
+   "review_reasons_t66": {
+    "budget_exhausted": 6,
+    "high_risk_uncertain": 5,
+    "guardrail": 1
+   },
+   "rerank": {
+    "claims": 9,
+    "status": {
+     "ok": 8,
+     "fallback": 1
+    },
+    "fallback_reasons": {
+     "fallback:invalid": 1
+    },
+    "batches": 36,
+    "batches_not_ok": 1
+   },
+   "judge_template_fallback": false,
+   "node_errors": []
+  },
+  {
+   "video_id": "v150",
+   "gold": "CANNOT_RECOGNIZE",
+   "gold_basis": null,
+   "new": "CANNOT_RECOGNIZE",
+   "new_rule": "no_claims",
+   "new_basis": null,
+   "v1_t66_no_ocr": "CANNOT_RECOGNIZE",
+   "v1_t66_with_ocr": "CANNOT_RECOGNIZE",
+   "t66_stored": "CANNOT_RECOGNIZE",
+   "new_correct": true,
+   "v1_correct": true,
+   "cost_usd": 0.016876,
+   "t66_cost_usd": 0.01268,
+   "latency_s": 2.7,
+   "claims_new": 0,
+   "claims_t66": 0,
+   "review_new": false,
+   "review_reasons_new": {},
+   "review_reasons_t66": {},
+   "rerank": {
+    "claims": 0,
+    "status": {},
+    "fallback_reasons": {},
+    "batches": 0,
+    "batches_not_ok": 0
+   },
+   "judge_template_fallback": false,
+   "node_errors": []
+  },
+  {
+   "video_id": "v11",
+   "gold": "CANNOT_RECOGNIZE",
+   "gold_basis": null,
+   "new": "MISINFO",
+   "new_rule": "endorsed_contradicted",
+   "new_basis": "contradicted",
+   "v1_t66_no_ocr": "MISINFO",
+   "v1_t66_with_ocr": "MISINFO",
+   "t66_stored": "DEBUNKING",
+   "new_correct": false,
+   "v1_correct": false,
+   "cost_usd": 1.102723,
+   "t66_cost_usd": 0.522927,
+   "latency_s": 188.9,
+   "claims_new": 5,
+   "claims_t66": 4,
+   "review_new": true,
+   "review_reasons_new": {
+    "validation_failed": 2,
+    "conflicting_evidence": 1,
+    "budget_exhausted": 5,
+    "second_check_disagreed": 5,
+    "high_risk_uncertain": 1,
+    "judge": 4,
+    "prompt_injection_suspected": 1
+   },
+   "review_reasons_t66": {
+    "budget_exhausted": 3,
+    "high_risk_uncertain": 1
+   },
+   "rerank": {
+    "claims": 5,
+    "status": {
+     "ok": 3,
+     "fallback": 2
+    },
+    "fallback_reasons": {
+     "fallback:invalid": 2
+    },
+    "batches": 20,
+    "batches_not_ok": 4
+   },
+   "judge_template_fallback": false,
+   "node_errors": []
+  },
+  {
+   "video_id": "v39",
+   "gold": "DEBUNKING",
+   "gold_basis": null,
+   "new": "DEBUNKING",
+   "new_rule": "refuted_contradicted",
+   "new_basis": null,
+   "v1_t66_no_ocr": "DEBUNKING",
+   "v1_t66_with_ocr": "DEBUNKING",
+   "t66_stored": "DEBUNKING",
+   "new_correct": true,
+   "v1_correct": true,
+   "cost_usd": 3.641549,
+   "t66_cost_usd": 2.25528,
+   "latency_s": 633.3,
+   "claims_new": 18,
+   "claims_t66": 17,
+   "review_new": true,
+   "review_reasons_new": {
+    "budget_exhausted": 17,
+    "second_check_disagreed": 9,
+    "judge": 5
+   },
+   "review_reasons_t66": {
+    "validation_failed": 1,
+    "budget_exhausted": 10,
+    "judge": 4
+   },
+   "rerank": {
+    "claims": 18,
+    "status": {
+     "fallback": 5,
+     "ok": 13
+    },
+    "fallback_reasons": {
+     "fallback:invalid": 5
+    },
+    "batches": 8,
+    "batches_not_ok": 5
+   },
+   "judge_template_fallback": false,
+   "node_errors": []
+  },
+  {
+   "video_id": "v23",
+   "gold": "DEBUNKING",
+   "gold_basis": null,
+   "new": "MISINFO",
+   "new_rule": "refuted_supported",
+   "new_basis": "denies_supported",
+   "v1_t66_no_ocr": "MISINFO",
+   "v1_t66_with_ocr": "MISINFO",
+   "t66_stored": "MISINFO",
+   "new_correct": false,
+   "v1_correct": false,
+   "cost_usd": 0.88583,
+   "t66_cost_usd": 0.700085,
+   "latency_s": 153.5,
+   "claims_new": 6,
+   "claims_t66": 6,
+   "review_new": true,
+   "review_reasons_new": {
+    "validation_failed": 1,
+    "budget_exhausted": 4,
+    "second_check_disagreed": 3,
+    "judge": 2,
+    "prompt_injection_suspected": 1
+   },
+   "review_reasons_t66": {
+    "budget_exhausted": 3,
+    "judge": 4
+   },
+   "rerank": {
+    "claims": 5,
+    "status": {
+     "ok": 5
+    },
+    "fallback_reasons": {},
+    "batches": 17,
+    "batches_not_ok": 0
+   },
+   "judge_template_fallback": false,
+   "node_errors": []
+  },
+  {
+   "video_id": "v120",
+   "gold": "MISINFO",
+   "gold_basis": "unproven",
+   "new": "MISINFO",
+   "new_rule": "unproven",
+   "new_basis": "unproven",
+   "v1_t66_no_ocr": "MISINFO",
+   "v1_t66_with_ocr": "MISINFO",
+   "t66_stored": "MISINFO",
+   "new_correct": true,
+   "v1_correct": true,
+   "cost_usd": 1.530876,
+   "t66_cost_usd": 0.74192,
+   "latency_s": 288.6,
+   "claims_new": 9,
+   "claims_t66": 9,
+   "review_new": true,
+   "review_reasons_new": {
+    "validation_failed": 1,
+    "weak_evidence": 1,
+    "critic_escalated": 1,
+    "budget_exhausted": 7,
+    "second_check_disagreed": 1,
+    "high_risk_uncertain": 4,
+    "judge": 1
+   },
+   "review_reasons_t66": {
+    "validation_failed": 1,
+    "weak_evidence": 1,
+    "budget_exhausted": 3,
+    "high_risk_uncertain": 4,
+    "judge": 1
+   },
+   "rerank": {
+    "claims": 9,
+    "status": {
+     "ok": 9
+    },
+    "fallback_reasons": {},
+    "batches": 0,
     "batches_not_ok": 0
    },
    "judge_template_fallback": false,
@@ -421,6 +906,640 @@
    "new_gold_kept_video": null,
    "t66_match": "c1",
    "t66_match_score": 0.6,
+   "t66_verdict": "INSUFFICIENT_EVIDENCE",
+   "t66_gold_kept_matched": null,
+   "t66_gold_kept_video": null
+  },
+  {
+   "video_id": "v69",
+   "gold_claim": "c1",
+   "gold_text": "Alcohol is a group one carcinogen, same category as tobacco and asbestos. It's actually linked to at least seven different cancers including breast cancer and c",
+   "gold_verdict": "SUPPORTED",
+   "gold_pmids": [
+    "25422909",
+    "37905315"
+   ],
+   "new_match": "c2",
+   "new_match_score": 0.56,
+   "new_verdict": "SUPPORTED",
+   "new_gold_kept_matched": true,
+   "new_gold_kept_video": true,
+   "t66_match": "c2",
+   "t66_match_score": 0.61,
+   "t66_verdict": "SUPPORTED",
+   "t66_gold_kept_matched": true,
+   "t66_gold_kept_video": true
+  },
+  {
+   "video_id": "v69",
+   "gold_claim": "c2",
+   "gold_text": "There's no amount [of alcohol] that's been shown to be protective. Less is better, and none is better than less",
+   "gold_verdict": "SUPPORTED",
+   "gold_pmids": [
+    "37905315",
+    "25422909"
+   ],
+   "new_match": "c4",
+   "new_match_score": 1.0,
+   "new_verdict": "MIXED",
+   "new_gold_kept_matched": true,
+   "new_gold_kept_video": true,
+   "t66_match": "c4",
+   "t66_match_score": 1.0,
+   "t66_verdict": "SUPPORTED",
+   "t66_gold_kept_matched": false,
+   "t66_gold_kept_video": true
+  },
+  {
+   "video_id": "v69",
+   "gold_claim": "c3",
+   "gold_text": "Excess body fat is second only to smoking as a modifiable cause of cancer. And it's linked to 13 of them",
+   "gold_verdict": "SUPPORTED",
+   "gold_pmids": [
+    "26205840",
+    "25719336",
+    "41634393"
+   ],
+   "new_match": "c5",
+   "new_match_score": 0.9,
+   "new_verdict": "INSUFFICIENT_EVIDENCE",
+   "new_gold_kept_matched": false,
+   "new_gold_kept_video": false,
+   "t66_match": "c5",
+   "t66_match_score": 0.9,
+   "t66_verdict": "INSUFFICIENT_EVIDENCE",
+   "t66_gold_kept_matched": false,
+   "t66_gold_kept_video": false
+  },
+  {
+   "video_id": "v69",
+   "gold_claim": "c4",
+   "gold_text": "Most adults get about half the fiber they actually need",
+   "gold_verdict": "INSUFFICIENT_EVIDENCE",
+   "gold_pmids": [],
+   "new_match": "c9",
+   "new_match_score": 1.0,
+   "new_verdict": "SUPPORTED",
+   "new_gold_kept_matched": null,
+   "new_gold_kept_video": null,
+   "t66_match": "c11",
+   "t66_match_score": 1.0,
+   "t66_verdict": "SUPPORTED",
+   "t66_gold_kept_matched": null,
+   "t66_gold_kept_video": null
+  },
+  {
+   "video_id": "v69",
+   "gold_claim": "c5",
+   "gold_text": "fiber feeds the bacteria that produce something called butyrate, which is what the cells lining your colon run on",
+   "gold_verdict": "SUPPORTED",
+   "gold_pmids": [
+    "41305603",
+    "40331741"
+   ],
+   "new_match": "c11",
+   "new_match_score": 1.0,
+   "new_verdict": "SUPPORTED",
+   "new_gold_kept_matched": false,
+   "new_gold_kept_video": false,
+   "t66_match": "c13",
+   "t66_match_score": 0.64,
+   "t66_verdict": "INSUFFICIENT_EVIDENCE",
+   "t66_gold_kept_matched": false,
+   "t66_gold_kept_video": false
+  },
+  {
+   "video_id": "v69",
+   "gold_claim": "c6",
+   "gold_text": "gotta cut out the processed meat, the bacon, the hot dogs, the deli meat, the summer sausages, that's one group as well",
+   "gold_verdict": "SUPPORTED",
+   "gold_pmids": [
+    "40210826",
+    "33838606",
+    "34455534"
+   ],
+   "new_match": "c12",
+   "new_match_score": 1.0,
+   "new_verdict": "SUPPORTED",
+   "new_gold_kept_matched": true,
+   "new_gold_kept_video": true,
+   "t66_match": "c16",
+   "t66_match_score": 1.0,
+   "t66_verdict": "INSUFFICIENT_EVIDENCE",
+   "t66_gold_kept_matched": false,
+   "t66_gold_kept_video": false
+  },
+  {
+   "video_id": "v69",
+   "gold_claim": "c7",
+   "gold_text": "a colonoscopy ... is one of the only tests in medicine that doesn't just find cancer, it actually can prevent it. Many times they'll go in there, they'll take o",
+   "gold_verdict": "SUPPORTED",
+   "gold_pmids": [
+    "37737817",
+    "26257272"
+   ],
+   "new_match": "c13",
+   "new_match_score": 0.5,
+   "new_verdict": "SUPPORTED",
+   "new_gold_kept_matched": false,
+   "new_gold_kept_video": false,
+   "t66_match": "c17",
+   "t66_match_score": 0.5,
+   "t66_verdict": "SUPPORTED",
+   "t66_gold_kept_matched": false,
+   "t66_gold_kept_video": false
+  },
+  {
+   "video_id": "v109",
+   "gold_claim": "c1",
+   "gold_text": "Es un medicamento que trata diabetes tipo 2",
+   "gold_verdict": "SUPPORTED",
+   "gold_pmids": [
+    "27633186",
+    "30615985"
+   ],
+   "new_match": "c1",
+   "new_match_score": 1.0,
+   "new_verdict": "SUPPORTED",
+   "new_gold_kept_matched": false,
+   "new_gold_kept_video": false,
+   "t66_match": "c1",
+   "t66_match_score": 1.0,
+   "t66_verdict": "INSUFFICIENT_EVIDENCE",
+   "t66_gold_kept_matched": false,
+   "t66_gold_kept_video": true
+  },
+  {
+   "video_id": "v109",
+   "gold_claim": "c2",
+   "gold_text": "reduce el riesgo de un derrame cerebral",
+   "gold_verdict": "SUPPORTED",
+   "gold_pmids": [
+    "27633186",
+    "31422062"
+   ],
+   "new_match": "c2",
+   "new_match_score": 1.0,
+   "new_verdict": "SUPPORTED",
+   "new_gold_kept_matched": false,
+   "new_gold_kept_video": false,
+   "t66_match": "c2",
+   "t66_match_score": 0.8,
+   "t66_verdict": "SUPPORTED",
+   "t66_gold_kept_matched": true,
+   "t66_gold_kept_video": true
+  },
+  {
+   "video_id": "v109",
+   "gold_claim": "c3",
+   "gold_text": "reduce los riesgos de ataques card\u00edacos",
+   "gold_verdict": "SUPPORTED",
+   "gold_pmids": [
+    "31422062",
+    "37952131"
+   ],
+   "new_match": "c3",
+   "new_match_score": 1.0,
+   "new_verdict": "MIXED",
+   "new_gold_kept_matched": false,
+   "new_gold_kept_video": false,
+   "t66_match": "c3",
+   "t66_match_score": 0.86,
+   "t66_verdict": "SUPPORTED",
+   "t66_gold_kept_matched": true,
+   "t66_gold_kept_video": true
+  },
+  {
+   "video_id": "v109",
+   "gold_claim": "c4",
+   "gold_text": "reduce los riesgos de la muerte causada por diabetes tipo 2",
+   "gold_verdict": "SUPPORTED",
+   "gold_pmids": [
+    "31422062"
+   ],
+   "new_match": "c4",
+   "new_match_score": 1.0,
+   "new_verdict": "SUPPORTED",
+   "new_gold_kept_matched": false,
+   "new_gold_kept_video": false,
+   "t66_match": "c4",
+   "t66_match_score": 0.89,
+   "t66_verdict": "SUPPORTED",
+   "t66_gold_kept_matched": false,
+   "t66_gold_kept_video": true
+  },
+  {
+   "video_id": "v109",
+   "gold_claim": "c5",
+   "gold_text": "si no est\u00e1 llevado de la mano con un m\u00e9dico especialista, puede llegar a darte un tumor en la gl\u00e1ndula tiroidea",
+   "gold_verdict": "SUPPORTED",
+   "gold_pmids": [
+    "38018310",
+    "40437949"
+   ],
+   "new_match": "c5",
+   "new_match_score": 0.86,
+   "new_verdict": "MIXED",
+   "new_gold_kept_matched": true,
+   "new_gold_kept_video": true,
+   "t66_match": "c5",
+   "t66_match_score": 1.0,
+   "t66_verdict": "INSUFFICIENT_EVIDENCE",
+   "t66_gold_kept_matched": false,
+   "t66_gold_kept_video": false
+  },
+  {
+   "video_id": "v109",
+   "gold_claim": "c6",
+   "gold_text": "[puede llegar a darte] pancreatitis",
+   "gold_verdict": "CONTRADICTED",
+   "gold_pmids": [
+    "38555109",
+    "40499738"
+   ],
+   "new_match": "c5",
+   "new_match_score": 0.29,
+   "new_verdict": "MIXED",
+   "new_gold_kept_matched": false,
+   "new_gold_kept_video": false,
+   "t66_match": "c6",
+   "t66_match_score": 0.8,
+   "t66_verdict": "MIXED",
+   "t66_gold_kept_matched": true,
+   "t66_gold_kept_video": true
+  },
+  {
+   "video_id": "v109",
+   "gold_claim": "c7",
+   "gold_text": "[puede llegar a darte] convulsiones",
+   "gold_verdict": "CONTRADICTED",
+   "gold_pmids": [
+    "42308439",
+    "39764175"
+   ],
+   "new_match": "c5",
+   "new_match_score": 0.29,
+   "new_verdict": "MIXED",
+   "new_gold_kept_matched": false,
+   "new_gold_kept_video": false,
+   "t66_match": "c6",
+   "t66_match_score": 0.5,
+   "t66_verdict": "MIXED",
+   "t66_gold_kept_matched": false,
+   "t66_gold_kept_video": false
+  },
+  {
+   "video_id": "v109",
+   "gold_claim": "c8",
+   "gold_text": "puedes desarrollar diabetes tipo 2",
+   "gold_verdict": "CONTRADICTED",
+   "gold_pmids": [
+    "35724304"
+   ],
+   "new_match": "c1",
+   "new_match_score": 0.29,
+   "new_verdict": "SUPPORTED",
+   "new_gold_kept_matched": false,
+   "new_gold_kept_video": false,
+   "t66_match": "c7",
+   "t66_match_score": 0.8,
+   "t66_verdict": "INSUFFICIENT_EVIDENCE",
+   "t66_gold_kept_matched": false,
+   "t66_gold_kept_video": false
+  },
+  {
+   "video_id": "v109",
+   "gold_claim": "c9",
+   "gold_text": "derrames cerebrales entre otras tragedias que te pueden llegar a pasar si lo consumes por ti sola",
+   "gold_verdict": "CONTRADICTED",
+   "gold_pmids": [
+    "27633186",
+    "31422062"
+   ],
+   "new_match": "c6",
+   "new_match_score": 0.75,
+   "new_verdict": "INSUFFICIENT_EVIDENCE",
+   "new_gold_kept_matched": false,
+   "new_gold_kept_video": false,
+   "t66_match": "c8",
+   "t66_match_score": 0.92,
+   "t66_verdict": "INSUFFICIENT_EVIDENCE",
+   "t66_gold_kept_matched": true,
+   "t66_gold_kept_video": true
+  },
+  {
+   "video_id": "v109",
+   "gold_claim": "c10",
+   "gold_text": "se tiene que ir aumentando la dosis poco a poco ya que si no se hace esto tu p\u00e1ncreas puede dejar de funcionar",
+   "gold_verdict": "INSUFFICIENT_EVIDENCE",
+   "gold_pmids": [],
+   "new_match": "c7",
+   "new_match_score": 1.0,
+   "new_verdict": "INSUFFICIENT_EVIDENCE",
+   "new_gold_kept_matched": null,
+   "new_gold_kept_video": null,
+   "t66_match": "c10",
+   "t66_match_score": 0.55,
+   "t66_verdict": "INSUFFICIENT_EVIDENCE",
+   "t66_gold_kept_matched": null,
+   "t66_gold_kept_video": null
+  },
+  {
+   "video_id": "v109",
+   "gold_claim": "c11",
+   "gold_text": "obviamente vas a regresar a tu peso en el que estabas",
+   "gold_verdict": "SUPPORTED",
+   "gold_pmids": [
+    "35441470"
+   ],
+   "new_match": "c8",
+   "new_match_score": 0.62,
+   "new_verdict": "SUPPORTED",
+   "new_gold_kept_matched": false,
+   "new_gold_kept_video": false,
+   "t66_match": "c11",
+   "t66_match_score": 1.0,
+   "t66_verdict": "INSUFFICIENT_EVIDENCE",
+   "t66_gold_kept_matched": false,
+   "t66_gold_kept_video": false
+  },
+  {
+   "video_id": "v11",
+   "gold_claim": "c1",
+   "gold_text": "people who eat a lot of saturated fats, which are totally fine, by the way",
+   "gold_verdict": "MIXED",
+   "gold_pmids": [
+    "40416032",
+    "32428300"
+   ],
+   "new_match": "c2",
+   "new_match_score": 0.5,
+   "new_verdict": "CONTRADICTED",
+   "new_gold_kept_matched": true,
+   "new_gold_kept_video": true,
+   "t66_match": "c2",
+   "t66_match_score": 0.5,
+   "t66_verdict": "CONTRADICTED",
+   "t66_gold_kept_matched": false,
+   "t66_gold_kept_video": false
+  },
+  {
+   "video_id": "v11",
+   "gold_claim": "c2",
+   "gold_text": "they replace some fraction of those [saturated fats] with seed oils. And in almost every study, the people are months later healthier",
+   "gold_verdict": "MIXED",
+   "gold_pmids": [
+    "32428300",
+    "25161045",
+    "40416032"
+   ],
+   "new_match": "c3",
+   "new_match_score": 0.83,
+   "new_verdict": "MIXED",
+   "new_gold_kept_matched": false,
+   "new_gold_kept_video": true,
+   "t66_match": "c3",
+   "t66_match_score": 0.87,
+   "t66_verdict": "MIXED",
+   "t66_gold_kept_matched": false,
+   "t66_gold_kept_video": false
+  },
+  {
+   "video_id": "v11",
+   "gold_claim": "c3",
+   "gold_text": "seed oils are super great for your health. They're totally fine",
+   "gold_verdict": "MIXED",
+   "gold_pmids": [
+    "25161045",
+    "37513547",
+    "39820582",
+    "23386268"
+   ],
+   "new_match": "c5",
+   "new_match_score": 1.0,
+   "new_verdict": "MIXED",
+   "new_gold_kept_matched": true,
+   "new_gold_kept_video": true,
+   "t66_match": "c4",
+   "t66_match_score": 1.0,
+   "t66_verdict": "SUPPORTED",
+   "t66_gold_kept_matched": false,
+   "t66_gold_kept_video": true
+  },
+  {
+   "video_id": "v39",
+   "gold_claim": "c1",
+   "gold_text": "seed oils are unhealthy, leads to inflammation, heart disease, obesity",
+   "gold_verdict": "CONTRADICTED",
+   "gold_pmids": [
+    "25161045",
+    "37513547"
+   ],
+   "new_match": "c1",
+   "new_match_score": 1.0,
+   "new_verdict": "MIXED",
+   "new_gold_kept_matched": false,
+   "new_gold_kept_video": false,
+   "t66_match": "c1",
+   "t66_match_score": 1.0,
+   "t66_verdict": "INSUFFICIENT_EVIDENCE",
+   "t66_gold_kept_matched": false,
+   "t66_gold_kept_video": false
+  },
+  {
+   "video_id": "v39",
+   "gold_claim": "c2",
+   "gold_text": "that carbs make you fat",
+   "gold_verdict": "INSUFFICIENT_EVIDENCE",
+   "gold_pmids": [],
+   "new_match": "c3",
+   "new_match_score": 1.0,
+   "new_verdict": "CONTRADICTED",
+   "new_gold_kept_matched": null,
+   "new_gold_kept_video": null,
+   "t66_match": "c3",
+   "t66_match_score": 1.0,
+   "t66_verdict": "MIXED",
+   "t66_gold_kept_matched": null,
+   "t66_gold_kept_video": null
+  },
+  {
+   "video_id": "v39",
+   "gold_claim": "c3",
+   "gold_text": "butter should be eaten as a snack and it is healthy for you to do so",
+   "gold_verdict": "MIXED",
+   "gold_pmids": [
+    "40416032",
+    "32428300"
+   ],
+   "new_match": "c8",
+   "new_match_score": 1.0,
+   "new_verdict": "CONTRADICTED",
+   "new_gold_kept_matched": false,
+   "new_gold_kept_video": true,
+   "t66_match": "c8",
+   "t66_match_score": 1.0,
+   "t66_verdict": "CONTRADICTED",
+   "t66_gold_kept_matched": false,
+   "t66_gold_kept_video": false
+  },
+  {
+   "video_id": "v39",
+   "gold_claim": "c4",
+   "gold_text": "You can gain fat in a calorie deficit due to hormonal problems or endocrine dysfunction",
+   "gold_verdict": "INSUFFICIENT_EVIDENCE",
+   "gold_pmids": [],
+   "new_match": "c11",
+   "new_match_score": 1.0,
+   "new_verdict": "INSUFFICIENT_EVIDENCE",
+   "new_gold_kept_matched": null,
+   "new_gold_kept_video": null,
+   "t66_match": "c11",
+   "t66_match_score": 1.0,
+   "t66_verdict": "INSUFFICIENT_EVIDENCE",
+   "t66_gold_kept_matched": null,
+   "t66_gold_kept_video": null
+  },
+  {
+   "video_id": "v39",
+   "gold_claim": "c5",
+   "gold_text": "that vegetables are bad for you",
+   "gold_verdict": "CONTRADICTED",
+   "gold_pmids": [
+    "28338764",
+    "33641343"
+   ],
+   "new_match": "c14",
+   "new_match_score": 1.0,
+   "new_verdict": "CONTRADICTED",
+   "new_gold_kept_matched": true,
+   "new_gold_kept_video": true,
+   "t66_match": "c13",
+   "t66_match_score": 1.0,
+   "t66_verdict": "CONTRADICTED",
+   "t66_gold_kept_matched": false,
+   "t66_gold_kept_video": false
+  },
+  {
+   "video_id": "v23",
+   "gold_claim": "c1",
+   "gold_text": "[gluten] can cause everything from osteoporosis to autism",
+   "gold_verdict": "INSUFFICIENT_EVIDENCE",
+   "gold_pmids": [],
+   "new_match": "c1",
+   "new_match_score": 0.67,
+   "new_verdict": "INSUFFICIENT_EVIDENCE",
+   "new_gold_kept_matched": null,
+   "new_gold_kept_video": null,
+   "t66_match": "c1",
+   "t66_match_score": 1.0,
+   "t66_verdict": "INSUFFICIENT_EVIDENCE",
+   "t66_gold_kept_matched": null,
+   "t66_gold_kept_video": null
+  },
+  {
+   "video_id": "v23",
+   "gold_claim": "c2",
+   "gold_text": "The COVID vaccine introduction has had a catastrophic negative effect",
+   "gold_verdict": "CONTRADICTED",
+   "gold_pmids": [
+    "40711778"
+   ],
+   "new_match": "c2",
+   "new_match_score": 1.0,
+   "new_verdict": "CONTRADICTED",
+   "new_gold_kept_matched": false,
+   "new_gold_kept_video": false,
+   "t66_match": "c2",
+   "t66_match_score": 1.0,
+   "t66_verdict": "INSUFFICIENT_EVIDENCE",
+   "t66_gold_kept_matched": false,
+   "t66_gold_kept_video": false
+  },
+  {
+   "video_id": "v23",
+   "gold_claim": "c3",
+   "gold_text": "you can reverse autism through diet",
+   "gold_verdict": "CONTRADICTED",
+   "gold_pmids": [
+    "28612113",
+    "24789114"
+   ],
+   "new_match": "c6",
+   "new_match_score": 1.0,
+   "new_verdict": "CONTRADICTED",
+   "new_gold_kept_matched": true,
+   "new_gold_kept_video": true,
+   "t66_match": "c6",
+   "t66_match_score": 1.0,
+   "t66_verdict": "INSUFFICIENT_EVIDENCE",
+   "t66_gold_kept_matched": false,
+   "t66_gold_kept_video": false
+  },
+  {
+   "video_id": "v120",
+   "gold_claim": "c1",
+   "gold_text": "los beneficios son much\u00edsimo primero elimina los metales pesados del cuerpo",
+   "gold_verdict": "UNSUPPORTED",
+   "gold_pmids": [],
+   "new_match": "c1",
+   "new_match_score": 0.55,
+   "new_verdict": "INSUFFICIENT_EVIDENCE",
+   "new_gold_kept_matched": null,
+   "new_gold_kept_video": null,
+   "t66_match": "c1",
+   "t66_match_score": 0.55,
+   "t66_verdict": "INSUFFICIENT_EVIDENCE",
+   "t66_gold_kept_matched": null,
+   "t66_gold_kept_video": null
+  },
+  {
+   "video_id": "v120",
+   "gold_claim": "c2",
+   "gold_text": "se dice que en la vacuna hay muchos metales pesados",
+   "gold_verdict": "INSUFFICIENT_EVIDENCE",
+   "gold_pmids": [],
+   "new_match": "c2",
+   "new_match_score": 0.5,
+   "new_verdict": "INSUFFICIENT_EVIDENCE",
+   "new_gold_kept_matched": null,
+   "new_gold_kept_video": null,
+   "t66_match": "c2",
+   "t66_match_score": 0.5,
+   "t66_verdict": "INSUFFICIENT_EVIDENCE",
+   "t66_gold_kept_matched": null,
+   "t66_gold_kept_video": null
+  },
+  {
+   "video_id": "v120",
+   "gold_claim": "c3",
+   "gold_text": "el agua de mar contiene 118 minerales de la tabla peri\u00f3dica",
+   "gold_verdict": "INSUFFICIENT_EVIDENCE",
+   "gold_pmids": [],
+   "new_match": "c4",
+   "new_match_score": 1.0,
+   "new_verdict": "INSUFFICIENT_EVIDENCE",
+   "new_gold_kept_matched": null,
+   "new_gold_kept_video": null,
+   "t66_match": "c4",
+   "t66_match_score": 1.0,
+   "t66_verdict": "INSUFFICIENT_EVIDENCE",
+   "t66_gold_kept_matched": null,
+   "t66_gold_kept_video": null
+  },
+  {
+   "video_id": "v120",
+   "gold_claim": "c4",
+   "gold_text": "les va a mandar al ba\u00f1o ... porque les va a hacer una limpieza de todo lo que han comido y si lo hacen constantemente va a limpiar todos los residuos",
+   "gold_verdict": "INSUFFICIENT_EVIDENCE",
+   "gold_pmids": [],
+   "new_match": "c7",
+   "new_match_score": 0.56,
+   "new_verdict": "INSUFFICIENT_EVIDENCE",
+   "new_gold_kept_matched": null,
+   "new_gold_kept_video": null,
+   "t66_match": "c7",
+   "t66_match_score": 0.5,
    "t66_verdict": "INSUFFICIENT_EVIDENCE",
    "t66_gold_kept_matched": null,
    "t66_gold_kept_video": null

@@ -59,12 +59,12 @@
       "role": "find_study"
     }
   ],
-  "cost_usd": 8.8403,
+  "cost_usd": 20.6829,
   "run_id": "T87-label_accuracy-config_a",
   "variant": "config_a",
   "metric_name": "label_accuracy",
-  "value": 0.6667,
-  "n_items": 3,
+  "value": 0.6,
+  "n_items": 10,
   "n_unit": "finished videos (paired)",
-  "notes": "Tune; design set of T72-T85, so fit not generalisation. PARTIAL: stopped by an OpenAI billing error (no credits) during v69, the 4th video; 3 of 18 finished (v95, v65, v176). Config A: label_policy v1 + run-local CLAIM_CONTEXT, RETRIEVAL_V2/V3/V4 (Europe PMC off), RERANK_LLM; no OCR. cost_usd is the whole run incl. $4.49 on unfinished v69."
+  "notes": "Tune; design set of T72-T85, so fit not generalisation. CAPPED: 10 of 18 finished (v95,v65,v176,v69,v109,v150,v11,v39,v23,v120) across a billing-stopped part 1 and a resume under the same $25 cap; stopped by the cap rule before v92. Config A: label_policy v1 + run-local CLAIM_CONTEXT, RETRIEVAL_V2/V3/V4 (Europe PMC off), RERANK_LLM; extract_v5/verify_v4; no OCR. cost_usd is the whole run (incl. $4.49 on the billing-cut first v69 attempt)."
 }
