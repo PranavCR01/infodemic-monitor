@@ -55,9 +55,14 @@ routing:
 #   search_assist (RETRIEVAL_V4): writes 3-5 PubMed / Europe PMC searches per claim (PICO,
 #                 lay -> technical vocabulary, synthesis, opposite outcome) as structured PICO
 #                 terms; code builds and sanitises the queries (app/core/retrieval/query_v4.py).
+#   rerank_llm (RERANK_LLM, T85): judges the lexical top 40 records per claim, 10 per call
+#                 (relevance 0-3, tests_claim, direction); code keeps the top 10
+#                 (app/core/retrieval/rerank_llm.py).
 switch_routes:
   RETRIEVAL_V4:
     search_assist: {provider: anthropic, model: claude-haiku-5-5, prompt: search_assist_v3}
+  RERANK_LLM:
+    rerank_llm: {provider: anthropic, model: claude-haiku-5-5, prompt: rerank_v1}
 
 # Per-model request settings (T39). Only models listed here change their request;
 # every other model is called exactly as before. `reasoning: true` (GPT-5-class models):

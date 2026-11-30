@@ -45,6 +45,17 @@ CONFIGS: dict[str, dict] = {
                               "RETRIEVAL_V4": True, "rerank_with_terms": False},
     "v4_ctx_depth20": {"RETRIEVAL_V2": True, "CLAIM_CONTEXT": True, "RETRIEVAL_V3": True, "RETRIEVAL_V4": True,
                        "v4_depth": 20},
+    # T85: two-stage rerank (needs a record judge) on v4 with and without Europe PMC, and the same with the
+    # diversity guard off (same model answers: only code selection differs).
+    "v4_ctx_llm": {"RETRIEVAL_V2": True, "CLAIM_CONTEXT": True, "RETRIEVAL_V3": True, "RETRIEVAL_V4": True,
+                   "RERANK_LLM": True},
+    "v4_ctx_pubmed_only_llm": {"RETRIEVAL_V2": True, "CLAIM_CONTEXT": True, "RETRIEVAL_V3": True,
+                               "RETRIEVAL_V4": True, "europepmc": False, "RERANK_LLM": True},
+    "v4_ctx_llm_no_guard": {"RETRIEVAL_V2": True, "CLAIM_CONTEXT": True, "RETRIEVAL_V3": True, "RETRIEVAL_V4": True,
+                            "RERANK_LLM": True, "diversity_guard": False},
+    "v4_ctx_pubmed_only_llm_no_guard": {"RETRIEVAL_V2": True, "CLAIM_CONTEXT": True, "RETRIEVAL_V3": True,
+                                        "RETRIEVAL_V4": True, "europepmc": False, "RERANK_LLM": True,
+                                        "diversity_guard": False},
 }
 
 
@@ -53,8 +64,11 @@ def switches(cfg: dict):
     from app.core.retrieval import query_v3 as qv3
     from app.core.retrieval import query_v4 as qv4
     from app.core.retrieval import question as qmod
+    from app.core.retrieval import rerank_llm as rl
 
-    saved = {k: getattr(rt, k) for k in ("RETRIEVAL_V2", "CLAIM_CONTEXT", "RETRIEVAL_V3", "RETRIEVAL_V4")}
+    saved = {k: getattr(rt, k) for k in ("RETRIEVAL_V2", "CLAIM_CONTEXT", "RETRIEVAL_V3", "RETRIEVAL_V4",
+                                         "RERANK_LLM")}
+    saved_rl = (rl.STAGE1_N, rl.DIVERSITY_GUARD)
     saved_lex = qmod._V2_PATTERNS
     saved_depth = qv3.TIER1_DEPTH
     saved_v4 = (qv4.V4_DEPTH, qv4.RERANK_WITH_TERMS, qv4.USE_EUROPEPMC)
@@ -63,6 +77,9 @@ def switches(cfg: dict):
         rt.CLAIM_CONTEXT = bool(cfg.get("CLAIM_CONTEXT"))
         rt.RETRIEVAL_V3 = bool(cfg.get("RETRIEVAL_V3"))
         rt.RETRIEVAL_V4 = bool(cfg.get("RETRIEVAL_V4"))
+        rt.RERANK_LLM = bool(cfg.get("RERANK_LLM"))
+        rl.STAGE1_N = int(cfg.get("stage1_n") or saved_rl[0])
+        rl.DIVERSITY_GUARD = bool(cfg.get("diversity_guard", saved_rl[1]))
         qv4.V4_DEPTH = int(cfg.get("v4_depth") or saved_v4[0])
         qv4.RERANK_WITH_TERMS = bool(cfg.get("rerank_with_terms", saved_v4[1]))
         qv4.USE_EUROPEPMC = bool(cfg.get("europepmc", saved_v4[2]))
@@ -79,6 +96,7 @@ def switches(cfg: dict):
         qmod._V2_PATTERNS = saved_lex
         qv3.TIER1_DEPTH = saved_depth
         qv4.V4_DEPTH, qv4.RERANK_WITH_TERMS, qv4.USE_EUROPEPMC = saved_v4
+        rl.STAGE1_N, rl.DIVERSITY_GUARD = saved_rl
 
 
 def topic_subject(topic: str) -> str:
@@ -127,9 +145,10 @@ class VideoCase:
 
 
 def run_video(case: VideoCase, retriever, *, budgets=rt.DEFAULT_BUDGETS, max_rounds: int = 5,
-              query_writer=None, europepmc=None) -> dict:
+              query_writer=None, europepmc=None, record_judge=None) -> dict:
     """Run the retrieval nodes over one video's measured claims; return the final state.
-    ``query_writer`` / ``europepmc`` (T84) are passed to the nodes only when given."""
+    ``query_writer`` / ``europepmc`` (T84) and ``record_judge`` (T85) are passed to the nodes only
+    when given."""
     from app.core.graph.retrieval_nodes import make_retrieval_nodes
     from app.core.retrieval.planning import QueryPlanner
 
@@ -150,7 +169,8 @@ def run_video(case: VideoCase, retriever, *, budgets=rt.DEFAULT_BUDGETS, max_rou
         state["claim_contexts"] = ctxs
     if case.topic is not None and rt.CLAIM_CONTEXT:
         state["video_topic"] = case.topic
-    extra = {k: v for k, v in (("query_writer", query_writer), ("europepmc", europepmc)) if v is not None}
+    extra = {k: v for k, v in (("query_writer", query_writer), ("europepmc", europepmc),
+                               ("record_judge", record_judge)) if v is not None}
     nodes = make_retrieval_nodes(retriever, planner=QueryPlanner(), budgets=budgets, **extra)
     for _ in range(max_rounds):
         if not rt.claims_to_retrieve(state, budgets):
