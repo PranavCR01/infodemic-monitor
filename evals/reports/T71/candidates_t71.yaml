@@ -1,0 +1,10 @@
+# T71 run-local candidates: verify_claims only, prompt verify_v3, Opus vs Sonnet.
+# Passed to the T38 runner with --candidates; config/routing.yaml is not changed.
+version: routing_experiment_t71
+tie_margin: 0.01
+budget:
+  verify_claims: {max_failure_rate: 0.05}
+candidates:
+  verify_claims:
+    - {provider: anthropic, model: claude-opus-5-5,   prompt: verify_v3}
+    - {provider: anthropic, model: claude-sonnet-5-5, prompt: verify_v3}
