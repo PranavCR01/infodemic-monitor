@@ -1,15 +1,15 @@
 {
   "cap_usd": 60.0,
-  "spent_usd": 17.908913,
-  "calls": 741,
+  "spent_usd": 20.077959,
+  "calls": 812,
   "refused_calls": 0,
   "stopped_at_cap": false,
   "by_model": {
-    "claude-sonnet-5-5": 1.526742,
-    "claude-haiku-5-5": 0.160347,
-    "web_search_fees": 1.0,
-    "claude-opus-5-5": 11.996292,
-    "gpt-4o-2024-08-06": 3.225533
+    "claude-sonnet-5-5": 1.664776,
+    "claude-haiku-5-5": 0.170913,
+    "web_search_fees": 1.06,
+    "claude-opus-5-5": 13.530828,
+    "gpt-4o-2024-08-06": 3.651443
   },
   "billing_error": null,
   "langgraph_build_sha": "b395ffba46cd6403eb0989f67037b990ce8149c7"
