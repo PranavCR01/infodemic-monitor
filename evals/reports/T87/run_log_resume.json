@@ -1,0 +1,77 @@
+{
+ "log": [
+  {
+   "video_id": "v69",
+   "status": "finished",
+   "label": "NO_MISINFO",
+   "cost_usd": 2.647616,
+   "spent_total": 11.488,
+   "abort_checks": [
+    "node error extract_claims: guardrail:claim_ungrounded [Excess body fat is] linked to 13 of them [cancers]."
+   ]
+  },
+  {
+   "video_id": "v109",
+   "status": "finished",
+   "label": "NO_MISINFO",
+   "cost_usd": 2.017064,
+   "spent_total": 13.505,
+   "abort_checks": []
+  },
+  {
+   "video_id": "v150",
+   "status": "finished",
+   "label": "CANNOT_RECOGNIZE",
+   "cost_usd": 0.016876,
+   "spent_total": 13.5219,
+   "abort_checks": []
+  },
+  {
+   "video_id": "v11",
+   "status": "finished",
+   "label": "MISINFO",
+   "cost_usd": 1.102723,
+   "spent_total": 14.6246,
+   "abort_checks": []
+  },
+  {
+   "video_id": "v39",
+   "status": "finished",
+   "label": "DEBUNKING",
+   "cost_usd": 3.641549,
+   "spent_total": 18.2662,
+   "abort_checks": []
+  },
+  {
+   "video_id": "v23",
+   "status": "finished",
+   "label": "MISINFO",
+   "cost_usd": 0.88583,
+   "spent_total": 19.152,
+   "abort_checks": []
+  },
+  {
+   "video_id": "v120",
+   "status": "finished",
+   "label": "MISINFO",
+   "cost_usd": 1.530876,
+   "spent_total": 20.6829,
+   "abort_checks": []
+  }
+ ],
+ "stop_reason": "cap: spent $20.68 + max per-video $4.49 > $25.00 before v92",
+ "spend": {
+  "cap_usd": 25.0,
+  "spent_usd": 20.682883,
+  "calls": 639,
+  "refused_calls": 0,
+  "stopped_at_cap": false,
+  "by_model": {
+   "claude-sonnet-5-5": 0.705164,
+   "claude-haiku-5-5": 0.266925,
+   "web_search_fees": 0.3,
+   "claude-opus-5-5": 8.291664,
+   "gpt-4o-2024-08-06": 2.27878
+  }
+ }
+}
