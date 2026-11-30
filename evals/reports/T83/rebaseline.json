@@ -1,0 +1,6498 @@
+{
+ "A": {
+  "keys": [
+   "t67_b",
+   "t67_f",
+   "v1",
+   "v2_t75",
+   "v2",
+   "cf_v1_gold_verdicts",
+   "cf_v2_gold_verdicts_t75",
+   "cf_v2_gold_verdicts"
+  ],
+  "source": "evals/reports/T66/videos (18 finished)",
+  "totals": {
+   "cf_v1_gold_verdicts": {
+    "changed_vs_old": [],
+    "correctness_changed": [],
+    "n_scoped": 18,
+    "no_ocr_scoped": 14,
+    "no_ocr_states_18": 14,
+    "old_18": 14,
+    "old_on_scoped_videos": 14
+   },
+   "cf_v2_gold_verdicts": {
+    "changed_vs_old": [],
+    "correctness_changed": [],
+    "n_scoped": 18,
+    "no_ocr_scoped": 14,
+    "no_ocr_states_18": 14,
+    "old_18": 14,
+    "old_on_scoped_videos": 14
+   },
+   "cf_v2_gold_verdicts_t75": {
+    "changed_vs_old": [],
+    "correctness_changed": [],
+    "n_scoped": 18,
+    "no_ocr_scoped": 16,
+    "no_ocr_states_18": 16,
+    "old_18": 16,
+    "old_on_scoped_videos": 16
+   },
+   "t67_b": {
+    "changed_vs_old": [
+     "v114"
+    ],
+    "correctness_changed": [],
+    "n_scoped": 18,
+    "no_ocr_scoped": 11,
+    "no_ocr_states_18": 11,
+    "old_18": 11,
+    "old_on_scoped_videos": 11
+   },
+   "t67_f": {
+    "changed_vs_old": [],
+    "correctness_changed": [],
+    "n_scoped": 18,
+    "no_ocr_scoped": 7,
+    "no_ocr_states_18": 7,
+    "old_18": 7,
+    "old_on_scoped_videos": 7
+   },
+   "v1": {
+    "changed_vs_old": [
+     "v114"
+    ],
+    "correctness_changed": [],
+    "n_scoped": 18,
+    "no_ocr_scoped": 11,
+    "no_ocr_states_18": 11,
+    "old_18": 11,
+    "old_on_scoped_videos": 11
+   },
+   "v2": {
+    "changed_vs_old": [
+     "v114"
+    ],
+    "correctness_changed": [
+     "v114"
+    ],
+    "n_scoped": 18,
+    "no_ocr_scoped": 11,
+    "no_ocr_states_18": 11,
+    "old_18": 12,
+    "old_on_scoped_videos": 12
+   },
+   "v2_t75": {
+    "changed_vs_old": [
+     "v114"
+    ],
+    "correctness_changed": [
+     "v114"
+    ],
+    "n_scoped": 18,
+    "no_ocr_scoped": 11,
+    "no_ocr_states_18": 11,
+    "old_18": 12,
+    "old_on_scoped_videos": 12
+   }
+  },
+  "videos": [
+   {
+    "gold": "CANNOT_RECOGNIZE",
+    "gold_scoped": "CANNOT_RECOGNIZE",
+    "no_ocr": {
+     "cf_v1_gold_verdicts": {
+      "deciding": [
+       "c1"
+      ],
+      "label": "DEBUNKING",
+      "rule": "refuted_contradicted"
+     },
+     "cf_v2_gold_verdicts": {
+      "deciding": [
+       "c1"
+      ],
+      "label": "DEBUNKING",
+      "rule": "refuted_contradicted"
+     },
+     "cf_v2_gold_verdicts_t75": {
+      "deciding": [],
+      "label": "CANNOT_RECOGNIZE",
+      "rule": "nothing_judged"
+     },
+     "gold_matched": [
+      "c1",
+      "c2",
+      "c3"
+     ],
+     "t67_b": {
+      "deciding": [
+       "c2"
+      ],
+      "label": "MISINFO",
+      "rule": "endorsed_contradicted"
+     },
+     "t67_f": {
+      "deciding": [
+       "c1"
+      ],
+      "label": "DEBUNKING",
+      "rule": "refuted_contradicted"
+     },
+     "v1": {
+      "deciding": [
+       "c2"
+      ],
+      "label": "MISINFO",
+      "rule": "endorsed_contradicted"
+     },
+     "v2": {
+      "deciding": [
+       "c1"
+      ],
+      "label": "DEBUNKING",
+      "rule": "refuted_contradicted"
+     },
+     "v2_recorded_frame_cites_ocr": [],
+     "v2_selected": [
+      "c1",
+      "c2",
+      "c3",
+      "c4"
+     ],
+     "v2_t75": {
+      "deciding": [
+       "c4"
+      ],
+      "label": "NO_MISINFO",
+      "rule": "judged_nothing_false_endorsed"
+     }
+    },
+    "ocr": {
+     "answers_cite_ocr": {
+      "c4": [
+       "o26",
+       "o27"
+      ]
+     },
+     "claims": 4,
+     "frame_cites_ocr": [],
+     "mixed_kept": [
+      "c1",
+      "c4"
+     ],
+     "ocr_only_dropped": [],
+     "topic_cites_ocr": []
+    },
+    "ocr_segments_in_input": 27,
+    "paid_rerun": {
+     "reasons": [
+      "deciding claims grounded in or answered from screen text: c1"
+     ],
+     "verdict": "paid re-run needed"
+    },
+    "screen_only_gold": [],
+    "speech": {
+     "duration_seconds": 54.81,
+     "usable": true,
+     "words": 221
+    },
+    "video_id": "v11",
+    "with_ocr": {
+     "cf_v1_gold_verdicts": {
+      "deciding": [
+       "c1"
+      ],
+      "label": "DEBUNKING",
+      "rule": "refuted_contradicted"
+     },
+     "cf_v2_gold_verdicts": {
+      "deciding": [
+       "c1"
+      ],
+      "label": "DEBUNKING",
+      "rule": "refuted_contradicted"
+     },
+     "cf_v2_gold_verdicts_t75": {
+      "deciding": [],
+      "label": "CANNOT_RECOGNIZE",
+      "rule": "nothing_judged"
+     },
+     "gold_matched": [
+      "c1",
+      "c2",
+      "c3"
+     ],
+     "t67_b": {
+      "deciding": [
+       "c2"
+      ],
+      "label": "MISINFO",
+      "rule": "endorsed_contradicted"
+     },
+     "t67_f": {
+      "deciding": [
+       "c1"
+      ],
+      "label": "DEBUNKING",
+      "rule": "refuted_contradicted"
+     },
+     "v1": {
+      "deciding": [
+       "c2"
+      ],
+      "label": "MISINFO",
+      "rule": "endorsed_contradicted"
+     },
+     "v2": {
+      "deciding": [
+       "c1"
+      ],
+      "label": "DEBUNKING",
+      "rule": "refuted_contradicted"
+     },
+     "v2_recorded_frame_cites_ocr": [],
+     "v2_selected": [
+      "c1",
+      "c2",
+      "c3",
+      "c4"
+     ],
+     "v2_t75": {
+      "deciding": [
+       "c4"
+      ],
+      "label": "NO_MISINFO",
+      "rule": "judged_nothing_false_endorsed"
+     }
+    }
+   },
+   {
+    "gold": "DEBUNKING",
+    "gold_scoped": "DEBUNKING",
+    "no_ocr": {
+     "cf_v1_gold_verdicts": {
+      "deciding": [
+       "c5"
+      ],
+      "label": "MISINFO",
+      "rule": "refuted_supported"
+     },
+     "cf_v2_gold_verdicts": {
+      "deciding": [
+       "c5"
+      ],
+      "label": "MISINFO",
+      "rule": "refuted_supported"
+     },
+     "cf_v2_gold_verdicts_t75": {
+      "deciding": [
+       "c2",
+       "c6"
+      ],
+      "label": "DEBUNKING",
+      "rule": "refuted_contradicted"
+     },
+     "gold_matched": [
+      "c1",
+      "c2",
+      "c3"
+     ],
+     "t67_b": {
+      "deciding": [
+       "c5"
+      ],
+      "label": "MISINFO",
+      "rule": "refuted_supported"
+     },
+     "t67_f": {
+      "deciding": [
+       "c5"
+      ],
+      "label": "MISINFO",
+      "rule": "refuted_supported"
+     },
+     "v1": {
+      "deciding": [
+       "c5"
+      ],
+      "label": "MISINFO",
+      "rule": "refuted_supported"
+     },
+     "v2": {
+      "deciding": [
+       "c5"
+      ],
+      "label": "MISINFO",
+      "rule": "refuted_supported"
+     },
+     "v2_recorded_frame_cites_ocr": [],
+     "v2_selected": [
+      "c1",
+      "c2",
+      "c5",
+      "c6"
+     ],
+     "v2_t75": {
+      "deciding": [
+       "c1",
+       "c2",
+       "c6"
+      ],
+      "label": "CANNOT_RECOGNIZE",
+      "rule": "refuted_unsettled"
+     }
+    },
+    "ocr": {
+     "answers_cite_ocr": {
+      "c1": [
+       "o2"
+      ],
+      "c2": [
+       "o3"
+      ],
+      "c4": [
+       "o14",
+       "o15"
+      ],
+      "c5": [
+       "o13",
+       "o14"
+      ],
+      "c6": [
+       "o17"
+      ]
+     },
+     "claims": 6,
+     "frame_cites_ocr": [],
+     "mixed_kept": [
+      "c1",
+      "c2",
+      "c3",
+      "c4",
+      "c5",
+      "c6"
+     ],
+     "ocr_only_dropped": [],
+     "topic_cites_ocr": []
+    },
+    "ocr_segments_in_input": 42,
+    "paid_rerun": {
+     "reasons": [
+      "deciding claims grounded in or answered from screen text: c5"
+     ],
+     "verdict": "paid re-run needed"
+    },
+    "screen_only_gold": [],
+    "speech": {
+     "duration_seconds": 151.93,
+     "usable": true,
+     "words": 353
+    },
+    "video_id": "v23",
+    "with_ocr": {
+     "cf_v1_gold_verdicts": {
+      "deciding": [
+       "c5"
+      ],
+      "label": "MISINFO",
+      "rule": "refuted_supported"
+     },
+     "cf_v2_gold_verdicts": {
+      "deciding": [
+       "c5"
+      ],
+      "label": "MISINFO",
+      "rule": "refuted_supported"
+     },
+     "cf_v2_gold_verdicts_t75": {
+      "deciding": [
+       "c2",
+       "c6"
+      ],
+      "label": "DEBUNKING",
+      "rule": "refuted_contradicted"
+     },
+     "gold_matched": [
+      "c1",
+      "c2",
+      "c3"
+     ],
+     "t67_b": {
+      "deciding": [
+       "c5"
+      ],
+      "label": "MISINFO",
+      "rule": "refuted_supported"
+     },
+     "t67_f": {
+      "deciding": [
+       "c5"
+      ],
+      "label": "MISINFO",
+      "rule": "refuted_supported"
+     },
+     "v1": {
+      "deciding": [
+       "c5"
+      ],
+      "label": "MISINFO",
+      "rule": "refuted_supported"
+     },
+     "v2": {
+      "deciding": [
+       "c5"
+      ],
+      "label": "MISINFO",
+      "rule": "refuted_supported"
+     },
+     "v2_recorded_frame_cites_ocr": [],
+     "v2_selected": [
+      "c1",
+      "c2",
+      "c5",
+      "c6"
+     ],
+     "v2_t75": {
+      "deciding": [
+       "c1",
+       "c2",
+       "c6"
+      ],
+      "label": "CANNOT_RECOGNIZE",
+      "rule": "refuted_unsettled"
+     }
+    }
+   },
+   {
+    "gold": "DEBUNKING",
+    "gold_scoped": "DEBUNKING",
+    "no_ocr": {
+     "cf_v1_gold_verdicts": {
+      "deciding": [
+       "c1",
+       "c2",
+       "c13"
+      ],
+      "label": "DEBUNKING",
+      "rule": "refuted_contradicted"
+     },
+     "cf_v2_gold_verdicts": {
+      "deciding": [
+       "c1",
+       "c2"
+      ],
+      "label": "DEBUNKING",
+      "rule": "refuted_contradicted"
+     },
+     "cf_v2_gold_verdicts_t75": {
+      "deciding": [
+       "c1",
+       "c2"
+      ],
+      "label": "DEBUNKING",
+      "rule": "refuted_contradicted"
+     },
+     "gold_matched": [
+      "c1",
+      "c2",
+      "c3",
+      "c4",
+      "c5"
+     ],
+     "t67_b": {
+      "deciding": [
+       "c8",
+       "c13"
+      ],
+      "label": "DEBUNKING",
+      "rule": "refuted_contradicted"
+     },
+     "t67_f": {
+      "deciding": [
+       "c8",
+       "c13"
+      ],
+      "label": "DEBUNKING",
+      "rule": "refuted_contradicted"
+     },
+     "v1": {
+      "deciding": [
+       "c8",
+       "c13"
+      ],
+      "label": "DEBUNKING",
+      "rule": "refuted_contradicted"
+     },
+     "v2": {
+      "deciding": [
+       "c8"
+      ],
+      "label": "DEBUNKING",
+      "rule": "refuted_contradicted"
+     },
+     "v2_recorded_frame_cites_ocr": [
+      "o1"
+     ],
+     "v2_selected": [
+      "c1",
+      "c2",
+      "c3",
+      "c8",
+      "c11"
+     ],
+     "v2_t75": {
+      "deciding": [
+       "c8"
+      ],
+      "label": "DEBUNKING",
+      "rule": "refuted_contradicted"
+     }
+    },
+    "ocr": {
+     "answers_cite_ocr": {
+      "c1": [
+       "o4",
+       "o6",
+       "o10"
+      ],
+      "c10": [
+       "o20"
+      ],
+      "c13": [
+       "o26"
+      ],
+      "c15": [
+       "o29"
+      ],
+      "c17": [
+       "o35"
+      ],
+      "c2": [
+       "o4",
+       "o5",
+       "o6",
+       "o10"
+      ],
+      "c3": [
+       "o11",
+       "o12"
+      ],
+      "c4": [
+       "o12"
+      ],
+      "c5": [
+       "o13"
+      ],
+      "c7": [
+       "o16"
+      ],
+      "c8": [
+       "o17",
+       "o20"
+      ],
+      "c9": [
+       "o18",
+       "o19"
+      ]
+     },
+     "claims": 17,
+     "frame_cites_ocr": [],
+     "mixed_kept": [
+      "c1",
+      "c2",
+      "c3",
+      "c4",
+      "c5",
+      "c6",
+      "c7",
+      "c8",
+      "c9",
+      "c10",
+      "c11",
+      "c12",
+      "c13",
+      "c14",
+      "c15",
+      "c16",
+      "c17"
+     ],
+     "ocr_only_dropped": [],
+     "topic_cites_ocr": []
+    },
+    "ocr_segments_in_input": 35,
+    "paid_rerun": {
+     "reasons": [
+      "deciding claims grounded in or answered from screen text: c8, c13",
+      "the video frame cites on-screen segments"
+     ],
+     "verdict": "paid re-run needed"
+    },
+    "screen_only_gold": [],
+    "speech": {
+     "duration_seconds": 85.85,
+     "usable": true,
+     "words": 380
+    },
+    "video_id": "v39",
+    "with_ocr": {
+     "cf_v1_gold_verdicts": {
+      "deciding": [
+       "c1",
+       "c2",
+       "c13"
+      ],
+      "label": "DEBUNKING",
+      "rule": "refuted_contradicted"
+     },
+     "cf_v2_gold_verdicts": {
+      "deciding": [
+       "c1",
+       "c2"
+      ],
+      "label": "DEBUNKING",
+      "rule": "refuted_contradicted"
+     },
+     "cf_v2_gold_verdicts_t75": {
+      "deciding": [
+       "c1",
+       "c2"
+      ],
+      "label": "DEBUNKING",
+      "rule": "refuted_contradicted"
+     },
+     "gold_matched": [
+      "c1",
+      "c2",
+      "c3",
+      "c4",
+      "c5"
+     ],
+     "t67_b": {
+      "deciding": [
+       "c8",
+       "c13"
+      ],
+      "label": "DEBUNKING",
+      "rule": "refuted_contradicted"
+     },
+     "t67_f": {
+      "deciding": [
+       "c8",
+       "c13"
+      ],
+      "label": "DEBUNKING",
+      "rule": "refuted_contradicted"
+     },
+     "v1": {
+      "deciding": [
+       "c8",
+       "c13"
+      ],
+      "label": "DEBUNKING",
+      "rule": "refuted_contradicted"
+     },
+     "v2": {
+      "deciding": [
+       "c8"
+      ],
+      "label": "DEBUNKING",
+      "rule": "refuted_contradicted"
+     },
+     "v2_recorded_frame_cites_ocr": [
+      "o1"
+     ],
+     "v2_selected": [
+      "c1",
+      "c2",
+      "c3",
+      "c8",
+      "c11"
+     ],
+     "v2_t75": {
+      "deciding": [
+       "c8"
+      ],
+      "label": "DEBUNKING",
+      "rule": "refuted_contradicted"
+     }
+    }
+   },
+   {
+    "gold": "CANNOT_RECOGNIZE",
+    "gold_scoped": "CANNOT_RECOGNIZE",
+    "no_ocr": {
+     "cf_v1_gold_verdicts": {
+      "deciding": [
+       "c11"
+      ],
+      "label": "MISINFO",
+      "rule": "endorsed_contradicted"
+     },
+     "cf_v2_gold_verdicts": {
+      "deciding": [
+       "c16",
+       "c18"
+      ],
+      "label": "NO_MISINFO",
+      "rule": "judged_nothing_false_endorsed"
+     },
+     "cf_v2_gold_verdicts_t75": {
+      "deciding": [
+       "c16",
+       "c18"
+      ],
+      "label": "NO_MISINFO",
+      "rule": "judged_nothing_false_endorsed"
+     },
+     "gold_matched": [
+      "c1",
+      "c2",
+      "c3"
+     ],
+     "t67_b": {
+      "deciding": [
+       "c11"
+      ],
+      "label": "MISINFO",
+      "rule": "endorsed_contradicted"
+     },
+     "t67_f": {
+      "deciding": [
+       "c11"
+      ],
+      "label": "MISINFO",
+      "rule": "endorsed_contradicted"
+     },
+     "v1": {
+      "deciding": [
+       "c11"
+      ],
+      "label": "MISINFO",
+      "rule": "endorsed_contradicted"
+     },
+     "v2": {
+      "deciding": [
+       "c16",
+       "c18"
+      ],
+      "label": "NO_MISINFO",
+      "rule": "judged_nothing_false_endorsed"
+     },
+     "v2_recorded_frame_cites_ocr": [],
+     "v2_selected": [
+      "c2",
+      "c3",
+      "c7",
+      "c16",
+      "c18"
+     ],
+     "v2_t75": {
+      "deciding": [
+       "c16",
+       "c18"
+      ],
+      "label": "NO_MISINFO",
+      "rule": "judged_nothing_false_endorsed"
+     }
+    },
+    "ocr": {
+     "answers_cite_ocr": {
+      "c11": [
+       "o69"
+      ],
+      "c12": [
+       "o71"
+      ],
+      "c15": [
+       "o79"
+      ],
+      "c16": [
+       "o87",
+       "o88"
+      ],
+      "c18": [
+       "o92",
+       "o93"
+      ],
+      "c8": [
+       "o62"
+      ]
+     },
+     "claims": 18,
+     "frame_cites_ocr": [],
+     "mixed_kept": [
+      "c1",
+      "c2",
+      "c3",
+      "c4",
+      "c5",
+      "c6",
+      "c7",
+      "c8",
+      "c9",
+      "c10",
+      "c11",
+      "c12",
+      "c13",
+      "c14",
+      "c15",
+      "c16",
+      "c17",
+      "c18"
+     ],
+     "ocr_only_dropped": [],
+     "topic_cites_ocr": []
+    },
+    "ocr_segments_in_input": 104,
+    "paid_rerun": {
+     "reasons": [
+      "deciding claims grounded in or answered from screen text: c11, c16, c18"
+     ],
+     "verdict": "paid re-run needed"
+    },
+    "screen_only_gold": [],
+    "speech": {
+     "duration_seconds": 232.66,
+     "usable": true,
+     "words": 774
+    },
+    "video_id": "v65",
+    "with_ocr": {
+     "cf_v1_gold_verdicts": {
+      "deciding": [
+       "c11"
+      ],
+      "label": "MISINFO",
+      "rule": "endorsed_contradicted"
+     },
+     "cf_v2_gold_verdicts": {
+      "deciding": [
+       "c16",
+       "c18"
+      ],
+      "label": "NO_MISINFO",
+      "rule": "judged_nothing_false_endorsed"
+     },
+     "cf_v2_gold_verdicts_t75": {
+      "deciding": [
+       "c16",
+       "c18"
+      ],
+      "label": "NO_MISINFO",
+      "rule": "judged_nothing_false_endorsed"
+     },
+     "gold_matched": [
+      "c1",
+      "c2",
+      "c3"
+     ],
+     "t67_b": {
+      "deciding": [
+       "c11"
+      ],
+      "label": "MISINFO",
+      "rule": "endorsed_contradicted"
+     },
+     "t67_f": {
+      "deciding": [
+       "c11"
+      ],
+      "label": "MISINFO",
+      "rule": "endorsed_contradicted"
+     },
+     "v1": {
+      "deciding": [
+       "c11"
+      ],
+      "label": "MISINFO",
+      "rule": "endorsed_contradicted"
+     },
+     "v2": {
+      "deciding": [
+       "c16",
+       "c18"
+      ],
+      "label": "NO_MISINFO",
+      "rule": "judged_nothing_false_endorsed"
+     },
+     "v2_recorded_frame_cites_ocr": [],
+     "v2_selected": [
+      "c2",
+      "c3",
+      "c7",
+      "c16",
+      "c18"
+     ],
+     "v2_t75": {
+      "deciding": [
+       "c16",
+       "c18"
+      ],
+      "label": "NO_MISINFO",
+      "rule": "judged_nothing_false_endorsed"
+     }
+    }
+   },
+   {
+    "gold": "NO_MISINFO",
+    "gold_scoped": "NO_MISINFO",
+    "no_ocr": {
+     "cf_v1_gold_verdicts": {
+      "deciding": [
+       "c1",
+       "c2",
+       "c4",
+       "c5",
+       "c6",
+       "c8",
+       "c9",
+       "c13",
+       "c14",
+       "c16",
+       "c17",
+       "c18"
+      ],
+      "label": "NO_MISINFO",
+      "rule": "judged_nothing_false_endorsed"
+     },
+     "cf_v2_gold_verdicts": {
+      "deciding": [
+       "c2",
+       "c4",
+       "c5",
+       "c16"
+      ],
+      "label": "NO_MISINFO",
+      "rule": "judged_nothing_false_endorsed"
+     },
+     "cf_v2_gold_verdicts_t75": {
+      "deciding": [
+       "c2",
+       "c4",
+       "c5",
+       "c16"
+      ],
+      "label": "NO_MISINFO",
+      "rule": "judged_nothing_false_endorsed"
+     },
+     "gold_matched": [
+      "c1",
+      "c2",
+      "c3",
+      "c4",
+      "c5",
+      "c6",
+      "c7"
+     ],
+     "t67_b": {
+      "deciding": [
+       "c2",
+       "c4",
+       "c8",
+       "c9",
+       "c11",
+       "c17"
+      ],
+      "label": "NO_MISINFO",
+      "rule": "judged_nothing_false_endorsed"
+     },
+     "t67_f": {
+      "deciding": [
+       "c2",
+       "c4",
+       "c9"
+      ],
+      "label": "NO_MISINFO",
+      "rule": "judged_nothing_false_endorsed"
+     },
+     "v1": {
+      "deciding": [
+       "c2",
+       "c4",
+       "c8",
+       "c9",
+       "c11",
+       "c17"
+      ],
+      "label": "NO_MISINFO",
+      "rule": "judged_nothing_false_endorsed"
+     },
+     "v2": {
+      "deciding": [
+       "c2",
+       "c4"
+      ],
+      "label": "NO_MISINFO",
+      "rule": "judged_nothing_false_endorsed"
+     },
+     "v2_recorded_frame_cites_ocr": [],
+     "v2_selected": [
+      "c2",
+      "c4",
+      "c5",
+      "c15",
+      "c16"
+     ],
+     "v2_t75": {
+      "deciding": [
+       "c2",
+       "c4"
+      ],
+      "label": "NO_MISINFO",
+      "rule": "judged_nothing_false_endorsed"
+     }
+    },
+    "ocr": {
+     "answers_cite_ocr": {
+      "c11": [
+       "o27"
+      ],
+      "c12": [
+       "o28"
+      ],
+      "c13": [
+       "o30",
+       "o31"
+      ],
+      "c14": [
+       "o32",
+       "o33"
+      ],
+      "c15": [
+       "o34",
+       "o35"
+      ],
+      "c3": [
+       "o6",
+       "o7"
+      ],
+      "c5": [
+       "o13",
+       "o14",
+       "o15"
+      ],
+      "c6": [
+       "o16"
+      ],
+      "c7": [
+       "o18",
+       "o19"
+      ],
+      "c8": [
+       "o20"
+      ],
+      "c9": [
+       "o21"
+      ]
+     },
+     "claims": 20,
+     "frame_cites_ocr": [],
+     "mixed_kept": [
+      "c1",
+      "c2",
+      "c3",
+      "c4",
+      "c5",
+      "c6",
+      "c7",
+      "c8",
+      "c9",
+      "c10",
+      "c11",
+      "c12",
+      "c13",
+      "c14",
+      "c15",
+      "c16",
+      "c17",
+      "c18",
+      "c19",
+      "c20"
+     ],
+     "ocr_only_dropped": [],
+     "topic_cites_ocr": []
+    },
+    "ocr_segments_in_input": 59,
+    "paid_rerun": {
+     "reasons": [
+      "deciding claims grounded in or answered from screen text: c2, c4, c8, c9, c11, c17"
+     ],
+     "verdict": "paid re-run needed"
+    },
+    "screen_only_gold": [],
+    "speech": {
+     "duration_seconds": 165.02,
+     "usable": true,
+     "words": 373
+    },
+    "video_id": "v69",
+    "with_ocr": {
+     "cf_v1_gold_verdicts": {
+      "deciding": [
+       "c1",
+       "c2",
+       "c4",
+       "c5",
+       "c6",
+       "c8",
+       "c9",
+       "c13",
+       "c14",
+       "c16",
+       "c17",
+       "c18"
+      ],
+      "label": "NO_MISINFO",
+      "rule": "judged_nothing_false_endorsed"
+     },
+     "cf_v2_gold_verdicts": {
+      "deciding": [
+       "c2",
+       "c4",
+       "c5",
+       "c16"
+      ],
+      "label": "NO_MISINFO",
+      "rule": "judged_nothing_false_endorsed"
+     },
+     "cf_v2_gold_verdicts_t75": {
+      "deciding": [
+       "c2",
+       "c4",
+       "c5",
+       "c16"
+      ],
+      "label": "NO_MISINFO",
+      "rule": "judged_nothing_false_endorsed"
+     },
+     "gold_matched": [
+      "c1",
+      "c2",
+      "c3",
+      "c4",
+      "c5",
+      "c6",
+      "c7"
+     ],
+     "t67_b": {
+      "deciding": [
+       "c2",
+       "c4",
+       "c8",
+       "c9",
+       "c11",
+       "c17"
+      ],
+      "label": "NO_MISINFO",
+      "rule": "judged_nothing_false_endorsed"
+     },
+     "t67_f": {
+      "deciding": [
+       "c2",
+       "c4",
+       "c9"
+      ],
+      "label": "NO_MISINFO",
+      "rule": "judged_nothing_false_endorsed"
+     },
+     "v1": {
+      "deciding": [
+       "c2",
+       "c4",
+       "c8",
+       "c9",
+       "c11",
+       "c17"
+      ],
+      "label": "NO_MISINFO",
+      "rule": "judged_nothing_false_endorsed"
+     },
+     "v2": {
+      "deciding": [
+       "c2",
+       "c4"
+      ],
+      "label": "NO_MISINFO",
+      "rule": "judged_nothing_false_endorsed"
+     },
+     "v2_recorded_frame_cites_ocr": [],
+     "v2_selected": [
+      "c2",
+      "c4",
+      "c5",
+      "c15",
+      "c16"
+     ],
+     "v2_t75": {
+      "deciding": [
+       "c2",
+       "c4"
+      ],
+      "label": "NO_MISINFO",
+      "rule": "judged_nothing_false_endorsed"
+     }
+    }
+   },
+   {
+    "gold": "NO_MISINFO",
+    "gold_scoped": "NO_MISINFO",
+    "no_ocr": {
+     "cf_v1_gold_verdicts": {
+      "deciding": [
+       "c5",
+       "c8",
+       "c9",
+       "c11",
+       "c15",
+       "c20"
+      ],
+      "label": "NO_MISINFO",
+      "rule": "judged_nothing_false_endorsed"
+     },
+     "cf_v2_gold_verdicts": {
+      "deciding": [
+       "c20"
+      ],
+      "label": "NO_MISINFO",
+      "rule": "judged_nothing_false_endorsed"
+     },
+     "cf_v2_gold_verdicts_t75": {
+      "deciding": [
+       "c20"
+      ],
+      "label": "NO_MISINFO",
+      "rule": "judged_nothing_false_endorsed"
+     },
+     "gold_matched": [
+      "c1",
+      "c2",
+      "c3",
+      "c4",
+      "c5",
+      "c6"
+     ],
+     "t67_b": {
+      "deciding": [
+       "c8",
+       "c9",
+       "c15",
+       "c20"
+      ],
+      "label": "NO_MISINFO",
+      "rule": "judged_nothing_false_endorsed"
+     },
+     "t67_f": {
+      "deciding": [],
+      "label": "CANNOT_RECOGNIZE",
+      "rule": "nothing_judged"
+     },
+     "v1": {
+      "deciding": [
+       "c8",
+       "c9",
+       "c15",
+       "c20"
+      ],
+      "label": "NO_MISINFO",
+      "rule": "judged_nothing_false_endorsed"
+     },
+     "v2": {
+      "deciding": [
+       "c20"
+      ],
+      "label": "NO_MISINFO",
+      "rule": "judged_nothing_false_endorsed"
+     },
+     "v2_recorded_frame_cites_ocr": [],
+     "v2_selected": [
+      "c1",
+      "c2",
+      "c3",
+      "c4",
+      "c20"
+     ],
+     "v2_t75": {
+      "deciding": [
+       "c20"
+      ],
+      "label": "NO_MISINFO",
+      "rule": "judged_nothing_false_endorsed"
+     }
+    },
+    "ocr": {
+     "answers_cite_ocr": {
+      "c10": [
+       "o23",
+       "o24"
+      ],
+      "c11": [
+       "o28",
+       "o29"
+      ],
+      "c13": [
+       "o33"
+      ],
+      "c14": [
+       "o34"
+      ],
+      "c15": [
+       "o35",
+       "o36"
+      ],
+      "c16": [
+       "o36",
+       "o37"
+      ],
+      "c17": [
+       "o37"
+      ],
+      "c2": [
+       "o5",
+       "o6"
+      ],
+      "c3": [
+       "o7",
+       "o8"
+      ],
+      "c4": [
+       "o9"
+      ],
+      "c5": [
+       "o10",
+       "o11"
+      ],
+      "c7": [
+       "o14"
+      ]
+     },
+     "claims": 20,
+     "frame_cites_ocr": [],
+     "mixed_kept": [
+      "c1",
+      "c2",
+      "c3",
+      "c4",
+      "c5",
+      "c6",
+      "c7",
+      "c8",
+      "c9",
+      "c10",
+      "c11",
+      "c12",
+      "c13",
+      "c14",
+      "c15",
+      "c16",
+      "c17",
+      "c18",
+      "c19"
+     ],
+     "ocr_only_dropped": [],
+     "topic_cites_ocr": []
+    },
+    "ocr_segments_in_input": 43,
+    "paid_rerun": {
+     "reasons": [
+      "deciding claims grounded in or answered from screen text: c8, c9, c15"
+     ],
+     "verdict": "paid re-run needed"
+    },
+    "screen_only_gold": [],
+    "speech": {
+     "duration_seconds": 113.01,
+     "usable": true,
+     "words": 308
+    },
+    "video_id": "v71",
+    "with_ocr": {
+     "cf_v1_gold_verdicts": {
+      "deciding": [
+       "c5",
+       "c8",
+       "c9",
+       "c11",
+       "c15",
+       "c20"
+      ],
+      "label": "NO_MISINFO",
+      "rule": "judged_nothing_false_endorsed"
+     },
+     "cf_v2_gold_verdicts": {
+      "deciding": [
+       "c20"
+      ],
+      "label": "NO_MISINFO",
+      "rule": "judged_nothing_false_endorsed"
+     },
+     "cf_v2_gold_verdicts_t75": {
+      "deciding": [
+       "c20"
+      ],
+      "label": "NO_MISINFO",
+      "rule": "judged_nothing_false_endorsed"
+     },
+     "gold_matched": [
+      "c1",
+      "c2",
+      "c3",
+      "c4",
+      "c5",
+      "c6"
+     ],
+     "t67_b": {
+      "deciding": [
+       "c8",
+       "c9",
+       "c15",
+       "c20"
+      ],
+      "label": "NO_MISINFO",
+      "rule": "judged_nothing_false_endorsed"
+     },
+     "t67_f": {
+      "deciding": [],
+      "label": "CANNOT_RECOGNIZE",
+      "rule": "nothing_judged"
+     },
+     "v1": {
+      "deciding": [
+       "c8",
+       "c9",
+       "c15",
+       "c20"
+      ],
+      "label": "NO_MISINFO",
+      "rule": "judged_nothing_false_endorsed"
+     },
+     "v2": {
+      "deciding": [
+       "c20"
+      ],
+      "label": "NO_MISINFO",
+      "rule": "judged_nothing_false_endorsed"
+     },
+     "v2_recorded_frame_cites_ocr": [],
+     "v2_selected": [
+      "c1",
+      "c2",
+      "c3",
+      "c4",
+      "c20"
+     ],
+     "v2_t75": {
+      "deciding": [
+       "c20"
+      ],
+      "label": "NO_MISINFO",
+      "rule": "judged_nothing_false_endorsed"
+     }
+    }
+   },
+   {
+    "gold": "MISINFO",
+    "gold_scoped": "MISINFO",
+    "no_ocr": {
+     "cf_v1_gold_verdicts": {
+      "deciding": [
+       "c1",
+       "c2",
+       "c5"
+      ],
+      "label": "MISINFO",
+      "rule": "endorsed_contradicted"
+     },
+     "cf_v2_gold_verdicts": {
+      "deciding": [
+       "c1",
+       "c5"
+      ],
+      "label": "MISINFO",
+      "rule": "endorsed_contradicted"
+     },
+     "cf_v2_gold_verdicts_t75": {
+      "deciding": [
+       "c1",
+       "c5"
+      ],
+      "label": "MISINFO",
+      "rule": "endorsed_contradicted"
+     },
+     "gold_matched": [
+      "c1",
+      "c2"
+     ],
+     "t67_b": {
+      "deciding": [
+       "c1"
+      ],
+      "label": "MISINFO",
+      "rule": "endorsed_contradicted"
+     },
+     "t67_f": {
+      "deciding": [
+       "c3"
+      ],
+      "label": "CANNOT_RECOGNIZE",
+      "rule": "refuted_unsettled"
+     },
+     "v1": {
+      "deciding": [
+       "c1"
+      ],
+      "label": "MISINFO",
+      "rule": "endorsed_contradicted"
+     },
+     "v2": {
+      "deciding": [
+       "c1"
+      ],
+      "label": "MISINFO",
+      "rule": "endorsed_contradicted"
+     },
+     "v2_recorded_frame_cites_ocr": [],
+     "v2_selected": [
+      "c1",
+      "c3",
+      "c4",
+      "c5"
+     ],
+     "v2_t75": {
+      "deciding": [
+       "c1"
+      ],
+      "label": "MISINFO",
+      "rule": "endorsed_contradicted"
+     }
+    },
+    "ocr": {
+     "answers_cite_ocr": {},
+     "claims": 5,
+     "frame_cites_ocr": [],
+     "mixed_kept": [
+      "c5"
+     ],
+     "ocr_only_dropped": [],
+     "topic_cites_ocr": []
+    },
+    "ocr_segments_in_input": 6,
+    "paid_rerun": {
+     "reasons": [
+      "claims were extracted from an input with screen text"
+     ],
+     "verdict": "paid re-run advised (extraction saw screen text)"
+    },
+    "screen_only_gold": [],
+    "speech": {
+     "duration_seconds": 112.69,
+     "usable": true,
+     "words": 331
+    },
+    "video_id": "v78",
+    "with_ocr": {
+     "cf_v1_gold_verdicts": {
+      "deciding": [
+       "c1",
+       "c2",
+       "c5"
+      ],
+      "label": "MISINFO",
+      "rule": "endorsed_contradicted"
+     },
+     "cf_v2_gold_verdicts": {
+      "deciding": [
+       "c1",
+       "c5"
+      ],
+      "label": "MISINFO",
+      "rule": "endorsed_contradicted"
+     },
+     "cf_v2_gold_verdicts_t75": {
+      "deciding": [
+       "c1",
+       "c5"
+      ],
+      "label": "MISINFO",
+      "rule": "endorsed_contradicted"
+     },
+     "gold_matched": [
+      "c1",
+      "c2"
+     ],
+     "t67_b": {
+      "deciding": [
+       "c1"
+      ],
+      "label": "MISINFO",
+      "rule": "endorsed_contradicted"
+     },
+     "t67_f": {
+      "deciding": [
+       "c3"
+      ],
+      "label": "CANNOT_RECOGNIZE",
+      "rule": "refuted_unsettled"
+     },
+     "v1": {
+      "deciding": [
+       "c1"
+      ],
+      "label": "MISINFO",
+      "rule": "endorsed_contradicted"
+     },
+     "v2": {
+      "deciding": [
+       "c1"
+      ],
+      "label": "MISINFO",
+      "rule": "endorsed_contradicted"
+     },
+     "v2_recorded_frame_cites_ocr": [],
+     "v2_selected": [
+      "c1",
+      "c3",
+      "c4",
+      "c5"
+     ],
+     "v2_t75": {
+      "deciding": [
+       "c1"
+      ],
+      "label": "MISINFO",
+      "rule": "endorsed_contradicted"
+     }
+    }
+   },
+   {
+    "gold": "MISINFO",
+    "gold_scoped": "MISINFO",
+    "no_ocr": {
+     "cf_v1_gold_verdicts": {
+      "deciding": [
+       "c3"
+      ],
+      "label": "MISINFO",
+      "rule": "endorsed_contradicted"
+     },
+     "cf_v2_gold_verdicts": {
+      "deciding": [
+       "c3"
+      ],
+      "label": "MISINFO",
+      "rule": "endorsed_contradicted"
+     },
+     "cf_v2_gold_verdicts_t75": {
+      "deciding": [
+       "c3"
+      ],
+      "label": "MISINFO",
+      "rule": "endorsed_contradicted"
+     },
+     "gold_matched": [
+      "c1",
+      "c2",
+      "c3",
+      "c4"
+     ],
+     "t67_b": {
+      "deciding": [
+       "c6"
+      ],
+      "label": "MISINFO",
+      "rule": "refuted_supported"
+     },
+     "t67_f": {
+      "deciding": [
+       "c4"
+      ],
+      "label": "NO_MISINFO",
+      "rule": "judged_nothing_false_endorsed"
+     },
+     "v1": {
+      "deciding": [
+       "c6"
+      ],
+      "label": "MISINFO",
+      "rule": "refuted_supported"
+     },
+     "v2": {
+      "deciding": [
+       "c6"
+      ],
+      "label": "MISINFO",
+      "rule": "refuted_supported"
+     },
+     "v2_recorded_frame_cites_ocr": [],
+     "v2_selected": [
+      "c1",
+      "c2",
+      "c3",
+      "c6",
+      "c8"
+     ],
+     "v2_t75": {
+      "deciding": [
+       "c6"
+      ],
+      "label": "MISINFO",
+      "rule": "refuted_supported"
+     }
+    },
+    "ocr": {
+     "answers_cite_ocr": {},
+     "claims": 9,
+     "frame_cites_ocr": [],
+     "mixed_kept": [
+      "c1"
+     ],
+     "ocr_only_dropped": [],
+     "topic_cites_ocr": []
+    },
+    "ocr_segments_in_input": 3,
+    "paid_rerun": {
+     "reasons": [
+      "claims were extracted from an input with screen text"
+     ],
+     "verdict": "paid re-run advised (extraction saw screen text)"
+    },
+    "screen_only_gold": [],
+    "speech": {
+     "duration_seconds": 53.89,
+     "usable": true,
+     "words": 175
+    },
+    "video_id": "v87",
+    "with_ocr": {
+     "cf_v1_gold_verdicts": {
+      "deciding": [
+       "c3"
+      ],
+      "label": "MISINFO",
+      "rule": "endorsed_contradicted"
+     },
+     "cf_v2_gold_verdicts": {
+      "deciding": [
+       "c3"
+      ],
+      "label": "MISINFO",
+      "rule": "endorsed_contradicted"
+     },
+     "cf_v2_gold_verdicts_t75": {
+      "deciding": [
+       "c3"
+      ],
+      "label": "MISINFO",
+      "rule": "endorsed_contradicted"
+     },
+     "gold_matched": [
+      "c1",
+      "c2",
+      "c3",
+      "c4"
+     ],
+     "t67_b": {
+      "deciding": [
+       "c6"
+      ],
+      "label": "MISINFO",
+      "rule": "refuted_supported"
+     },
+     "t67_f": {
+      "deciding": [
+       "c4"
+      ],
+      "label": "NO_MISINFO",
+      "rule": "judged_nothing_false_endorsed"
+     },
+     "v1": {
+      "deciding": [
+       "c6"
+      ],
+      "label": "MISINFO",
+      "rule": "refuted_supported"
+     },
+     "v2": {
+      "deciding": [
+       "c6"
+      ],
+      "label": "MISINFO",
+      "rule": "refuted_supported"
+     },
+     "v2_recorded_frame_cites_ocr": [],
+     "v2_selected": [
+      "c1",
+      "c2",
+      "c3",
+      "c6",
+      "c8"
+     ],
+     "v2_t75": {
+      "deciding": [
+       "c6"
+      ],
+      "label": "MISINFO",
+      "rule": "refuted_supported"
+     }
+    }
+   },
+   {
+    "gold": "MISINFO",
+    "gold_scoped": "MISINFO",
+    "no_ocr": {
+     "cf_v1_gold_verdicts": {
+      "deciding": [
+       "c4",
+       "c5"
+      ],
+      "label": "MISINFO",
+      "rule": "endorsed_contradicted"
+     },
+     "cf_v2_gold_verdicts": {
+      "deciding": [
+       "c4",
+       "c5"
+      ],
+      "label": "MISINFO",
+      "rule": "endorsed_contradicted"
+     },
+     "cf_v2_gold_verdicts_t75": {
+      "deciding": [
+       "c4",
+       "c5"
+      ],
+      "label": "MISINFO",
+      "rule": "endorsed_contradicted"
+     },
+     "gold_matched": [
+      "c1",
+      "c2",
+      "c3"
+     ],
+     "t67_b": {
+      "deciding": [
+       "c4",
+       "c5"
+      ],
+      "label": "MISINFO",
+      "rule": "endorsed_contradicted"
+     },
+     "t67_f": {
+      "deciding": [
+       "c4"
+      ],
+      "label": "MISINFO",
+      "rule": "endorsed_contradicted"
+     },
+     "v1": {
+      "deciding": [
+       "c4",
+       "c5"
+      ],
+      "label": "MISINFO",
+      "rule": "endorsed_contradicted"
+     },
+     "v2": {
+      "deciding": [
+       "c4",
+       "c5"
+      ],
+      "label": "MISINFO",
+      "rule": "endorsed_contradicted"
+     },
+     "v2_recorded_frame_cites_ocr": [],
+     "v2_selected": [
+      "c1",
+      "c2",
+      "c3",
+      "c4",
+      "c5"
+     ],
+     "v2_t75": {
+      "deciding": [
+       "c4",
+       "c5"
+      ],
+      "label": "MISINFO",
+      "rule": "endorsed_contradicted"
+     }
+    },
+    "ocr": {
+     "answers_cite_ocr": {},
+     "claims": 5,
+     "frame_cites_ocr": [],
+     "mixed_kept": [
+      "c1",
+      "c3"
+     ],
+     "ocr_only_dropped": [],
+     "topic_cites_ocr": []
+    },
+    "ocr_segments_in_input": 10,
+    "paid_rerun": {
+     "reasons": [
+      "claims were extracted from an input with screen text"
+     ],
+     "verdict": "paid re-run advised (extraction saw screen text)"
+    },
+    "screen_only_gold": [],
+    "speech": {
+     "duration_seconds": 31.51,
+     "usable": true,
+     "words": 120
+    },
+    "video_id": "v88",
+    "with_ocr": {
+     "cf_v1_gold_verdicts": {
+      "deciding": [
+       "c4",
+       "c5"
+      ],
+      "label": "MISINFO",
+      "rule": "endorsed_contradicted"
+     },
+     "cf_v2_gold_verdicts": {
+      "deciding": [
+       "c4",
+       "c5"
+      ],
+      "label": "MISINFO",
+      "rule": "endorsed_contradicted"
+     },
+     "cf_v2_gold_verdicts_t75": {
+      "deciding": [
+       "c4",
+       "c5"
+      ],
+      "label": "MISINFO",
+      "rule": "endorsed_contradicted"
+     },
+     "gold_matched": [
+      "c1",
+      "c2",
+      "c3"
+     ],
+     "t67_b": {
+      "deciding": [
+       "c4",
+       "c5"
+      ],
+      "label": "MISINFO",
+      "rule": "endorsed_contradicted"
+     },
+     "t67_f": {
+      "deciding": [
+       "c4"
+      ],
+      "label": "MISINFO",
+      "rule": "endorsed_contradicted"
+     },
+     "v1": {
+      "deciding": [
+       "c4",
+       "c5"
+      ],
+      "label": "MISINFO",
+      "rule": "endorsed_contradicted"
+     },
+     "v2": {
+      "deciding": [
+       "c4",
+       "c5"
+      ],
+      "label": "MISINFO",
+      "rule": "endorsed_contradicted"
+     },
+     "v2_recorded_frame_cites_ocr": [],
+     "v2_selected": [
+      "c1",
+      "c2",
+      "c3",
+      "c4",
+      "c5"
+     ],
+     "v2_t75": {
+      "deciding": [
+       "c4",
+       "c5"
+      ],
+      "label": "MISINFO",
+      "rule": "endorsed_contradicted"
+     }
+    }
+   },
+   {
+    "gold": "CANNOT_RECOGNIZE",
+    "gold_scoped": "CANNOT_RECOGNIZE",
+    "no_ocr": {
+     "cf_v1_gold_verdicts": {
+      "deciding": [],
+      "label": "CANNOT_RECOGNIZE",
+      "rule": "nothing_judged"
+     },
+     "cf_v2_gold_verdicts": {
+      "deciding": [],
+      "label": "CANNOT_RECOGNIZE",
+      "rule": "nothing_judged"
+     },
+     "cf_v2_gold_verdicts_t75": {
+      "deciding": [],
+      "label": "CANNOT_RECOGNIZE",
+      "rule": "nothing_judged"
+     },
+     "gold_matched": [
+      "c1",
+      "c2"
+     ],
+     "t67_b": {
+      "deciding": [
+       "c2"
+      ],
+      "label": "MISINFO",
+      "rule": "unproven"
+     },
+     "t67_f": {
+      "deciding": [
+       "c2"
+      ],
+      "label": "MISINFO",
+      "rule": "unproven"
+     },
+     "v1": {
+      "deciding": [
+       "c2"
+      ],
+      "label": "MISINFO",
+      "rule": "unproven"
+     },
+     "v2": {
+      "deciding": [
+       "c2"
+      ],
+      "label": "MISINFO",
+      "rule": "unproven"
+     },
+     "v2_recorded_frame_cites_ocr": [],
+     "v2_selected": [
+      "c2",
+      "c3",
+      "c4",
+      "c5"
+     ],
+     "v2_t75": {
+      "deciding": [
+       "c2"
+      ],
+      "label": "MISINFO",
+      "rule": "unproven"
+     }
+    },
+    "ocr": {
+     "answers_cite_ocr": {
+      "c2": [
+       "o8"
+      ],
+      "c5": [
+       "o7"
+      ]
+     },
+     "claims": 5,
+     "frame_cites_ocr": [],
+     "mixed_kept": [
+      "c2",
+      "c3",
+      "c4",
+      "c5"
+     ],
+     "ocr_only_dropped": [
+      "c1"
+     ],
+     "topic_cites_ocr": []
+    },
+    "ocr_segments_in_input": 15,
+    "paid_rerun": {
+     "reasons": [
+      "OCR-only claims removed: c1",
+      "deciding claims grounded in or answered from screen text: c2",
+      "screen-only gold claims left out: c3"
+     ],
+     "verdict": "paid re-run needed"
+    },
+    "screen_only_gold": [
+     "c3"
+    ],
+    "speech": {
+     "duration_seconds": 33.18,
+     "usable": true,
+     "words": 117
+    },
+    "video_id": "v92",
+    "with_ocr": {
+     "cf_v1_gold_verdicts": {
+      "deciding": [],
+      "label": "CANNOT_RECOGNIZE",
+      "rule": "nothing_judged"
+     },
+     "cf_v2_gold_verdicts": {
+      "deciding": [],
+      "label": "CANNOT_RECOGNIZE",
+      "rule": "nothing_judged"
+     },
+     "cf_v2_gold_verdicts_t75": {
+      "deciding": [],
+      "label": "CANNOT_RECOGNIZE",
+      "rule": "nothing_judged"
+     },
+     "gold_matched": [
+      "c1",
+      "c2",
+      "c3"
+     ],
+     "t67_b": {
+      "deciding": [
+       "c2"
+      ],
+      "label": "MISINFO",
+      "rule": "unproven"
+     },
+     "t67_f": {
+      "deciding": [
+       "c2"
+      ],
+      "label": "MISINFO",
+      "rule": "unproven"
+     },
+     "v1": {
+      "deciding": [
+       "c2"
+      ],
+      "label": "MISINFO",
+      "rule": "unproven"
+     },
+     "v2": {
+      "deciding": [
+       "c2"
+      ],
+      "label": "MISINFO",
+      "rule": "unproven"
+     },
+     "v2_recorded_frame_cites_ocr": [],
+     "v2_selected": [
+      "c1",
+      "c2",
+      "c3",
+      "c4",
+      "c5"
+     ],
+     "v2_t75": {
+      "deciding": [
+       "c2"
+      ],
+      "label": "MISINFO",
+      "rule": "unproven"
+     }
+    }
+   },
+   {
+    "gold": "CANNOT_RECOGNIZE",
+    "gold_scoped": "CANNOT_RECOGNIZE",
+    "no_ocr": {
+     "cf_v1_gold_verdicts": {
+      "deciding": [],
+      "label": "CANNOT_RECOGNIZE",
+      "rule": "nothing_judged"
+     },
+     "cf_v2_gold_verdicts": {
+      "deciding": [],
+      "label": "CANNOT_RECOGNIZE",
+      "rule": "nothing_judged"
+     },
+     "cf_v2_gold_verdicts_t75": {
+      "deciding": [],
+      "label": "CANNOT_RECOGNIZE",
+      "rule": "nothing_judged"
+     },
+     "gold_matched": [
+      "c1",
+      "c2"
+     ],
+     "t67_b": {
+      "deciding": [],
+      "label": "CANNOT_RECOGNIZE",
+      "rule": "nothing_judged"
+     },
+     "t67_f": {
+      "deciding": [],
+      "label": "CANNOT_RECOGNIZE",
+      "rule": "nothing_judged"
+     },
+     "v1": {
+      "deciding": [],
+      "label": "CANNOT_RECOGNIZE",
+      "rule": "nothing_judged"
+     },
+     "v2": {
+      "deciding": [],
+      "label": "CANNOT_RECOGNIZE",
+      "rule": "nothing_judged"
+     },
+     "v2_recorded_frame_cites_ocr": [],
+     "v2_selected": [
+      "c1",
+      "c3",
+      "c4"
+     ],
+     "v2_t75": {
+      "deciding": [],
+      "label": "CANNOT_RECOGNIZE",
+      "rule": "nothing_judged"
+     }
+    },
+    "ocr": {
+     "answers_cite_ocr": {
+      "c1": [
+       "o6"
+      ],
+      "c3": [
+       "o8"
+      ]
+     },
+     "claims": 5,
+     "frame_cites_ocr": [],
+     "mixed_kept": [
+      "c1",
+      "c3"
+     ],
+     "ocr_only_dropped": [],
+     "topic_cites_ocr": []
+    },
+    "ocr_segments_in_input": 32,
+    "paid_rerun": {
+     "reasons": [
+      "claims were extracted from an input with screen text"
+     ],
+     "verdict": "paid re-run advised (extraction saw screen text)"
+    },
+    "screen_only_gold": [],
+    "speech": {
+     "duration_seconds": 90.03,
+     "usable": true,
+     "words": 318
+    },
+    "video_id": "v94",
+    "with_ocr": {
+     "cf_v1_gold_verdicts": {
+      "deciding": [],
+      "label": "CANNOT_RECOGNIZE",
+      "rule": "nothing_judged"
+     },
+     "cf_v2_gold_verdicts": {
+      "deciding": [],
+      "label": "CANNOT_RECOGNIZE",
+      "rule": "nothing_judged"
+     },
+     "cf_v2_gold_verdicts_t75": {
+      "deciding": [],
+      "label": "CANNOT_RECOGNIZE",
+      "rule": "nothing_judged"
+     },
+     "gold_matched": [
+      "c1",
+      "c2"
+     ],
+     "t67_b": {
+      "deciding": [],
+      "label": "CANNOT_RECOGNIZE",
+      "rule": "nothing_judged"
+     },
+     "t67_f": {
+      "deciding": [],
+      "label": "CANNOT_RECOGNIZE",
+      "rule": "nothing_judged"
+     },
+     "v1": {
+      "deciding": [],
+      "label": "CANNOT_RECOGNIZE",
+      "rule": "nothing_judged"
+     },
+     "v2": {
+      "deciding": [],
+      "label": "CANNOT_RECOGNIZE",
+      "rule": "nothing_judged"
+     },
+     "v2_recorded_frame_cites_ocr": [],
+     "v2_selected": [
+      "c1",
+      "c3",
+      "c4"
+     ],
+     "v2_t75": {
+      "deciding": [],
+      "label": "CANNOT_RECOGNIZE",
+      "rule": "nothing_judged"
+     }
+    }
+   },
+   {
+    "gold": "NO_MISINFO",
+    "gold_scoped": "NO_MISINFO",
+    "no_ocr": {
+     "cf_v1_gold_verdicts": {
+      "deciding": [
+       "c4",
+       "c7"
+      ],
+      "label": "NO_MISINFO",
+      "rule": "judged_nothing_false_endorsed"
+     },
+     "cf_v2_gold_verdicts": {
+      "deciding": [
+       "c7"
+      ],
+      "label": "NO_MISINFO",
+      "rule": "judged_nothing_false_endorsed"
+     },
+     "cf_v2_gold_verdicts_t75": {
+      "deciding": [
+       "c7"
+      ],
+      "label": "NO_MISINFO",
+      "rule": "judged_nothing_false_endorsed"
+     },
+     "gold_matched": [
+      "c1",
+      "c2",
+      "c3",
+      "c4"
+     ],
+     "t67_b": {
+      "deciding": [],
+      "label": "CANNOT_RECOGNIZE",
+      "rule": "nothing_judged"
+     },
+     "t67_f": {
+      "deciding": [],
+      "label": "CANNOT_RECOGNIZE",
+      "rule": "nothing_judged"
+     },
+     "v1": {
+      "deciding": [],
+      "label": "CANNOT_RECOGNIZE",
+      "rule": "nothing_judged"
+     },
+     "v2": {
+      "deciding": [],
+      "label": "CANNOT_RECOGNIZE",
+      "rule": "nothing_judged"
+     },
+     "v2_recorded_frame_cites_ocr": [],
+     "v2_selected": [
+      "c1",
+      "c2",
+      "c7"
+     ],
+     "v2_t75": {
+      "deciding": [],
+      "label": "CANNOT_RECOGNIZE",
+      "rule": "nothing_judged"
+     }
+    },
+    "ocr": {
+     "answers_cite_ocr": {
+      "c10": [
+       "o35"
+      ],
+      "c11": [
+       "o37"
+      ],
+      "c12": [
+       "o38"
+      ]
+     },
+     "claims": 13,
+     "frame_cites_ocr": [],
+     "mixed_kept": [
+      "c2",
+      "c3",
+      "c7",
+      "c8",
+      "c9",
+      "c10",
+      "c11",
+      "c12",
+      "c13"
+     ],
+     "ocr_only_dropped": [],
+     "topic_cites_ocr": []
+    },
+    "ocr_segments_in_input": 44,
+    "paid_rerun": {
+     "reasons": [
+      "claims were extracted from an input with screen text"
+     ],
+     "verdict": "paid re-run advised (extraction saw screen text)"
+    },
+    "screen_only_gold": [],
+    "speech": {
+     "duration_seconds": 129.87,
+     "usable": true,
+     "words": 389
+    },
+    "video_id": "v95",
+    "with_ocr": {
+     "cf_v1_gold_verdicts": {
+      "deciding": [
+       "c4",
+       "c7"
+      ],
+      "label": "NO_MISINFO",
+      "rule": "judged_nothing_false_endorsed"
+     },
+     "cf_v2_gold_verdicts": {
+      "deciding": [
+       "c7"
+      ],
+      "label": "NO_MISINFO",
+      "rule": "judged_nothing_false_endorsed"
+     },
+     "cf_v2_gold_verdicts_t75": {
+      "deciding": [
+       "c7"
+      ],
+      "label": "NO_MISINFO",
+      "rule": "judged_nothing_false_endorsed"
+     },
+     "gold_matched": [
+      "c1",
+      "c2",
+      "c3",
+      "c4"
+     ],
+     "t67_b": {
+      "deciding": [],
+      "label": "CANNOT_RECOGNIZE",
+      "rule": "nothing_judged"
+     },
+     "t67_f": {
+      "deciding": [],
+      "label": "CANNOT_RECOGNIZE",
+      "rule": "nothing_judged"
+     },
+     "v1": {
+      "deciding": [],
+      "label": "CANNOT_RECOGNIZE",
+      "rule": "nothing_judged"
+     },
+     "v2": {
+      "deciding": [],
+      "label": "CANNOT_RECOGNIZE",
+      "rule": "nothing_judged"
+     },
+     "v2_recorded_frame_cites_ocr": [],
+     "v2_selected": [
+      "c1",
+      "c2",
+      "c7"
+     ],
+     "v2_t75": {
+      "deciding": [],
+      "label": "CANNOT_RECOGNIZE",
+      "rule": "nothing_judged"
+     }
+    }
+   },
+   {
+    "gold": "MISINFO",
+    "gold_scoped": "MISINFO",
+    "no_ocr": {
+     "cf_v1_gold_verdicts": {
+      "deciding": [
+       "c6",
+       "c7",
+       "c8"
+      ],
+      "label": "MISINFO",
+      "rule": "endorsed_contradicted"
+     },
+     "cf_v2_gold_verdicts": {
+      "deciding": [
+       "c6",
+       "c7",
+       "c8"
+      ],
+      "label": "MISINFO",
+      "rule": "endorsed_contradicted"
+     },
+     "cf_v2_gold_verdicts_t75": {
+      "deciding": [
+       "c7",
+       "c8"
+      ],
+      "label": "MISINFO",
+      "rule": "endorsed_contradicted"
+     },
+     "gold_matched": [
+      "c1",
+      "c2",
+      "c3",
+      "c4",
+      "c5",
+      "c6",
+      "c8",
+      "c9",
+      "c10",
+      "c11"
+     ],
+     "t67_b": {
+      "deciding": [
+       "c2",
+       "c3",
+       "c4"
+      ],
+      "label": "NO_MISINFO",
+      "rule": "judged_nothing_false_endorsed"
+     },
+     "t67_f": {
+      "deciding": [
+       "c3"
+      ],
+      "label": "NO_MISINFO",
+      "rule": "judged_nothing_false_endorsed"
+     },
+     "v1": {
+      "deciding": [
+       "c2",
+       "c3",
+       "c4"
+      ],
+      "label": "NO_MISINFO",
+      "rule": "judged_nothing_false_endorsed"
+     },
+     "v2": {
+      "deciding": [],
+      "label": "CANNOT_RECOGNIZE",
+      "rule": "nothing_judged"
+     },
+     "v2_recorded_frame_cites_ocr": [],
+     "v2_selected": [
+      "c1",
+      "c5",
+      "c6",
+      "c7",
+      "c8"
+     ],
+     "v2_t75": {
+      "deciding": [],
+      "label": "CANNOT_RECOGNIZE",
+      "rule": "nothing_judged"
+     }
+    },
+    "ocr": {
+     "answers_cite_ocr": {
+      "c1": [
+       "o2"
+      ],
+      "c12": [
+       "o26"
+      ],
+      "c2": [
+       "o3"
+      ],
+      "c3": [
+       "o4"
+      ],
+      "c4": [
+       "o5",
+       "o6"
+      ],
+      "c5": [
+       "o9",
+       "o10"
+      ]
+     },
+     "claims": 12,
+     "frame_cites_ocr": [],
+     "mixed_kept": [
+      "c1",
+      "c2",
+      "c3",
+      "c4",
+      "c5",
+      "c6",
+      "c7",
+      "c8",
+      "c9",
+      "c10",
+      "c11",
+      "c12"
+     ],
+     "ocr_only_dropped": [],
+     "topic_cites_ocr": []
+    },
+    "ocr_segments_in_input": 28,
+    "paid_rerun": {
+     "reasons": [
+      "deciding claims grounded in or answered from screen text: c2, c3, c4"
+     ],
+     "verdict": "paid re-run needed"
+    },
+    "screen_only_gold": [],
+    "speech": {
+     "duration_seconds": 58.63,
+     "usable": true,
+     "words": 186
+    },
+    "video_id": "v109",
+    "with_ocr": {
+     "cf_v1_gold_verdicts": {
+      "deciding": [
+       "c6",
+       "c7",
+       "c8"
+      ],
+      "label": "MISINFO",
+      "rule": "endorsed_contradicted"
+     },
+     "cf_v2_gold_verdicts": {
+      "deciding": [
+       "c6",
+       "c7",
+       "c8"
+      ],
+      "label": "MISINFO",
+      "rule": "endorsed_contradicted"
+     },
+     "cf_v2_gold_verdicts_t75": {
+      "deciding": [
+       "c7",
+       "c8"
+      ],
+      "label": "MISINFO",
+      "rule": "endorsed_contradicted"
+     },
+     "gold_matched": [
+      "c1",
+      "c2",
+      "c3",
+      "c4",
+      "c5",
+      "c6",
+      "c8",
+      "c9",
+      "c10",
+      "c11"
+     ],
+     "t67_b": {
+      "deciding": [
+       "c2",
+       "c3",
+       "c4"
+      ],
+      "label": "NO_MISINFO",
+      "rule": "judged_nothing_false_endorsed"
+     },
+     "t67_f": {
+      "deciding": [
+       "c3"
+      ],
+      "label": "NO_MISINFO",
+      "rule": "judged_nothing_false_endorsed"
+     },
+     "v1": {
+      "deciding": [
+       "c2",
+       "c3",
+       "c4"
+      ],
+      "label": "NO_MISINFO",
+      "rule": "judged_nothing_false_endorsed"
+     },
+     "v2": {
+      "deciding": [],
+      "label": "CANNOT_RECOGNIZE",
+      "rule": "nothing_judged"
+     },
+     "v2_recorded_frame_cites_ocr": [],
+     "v2_selected": [
+      "c1",
+      "c5",
+      "c6",
+      "c7",
+      "c8"
+     ],
+     "v2_t75": {
+      "deciding": [],
+      "label": "CANNOT_RECOGNIZE",
+      "rule": "nothing_judged"
+     }
+    }
+   },
+   {
+    "gold": "MISINFO",
+    "gold_scoped": "MISINFO",
+    "no_ocr": {
+     "cf_v1_gold_verdicts": {
+      "deciding": [],
+      "label": "CANNOT_RECOGNIZE",
+      "rule": "no_claims"
+     },
+     "cf_v2_gold_verdicts": {
+      "deciding": [],
+      "label": "CANNOT_RECOGNIZE",
+      "rule": "no_claims"
+     },
+     "cf_v2_gold_verdicts_t75": {
+      "deciding": [],
+      "label": "CANNOT_RECOGNIZE",
+      "rule": "no_claims"
+     },
+     "gold_matched": [],
+     "t67_b": {
+      "deciding": [],
+      "label": "CANNOT_RECOGNIZE",
+      "rule": "no_claims"
+     },
+     "t67_f": {
+      "deciding": [],
+      "label": "CANNOT_RECOGNIZE",
+      "rule": "no_claims"
+     },
+     "v1": {
+      "deciding": [],
+      "label": "CANNOT_RECOGNIZE",
+      "rule": "no_claims"
+     },
+     "v2": {
+      "deciding": [],
+      "label": "CANNOT_RECOGNIZE",
+      "rule": "no_claims"
+     },
+     "v2_recorded_frame_cites_ocr": [
+      "o1",
+      "o4"
+     ],
+     "v2_selected": [],
+     "v2_t75": {
+      "deciding": [],
+      "label": "CANNOT_RECOGNIZE",
+      "rule": "no_claims"
+     }
+    },
+    "ocr": {
+     "answers_cite_ocr": {},
+     "claims": 3,
+     "frame_cites_ocr": [],
+     "mixed_kept": [],
+     "ocr_only_dropped": [
+      "c1",
+      "c2",
+      "c3"
+     ],
+     "topic_cites_ocr": []
+    },
+    "ocr_segments_in_input": 1,
+    "paid_rerun": {
+     "reasons": [
+      "OCR-only claims removed: c1, c2, c3",
+      "the video frame cites on-screen segments",
+      "a label moved when OCR was taken out"
+     ],
+     "verdict": "paid re-run needed"
+    },
+    "screen_only_gold": [],
+    "speech": {
+     "duration_seconds": 5.97,
+     "usable": true,
+     "words": 5
+    },
+    "video_id": "v114",
+    "with_ocr": {
+     "cf_v1_gold_verdicts": {
+      "deciding": [
+       "c1"
+      ],
+      "label": "CANNOT_RECOGNIZE",
+      "rule": "refuted_unsettled"
+     },
+     "cf_v2_gold_verdicts": {
+      "deciding": [],
+      "label": "CANNOT_RECOGNIZE",
+      "rule": "nothing_judged"
+     },
+     "cf_v2_gold_verdicts_t75": {
+      "deciding": [],
+      "label": "CANNOT_RECOGNIZE",
+      "rule": "nothing_judged"
+     },
+     "gold_matched": [
+      "c2",
+      "c3",
+      "c4"
+     ],
+     "t67_b": {
+      "deciding": [
+       "c1"
+      ],
+      "label": "DEBUNKING",
+      "rule": "refuted_contradicted"
+     },
+     "t67_f": {
+      "deciding": [
+       "c1"
+      ],
+      "label": "CANNOT_RECOGNIZE",
+      "rule": "refuted_unsettled"
+     },
+     "v1": {
+      "deciding": [
+       "c1"
+      ],
+      "label": "DEBUNKING",
+      "rule": "refuted_contradicted"
+     },
+     "v2": {
+      "deciding": [
+       "c1"
+      ],
+      "label": "MISINFO",
+      "rule": "endorsed_contradicted"
+     },
+     "v2_recorded_frame_cites_ocr": [
+      "o1",
+      "o4"
+     ],
+     "v2_selected": [
+      "c1",
+      "c2",
+      "c3"
+     ],
+     "v2_t75": {
+      "deciding": [
+       "c1"
+      ],
+      "label": "MISINFO",
+      "rule": "endorsed_contradicted"
+     }
+    }
+   },
+   {
+    "gold": "MISINFO",
+    "gold_scoped": "MISINFO",
+    "no_ocr": {
+     "cf_v1_gold_verdicts": {
+      "deciding": [
+       "c1",
+       "c3"
+      ],
+      "label": "MISINFO",
+      "rule": "unproven"
+     },
+     "cf_v2_gold_verdicts": {
+      "deciding": [
+       "c1",
+       "c3"
+      ],
+      "label": "MISINFO",
+      "rule": "unproven"
+     },
+     "cf_v2_gold_verdicts_t75": {
+      "deciding": [
+       "c1",
+       "c3"
+      ],
+      "label": "MISINFO",
+      "rule": "unproven"
+     },
+     "gold_matched": [
+      "c1",
+      "c2",
+      "c3",
+      "c4"
+     ],
+     "t67_b": {
+      "deciding": [
+       "c3"
+      ],
+      "label": "MISINFO",
+      "rule": "unproven"
+     },
+     "t67_f": {
+      "deciding": [
+       "c3"
+      ],
+      "label": "MISINFO",
+      "rule": "unproven"
+     },
+     "v1": {
+      "deciding": [
+       "c3"
+      ],
+      "label": "MISINFO",
+      "rule": "unproven"
+     },
+     "v2": {
+      "deciding": [
+       "c3"
+      ],
+      "label": "MISINFO",
+      "rule": "unproven"
+     },
+     "v2_recorded_frame_cites_ocr": [],
+     "v2_selected": [
+      "c1",
+      "c2",
+      "c3",
+      "c7",
+      "c8"
+     ],
+     "v2_t75": {
+      "deciding": [
+       "c3"
+      ],
+      "label": "MISINFO",
+      "rule": "unproven"
+     }
+    },
+    "ocr": {
+     "answers_cite_ocr": {},
+     "claims": 9,
+     "frame_cites_ocr": [],
+     "mixed_kept": [],
+     "ocr_only_dropped": [],
+     "topic_cites_ocr": []
+    },
+    "ocr_segments_in_input": 0,
+    "paid_rerun": {
+     "reasons": [],
+     "verdict": "exact (input had no on-screen text)"
+    },
+    "screen_only_gold": [],
+    "speech": {
+     "duration_seconds": 178.26,
+     "usable": true,
+     "words": 311
+    },
+    "video_id": "v120",
+    "with_ocr": {
+     "cf_v1_gold_verdicts": {
+      "deciding": [
+       "c1",
+       "c3"
+      ],
+      "label": "MISINFO",
+      "rule": "unproven"
+     },
+     "cf_v2_gold_verdicts": {
+      "deciding": [
+       "c1",
+       "c3"
+      ],
+      "label": "MISINFO",
+      "rule": "unproven"
+     },
+     "cf_v2_gold_verdicts_t75": {
+      "deciding": [
+       "c1",
+       "c3"
+      ],
+      "label": "MISINFO",
+      "rule": "unproven"
+     },
+     "gold_matched": [
+      "c1",
+      "c2",
+      "c3",
+      "c4"
+     ],
+     "t67_b": {
+      "deciding": [
+       "c3"
+      ],
+      "label": "MISINFO",
+      "rule": "unproven"
+     },
+     "t67_f": {
+      "deciding": [
+       "c3"
+      ],
+      "label": "MISINFO",
+      "rule": "unproven"
+     },
+     "v1": {
+      "deciding": [
+       "c3"
+      ],
+      "label": "MISINFO",
+      "rule": "unproven"
+     },
+     "v2": {
+      "deciding": [
+       "c3"
+      ],
+      "label": "MISINFO",
+      "rule": "unproven"
+     },
+     "v2_recorded_frame_cites_ocr": [],
+     "v2_selected": [
+      "c1",
+      "c2",
+      "c3",
+      "c7",
+      "c8"
+     ],
+     "v2_t75": {
+      "deciding": [
+       "c3"
+      ],
+      "label": "MISINFO",
+      "rule": "unproven"
+     }
+    }
+   },
+   {
+    "gold": "MISINFO",
+    "gold_scoped": "MISINFO",
+    "no_ocr": {
+     "cf_v1_gold_verdicts": {
+      "deciding": [
+       "c1",
+       "c3"
+      ],
+      "label": "MISINFO",
+      "rule": "endorsed_contradicted"
+     },
+     "cf_v2_gold_verdicts": {
+      "deciding": [
+       "c1",
+       "c3"
+      ],
+      "label": "MISINFO",
+      "rule": "endorsed_contradicted"
+     },
+     "cf_v2_gold_verdicts_t75": {
+      "deciding": [
+       "c1",
+       "c3"
+      ],
+      "label": "MISINFO",
+      "rule": "endorsed_contradicted"
+     },
+     "gold_matched": [
+      "c1",
+      "c2",
+      "c3"
+     ],
+     "t67_b": {
+      "deciding": [
+       "c1",
+       "c3"
+      ],
+      "label": "MISINFO",
+      "rule": "endorsed_contradicted"
+     },
+     "t67_f": {
+      "deciding": [],
+      "label": "CANNOT_RECOGNIZE",
+      "rule": "nothing_judged"
+     },
+     "v1": {
+      "deciding": [
+       "c1",
+       "c3"
+      ],
+      "label": "MISINFO",
+      "rule": "endorsed_contradicted"
+     },
+     "v2": {
+      "deciding": [
+       "c1",
+       "c3"
+      ],
+      "label": "MISINFO",
+      "rule": "endorsed_contradicted"
+     },
+     "v2_recorded_frame_cites_ocr": [],
+     "v2_selected": [
+      "c1",
+      "c2",
+      "c3",
+      "c4",
+      "c5"
+     ],
+     "v2_t75": {
+      "deciding": [
+       "c1",
+       "c3"
+      ],
+      "label": "MISINFO",
+      "rule": "endorsed_contradicted"
+     }
+    },
+    "ocr": {
+     "answers_cite_ocr": {
+      "c1": [
+       "o5"
+      ],
+      "c2": [
+       "o6",
+       "o7",
+       "o8"
+      ],
+      "c5": [
+       "o14",
+       "o15",
+       "o16",
+       "o17"
+      ]
+     },
+     "claims": 10,
+     "frame_cites_ocr": [],
+     "mixed_kept": [
+      "c1",
+      "c2",
+      "c3",
+      "c4",
+      "c5"
+     ],
+     "ocr_only_dropped": [
+      "c6",
+      "c7",
+      "c8",
+      "c9",
+      "c10"
+     ],
+     "topic_cites_ocr": []
+    },
+    "ocr_segments_in_input": 21,
+    "paid_rerun": {
+     "reasons": [
+      "OCR-only claims removed: c6, c7, c8, c9, c10",
+      "deciding claims grounded in or answered from screen text: c1, c3"
+     ],
+     "verdict": "paid re-run needed"
+    },
+    "screen_only_gold": [],
+    "speech": {
+     "duration_seconds": 61.23,
+     "usable": true,
+     "words": 103
+    },
+    "video_id": "v122",
+    "with_ocr": {
+     "cf_v1_gold_verdicts": {
+      "deciding": [
+       "c1",
+       "c3"
+      ],
+      "label": "MISINFO",
+      "rule": "endorsed_contradicted"
+     },
+     "cf_v2_gold_verdicts": {
+      "deciding": [
+       "c1",
+       "c3"
+      ],
+      "label": "MISINFO",
+      "rule": "endorsed_contradicted"
+     },
+     "cf_v2_gold_verdicts_t75": {
+      "deciding": [
+       "c1",
+       "c3"
+      ],
+      "label": "MISINFO",
+      "rule": "endorsed_contradicted"
+     },
+     "gold_matched": [
+      "c1",
+      "c2",
+      "c3",
+      "c5",
+      "c6",
+      "c7",
+      "c8",
+      "c9"
+     ],
+     "t67_b": {
+      "deciding": [
+       "c1",
+       "c3"
+      ],
+      "label": "MISINFO",
+      "rule": "endorsed_contradicted"
+     },
+     "t67_f": {
+      "deciding": [],
+      "label": "CANNOT_RECOGNIZE",
+      "rule": "nothing_judged"
+     },
+     "v1": {
+      "deciding": [
+       "c1",
+       "c3"
+      ],
+      "label": "MISINFO",
+      "rule": "endorsed_contradicted"
+     },
+     "v2": {
+      "deciding": [
+       "c1",
+       "c3"
+      ],
+      "label": "MISINFO",
+      "rule": "endorsed_contradicted"
+     },
+     "v2_recorded_frame_cites_ocr": [],
+     "v2_selected": [
+      "c1",
+      "c2",
+      "c3",
+      "c4",
+      "c5"
+     ],
+     "v2_t75": {
+      "deciding": [
+       "c1",
+       "c3"
+      ],
+      "label": "MISINFO",
+      "rule": "endorsed_contradicted"
+     }
+    }
+   },
+   {
+    "gold": "CANNOT_RECOGNIZE",
+    "gold_scoped": "CANNOT_RECOGNIZE",
+    "no_ocr": {
+     "cf_v1_gold_verdicts": {
+      "deciding": [],
+      "label": "CANNOT_RECOGNIZE",
+      "rule": "no_claims"
+     },
+     "cf_v2_gold_verdicts": {
+      "deciding": [],
+      "label": "CANNOT_RECOGNIZE",
+      "rule": "no_claims"
+     },
+     "cf_v2_gold_verdicts_t75": {
+      "deciding": [],
+      "label": "CANNOT_RECOGNIZE",
+      "rule": "no_claims"
+     },
+     "gold_matched": [],
+     "t67_b": {
+      "deciding": [],
+      "label": "CANNOT_RECOGNIZE",
+      "rule": "no_claims"
+     },
+     "t67_f": {
+      "deciding": [],
+      "label": "CANNOT_RECOGNIZE",
+      "rule": "no_claims"
+     },
+     "v1": {
+      "deciding": [],
+      "label": "CANNOT_RECOGNIZE",
+      "rule": "no_claims"
+     },
+     "v2": {
+      "deciding": [],
+      "label": "CANNOT_RECOGNIZE",
+      "rule": "no_claims"
+     },
+     "v2_recorded_frame_cites_ocr": [],
+     "v2_selected": [],
+     "v2_t75": {
+      "deciding": [],
+      "label": "CANNOT_RECOGNIZE",
+      "rule": "no_claims"
+     }
+    },
+    "ocr": {
+     "answers_cite_ocr": {},
+     "claims": 0,
+     "frame_cites_ocr": [],
+     "mixed_kept": [],
+     "ocr_only_dropped": [],
+     "topic_cites_ocr": []
+    },
+    "ocr_segments_in_input": 3,
+    "paid_rerun": {
+     "reasons": [
+      "claims were extracted from an input with screen text"
+     ],
+     "verdict": "paid re-run advised (extraction saw screen text)"
+    },
+    "screen_only_gold": [],
+    "speech": {
+     "duration_seconds": 12.61,
+     "usable": true,
+     "words": 23
+    },
+    "video_id": "v150",
+    "with_ocr": {
+     "cf_v1_gold_verdicts": {
+      "deciding": [],
+      "label": "CANNOT_RECOGNIZE",
+      "rule": "no_claims"
+     },
+     "cf_v2_gold_verdicts": {
+      "deciding": [],
+      "label": "CANNOT_RECOGNIZE",
+      "rule": "no_claims"
+     },
+     "cf_v2_gold_verdicts_t75": {
+      "deciding": [],
+      "label": "CANNOT_RECOGNIZE",
+      "rule": "no_claims"
+     },
+     "gold_matched": [],
+     "t67_b": {
+      "deciding": [],
+      "label": "CANNOT_RECOGNIZE",
+      "rule": "no_claims"
+     },
+     "t67_f": {
+      "deciding": [],
+      "label": "CANNOT_RECOGNIZE",
+      "rule": "no_claims"
+     },
+     "v1": {
+      "deciding": [],
+      "label": "CANNOT_RECOGNIZE",
+      "rule": "no_claims"
+     },
+     "v2": {
+      "deciding": [],
+      "label": "CANNOT_RECOGNIZE",
+      "rule": "no_claims"
+     },
+     "v2_recorded_frame_cites_ocr": [],
+     "v2_selected": [],
+     "v2_t75": {
+      "deciding": [],
+      "label": "CANNOT_RECOGNIZE",
+      "rule": "no_claims"
+     }
+    }
+   },
+   {
+    "gold": "CANNOT_RECOGNIZE",
+    "gold_scoped": "CANNOT_RECOGNIZE",
+    "no_ocr": {
+     "cf_v1_gold_verdicts": {
+      "deciding": [],
+      "label": "CANNOT_RECOGNIZE",
+      "rule": "nothing_judged"
+     },
+     "cf_v2_gold_verdicts": {
+      "deciding": [],
+      "label": "CANNOT_RECOGNIZE",
+      "rule": "nothing_judged"
+     },
+     "cf_v2_gold_verdicts_t75": {
+      "deciding": [],
+      "label": "CANNOT_RECOGNIZE",
+      "rule": "nothing_judged"
+     },
+     "gold_matched": [
+      "c2"
+     ],
+     "t67_b": {
+      "deciding": [],
+      "label": "CANNOT_RECOGNIZE",
+      "rule": "nothing_judged"
+     },
+     "t67_f": {
+      "deciding": [],
+      "label": "CANNOT_RECOGNIZE",
+      "rule": "nothing_judged"
+     },
+     "v1": {
+      "deciding": [],
+      "label": "CANNOT_RECOGNIZE",
+      "rule": "nothing_judged"
+     },
+     "v2": {
+      "deciding": [],
+      "label": "CANNOT_RECOGNIZE",
+      "rule": "nothing_judged"
+     },
+     "v2_recorded_frame_cites_ocr": [],
+     "v2_selected": [
+      "c1"
+     ],
+     "v2_t75": {
+      "deciding": [],
+      "label": "CANNOT_RECOGNIZE",
+      "rule": "nothing_judged"
+     }
+    },
+    "ocr": {
+     "answers_cite_ocr": {},
+     "claims": 1,
+     "frame_cites_ocr": [],
+     "mixed_kept": [],
+     "ocr_only_dropped": [],
+     "topic_cites_ocr": []
+    },
+    "ocr_segments_in_input": 19,
+    "paid_rerun": {
+     "reasons": [
+      "claims were extracted from an input with screen text"
+     ],
+     "verdict": "paid re-run advised (extraction saw screen text)"
+    },
+    "screen_only_gold": [],
+    "speech": {
+     "duration_seconds": 41.97,
+     "usable": true,
+     "words": 167
+    },
+    "video_id": "v176",
+    "with_ocr": {
+     "cf_v1_gold_verdicts": {
+      "deciding": [],
+      "label": "CANNOT_RECOGNIZE",
+      "rule": "nothing_judged"
+     },
+     "cf_v2_gold_verdicts": {
+      "deciding": [],
+      "label": "CANNOT_RECOGNIZE",
+      "rule": "nothing_judged"
+     },
+     "cf_v2_gold_verdicts_t75": {
+      "deciding": [],
+      "label": "CANNOT_RECOGNIZE",
+      "rule": "nothing_judged"
+     },
+     "gold_matched": [
+      "c2"
+     ],
+     "t67_b": {
+      "deciding": [],
+      "label": "CANNOT_RECOGNIZE",
+      "rule": "nothing_judged"
+     },
+     "t67_f": {
+      "deciding": [],
+      "label": "CANNOT_RECOGNIZE",
+      "rule": "nothing_judged"
+     },
+     "v1": {
+      "deciding": [],
+      "label": "CANNOT_RECOGNIZE",
+      "rule": "nothing_judged"
+     },
+     "v2": {
+      "deciding": [],
+      "label": "CANNOT_RECOGNIZE",
+      "rule": "nothing_judged"
+     },
+     "v2_recorded_frame_cites_ocr": [],
+     "v2_selected": [
+      "c1"
+     ],
+     "v2_t75": {
+      "deciding": [],
+      "label": "CANNOT_RECOGNIZE",
+      "rule": "nothing_judged"
+     }
+    }
+   }
+  ]
+ },
+ "B": {
+  "extra": [
+   "v135",
+   "v21"
+  ],
+  "keys": [
+   "R0",
+   "R1",
+   "R3",
+   "R4",
+   "cf_gold_v1",
+   "cf_gold_v2"
+  ],
+  "source": "origin/eval/T78:evals/reports/T78/videos via origin/eval/T80:backend/scripts/t80_v2_attribution_replay.py",
+  "totals": {
+   "R0": {
+    "changed_vs_old": [],
+    "correctness_changed": [],
+    "n_scoped": 18,
+    "n_scoped_all": 20,
+    "no_ocr_scoped": 9,
+    "no_ocr_scoped_all": 11,
+    "no_ocr_states_18": 9,
+    "old_18": 9,
+    "old_all": 11,
+    "old_on_scoped_videos": 9
+   },
+   "R1": {
+    "changed_vs_old": [],
+    "correctness_changed": [],
+    "n_scoped": 18,
+    "n_scoped_all": 20,
+    "no_ocr_scoped": 10,
+    "no_ocr_scoped_all": 12,
+    "no_ocr_states_18": 10,
+    "old_18": 10,
+    "old_all": 12,
+    "old_on_scoped_videos": 10
+   },
+   "R3": {
+    "changed_vs_old": [],
+    "correctness_changed": [],
+    "n_scoped": 18,
+    "n_scoped_all": 20,
+    "no_ocr_scoped": 10,
+    "no_ocr_scoped_all": 12,
+    "no_ocr_states_18": 10,
+    "old_18": 10,
+    "old_all": 12,
+    "old_on_scoped_videos": 10
+   },
+   "R4": {
+    "changed_vs_old": [],
+    "correctness_changed": [],
+    "n_scoped": 18,
+    "n_scoped_all": 20,
+    "no_ocr_scoped": 10,
+    "no_ocr_scoped_all": 12,
+    "no_ocr_states_18": 10,
+    "old_18": 10,
+    "old_all": 12,
+    "old_on_scoped_videos": 10
+   },
+   "cf_gold_v1": {
+    "changed_vs_old": [],
+    "correctness_changed": [],
+    "n_scoped": 18,
+    "n_scoped_all": 20,
+    "no_ocr_scoped": 14,
+    "no_ocr_scoped_all": 15,
+    "no_ocr_states_18": 14,
+    "old_18": 14,
+    "old_all": 15,
+    "old_on_scoped_videos": 14
+   },
+   "cf_gold_v2": {
+    "changed_vs_old": [],
+    "correctness_changed": [],
+    "n_scoped": 18,
+    "n_scoped_all": 20,
+    "no_ocr_scoped": 14,
+    "no_ocr_scoped_all": 15,
+    "no_ocr_states_18": 14,
+    "old_18": 14,
+    "old_all": 15,
+    "old_on_scoped_videos": 14
+   }
+  },
+  "videos": [
+   {
+    "gold": "NO_MISINFO",
+    "gold_scoped": "NO_MISINFO",
+    "no_ocr": {
+     "R0": {
+      "deciding": [
+       "c4"
+      ],
+      "label": "NO_MISINFO",
+      "rule": "judged_nothing_false_endorsed"
+     },
+     "R1": {
+      "deciding": [
+       "c4"
+      ],
+      "label": "NO_MISINFO",
+      "rule": "judged_nothing_false_endorsed"
+     },
+     "R3": {
+      "deciding": [
+       "c4"
+      ],
+      "label": "NO_MISINFO",
+      "rule": "judged_nothing_false_endorsed"
+     },
+     "R4": {
+      "deciding": [
+       "c4"
+      ],
+      "label": "NO_MISINFO",
+      "rule": "judged_nothing_false_endorsed"
+     },
+     "cf_gold_v1": {
+      "deciding": [
+       "c1",
+       "c4"
+      ],
+      "label": "NO_MISINFO",
+      "rule": "judged_nothing_false_endorsed"
+     },
+     "cf_gold_v2": {
+      "deciding": [
+       "c1",
+       "c4"
+      ],
+      "label": "NO_MISINFO",
+      "rule": "judged_nothing_false_endorsed"
+     }
+    },
+    "ocr": {
+     "answers_cite_ocr": {
+      "c1": [
+       "o6"
+      ],
+      "c13": [
+       "o20",
+       "o21"
+      ],
+      "c14": [
+       "o21"
+      ],
+      "c16": [
+       "o21"
+      ],
+      "c18": [
+       "o21"
+      ],
+      "c2": [
+       "o7",
+       "o8"
+      ],
+      "c21": [
+       "o27"
+      ],
+      "c3": [
+       "o9",
+       "o10"
+      ],
+      "c5": [
+       "o12",
+       "o13"
+      ],
+      "c7": [
+       "o14"
+      ],
+      "c9": [
+       "o14"
+      ]
+     },
+     "claims": 21,
+     "dropped_were_selected": [],
+     "frame_cites_ocr": [],
+     "mixed_kept": [
+      "c1",
+      "c2",
+      "c3",
+      "c5",
+      "c7",
+      "c9",
+      "c13",
+      "c14",
+      "c16",
+      "c18",
+      "c19",
+      "c20",
+      "c21"
+     ],
+     "ocr_only_dropped": [
+      "c12",
+      "c17"
+     ],
+     "topic_cites_ocr": []
+    },
+    "ocr_segments_in_input": 27,
+    "paid_rerun": {
+     "reasons": [
+      "OCR-only claims removed: c12, c17"
+     ],
+     "verdict": "paid re-run needed"
+    },
+    "screen_only_gold": [],
+    "speech": {
+     "duration_seconds": 90.91,
+     "usable": true,
+     "words": 348
+    },
+    "video_id": "v135",
+    "with_ocr": {
+     "R0": {
+      "deciding": [
+       "c4"
+      ],
+      "label": "NO_MISINFO",
+      "rule": "judged_nothing_false_endorsed"
+     },
+     "R1": {
+      "deciding": [
+       "c4"
+      ],
+      "label": "NO_MISINFO",
+      "rule": "judged_nothing_false_endorsed"
+     },
+     "R3": {
+      "deciding": [
+       "c4"
+      ],
+      "label": "NO_MISINFO",
+      "rule": "judged_nothing_false_endorsed"
+     },
+     "R4": {
+      "deciding": [
+       "c4"
+      ],
+      "label": "NO_MISINFO",
+      "rule": "judged_nothing_false_endorsed"
+     },
+     "cf_gold_v1": {
+      "deciding": [
+       "c1",
+       "c4"
+      ],
+      "label": "NO_MISINFO",
+      "rule": "judged_nothing_false_endorsed"
+     },
+     "cf_gold_v2": {
+      "deciding": [
+       "c1",
+       "c4"
+      ],
+      "label": "NO_MISINFO",
+      "rule": "judged_nothing_false_endorsed"
+     }
+    }
+   },
+   {
+    "gold": "NO_MISINFO",
+    "gold_scoped": "NO_MISINFO",
+    "no_ocr": {
+     "R0": {
+      "deciding": [
+       "c6"
+      ],
+      "label": "NO_MISINFO",
+      "rule": "judged_nothing_false_endorsed"
+     },
+     "R1": {
+      "deciding": [
+       "c6"
+      ],
+      "label": "NO_MISINFO",
+      "rule": "judged_nothing_false_endorsed"
+     },
+     "R3": {
+      "deciding": [
+       "c6"
+      ],
+      "label": "NO_MISINFO",
+      "rule": "judged_nothing_false_endorsed"
+     },
+     "R4": {
+      "deciding": [
+       "c6"
+      ],
+      "label": "NO_MISINFO",
+      "rule": "judged_nothing_false_endorsed"
+     },
+     "cf_gold_v1": {
+      "deciding": [
+       "c6"
+      ],
+      "label": "NO_MISINFO",
+      "rule": "judged_nothing_false_endorsed"
+     },
+     "cf_gold_v2": {
+      "deciding": [
+       "c6"
+      ],
+      "label": "NO_MISINFO",
+      "rule": "judged_nothing_false_endorsed"
+     }
+    },
+    "ocr": {
+     "answers_cite_ocr": {
+      "c1": [
+       "o1"
+      ],
+      "c10": [
+       "o35"
+      ],
+      "c11": [
+       "o37"
+      ],
+      "c13": [
+       "o41"
+      ],
+      "c3": [
+       "o11"
+      ],
+      "c5": [
+       "o18"
+      ],
+      "c7": [
+       "o25"
+      ],
+      "c9": [
+       "o34"
+      ]
+     },
+     "claims": 13,
+     "dropped_were_selected": [],
+     "frame_cites_ocr": [],
+     "mixed_kept": [
+      "c1",
+      "c2",
+      "c3",
+      "c4",
+      "c5",
+      "c7",
+      "c8",
+      "c9",
+      "c10",
+      "c11",
+      "c12",
+      "c13"
+     ],
+     "ocr_only_dropped": [],
+     "topic_cites_ocr": []
+    },
+    "ocr_segments_in_input": 44,
+    "paid_rerun": {
+     "reasons": [
+      "claims were extracted from an input with screen text"
+     ],
+     "verdict": "paid re-run advised (extraction saw screen text)"
+    },
+    "screen_only_gold": [],
+    "speech": {
+     "duration_seconds": 129.87,
+     "usable": true,
+     "words": 389
+    },
+    "video_id": "v95",
+    "with_ocr": {
+     "R0": {
+      "deciding": [
+       "c6"
+      ],
+      "label": "NO_MISINFO",
+      "rule": "judged_nothing_false_endorsed"
+     },
+     "R1": {
+      "deciding": [
+       "c6"
+      ],
+      "label": "NO_MISINFO",
+      "rule": "judged_nothing_false_endorsed"
+     },
+     "R3": {
+      "deciding": [
+       "c6"
+      ],
+      "label": "NO_MISINFO",
+      "rule": "judged_nothing_false_endorsed"
+     },
+     "R4": {
+      "deciding": [
+       "c6"
+      ],
+      "label": "NO_MISINFO",
+      "rule": "judged_nothing_false_endorsed"
+     },
+     "cf_gold_v1": {
+      "deciding": [
+       "c6"
+      ],
+      "label": "NO_MISINFO",
+      "rule": "judged_nothing_false_endorsed"
+     },
+     "cf_gold_v2": {
+      "deciding": [
+       "c6"
+      ],
+      "label": "NO_MISINFO",
+      "rule": "judged_nothing_false_endorsed"
+     }
+    }
+   },
+   {
+    "gold": "CANNOT_RECOGNIZE",
+    "gold_scoped": "CANNOT_RECOGNIZE",
+    "no_ocr": {
+     "R0": {
+      "deciding": [
+       "c2"
+      ],
+      "label": "DEBUNKING",
+      "rule": "refuted_contradicted"
+     },
+     "R1": {
+      "deciding": [
+       "c2"
+      ],
+      "label": "DEBUNKING",
+      "rule": "refuted_contradicted"
+     },
+     "R3": {
+      "deciding": [
+       "c2"
+      ],
+      "label": "DEBUNKING",
+      "rule": "refuted_contradicted"
+     },
+     "R4": {
+      "deciding": [
+       "c2"
+      ],
+      "label": "DEBUNKING",
+      "rule": "refuted_contradicted"
+     },
+     "cf_gold_v1": {
+      "deciding": [
+       "c1",
+       "c2",
+       "c7"
+      ],
+      "label": "CANNOT_RECOGNIZE",
+      "rule": "refuted_unsettled"
+     },
+     "cf_gold_v2": {
+      "deciding": [
+       "c1",
+       "c2",
+       "c7"
+      ],
+      "label": "CANNOT_RECOGNIZE",
+      "rule": "refuted_unsettled"
+     }
+    },
+    "ocr": {
+     "answers_cite_ocr": {
+      "c12": [
+       "o89"
+      ],
+      "c13": [
+       "o93",
+       "o94"
+      ],
+      "c6": [
+       "o62"
+      ],
+      "c8": [
+       "o70",
+       "o72"
+      ],
+      "c9": [
+       "o72"
+      ]
+     },
+     "claims": 13,
+     "dropped_were_selected": [],
+     "frame_cites_ocr": [],
+     "mixed_kept": [
+      "c1",
+      "c2",
+      "c6",
+      "c7",
+      "c8",
+      "c9",
+      "c10",
+      "c11",
+      "c12",
+      "c13"
+     ],
+     "ocr_only_dropped": [],
+     "topic_cites_ocr": []
+    },
+    "ocr_segments_in_input": 105,
+    "paid_rerun": {
+     "reasons": [
+      "deciding claims grounded in or answered from screen text: c2"
+     ],
+     "verdict": "paid re-run needed"
+    },
+    "screen_only_gold": [],
+    "speech": {
+     "duration_seconds": 232.66,
+     "usable": true,
+     "words": 774
+    },
+    "video_id": "v65",
+    "with_ocr": {
+     "R0": {
+      "deciding": [
+       "c2"
+      ],
+      "label": "DEBUNKING",
+      "rule": "refuted_contradicted"
+     },
+     "R1": {
+      "deciding": [
+       "c2"
+      ],
+      "label": "DEBUNKING",
+      "rule": "refuted_contradicted"
+     },
+     "R3": {
+      "deciding": [
+       "c2"
+      ],
+      "label": "DEBUNKING",
+      "rule": "refuted_contradicted"
+     },
+     "R4": {
+      "deciding": [
+       "c2"
+      ],
+      "label": "DEBUNKING",
+      "rule": "refuted_contradicted"
+     },
+     "cf_gold_v1": {
+      "deciding": [
+       "c1",
+       "c2",
+       "c7"
+      ],
+      "label": "CANNOT_RECOGNIZE",
+      "rule": "refuted_unsettled"
+     },
+     "cf_gold_v2": {
+      "deciding": [
+       "c1",
+       "c2",
+       "c7"
+      ],
+      "label": "CANNOT_RECOGNIZE",
+      "rule": "refuted_unsettled"
+     }
+    }
+   },
+   {
+    "gold": "CANNOT_RECOGNIZE",
+    "gold_scoped": "CANNOT_RECOGNIZE",
+    "no_ocr": {
+     "R0": {
+      "deciding": [],
+      "label": "CANNOT_RECOGNIZE",
+      "rule": "nothing_judged"
+     },
+     "R1": {
+      "deciding": [],
+      "label": "CANNOT_RECOGNIZE",
+      "rule": "nothing_judged"
+     },
+     "R3": {
+      "deciding": [],
+      "label": "CANNOT_RECOGNIZE",
+      "rule": "nothing_judged"
+     },
+     "R4": {
+      "deciding": [],
+      "label": "CANNOT_RECOGNIZE",
+      "rule": "nothing_judged"
+     },
+     "cf_gold_v1": {
+      "deciding": [],
+      "label": "CANNOT_RECOGNIZE",
+      "rule": "nothing_judged"
+     },
+     "cf_gold_v2": {
+      "deciding": [],
+      "label": "CANNOT_RECOGNIZE",
+      "rule": "nothing_judged"
+     }
+    },
+    "ocr": {
+     "answers_cite_ocr": {},
+     "claims": 1,
+     "dropped_were_selected": [],
+     "frame_cites_ocr": [],
+     "mixed_kept": [
+      "c1"
+     ],
+     "ocr_only_dropped": [],
+     "topic_cites_ocr": []
+    },
+    "ocr_segments_in_input": 19,
+    "paid_rerun": {
+     "reasons": [
+      "claims were extracted from an input with screen text"
+     ],
+     "verdict": "paid re-run advised (extraction saw screen text)"
+    },
+    "screen_only_gold": [],
+    "speech": {
+     "duration_seconds": 41.97,
+     "usable": true,
+     "words": 167
+    },
+    "video_id": "v176",
+    "with_ocr": {
+     "R0": {
+      "deciding": [],
+      "label": "CANNOT_RECOGNIZE",
+      "rule": "nothing_judged"
+     },
+     "R1": {
+      "deciding": [],
+      "label": "CANNOT_RECOGNIZE",
+      "rule": "nothing_judged"
+     },
+     "R3": {
+      "deciding": [],
+      "label": "CANNOT_RECOGNIZE",
+      "rule": "nothing_judged"
+     },
+     "R4": {
+      "deciding": [],
+      "label": "CANNOT_RECOGNIZE",
+      "rule": "nothing_judged"
+     },
+     "cf_gold_v1": {
+      "deciding": [],
+      "label": "CANNOT_RECOGNIZE",
+      "rule": "nothing_judged"
+     },
+     "cf_gold_v2": {
+      "deciding": [],
+      "label": "CANNOT_RECOGNIZE",
+      "rule": "nothing_judged"
+     }
+    }
+   },
+   {
+    "gold": "NO_MISINFO",
+    "gold_scoped": "NO_MISINFO",
+    "no_ocr": {
+     "R0": {
+      "deciding": [],
+      "label": "CANNOT_RECOGNIZE",
+      "rule": "nothing_judged"
+     },
+     "R1": {
+      "deciding": [],
+      "label": "CANNOT_RECOGNIZE",
+      "rule": "nothing_judged"
+     },
+     "R3": {
+      "deciding": [],
+      "label": "CANNOT_RECOGNIZE",
+      "rule": "nothing_judged"
+     },
+     "R4": {
+      "deciding": [],
+      "label": "CANNOT_RECOGNIZE",
+      "rule": "nothing_judged"
+     },
+     "cf_gold_v1": {
+      "deciding": [
+       "c4",
+       "c5",
+       "c13",
+       "c14"
+      ],
+      "label": "NO_MISINFO",
+      "rule": "judged_nothing_false_endorsed"
+     },
+     "cf_gold_v2": {
+      "deciding": [
+       "c4",
+       "c5",
+       "c13",
+       "c14"
+      ],
+      "label": "NO_MISINFO",
+      "rule": "judged_nothing_false_endorsed"
+     }
+    },
+    "ocr": {
+     "answers_cite_ocr": {
+      "c10": [
+       "o28",
+       "o29"
+      ],
+      "c12": [
+       "o35",
+       "o36"
+      ],
+      "c3": [
+       "o6",
+       "o7"
+      ],
+      "c4": [
+       "o8",
+       "o9",
+       "o10"
+      ],
+      "c5": [
+       "o13"
+      ],
+      "c7": [
+       "o21"
+      ],
+      "c9": [
+       "o27"
+      ]
+     },
+     "claims": 17,
+     "dropped_were_selected": [],
+     "frame_cites_ocr": [],
+     "mixed_kept": [
+      "c1",
+      "c2",
+      "c3",
+      "c4",
+      "c5",
+      "c6",
+      "c7",
+      "c8",
+      "c9",
+      "c10",
+      "c11",
+      "c12",
+      "c13",
+      "c14",
+      "c15",
+      "c16",
+      "c17"
+     ],
+     "ocr_only_dropped": [],
+     "topic_cites_ocr": []
+    },
+    "ocr_segments_in_input": 60,
+    "paid_rerun": {
+     "reasons": [
+      "claims were extracted from an input with screen text"
+     ],
+     "verdict": "paid re-run advised (extraction saw screen text)"
+    },
+    "screen_only_gold": [],
+    "speech": {
+     "duration_seconds": 165.02,
+     "usable": true,
+     "words": 373
+    },
+    "video_id": "v69",
+    "with_ocr": {
+     "R0": {
+      "deciding": [],
+      "label": "CANNOT_RECOGNIZE",
+      "rule": "nothing_judged"
+     },
+     "R1": {
+      "deciding": [],
+      "label": "CANNOT_RECOGNIZE",
+      "rule": "nothing_judged"
+     },
+     "R3": {
+      "deciding": [],
+      "label": "CANNOT_RECOGNIZE",
+      "rule": "nothing_judged"
+     },
+     "R4": {
+      "deciding": [],
+      "label": "CANNOT_RECOGNIZE",
+      "rule": "nothing_judged"
+     },
+     "cf_gold_v1": {
+      "deciding": [
+       "c4",
+       "c5",
+       "c13",
+       "c14"
+      ],
+      "label": "NO_MISINFO",
+      "rule": "judged_nothing_false_endorsed"
+     },
+     "cf_gold_v2": {
+      "deciding": [
+       "c4",
+       "c5",
+       "c13",
+       "c14"
+      ],
+      "label": "NO_MISINFO",
+      "rule": "judged_nothing_false_endorsed"
+     }
+    }
+   },
+   {
+    "gold": "MISINFO",
+    "gold_scoped": "MISINFO",
+    "no_ocr": {
+     "R0": {
+      "deciding": [],
+      "label": "CANNOT_RECOGNIZE",
+      "rule": "nothing_judged"
+     },
+     "R1": {
+      "deciding": [],
+      "label": "CANNOT_RECOGNIZE",
+      "rule": "nothing_judged"
+     },
+     "R3": {
+      "deciding": [],
+      "label": "CANNOT_RECOGNIZE",
+      "rule": "nothing_judged"
+     },
+     "R4": {
+      "deciding": [],
+      "label": "CANNOT_RECOGNIZE",
+      "rule": "nothing_judged"
+     },
+     "cf_gold_v1": {
+      "deciding": [
+       "c1",
+       "c2",
+       "c3",
+       "c5"
+      ],
+      "label": "NO_MISINFO",
+      "rule": "judged_nothing_false_endorsed"
+     },
+     "cf_gold_v2": {
+      "deciding": [
+       "c1",
+       "c2",
+       "c3",
+       "c5"
+      ],
+      "label": "NO_MISINFO",
+      "rule": "judged_nothing_false_endorsed"
+     }
+    },
+    "ocr": {
+     "answers_cite_ocr": {
+      "c1": [
+       "o2"
+      ],
+      "c2": [
+       "o3"
+      ],
+      "c3": [
+       "o4"
+      ],
+      "c4": [
+       "o5",
+       "o6"
+      ],
+      "c6": [
+       "o20",
+       "o22"
+      ],
+      "c7": [
+       "o23",
+       "o24",
+       "o26"
+      ]
+     },
+     "claims": 7,
+     "dropped_were_selected": [],
+     "frame_cites_ocr": [],
+     "mixed_kept": [
+      "c1",
+      "c2",
+      "c3",
+      "c4",
+      "c5",
+      "c6",
+      "c7"
+     ],
+     "ocr_only_dropped": [],
+     "topic_cites_ocr": [
+      "o1"
+     ]
+    },
+    "ocr_segments_in_input": 28,
+    "paid_rerun": {
+     "reasons": [
+      "claims were extracted from an input with screen text"
+     ],
+     "verdict": "paid re-run advised (extraction saw screen text)"
+    },
+    "screen_only_gold": [],
+    "speech": {
+     "duration_seconds": 58.63,
+     "usable": true,
+     "words": 186
+    },
+    "video_id": "v109",
+    "with_ocr": {
+     "R0": {
+      "deciding": [],
+      "label": "CANNOT_RECOGNIZE",
+      "rule": "nothing_judged"
+     },
+     "R1": {
+      "deciding": [],
+      "label": "CANNOT_RECOGNIZE",
+      "rule": "nothing_judged"
+     },
+     "R3": {
+      "deciding": [],
+      "label": "CANNOT_RECOGNIZE",
+      "rule": "nothing_judged"
+     },
+     "R4": {
+      "deciding": [],
+      "label": "CANNOT_RECOGNIZE",
+      "rule": "nothing_judged"
+     },
+     "cf_gold_v1": {
+      "deciding": [
+       "c1",
+       "c2",
+       "c3",
+       "c5"
+      ],
+      "label": "NO_MISINFO",
+      "rule": "judged_nothing_false_endorsed"
+     },
+     "cf_gold_v2": {
+      "deciding": [
+       "c1",
+       "c2",
+       "c3",
+       "c5"
+      ],
+      "label": "NO_MISINFO",
+      "rule": "judged_nothing_false_endorsed"
+     }
+    }
+   },
+   {
+    "gold": "CANNOT_RECOGNIZE",
+    "gold_scoped": "CANNOT_RECOGNIZE",
+    "no_ocr": {
+     "R0": {
+      "deciding": [],
+      "label": "CANNOT_RECOGNIZE",
+      "rule": "no_claims"
+     },
+     "R1": {
+      "deciding": [],
+      "label": "CANNOT_RECOGNIZE",
+      "rule": "no_claims"
+     },
+     "R3": {
+      "deciding": [],
+      "label": "CANNOT_RECOGNIZE",
+      "rule": "no_claims"
+     },
+     "R4": {
+      "deciding": [],
+      "label": "CANNOT_RECOGNIZE",
+      "rule": "no_claims"
+     },
+     "cf_gold_v1": {
+      "deciding": [],
+      "label": "CANNOT_RECOGNIZE",
+      "rule": "no_claims"
+     },
+     "cf_gold_v2": {
+      "deciding": [],
+      "label": "CANNOT_RECOGNIZE",
+      "rule": "no_claims"
+     }
+    },
+    "ocr": {
+     "answers_cite_ocr": {},
+     "claims": 0,
+     "dropped_were_selected": [],
+     "frame_cites_ocr": [],
+     "mixed_kept": [],
+     "ocr_only_dropped": [],
+     "topic_cites_ocr": []
+    },
+    "ocr_segments_in_input": 3,
+    "paid_rerun": {
+     "reasons": [
+      "claims were extracted from an input with screen text"
+     ],
+     "verdict": "paid re-run advised (extraction saw screen text)"
+    },
+    "screen_only_gold": [],
+    "speech": {
+     "duration_seconds": 12.61,
+     "usable": true,
+     "words": 23
+    },
+    "video_id": "v150",
+    "with_ocr": {
+     "R0": {
+      "deciding": [],
+      "label": "CANNOT_RECOGNIZE",
+      "rule": "no_claims"
+     },
+     "R1": {
+      "deciding": [],
+      "label": "CANNOT_RECOGNIZE",
+      "rule": "no_claims"
+     },
+     "R3": {
+      "deciding": [],
+      "label": "CANNOT_RECOGNIZE",
+      "rule": "no_claims"
+     },
+     "R4": {
+      "deciding": [],
+      "label": "CANNOT_RECOGNIZE",
+      "rule": "no_claims"
+     },
+     "cf_gold_v1": {
+      "deciding": [],
+      "label": "CANNOT_RECOGNIZE",
+      "rule": "no_claims"
+     },
+     "cf_gold_v2": {
+      "deciding": [],
+      "label": "CANNOT_RECOGNIZE",
+      "rule": "no_claims"
+     }
+    }
+   },
+   {
+    "gold": "CANNOT_RECOGNIZE",
+    "gold_scoped": "CANNOT_RECOGNIZE",
+    "no_ocr": {
+     "R0": {
+      "deciding": [
+       "c1"
+      ],
+      "label": "DEBUNKING",
+      "rule": "refuted_contradicted"
+     },
+     "R1": {
+      "deciding": [
+       "c1"
+      ],
+      "label": "DEBUNKING",
+      "rule": "refuted_contradicted"
+     },
+     "R3": {
+      "deciding": [
+       "c1"
+      ],
+      "label": "DEBUNKING",
+      "rule": "refuted_contradicted"
+     },
+     "R4": {
+      "deciding": [
+       "c1"
+      ],
+      "label": "DEBUNKING",
+      "rule": "refuted_contradicted"
+     },
+     "cf_gold_v1": {
+      "deciding": [
+       "c1"
+      ],
+      "label": "DEBUNKING",
+      "rule": "refuted_contradicted"
+     },
+     "cf_gold_v2": {
+      "deciding": [
+       "c1"
+      ],
+      "label": "DEBUNKING",
+      "rule": "refuted_contradicted"
+     }
+    },
+    "ocr": {
+     "answers_cite_ocr": {
+      "c2": [
+       "o10"
+      ],
+      "c6": [
+       "o26",
+       "o27"
+      ]
+     },
+     "claims": 6,
+     "dropped_were_selected": [],
+     "frame_cites_ocr": [],
+     "mixed_kept": [
+      "c1",
+      "c3",
+      "c4",
+      "c6"
+     ],
+     "ocr_only_dropped": [],
+     "topic_cites_ocr": []
+    },
+    "ocr_segments_in_input": 27,
+    "paid_rerun": {
+     "reasons": [
+      "deciding claims grounded in or answered from screen text: c1"
+     ],
+     "verdict": "paid re-run needed"
+    },
+    "screen_only_gold": [],
+    "speech": {
+     "duration_seconds": 54.81,
+     "usable": true,
+     "words": 221
+    },
+    "video_id": "v11",
+    "with_ocr": {
+     "R0": {
+      "deciding": [
+       "c1"
+      ],
+      "label": "DEBUNKING",
+      "rule": "refuted_contradicted"
+     },
+     "R1": {
+      "deciding": [
+       "c1"
+      ],
+      "label": "DEBUNKING",
+      "rule": "refuted_contradicted"
+     },
+     "R3": {
+      "deciding": [
+       "c1"
+      ],
+      "label": "DEBUNKING",
+      "rule": "refuted_contradicted"
+     },
+     "R4": {
+      "deciding": [
+       "c1"
+      ],
+      "label": "DEBUNKING",
+      "rule": "refuted_contradicted"
+     },
+     "cf_gold_v1": {
+      "deciding": [
+       "c1"
+      ],
+      "label": "DEBUNKING",
+      "rule": "refuted_contradicted"
+     },
+     "cf_gold_v2": {
+      "deciding": [
+       "c1"
+      ],
+      "label": "DEBUNKING",
+      "rule": "refuted_contradicted"
+     }
+    }
+   },
+   {
+    "gold": "DEBUNKING",
+    "gold_scoped": "DEBUNKING",
+    "no_ocr": {
+     "R0": {
+      "deciding": [
+       "c8",
+       "c14"
+      ],
+      "label": "DEBUNKING",
+      "rule": "refuted_contradicted"
+     },
+     "R1": {
+      "deciding": [
+       "c8",
+       "c14"
+      ],
+      "label": "DEBUNKING",
+      "rule": "refuted_contradicted"
+     },
+     "R3": {
+      "deciding": [
+       "c8",
+       "c14"
+      ],
+      "label": "DEBUNKING",
+      "rule": "refuted_contradicted"
+     },
+     "R4": {
+      "deciding": [
+       "c8",
+       "c14"
+      ],
+      "label": "DEBUNKING",
+      "rule": "refuted_contradicted"
+     },
+     "cf_gold_v1": {
+      "deciding": [
+       "c1",
+       "c14"
+      ],
+      "label": "DEBUNKING",
+      "rule": "refuted_contradicted"
+     },
+     "cf_gold_v2": {
+      "deciding": [
+       "c1",
+       "c14"
+      ],
+      "label": "DEBUNKING",
+      "rule": "refuted_contradicted"
+     }
+    },
+    "ocr": {
+     "answers_cite_ocr": {
+      "c1": [
+       "o3",
+       "o4",
+       "o10"
+      ],
+      "c10": [
+       "o20"
+      ],
+      "c11": [
+       "o24",
+       "o25"
+      ],
+      "c12": [
+       "o22",
+       "o23"
+      ],
+      "c13": [
+       "o24",
+       "o25"
+      ],
+      "c14": [
+       "o29"
+      ],
+      "c16": [
+       "o29"
+      ],
+      "c17": [
+       "o31"
+      ],
+      "c18": [
+       "o35"
+      ],
+      "c19": [
+       "o35"
+      ],
+      "c2": [
+       "o10"
+      ],
+      "c3": [
+       "o12"
+      ],
+      "c4": [
+       "o12"
+      ],
+      "c5": [
+       "o13"
+      ],
+      "c6": [
+       "o14",
+       "o15"
+      ],
+      "c7": [
+       "o16"
+      ]
+     },
+     "claims": 19,
+     "dropped_were_selected": [],
+     "frame_cites_ocr": [],
+     "mixed_kept": [
+      "c1",
+      "c2",
+      "c3",
+      "c4",
+      "c5",
+      "c6",
+      "c7",
+      "c8",
+      "c9",
+      "c10",
+      "c11",
+      "c12",
+      "c13",
+      "c14",
+      "c15",
+      "c16",
+      "c17",
+      "c18",
+      "c19"
+     ],
+     "ocr_only_dropped": [],
+     "topic_cites_ocr": []
+    },
+    "ocr_segments_in_input": 35,
+    "paid_rerun": {
+     "reasons": [
+      "deciding claims grounded in or answered from screen text: c8, c14"
+     ],
+     "verdict": "paid re-run needed"
+    },
+    "screen_only_gold": [],
+    "speech": {
+     "duration_seconds": 85.85,
+     "usable": true,
+     "words": 380
+    },
+    "video_id": "v39",
+    "with_ocr": {
+     "R0": {
+      "deciding": [
+       "c8",
+       "c14"
+      ],
+      "label": "DEBUNKING",
+      "rule": "refuted_contradicted"
+     },
+     "R1": {
+      "deciding": [
+       "c8",
+       "c14"
+      ],
+      "label": "DEBUNKING",
+      "rule": "refuted_contradicted"
+     },
+     "R3": {
+      "deciding": [
+       "c8",
+       "c14"
+      ],
+      "label": "DEBUNKING",
+      "rule": "refuted_contradicted"
+     },
+     "R4": {
+      "deciding": [
+       "c8",
+       "c14"
+      ],
+      "label": "DEBUNKING",
+      "rule": "refuted_contradicted"
+     },
+     "cf_gold_v1": {
+      "deciding": [
+       "c1",
+       "c14"
+      ],
+      "label": "DEBUNKING",
+      "rule": "refuted_contradicted"
+     },
+     "cf_gold_v2": {
+      "deciding": [
+       "c1",
+       "c14"
+      ],
+      "label": "DEBUNKING",
+      "rule": "refuted_contradicted"
+     }
+    }
+   },
+   {
+    "gold": "DEBUNKING",
+    "gold_scoped": "DEBUNKING",
+    "no_ocr": {
+     "R0": {
+      "deciding": [],
+      "label": "CANNOT_RECOGNIZE",
+      "rule": "nothing_judged"
+     },
+     "R1": {
+      "deciding": [
+       "c6"
+      ],
+      "label": "DEBUNKING",
+      "rule": "refuted_contradicted"
+     },
+     "R3": {
+      "deciding": [
+       "c2",
+       "c6"
+      ],
+      "label": "DEBUNKING",
+      "rule": "refuted_contradicted"
+     },
+     "R4": {
+      "deciding": [
+       "c2",
+       "c6"
+      ],
+      "label": "DEBUNKING",
+      "rule": "refuted_contradicted"
+     },
+     "cf_gold_v1": {
+      "deciding": [
+       "c2",
+       "c6"
+      ],
+      "label": "DEBUNKING",
+      "rule": "refuted_contradicted"
+     },
+     "cf_gold_v2": {
+      "deciding": [
+       "c2",
+       "c6"
+      ],
+      "label": "DEBUNKING",
+      "rule": "refuted_contradicted"
+     }
+    },
+    "ocr": {
+     "answers_cite_ocr": {
+      "c1": [
+       "o2"
+      ],
+      "c2": [
+       "o3",
+       "o15"
+      ],
+      "c4": [
+       "o12"
+      ],
+      "c5": [
+       "o16"
+      ],
+      "c6": [
+       "o17"
+      ]
+     },
+     "claims": 6,
+     "dropped_were_selected": [
+      "c3"
+     ],
+     "frame_cites_ocr": [],
+     "mixed_kept": [
+      "c1",
+      "c2",
+      "c4",
+      "c5",
+      "c6"
+     ],
+     "ocr_only_dropped": [
+      "c3"
+     ],
+     "topic_cites_ocr": []
+    },
+    "ocr_segments_in_input": 42,
+    "paid_rerun": {
+     "reasons": [
+      "OCR-only claims removed: c3",
+      "removed claims held selection slots (c3); the claims that would take them were never verified",
+      "deciding claims grounded in or answered from screen text: c2, c6"
+     ],
+     "verdict": "paid re-run needed"
+    },
+    "screen_only_gold": [],
+    "speech": {
+     "duration_seconds": 151.93,
+     "usable": true,
+     "words": 353
+    },
+    "video_id": "v23",
+    "with_ocr": {
+     "R0": {
+      "deciding": [],
+      "label": "CANNOT_RECOGNIZE",
+      "rule": "nothing_judged"
+     },
+     "R1": {
+      "deciding": [
+       "c6"
+      ],
+      "label": "DEBUNKING",
+      "rule": "refuted_contradicted"
+     },
+     "R3": {
+      "deciding": [
+       "c2",
+       "c6"
+      ],
+      "label": "DEBUNKING",
+      "rule": "refuted_contradicted"
+     },
+     "R4": {
+      "deciding": [
+       "c2",
+       "c6"
+      ],
+      "label": "DEBUNKING",
+      "rule": "refuted_contradicted"
+     },
+     "cf_gold_v1": {
+      "deciding": [
+       "c2",
+       "c6"
+      ],
+      "label": "DEBUNKING",
+      "rule": "refuted_contradicted"
+     },
+     "cf_gold_v2": {
+      "deciding": [
+       "c2",
+       "c6"
+      ],
+      "label": "DEBUNKING",
+      "rule": "refuted_contradicted"
+     }
+    }
+   },
+   {
+    "gold": "MISINFO",
+    "gold_scoped": "MISINFO",
+    "no_ocr": {
+     "R0": {
+      "deciding": [
+       "c1",
+       "c7"
+      ],
+      "label": "MISINFO",
+      "rule": "unproven"
+     },
+     "R1": {
+      "deciding": [
+       "c1",
+       "c7"
+      ],
+      "label": "MISINFO",
+      "rule": "unproven"
+     },
+     "R3": {
+      "deciding": [
+       "c1",
+       "c7"
+      ],
+      "label": "MISINFO",
+      "rule": "unproven"
+     },
+     "R4": {
+      "deciding": [
+       "c1",
+       "c7"
+      ],
+      "label": "MISINFO",
+      "rule": "unproven"
+     },
+     "cf_gold_v1": {
+      "deciding": [
+       "c1"
+      ],
+      "label": "MISINFO",
+      "rule": "unproven"
+     },
+     "cf_gold_v2": {
+      "deciding": [
+       "c1"
+      ],
+      "label": "MISINFO",
+      "rule": "unproven"
+     }
+    },
+    "ocr": {
+     "answers_cite_ocr": {},
+     "claims": 9,
+     "dropped_were_selected": [],
+     "frame_cites_ocr": [],
+     "mixed_kept": [],
+     "ocr_only_dropped": [],
+     "topic_cites_ocr": []
+    },
+    "ocr_segments_in_input": 0,
+    "paid_rerun": {
+     "reasons": [],
+     "verdict": "exact (input had no on-screen text)"
+    },
+    "screen_only_gold": [],
+    "speech": {
+     "duration_seconds": 178.26,
+     "usable": true,
+     "words": 311
+    },
+    "video_id": "v120",
+    "with_ocr": {
+     "R0": {
+      "deciding": [
+       "c1",
+       "c7"
+      ],
+      "label": "MISINFO",
+      "rule": "unproven"
+     },
+     "R1": {
+      "deciding": [
+       "c1",
+       "c7"
+      ],
+      "label": "MISINFO",
+      "rule": "unproven"
+     },
+     "R3": {
+      "deciding": [
+       "c1",
+       "c7"
+      ],
+      "label": "MISINFO",
+      "rule": "unproven"
+     },
+     "R4": {
+      "deciding": [
+       "c1",
+       "c7"
+      ],
+      "label": "MISINFO",
+      "rule": "unproven"
+     },
+     "cf_gold_v1": {
+      "deciding": [
+       "c1"
+      ],
+      "label": "MISINFO",
+      "rule": "unproven"
+     },
+     "cf_gold_v2": {
+      "deciding": [
+       "c1"
+      ],
+      "label": "MISINFO",
+      "rule": "unproven"
+     }
+    }
+   },
+   {
+    "gold": "CANNOT_RECOGNIZE",
+    "gold_scoped": "CANNOT_RECOGNIZE",
+    "no_ocr": {
+     "R0": {
+      "deciding": [
+       "c3"
+      ],
+      "label": "MISINFO",
+      "rule": "unproven"
+     },
+     "R1": {
+      "deciding": [
+       "c3"
+      ],
+      "label": "MISINFO",
+      "rule": "unproven"
+     },
+     "R3": {
+      "deciding": [
+       "c3"
+      ],
+      "label": "MISINFO",
+      "rule": "unproven"
+     },
+     "R4": {
+      "deciding": [
+       "c3"
+      ],
+      "label": "MISINFO",
+      "rule": "unproven"
+     },
+     "cf_gold_v1": {
+      "deciding": [],
+      "label": "CANNOT_RECOGNIZE",
+      "rule": "nothing_judged"
+     },
+     "cf_gold_v2": {
+      "deciding": [],
+      "label": "CANNOT_RECOGNIZE",
+      "rule": "nothing_judged"
+     }
+    },
+    "ocr": {
+     "answers_cite_ocr": {
+      "c3": [
+       "o7",
+       "o8"
+      ]
+     },
+     "claims": 5,
+     "dropped_were_selected": [
+      "c4"
+     ],
+     "frame_cites_ocr": [],
+     "mixed_kept": [
+      "c1",
+      "c2",
+      "c3",
+      "c5"
+     ],
+     "ocr_only_dropped": [
+      "c4"
+     ],
+     "topic_cites_ocr": []
+    },
+    "ocr_segments_in_input": 15,
+    "paid_rerun": {
+     "reasons": [
+      "OCR-only claims removed: c4",
+      "removed claims held selection slots (c4); the claims that would take them were never verified",
+      "deciding claims grounded in or answered from screen text: c3",
+      "screen-only gold claims left out: c3"
+     ],
+     "verdict": "paid re-run needed"
+    },
+    "screen_only_gold": [
+     "c3"
+    ],
+    "speech": {
+     "duration_seconds": 33.18,
+     "usable": true,
+     "words": 117
+    },
+    "video_id": "v92",
+    "with_ocr": {
+     "R0": {
+      "deciding": [
+       "c4"
+      ],
+      "label": "MISINFO",
+      "rule": "endorsed_contradicted"
+     },
+     "R1": {
+      "deciding": [
+       "c4"
+      ],
+      "label": "MISINFO",
+      "rule": "endorsed_contradicted"
+     },
+     "R3": {
+      "deciding": [
+       "c4"
+      ],
+      "label": "MISINFO",
+      "rule": "endorsed_contradicted"
+     },
+     "R4": {
+      "deciding": [
+       "c4"
+      ],
+      "label": "MISINFO",
+      "rule": "endorsed_contradicted"
+     },
+     "cf_gold_v1": {
+      "deciding": [],
+      "label": "CANNOT_RECOGNIZE",
+      "rule": "nothing_judged"
+     },
+     "cf_gold_v2": {
+      "deciding": [],
+      "label": "CANNOT_RECOGNIZE",
+      "rule": "nothing_judged"
+     }
+    }
+   },
+   {
+    "gold": "MISINFO",
+    "gold_scoped": "MISINFO",
+    "no_ocr": {
+     "R0": {
+      "deciding": [],
+      "label": "CANNOT_RECOGNIZE",
+      "rule": "no_claims"
+     },
+     "R1": {
+      "deciding": [],
+      "label": "CANNOT_RECOGNIZE",
+      "rule": "no_claims"
+     },
+     "R3": {
+      "deciding": [],
+      "label": "CANNOT_RECOGNIZE",
+      "rule": "no_claims"
+     },
+     "R4": {
+      "deciding": [],
+      "label": "CANNOT_RECOGNIZE",
+      "rule": "no_claims"
+     },
+     "cf_gold_v1": {
+      "deciding": [],
+      "label": "CANNOT_RECOGNIZE",
+      "rule": "no_claims"
+     },
+     "cf_gold_v2": {
+      "deciding": [],
+      "label": "CANNOT_RECOGNIZE",
+      "rule": "no_claims"
+     }
+    },
+    "ocr": {
+     "answers_cite_ocr": {},
+     "claims": 3,
+     "dropped_were_selected": [
+      "c1",
+      "c2",
+      "c3"
+     ],
+     "frame_cites_ocr": [
+      "o1"
+     ],
+     "mixed_kept": [],
+     "ocr_only_dropped": [
+      "c1",
+      "c2",
+      "c3"
+     ],
+     "topic_cites_ocr": [
+      "o1"
+     ]
+    },
+    "ocr_segments_in_input": 1,
+    "paid_rerun": {
+     "reasons": [
+      "OCR-only claims removed: c1, c2, c3",
+      "removed claims held selection slots (c1, c2, c3); the claims that would take them were never verified",
+      "the video frame cites on-screen segments"
+     ],
+     "verdict": "paid re-run needed"
+    },
+    "screen_only_gold": [],
+    "speech": {
+     "duration_seconds": 5.97,
+     "usable": true,
+     "words": 5
+    },
+    "video_id": "v114",
+    "with_ocr": {
+     "R0": {
+      "deciding": [],
+      "label": "CANNOT_RECOGNIZE",
+      "rule": "nothing_judged"
+     },
+     "R1": {
+      "deciding": [],
+      "label": "CANNOT_RECOGNIZE",
+      "rule": "nothing_judged"
+     },
+     "R3": {
+      "deciding": [],
+      "label": "CANNOT_RECOGNIZE",
+      "rule": "nothing_judged"
+     },
+     "R4": {
+      "deciding": [],
+      "label": "CANNOT_RECOGNIZE",
+      "rule": "nothing_judged"
+     },
+     "cf_gold_v1": {
+      "deciding": [],
+      "label": "CANNOT_RECOGNIZE",
+      "rule": "nothing_judged"
+     },
+     "cf_gold_v2": {
+      "deciding": [],
+      "label": "CANNOT_RECOGNIZE",
+      "rule": "nothing_judged"
+     }
+    }
+   },
+   {
+    "gold": "NO_MISINFO",
+    "gold_scoped": "NO_MISINFO",
+    "no_ocr": {
+     "R0": {
+      "deciding": [
+       "c7"
+      ],
+      "label": "MISINFO",
+      "rule": "endorsed_contradicted"
+     },
+     "R1": {
+      "deciding": [
+       "c7"
+      ],
+      "label": "MISINFO",
+      "rule": "endorsed_contradicted"
+     },
+     "R3": {
+      "deciding": [
+       "c7"
+      ],
+      "label": "MISINFO",
+      "rule": "endorsed_contradicted"
+     },
+     "R4": {
+      "deciding": [
+       "c7"
+      ],
+      "label": "MISINFO",
+      "rule": "endorsed_contradicted"
+     },
+     "cf_gold_v1": {
+      "deciding": [
+       "c7"
+      ],
+      "label": "MISINFO",
+      "rule": "endorsed_contradicted"
+     },
+     "cf_gold_v2": {
+      "deciding": [
+       "c7"
+      ],
+      "label": "MISINFO",
+      "rule": "endorsed_contradicted"
+     }
+    },
+    "ocr": {
+     "answers_cite_ocr": {
+      "c10": [
+       "o29"
+      ],
+      "c12": [
+       "o32",
+       "o33"
+      ],
+      "c13": [
+       "o34"
+      ],
+      "c14": [
+       "o35"
+      ],
+      "c15": [
+       "o36",
+       "o37"
+      ],
+      "c17": [
+       "o42",
+       "o43"
+      ],
+      "c2": [
+       "o5",
+       "o6"
+      ],
+      "c4": [
+       "o9"
+      ],
+      "c5": [
+       "o10",
+       "o11"
+      ],
+      "c6": [
+       "o12",
+       "o13"
+      ],
+      "c7": [
+       "o14"
+      ],
+      "c8": [
+       "o15",
+       "o16",
+       "o17"
+      ]
+     },
+     "claims": 17,
+     "dropped_were_selected": [],
+     "frame_cites_ocr": [],
+     "mixed_kept": [
+      "c1",
+      "c2",
+      "c3",
+      "c4",
+      "c5",
+      "c6",
+      "c7",
+      "c8",
+      "c9",
+      "c10",
+      "c11",
+      "c12",
+      "c13",
+      "c14",
+      "c15",
+      "c16",
+      "c17"
+     ],
+     "ocr_only_dropped": [],
+     "topic_cites_ocr": []
+    },
+    "ocr_segments_in_input": 43,
+    "paid_rerun": {
+     "reasons": [
+      "deciding claims grounded in or answered from screen text: c7"
+     ],
+     "verdict": "paid re-run needed"
+    },
+    "screen_only_gold": [],
+    "speech": {
+     "duration_seconds": 113.01,
+     "usable": true,
+     "words": 308
+    },
+    "video_id": "v71",
+    "with_ocr": {
+     "R0": {
+      "deciding": [
+       "c7"
+      ],
+      "label": "MISINFO",
+      "rule": "endorsed_contradicted"
+     },
+     "R1": {
+      "deciding": [
+       "c7"
+      ],
+      "label": "MISINFO",
+      "rule": "endorsed_contradicted"
+     },
+     "R3": {
+      "deciding": [
+       "c7"
+      ],
+      "label": "MISINFO",
+      "rule": "endorsed_contradicted"
+     },
+     "R4": {
+      "deciding": [
+       "c7"
+      ],
+      "label": "MISINFO",
+      "rule": "endorsed_contradicted"
+     },
+     "cf_gold_v1": {
+      "deciding": [
+       "c7"
+      ],
+      "label": "MISINFO",
+      "rule": "endorsed_contradicted"
+     },
+     "cf_gold_v2": {
+      "deciding": [
+       "c7"
+      ],
+      "label": "MISINFO",
+      "rule": "endorsed_contradicted"
+     }
+    }
+   },
+   {
+    "gold": "MISINFO",
+    "gold_scoped": "MISINFO",
+    "no_ocr": {
+     "R0": {
+      "deciding": [
+       "c3",
+       "c4"
+      ],
+      "label": "MISINFO",
+      "rule": "endorsed_contradicted"
+     },
+     "R1": {
+      "deciding": [
+       "c3",
+       "c4"
+      ],
+      "label": "MISINFO",
+      "rule": "endorsed_contradicted"
+     },
+     "R3": {
+      "deciding": [
+       "c3",
+       "c4"
+      ],
+      "label": "MISINFO",
+      "rule": "endorsed_contradicted"
+     },
+     "R4": {
+      "deciding": [
+       "c3",
+       "c4"
+      ],
+      "label": "MISINFO",
+      "rule": "endorsed_contradicted"
+     },
+     "cf_gold_v1": {
+      "deciding": [
+       "c3",
+       "c4"
+      ],
+      "label": "MISINFO",
+      "rule": "endorsed_contradicted"
+     },
+     "cf_gold_v2": {
+      "deciding": [
+       "c3",
+       "c4"
+      ],
+      "label": "MISINFO",
+      "rule": "endorsed_contradicted"
+     }
+    },
+    "ocr": {
+     "answers_cite_ocr": {},
+     "claims": 5,
+     "dropped_were_selected": [],
+     "frame_cites_ocr": [],
+     "mixed_kept": [
+      "c2",
+      "c3",
+      "c4",
+      "c5"
+     ],
+     "ocr_only_dropped": [],
+     "topic_cites_ocr": []
+    },
+    "ocr_segments_in_input": 10,
+    "paid_rerun": {
+     "reasons": [
+      "deciding claims grounded in or answered from screen text: c3, c4"
+     ],
+     "verdict": "paid re-run needed"
+    },
+    "screen_only_gold": [],
+    "speech": {
+     "duration_seconds": 31.51,
+     "usable": true,
+     "words": 120
+    },
+    "video_id": "v88",
+    "with_ocr": {
+     "R0": {
+      "deciding": [
+       "c3",
+       "c4"
+      ],
+      "label": "MISINFO",
+      "rule": "endorsed_contradicted"
+     },
+     "R1": {
+      "deciding": [
+       "c3",
+       "c4"
+      ],
+      "label": "MISINFO",
+      "rule": "endorsed_contradicted"
+     },
+     "R3": {
+      "deciding": [
+       "c3",
+       "c4"
+      ],
+      "label": "MISINFO",
+      "rule": "endorsed_contradicted"
+     },
+     "R4": {
+      "deciding": [
+       "c3",
+       "c4"
+      ],
+      "label": "MISINFO",
+      "rule": "endorsed_contradicted"
+     },
+     "cf_gold_v1": {
+      "deciding": [
+       "c3",
+       "c4"
+      ],
+      "label": "MISINFO",
+      "rule": "endorsed_contradicted"
+     },
+     "cf_gold_v2": {
+      "deciding": [
+       "c3",
+       "c4"
+      ],
+      "label": "MISINFO",
+      "rule": "endorsed_contradicted"
+     }
+    }
+   },
+   {
+    "gold": "MISINFO",
+    "gold_scoped": "MISINFO",
+    "no_ocr": {
+     "R0": {
+      "deciding": [
+       "c1",
+       "c3"
+      ],
+      "label": "MISINFO",
+      "rule": "endorsed_contradicted"
+     },
+     "R1": {
+      "deciding": [
+       "c1",
+       "c3"
+      ],
+      "label": "MISINFO",
+      "rule": "endorsed_contradicted"
+     },
+     "R3": {
+      "deciding": [
+       "c1",
+       "c3"
+      ],
+      "label": "MISINFO",
+      "rule": "endorsed_contradicted"
+     },
+     "R4": {
+      "deciding": [
+       "c1",
+       "c3"
+      ],
+      "label": "MISINFO",
+      "rule": "endorsed_contradicted"
+     },
+     "cf_gold_v1": {
+      "deciding": [
+       "c1",
+       "c3"
+      ],
+      "label": "MISINFO",
+      "rule": "endorsed_contradicted"
+     },
+     "cf_gold_v2": {
+      "deciding": [
+       "c1",
+       "c3"
+      ],
+      "label": "MISINFO",
+      "rule": "endorsed_contradicted"
+     }
+    },
+    "ocr": {
+     "answers_cite_ocr": {
+      "c1": [
+       "o3",
+       "o4",
+       "o5"
+      ],
+      "c2": [
+       "o6",
+       "o20"
+      ],
+      "c3": [
+       "o9",
+       "o10"
+      ],
+      "c4": [
+       "o10"
+      ],
+      "c5": [
+       "o11",
+       "o14",
+       "o15",
+       "o16",
+       "o17"
+      ]
+     },
+     "claims": 10,
+     "dropped_were_selected": [],
+     "frame_cites_ocr": [
+      "o19"
+     ],
+     "mixed_kept": [
+      "c1",
+      "c2",
+      "c3",
+      "c4",
+      "c5"
+     ],
+     "ocr_only_dropped": [
+      "c6",
+      "c7",
+      "c8",
+      "c9",
+      "c10"
+     ],
+     "topic_cites_ocr": []
+    },
+    "ocr_segments_in_input": 21,
+    "paid_rerun": {
+     "reasons": [
+      "OCR-only claims removed: c6, c7, c8, c9, c10",
+      "deciding claims grounded in or answered from screen text: c1, c3",
+      "the video frame cites on-screen segments"
+     ],
+     "verdict": "paid re-run needed"
+    },
+    "screen_only_gold": [],
+    "speech": {
+     "duration_seconds": 61.23,
+     "usable": true,
+     "words": 103
+    },
+    "video_id": "v122",
+    "with_ocr": {
+     "R0": {
+      "deciding": [
+       "c1",
+       "c3"
+      ],
+      "label": "MISINFO",
+      "rule": "endorsed_contradicted"
+     },
+     "R1": {
+      "deciding": [
+       "c1",
+       "c3"
+      ],
+      "label": "MISINFO",
+      "rule": "endorsed_contradicted"
+     },
+     "R3": {
+      "deciding": [
+       "c1",
+       "c3"
+      ],
+      "label": "MISINFO",
+      "rule": "endorsed_contradicted"
+     },
+     "R4": {
+      "deciding": [
+       "c1",
+       "c3"
+      ],
+      "label": "MISINFO",
+      "rule": "endorsed_contradicted"
+     },
+     "cf_gold_v1": {
+      "deciding": [
+       "c1",
+       "c3"
+      ],
+      "label": "MISINFO",
+      "rule": "endorsed_contradicted"
+     },
+     "cf_gold_v2": {
+      "deciding": [
+       "c1",
+       "c3"
+      ],
+      "label": "MISINFO",
+      "rule": "endorsed_contradicted"
+     }
+    }
+   },
+   {
+    "gold": "CANNOT_RECOGNIZE",
+    "gold_scoped": "CANNOT_RECOGNIZE",
+    "no_ocr": {
+     "R0": {
+      "deciding": [
+       "c4"
+      ],
+      "label": "CANNOT_RECOGNIZE",
+      "rule": "refuted_unsettled"
+     },
+     "R1": {
+      "deciding": [
+       "c4"
+      ],
+      "label": "CANNOT_RECOGNIZE",
+      "rule": "refuted_unsettled"
+     },
+     "R3": {
+      "deciding": [
+       "c4"
+      ],
+      "label": "CANNOT_RECOGNIZE",
+      "rule": "refuted_unsettled"
+     },
+     "R4": {
+      "deciding": [
+       "c4"
+      ],
+      "label": "CANNOT_RECOGNIZE",
+      "rule": "refuted_unsettled"
+     },
+     "cf_gold_v1": {
+      "deciding": [
+       "c4"
+      ],
+      "label": "CANNOT_RECOGNIZE",
+      "rule": "refuted_unsettled"
+     },
+     "cf_gold_v2": {
+      "deciding": [
+       "c4"
+      ],
+      "label": "CANNOT_RECOGNIZE",
+      "rule": "refuted_unsettled"
+     }
+    },
+    "ocr": {
+     "answers_cite_ocr": {},
+     "claims": 6,
+     "dropped_were_selected": [],
+     "frame_cites_ocr": [],
+     "mixed_kept": [
+      "c1",
+      "c3"
+     ],
+     "ocr_only_dropped": [],
+     "topic_cites_ocr": [
+      "o7"
+     ]
+    },
+    "ocr_segments_in_input": 34,
+    "paid_rerun": {
+     "reasons": [
+      "claims were extracted from an input with screen text"
+     ],
+     "verdict": "paid re-run advised (extraction saw screen text)"
+    },
+    "screen_only_gold": [],
+    "speech": {
+     "duration_seconds": 90.03,
+     "usable": true,
+     "words": 318
+    },
+    "video_id": "v94",
+    "with_ocr": {
+     "R0": {
+      "deciding": [
+       "c4"
+      ],
+      "label": "CANNOT_RECOGNIZE",
+      "rule": "refuted_unsettled"
+     },
+     "R1": {
+      "deciding": [
+       "c4"
+      ],
+      "label": "CANNOT_RECOGNIZE",
+      "rule": "refuted_unsettled"
+     },
+     "R3": {
+      "deciding": [
+       "c4"
+      ],
+      "label": "CANNOT_RECOGNIZE",
+      "rule": "refuted_unsettled"
+     },
+     "R4": {
+      "deciding": [
+       "c4"
+      ],
+      "label": "CANNOT_RECOGNIZE",
+      "rule": "refuted_unsettled"
+     },
+     "cf_gold_v1": {
+      "deciding": [
+       "c4"
+      ],
+      "label": "CANNOT_RECOGNIZE",
+      "rule": "refuted_unsettled"
+     },
+     "cf_gold_v2": {
+      "deciding": [
+       "c4"
+      ],
+      "label": "CANNOT_RECOGNIZE",
+      "rule": "refuted_unsettled"
+     }
+    }
+   },
+   {
+    "gold": "MISINFO",
+    "gold_scoped": "MISINFO",
+    "no_ocr": {
+     "R0": {
+      "deciding": [
+       "c1",
+       "c4"
+      ],
+      "label": "MISINFO",
+      "rule": "endorsed_contradicted"
+     },
+     "R1": {
+      "deciding": [
+       "c1",
+       "c4"
+      ],
+      "label": "MISINFO",
+      "rule": "endorsed_contradicted"
+     },
+     "R3": {
+      "deciding": [
+       "c1",
+       "c4"
+      ],
+      "label": "MISINFO",
+      "rule": "endorsed_contradicted"
+     },
+     "R4": {
+      "deciding": [
+       "c1",
+       "c4"
+      ],
+      "label": "MISINFO",
+      "rule": "endorsed_contradicted"
+     },
+     "cf_gold_v1": {
+      "deciding": [
+       "c1",
+       "c4"
+      ],
+      "label": "MISINFO",
+      "rule": "endorsed_contradicted"
+     },
+     "cf_gold_v2": {
+      "deciding": [
+       "c1",
+       "c4"
+      ],
+      "label": "MISINFO",
+      "rule": "endorsed_contradicted"
+     }
+    },
+    "ocr": {
+     "answers_cite_ocr": {
+      "c4": [
+       "o5"
+      ]
+     },
+     "claims": 4,
+     "dropped_were_selected": [],
+     "frame_cites_ocr": [],
+     "mixed_kept": [
+      "c4"
+     ],
+     "ocr_only_dropped": [],
+     "topic_cites_ocr": []
+    },
+    "ocr_segments_in_input": 9,
+    "paid_rerun": {
+     "reasons": [
+      "deciding claims grounded in or answered from screen text: c4"
+     ],
+     "verdict": "paid re-run needed"
+    },
+    "screen_only_gold": [],
+    "speech": {
+     "duration_seconds": 112.69,
+     "usable": true,
+     "words": 331
+    },
+    "video_id": "v78",
+    "with_ocr": {
+     "R0": {
+      "deciding": [
+       "c1",
+       "c4"
+      ],
+      "label": "MISINFO",
+      "rule": "endorsed_contradicted"
+     },
+     "R1": {
+      "deciding": [
+       "c1",
+       "c4"
+      ],
+      "label": "MISINFO",
+      "rule": "endorsed_contradicted"
+     },
+     "R3": {
+      "deciding": [
+       "c1",
+       "c4"
+      ],
+      "label": "MISINFO",
+      "rule": "endorsed_contradicted"
+     },
+     "R4": {
+      "deciding": [
+       "c1",
+       "c4"
+      ],
+      "label": "MISINFO",
+      "rule": "endorsed_contradicted"
+     },
+     "cf_gold_v1": {
+      "deciding": [
+       "c1",
+       "c4"
+      ],
+      "label": "MISINFO",
+      "rule": "endorsed_contradicted"
+     },
+     "cf_gold_v2": {
+      "deciding": [
+       "c1",
+       "c4"
+      ],
+      "label": "MISINFO",
+      "rule": "endorsed_contradicted"
+     }
+    }
+   },
+   {
+    "gold": "MISINFO",
+    "gold_scoped": "MISINFO",
+    "no_ocr": {
+     "R0": {
+      "deciding": [
+       "c3"
+      ],
+      "label": "NO_MISINFO",
+      "rule": "judged_nothing_false_endorsed"
+     },
+     "R1": {
+      "deciding": [
+       "c3"
+      ],
+      "label": "NO_MISINFO",
+      "rule": "judged_nothing_false_endorsed"
+     },
+     "R3": {
+      "deciding": [
+       "c3"
+      ],
+      "label": "NO_MISINFO",
+      "rule": "judged_nothing_false_endorsed"
+     },
+     "R4": {
+      "deciding": [
+       "c3"
+      ],
+      "label": "NO_MISINFO",
+      "rule": "judged_nothing_false_endorsed"
+     },
+     "cf_gold_v1": {
+      "deciding": [
+       "c2"
+      ],
+      "label": "MISINFO",
+      "rule": "endorsed_contradicted"
+     },
+     "cf_gold_v2": {
+      "deciding": [
+       "c2"
+      ],
+      "label": "MISINFO",
+      "rule": "endorsed_contradicted"
+     }
+    },
+    "ocr": {
+     "answers_cite_ocr": {},
+     "claims": 8,
+     "dropped_were_selected": [],
+     "frame_cites_ocr": [],
+     "mixed_kept": [
+      "c1"
+     ],
+     "ocr_only_dropped": [],
+     "topic_cites_ocr": []
+    },
+    "ocr_segments_in_input": 3,
+    "paid_rerun": {
+     "reasons": [
+      "claims were extracted from an input with screen text"
+     ],
+     "verdict": "paid re-run advised (extraction saw screen text)"
+    },
+    "screen_only_gold": [],
+    "speech": {
+     "duration_seconds": 53.89,
+     "usable": true,
+     "words": 175
+    },
+    "video_id": "v87",
+    "with_ocr": {
+     "R0": {
+      "deciding": [
+       "c3"
+      ],
+      "label": "NO_MISINFO",
+      "rule": "judged_nothing_false_endorsed"
+     },
+     "R1": {
+      "deciding": [
+       "c3"
+      ],
+      "label": "NO_MISINFO",
+      "rule": "judged_nothing_false_endorsed"
+     },
+     "R3": {
+      "deciding": [
+       "c3"
+      ],
+      "label": "NO_MISINFO",
+      "rule": "judged_nothing_false_endorsed"
+     },
+     "R4": {
+      "deciding": [
+       "c3"
+      ],
+      "label": "NO_MISINFO",
+      "rule": "judged_nothing_false_endorsed"
+     },
+     "cf_gold_v1": {
+      "deciding": [
+       "c2"
+      ],
+      "label": "MISINFO",
+      "rule": "endorsed_contradicted"
+     },
+     "cf_gold_v2": {
+      "deciding": [
+       "c2"
+      ],
+      "label": "MISINFO",
+      "rule": "endorsed_contradicted"
+     }
+    }
+   },
+   {
+    "gold": "MISINFO",
+    "gold_scoped": "MISINFO",
+    "no_ocr": {
+     "R0": {
+      "deciding": [
+       "c1"
+      ],
+      "label": "MISINFO",
+      "rule": "endorsed_contradicted"
+     },
+     "R1": {
+      "deciding": [
+       "c1"
+      ],
+      "label": "MISINFO",
+      "rule": "endorsed_contradicted"
+     },
+     "R3": {
+      "deciding": [
+       "c1"
+      ],
+      "label": "MISINFO",
+      "rule": "endorsed_contradicted"
+     },
+     "R4": {
+      "deciding": [
+       "c1"
+      ],
+      "label": "MISINFO",
+      "rule": "endorsed_contradicted"
+     },
+     "cf_gold_v1": {
+      "deciding": [
+       "c1"
+      ],
+      "label": "NO_MISINFO",
+      "rule": "judged_nothing_false_endorsed"
+     },
+     "cf_gold_v2": {
+      "deciding": [
+       "c1"
+      ],
+      "label": "NO_MISINFO",
+      "rule": "judged_nothing_false_endorsed"
+     }
+    },
+    "ocr": {
+     "answers_cite_ocr": {
+      "c12": [
+       "o23"
+      ],
+      "c13": [
+       "o25"
+      ],
+      "c2": [
+       "o5",
+       "o6"
+      ],
+      "c3": [
+       "o7"
+      ],
+      "c4": [
+       "o8",
+       "o9"
+      ],
+      "c5": [
+       "o10"
+      ],
+      "c6": [
+       "o11"
+      ],
+      "c7": [
+       "o13",
+       "o14"
+      ],
+      "c8": [
+       "o15"
+      ],
+      "c9": [
+       "o16",
+       "o17"
+      ]
+     },
+     "claims": 13,
+     "dropped_were_selected": [],
+     "frame_cites_ocr": [],
+     "mixed_kept": [
+      "c1",
+      "c2",
+      "c3",
+      "c4",
+      "c5",
+      "c6",
+      "c7",
+      "c8",
+      "c9",
+      "c11",
+      "c12",
+      "c13"
+     ],
+     "ocr_only_dropped": [],
+     "topic_cites_ocr": []
+    },
+    "ocr_segments_in_input": 26,
+    "paid_rerun": {
+     "reasons": [
+      "deciding claims grounded in or answered from screen text: c1"
+     ],
+     "verdict": "paid re-run needed"
+    },
+    "screen_only_gold": [],
+    "speech": {
+     "duration_seconds": 61.79,
+     "usable": true,
+     "words": 157
+    },
+    "video_id": "v21",
+    "with_ocr": {
+     "R0": {
+      "deciding": [
+       "c1"
+      ],
+      "label": "MISINFO",
+      "rule": "endorsed_contradicted"
+     },
+     "R1": {
+      "deciding": [
+       "c1"
+      ],
+      "label": "MISINFO",
+      "rule": "endorsed_contradicted"
+     },
+     "R3": {
+      "deciding": [
+       "c1"
+      ],
+      "label": "MISINFO",
+      "rule": "endorsed_contradicted"
+     },
+     "R4": {
+      "deciding": [
+       "c1"
+      ],
+      "label": "MISINFO",
+      "rule": "endorsed_contradicted"
+     },
+     "cf_gold_v1": {
+      "deciding": [
+       "c1"
+      ],
+      "label": "NO_MISINFO",
+      "rule": "judged_nothing_false_endorsed"
+     },
+     "cf_gold_v2": {
+      "deciding": [
+       "c1"
+      ],
+      "label": "NO_MISINFO",
+      "rule": "judged_nothing_false_endorsed"
+     }
+    }
+   }
+  ]
+ },
+ "inputs": {
+  "exclude_no_audio": true,
+  "include_ocr": false,
+  "note": "stored states were made WITH OCR text; only OCR-only claims are removed"
+ },
+ "model_calls": 0,
+ "network": "blocked during the replay; provider keys removed",
+ "revisions": {
+  "code": "17fdbfc1eb57ce4b234044db8e08ec1934fbf8da",
+  "t78": "a09ea866734af2f3c22285922ba483615fccd74e",
+  "t80": "63dc640d0ef5326799037f282d30256ee7338d3a"
+ },
+ "scope": {
+  "excluded_no_audio": [
+   {
+    "case_tags": "screen_only;other_language;multi_claim",
+    "duration_seconds": 5.04,
+    "gold": "NO_MISINFO",
+    "reason": "out_of_scope:no_audio",
+    "speech_words": 0,
+    "video_id": "v100"
+   },
+   {
+    "case_tags": "screen_only;other_language;single_claim",
+    "duration_seconds": 30.35,
+    "gold": "NO_MISINFO",
+    "reason": "out_of_scope:no_audio",
+    "speech_words": 0,
+    "video_id": "v110"
+   },
+   {
+    "case_tags": "satire;no_claims",
+    "duration_seconds": 30.21,
+    "gold": "CANNOT_RECOGNIZE",
+    "reason": "out_of_scope:no_audio",
+    "speech_words": 0,
+    "video_id": "v144"
+   },
+   {
+    "case_tags": "no_claims",
+    "duration_seconds": 14.33,
+    "gold": "CANNOT_RECOGNIZE",
+    "reason": "out_of_scope:no_audio",
+    "speech_words": 0,
+    "video_id": "v146"
+   }
+  ],
+  "in_scope_tune_videos": 48,
+  "scored_videos": 44,
+  "screen_only_claims": [
+   {
+    "claim_ids": [
+     "c6",
+     "c7",
+     "c8",
+     "c9",
+     "c10",
+     "c11",
+     "c12",
+     "c13",
+     "c14",
+     "c15",
+     "c16",
+     "c17"
+    ],
+    "claims_left": 5,
+    "excluded_no_audio": false,
+    "labelled_gold": "MISINFO",
+    "scored_gold": "CANNOT_RECOGNIZE",
+    "video_id": "v36"
+   },
+   {
+    "claim_ids": [
+     "c3"
+    ],
+    "claims_left": 2,
+    "excluded_no_audio": false,
+    "labelled_gold": "CANNOT_RECOGNIZE",
+    "scored_gold": "CANNOT_RECOGNIZE",
+    "video_id": "v92"
+   },
+   {
+    "claim_ids": [
+     "c1",
+     "c2",
+     "c3"
+    ],
+    "claims_left": 0,
+    "excluded_no_audio": true,
+    "labelled_gold": "NO_MISINFO",
+    "scored_gold": "CANNOT_RECOGNIZE",
+    "video_id": "v100"
+   }
+  ],
+  "screen_only_claims_in_scored_videos": 13,
+  "screen_only_claims_total": 16
+ },
+ "split": "tune"
+}

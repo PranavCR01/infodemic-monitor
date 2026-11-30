@@ -401,6 +401,19 @@ def reference_searcher(settings: Any, cache: Any = None) -> Any:
     )
 
 
+def apply_label_policy(routing: Any) -> dict:
+    """T75: set the label-rule switches from ``routing.label_policy`` (``config/routing.yaml``)
+    and check the prompts that policy needs. A policy whose prompts are not routed is a
+    configuration error at start-up, not a mid-run surprise. Returns the switches set."""
+    from app.core.graph import routing as rt
+
+    name = getattr(routing, "label_policy", rt.DEFAULT_LABEL_POLICY)
+    problems = rt.check_label_policy_prompts(name, {k: v.prompt for k, v in routing.steps.items()})
+    if problems:
+        raise ValueError("label_policy prompts not routed: " + "; ".join(problems))
+    return rt.apply_label_policy(name)
+
+
 def build_graph_provider(settings: Any = None, *, checkpointer: Any = None) -> GraphProvider:
     """The production wiring, from settings: routed models (``config/routing.yaml``)
     through real provider clients, PubMed through the guarded client, the single-call
@@ -416,6 +429,7 @@ def build_graph_provider(settings: Any = None, *, checkpointer: Any = None) -> G
     from app.core.routing.version import analysis_version, routing_snapshot
 
     routing = load_routing()
+    apply_label_policy(routing)  # T75: label_policy in routing.yaml sets every label-rule switch
     router = ModelRouter(routing, default_clients(
         anthropic_api_key=settings.ANTHROPIC_API_KEY, openai_api_key=settings.OPENAI_API_KEY,
         timeout=settings.GRAPH_MODEL_TIMEOUT_SECONDS,

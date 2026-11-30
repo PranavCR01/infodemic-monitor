@@ -162,6 +162,8 @@ export const DECISION_RULE_TEXT: Record<string, string> = {
   no_claims: "No checkable health claims were found in the video.",
   // T67 (3): the verifier failed for at least half of the checkable claims.
   analysis_incomplete: "The evidence check could not run for most of the claims, so the video could not be assessed.",
+  // T82: no usable speech (switch routing.NO_AUDIO_OUT_OF_SCOPE). Mirrors backend review_reasons.py.
+  "out_of_scope:no_audio": "This video has no speech, so it is outside what the monitor analyses.",
 };
 
 // ---------------------------------------------------------------- evidence levels
@@ -328,6 +330,20 @@ export const REVIEW_REASONS: Record<string, string> = {
   // T69: judge:contradiction_context_mismatch:<cid>. Off by default (routing.CONTEXT_MISMATCH_RULE).
   contradiction_context_mismatch:
     "The evidence against this claim comes only from reviews or modelling about a different population or exposure setting, so it did not decide the label on its own.",
+  // T70: judge:softened_by_context:<cid>. Off by default (routing.CLAIM_CONTEXT).
+  softened_by_context:
+    "The evidence contradicts this claim as worded, but not as the video means it in context, so it did not decide the label. Check the context it was judged in.",
+  // T75 (label_policy v2): the claim did not decide the label. Mirrors backend review_reasons.py.
+  partly_inaccurate:
+    "The evidence contradicts this claim, but it is a side point rather than one of the video's main claims, so it did not decide the label.",
+  contested_contradiction: "Credible sources disagree about this claim, so the evidence against it did not decide the label.",
+  evidence_not_applicable:
+    "The evidence against this claim is about a different population or setting, so it did not decide the label.",
+  // T75: video-level; the label is unchanged.
+  frame_disagrees:
+    "How the video presents its claims as a whole does not fit the label. Check the speaker's stance on the claims that decided it.",
+  // T82: the video has no usable speech. The whole code is the rule (see reasonRule).
+  "out_of_scope:no_audio": "This video has no speech, so it is outside what the monitor analyses.",
   // judge:<flag>
   mixed_video: "The video both spreads and corrects false claims.",
   unclear_stance_contradicted: "A false claim is made, but the speaker's position on it is unclear.",
@@ -340,14 +356,121 @@ export const REVIEW_REASONS: Record<string, string> = {
 
 const GENERIC_REASON = "Flagged for a person to check.";
 
-/** The rule name of a stored reason: `weak_evidence:c1` → weak_evidence; `judge:possible_debunk:c2` → possible_debunk. */
+/**
+ * The rule name of a stored reason: `weak_evidence:c1` → weak_evidence; `judge:possible_debunk:c2` → possible_debunk.
+ * T82: `out_of_scope:<what>` (also as `judge:out_of_scope:<what>`) keeps its scope (`out_of_scope:no_audio`), since the scope is the reason.
+ */
 export function reasonRule(code: string): string {
-  const [head, rest] = [code.split(":")[0], code.split(":").slice(1)];
-  return head === "judge" && rest.length > 0 ? rest[0] : head;
+  const parts = code.split(":");
+  const [head, ...rest] = parts[0] === "judge" && parts.length > 1 ? parts.slice(1) : parts;
+  return head === "out_of_scope" && rest.length > 0 ? `${head}:${rest[0]}` : head;
 }
 
 export function reasonText(code: string): string {
   return REVIEW_REASONS[reasonRule(code)] ?? GENERIC_REASON;
+}
+
+// ---------------------------------------------------------------- review-reason groups (T77)
+
+/**
+ * The result page shows review reasons in a few plain-language groups, each with a
+ * count, instead of one chip per claim per reason. Grouping only: every reason is
+ * still listed when its group is opened.
+ */
+export type ReasonGroupKey = "scope" | "evidence" | "second_check" | "setting" | "incomplete" | "speaker" | "other";
+
+/** Display order. `other` is last and catches every code not in REASON_GROUP_OF. */
+export const REASON_GROUPS: { key: ReasonGroupKey; title: string }[] = [
+  { key: "scope", title: "Outside what the monitor analyses" },
+  { key: "evidence", title: "The evidence was thin, missing or mixed" },
+  { key: "setting", title: "The evidence doesn't match the claim's setting" },
+  { key: "second_check", title: "A second check disagreed or asked for a person" },
+  { key: "speaker", title: "The speaker's position needs a person's check" },
+  { key: "incomplete", title: "The analysis was incomplete" },
+  { key: "other", title: "Other reasons" },
+];
+
+/**
+ * Rule name (see `reasonRule`) → group. A new backend code shows up under "Other
+ * reasons" until it is added here; it is never dropped.
+ */
+export const REASON_GROUP_OF: Record<string, Exclude<ReasonGroupKey, "other">> = {
+  weak_evidence: "evidence",
+  weak_study_types: "evidence",
+  conflicting_evidence: "evidence",
+  mixed_evidence: "evidence",
+  high_risk_uncertain: "evidence",
+  unproven_claim: "evidence",
+  nothing_judged: "evidence",
+  main_claims_unchecked: "evidence",
+  thin_contradiction: "evidence",
+  partly_inaccurate: "evidence",
+  contested_contradiction: "evidence",
+  evidence_not_applicable: "setting",
+  contradiction_context_mismatch: "setting",
+  softened_by_context: "setting",
+  critic_escalated: "second_check",
+  second_check_disagreed: "second_check",
+  validation_failed: "second_check",
+  low_confidence: "second_check",
+  unclear_stance: "speaker",
+  unclear_stance_contradicted: "speaker",
+  false_claim_not_refuted: "speaker",
+  mixed_video: "speaker",
+  denies_supported: "speaker",
+  possible_debunk: "speaker",
+  frame_disagrees: "speaker",
+  analysis_incomplete: "incomplete",
+  verification_failed: "incomplete",
+  budget_exhausted: "incomplete",
+  guardrail: "incomplete",
+  // T82: the video has no usable speech.
+  "out_of_scope:no_audio": "scope",
+  // user_requested and prompt_injection_suspected stay under "Other reasons".
+};
+
+export function reasonGroup(code: string): ReasonGroupKey {
+  return REASON_GROUP_OF[reasonRule(code)] ?? "other";
+}
+
+/**
+ * Reasons in display groups: only non-empty groups, in REASON_GROUPS order, each
+ * keeping the reasons' original order. Every input reason is in exactly one group.
+ */
+export function groupReasons<T extends { code: string }>(reasons: readonly T[]): { key: ReasonGroupKey; title: string; items: T[] }[] {
+  const by = new Map<ReasonGroupKey, T[]>();
+  for (const r of reasons) {
+    const k = reasonGroup(r.code);
+    by.set(k, [...(by.get(k) ?? []), r]);
+  }
+  return REASON_GROUPS.filter((g) => by.has(g.key)).map((g) => ({ ...g, items: by.get(g.key)! }));
+}
+
+// ---------------------------------------------------------------- quiet claims (T77)
+
+/** Verdicts that settle nothing: their claim cards are shown collapsed, after the others. */
+export const QUIET_VERDICTS: readonly Verdict[] = ["INSUFFICIENT_EVIDENCE", "NOT_VERIFIABLE"];
+
+/**
+ * A claim card is "quiet" (collapsed, lower weight, listed last) when its verdict
+ * settles nothing, or it has no verdict at all. A claim that decided the label is
+ * never quiet. Unknown verdict values (parsed to null) count as no verdict.
+ */
+export function isQuietClaim(c: { verdict: Verdict | null; deciding: boolean }): boolean {
+  return !c.deciding && (c.verdict === null || QUIET_VERDICTS.includes(c.verdict));
+}
+
+/** T75: what an unverified claim card says instead of a verdict. */
+export const NOT_CHECKED = "Not checked";
+export const NOT_SELECTED = "Not checked: not one of the video's main claims";
+export function uncheckedText(c: { notSelected?: boolean }): string {
+  return c.notSelected ? NOT_SELECTED : NOT_CHECKED;
+}
+
+/** Claim-list order: deciding claims, then other settled claims, then quiet ones; time order within each. */
+export function orderClaims<T extends { verdict: Verdict | null; deciding: boolean }>(claims: readonly T[]): T[] {
+  const rank = (c: T) => (c.deciding ? 0 : isQuietClaim(c) ? 2 : 1);
+  return claims.map((c, i) => ({ c, i })).sort((a, b) => rank(a.c) - rank(b.c) || a.i - b.i).map(({ c }) => c);
 }
 
 // ---------------------------------------------------------------- "what this means"

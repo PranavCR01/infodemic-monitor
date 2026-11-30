@@ -10,7 +10,7 @@ from __future__ import annotations
 from datetime import datetime
 from typing import Any, Literal, Optional
 
-from pydantic import BaseModel, Field
+from pydantic import BaseModel, Field, model_serializer
 
 from app.core.schemas.search_trail import SearchTrailView
 from app.services.review_reasons import ReasonView
@@ -88,6 +88,58 @@ class ClaimSeverityView(BaseModel):
     override: Optional[dict[str, Any]] = None
 
 
+class ContextItemView(BaseModel):
+    """One grounded piece of a claim's context (T70)."""
+
+    field: Literal["subject", "exposure", "amount", "population", "outcome"]
+    label: str  # plain words for the field ("exposure route or setting")
+    text: str
+    segment_ids: list[str] = Field(default_factory=list)
+
+
+class ClaimContextView(BaseModel):
+    """What the claim means in its video (T70, switch CLAIM_CONTEXT). Only grounded items
+    are shown; a universal claim was judged as stated."""
+
+    scope: Literal["specific", "universal"]
+    items: list[ContextItemView] = Field(default_factory=list)
+    dropped: list[str] = Field(default_factory=list)  # items dropped as ungrounded
+    video_topic: Optional[str] = None
+    # The verifier's structured answer, derived from its evidence_context field: do the
+    # papers study the claim's setting as meant? same / partial / different.
+    setting_match: Optional[Literal["same", "partial", "different"]] = None
+    softened: bool = False  # contradicted as worded, not as meant: set aside and reviewed
+    search_facets: list[dict[str, str]] = Field(default_factory=list)
+
+
+class StanceDetailView(BaseModel):
+    """The stance step's structured answers (T74, switch VERIFY_V5)."""
+
+    framing: Optional[Literal["direct", "myth_then_correction", "list_item", "screen_header",
+                              "quoted_other"]] = None
+    correction_segment_ids: list[str] = Field(default_factory=list)
+    stance_confidence: Optional[Literal["high", "low"]] = None
+    low_confidence: bool = False  # sent to review
+    post_check: Optional[str] = None  # the code check that rejected the answer (stance UNCLEAR)
+
+
+class VideoFrameView(BaseModel):
+    """How the whole video presents its claims (T74, switch VERIFY_V5): promoting,
+    myth_busting, testimonial, news_report, satire or mixed, with the segments it rests on.
+    A model's reading; it never decides a stance or a label by itself."""
+
+    frame: Literal["promoting", "myth_busting", "testimonial", "news_report", "satire", "mixed"]
+    segment_ids: list[str] = Field(default_factory=list)
+    rationale: str = ""
+
+
+# T70 fields, left out of the JSON when empty, so results without claim context (the
+# switch off) serialize exactly as before. T74's fields likewise (switch VERIFY_V5).
+_T70_OPTIONAL = ("context", "context_text", "quote_source", "screen_quote",
+                 "evidence_conflict", "verdict_adjustment", "stance_detail",
+                 "role", "check_worthy", "verification_status")
+
+
 class ClaimView(BaseModel):
     # unchanged fields (T11)
     claim_id: str
@@ -124,6 +176,33 @@ class ClaimView(BaseModel):
     speaker_quote_segment_ids: list[str] = Field(default_factory=list)
     # T65 (c): counts of the cited sources (``evidence``) by ``study_type`` and relation.
     study_type_counts: list[StudyTypeCountView] = Field(default_factory=list)
+    # T70 (switch CLAIM_CONTEXT): the claim's context and "In context: ..." line; and
+    # where the quote comes from: a screen-only claim is quoted from the screen ("On
+    # screen: ..."), never as "The speaker says". Omitted from the JSON when None.
+    context: Optional[ClaimContextView] = None
+    context_text: Optional[str] = None
+    quote_source: Optional[Literal["speech", "screen"]] = None
+    screen_quote: Optional[str] = None
+    # T74 (switch VERIFY_V5): do credible sources disagree (none / minor / material), which
+    # code post-check changed the verdict (contradicted_to_mixed / contradicted_to_insufficient),
+    # and the stance step's structured answers. Omitted from the JSON when None.
+    evidence_conflict: Optional[Literal["none", "minor", "material"]] = None
+    verdict_adjustment: Optional[Literal["contradicted_to_mixed", "contradicted_to_insufficient"]] = None
+    stance_detail: Optional[StanceDetailView] = None
+    # T75 (switch CLAIM_SELECTION): the claim's place in the video's argument, whether it is
+    # health-harm relevant, and whether it was checked ("checked") or left unverified by claim
+    # selection ("not_selected": shown as not checked). Omitted from the JSON when None.
+    role: Optional[Literal["thesis_or_recommendation", "supporting_fact", "aside", "quoted_or_opposing"]] = None
+    check_worthy: Optional[bool] = None
+    verification_status: Optional[Literal["checked", "not_selected"]] = None
+
+    @model_serializer(mode="wrap")
+    def _omit_empty_t70(self, handler):
+        data = handler(self)
+        for key in _T70_OPTIONAL:
+            if key in data and data[key] is None:
+                del data[key]
+        return data
 
 
 class ReviewView(BaseModel):
@@ -220,6 +299,16 @@ class JobResultResponse(BaseModel):
     current_job_id: Optional[str] = None
     is_current: bool = True
     latest_job: Optional[LatestJobView] = None
+    # T74 (switch VERIFY_V5): the video's rhetorical frame. Omitted from the JSON when None,
+    # so results without it serialize exactly as before.
+    video_frame: Optional[VideoFrameView] = None
+
+    @model_serializer(mode="wrap")
+    def _omit_empty_t74(self, handler):
+        data = handler(self)
+        if "video_frame" in data and data["video_frame"] is None:
+            del data["video_frame"]
+        return data
 
 
 class ClaimsResponse(BaseModel):

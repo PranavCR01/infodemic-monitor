@@ -32,12 +32,32 @@ rules find no concept in a claim.
   ``SearchRound`` per claim per round (the PubMed query run, hits, records after
   filters, whether it came from the cache, the references consulted, what the round
   added). It only observes: what is retrieved, merged and reranked is unchanged.
+- Claim context (T70, switch ``routing.CLAIM_CONTEXT``, off): a claim with grounded,
+  specific context is planned with it (``QueryPlanner.plan(claim_context=...)``): its
+  exposure route / setting, population and condition become extra rungs run first, and
+  the plan in the search trail records which. A universal claim is planned as stated.
 - A study the video cites (T57, §6): after find_study, ``rerank_evidence`` offers every
   verified cited-study record one claim holds (find_study's, or the citation lookup's
   best) to the video's other claims. Their reranker and the T49 on-topic check decide
   whether each keeps it; ``shared_study_trail`` records what was offered, from which
   claim (``shared_from``) and the outcome. No model call, no web search
   (``app.core.graph.shared_study``).
+- Retrieval v2 (T73, switch ``routing.RETRIEVAL_V2``, off): planning uses
+  ``app.core.retrieval.question`` (the claim as a PICO question completed from its T70
+  context, the bare claim words last); a claim's first round runs a bundle (Tier 1 review /
+  guideline filter of the question and its core, the question, the claim words), later rounds
+  the next rung at both tiers (``retrieval_v2_trail``); an injected fact-checker adds Tier 0
+  (``fact_check.py``, not wired: off); the reranker scores against the question, demotes
+  cause-vs-treatment drift and keeps up to 3 Tier 1 records; kept records without an abstract
+  get one by EFetch (``abstracts.py``); ``evidence_tiers`` records each kept record's tier.
+  With the switch off none of this runs and no v2 field is written.
+- Retrieval v3 (T81, switch ``routing.RETRIEVAL_V3``, off; only with v2 on): planning uses
+  ``app.core.retrieval.query_v3``. A universal claim's T70 subject / outcome may fill a side the
+  claim leaves empty (never its population, exposure or amount), else the video topic's single
+  intervention; free-text rungs that are stop words only, fragments or untranslated are not run
+  (the plan's ``v3`` block records them and the referents used); a rebuilt rung (intervention AND
+  the claim's leftover words) joins the first round; Tier 1 may fetch ``TIER1_DEPTH`` PMIDs (20).
+  The reranker scores against the same v3 frame. Off: byte-identical (``t81_off_fingerprint.py``).
 
 Use them by overriding the stubs:
 
@@ -51,6 +71,7 @@ from __future__ import annotations
 from typing import Optional
 from urllib.parse import urlsplit
 
+from app.core.graph import claim_context as cx
 from app.core.graph import routing as r
 from app.core.graph.nodes import NodeFn
 from app.core.graph.routing import Budgets, DEFAULT_BUDGETS
@@ -63,13 +84,24 @@ from app.core.graph.state import (
     SearchRound,
 )
 from app.core.graph.shared_study import share_cited_studies
+from app.core.retrieval.abstracts import AbstractFiller
 from app.core.retrieval.find_study import FindStudyStep
 from app.core.retrieval.library.fallback import LibraryFallback, merge_library_evidence, should_fire
 from app.core.retrieval.planning import QueryPlanner, SearchPlan
+from app.core.retrieval.question import QuestionPlanner, V2Plan
+from app.core.retrieval import query_v3 as qv3
+from app.core.retrieval.query_v3 import QuestionPlannerV3, referent_hint
 from app.core.retrieval.pubmed import PubMedClient
 from app.core.retrieval.references.search import ReferenceSearcher
 from app.core.retrieval.rerank import MAX_EVIDENCE_PER_CLAIM, Reranker
 from app.core.retrieval.retriever import EvidenceRetriever, merge_evidence
+from app.core.retrieval.tiers import (
+    EvidenceTier,
+    EvidenceTierTrail,
+    RetrievalV2Round,
+    V2Query,
+    evidence_tier,
+)
 
 
 def make_retrieval_nodes(
@@ -80,16 +112,59 @@ def make_retrieval_nodes(
     library: Optional[LibraryFallback] = None,
     references: Optional[ReferenceSearcher] = None,
     find_study: Optional[FindStudyStep] = None,
+    fact_checker=None,
+    abstract_filler: Optional[AbstractFiller] = None,
 ) -> dict[str, NodeFn]:
+    """``fact_checker`` (T73 Tier 0, e.g. ``fact_check.FactCheckClient``) and
+    ``abstract_filler`` are used only with ``routing.RETRIEVAL_V2`` on; with it on and no
+    filler given, one is built on the retriever's PubMed client."""
     planner = planner or QueryPlanner()
+    qplanner = QuestionPlanner(planner)
+    qplanner3 = QuestionPlannerV3(planner)  # T81, used only with routing.RETRIEVAL_V3 on
+    if abstract_filler is None and getattr(retriever, "client", None) is not None:
+        abstract_filler = AbstractFiller(retriever.client)
 
     def context_of(state: PipelineState) -> tuple[str, ...]:
         return tuple(c.claim_text for c in state.get("claims", []))
 
     def plan_for(state: PipelineState, claim) -> SearchPlan:
+        hint = cx.planner_hint(cx.context_of(state, claim.claim_id))  # T70: empty unless the switch is on
+        if hint:
+            return planner.plan(claim.claim_text, claim_kind=claim.claim_kind, context=context_of(state),
+                                claim_context=hint)
         return planner.plan(claim.claim_text, claim_kind=claim.claim_kind, context=context_of(state))
 
+    def plan_v2(state: PipelineState, claim) -> V2Plan:
+        if r.RETRIEVAL_V3:
+            return plan_v3(qplanner3, state, claim, context_of(state))
+        hint = cx.planner_hint(cx.context_of(state, claim.claim_id))
+        return qplanner.plan(claim.claim_text, claim_kind=claim.claim_kind, context=context_of(state),
+                             claim_context=hint)
+
+    def plan_retrieval_v2(state: PipelineState) -> dict:
+        queries = {cid: list(qs) for cid, qs in state.get("retrieval_queries", {}).items()}
+        claims = {c.claim_id: c for c in state.get("claims", [])}
+        critic = state.get("critic_results", {})
+        v2trail = state.get("retrieval_v2_trail", {})
+        for cid in r.claims_to_retrieve(state, budgets):
+            already = queries.get(cid, [])
+            ran = [*already, *(q.query for rnd in v2trail.get(cid, []) for q in rnd.queries)]
+            c = critic.get(cid)
+            suggestions = tuple(c.suggested_queries) if c is not None and c.decision.value == "RETRIEVE_MORE" else ()
+            try:
+                plan = plan_v2(state, claims[cid])
+            except Exception:  # noqa: BLE001 - planning helpers are optional; rules-only plan
+                plan = QuestionPlanner().plan(claims[cid].claim_text, claim_kind=claims[cid].claim_kind,
+                                              context=context_of(state))
+            q = qplanner.next_query(ran, suggestions, plan)
+            if q is None:
+                continue
+            queries[cid] = [*already, q]
+        return {"retrieval_queries": queries}
+
     def plan_retrieval(state: PipelineState) -> dict:
+        if r.RETRIEVAL_V2:
+            return plan_retrieval_v2(state)
         queries = {cid: list(qs) for cid, qs in state.get("retrieval_queries", {}).items()}
         claims = {c.claim_id: c for c in state.get("claims", [])}
         critic = state.get("critic_results", {})
@@ -124,6 +199,8 @@ def make_retrieval_nodes(
             mode=item.mode, outcome=item.outcome, url=item.url)
 
     def retrieve_evidence(state: PipelineState) -> dict:
+        if r.RETRIEVAL_V2:
+            return retrieve_evidence_v2(state)
         evidence = {cid: list(recs) for cid, recs in state.get("retrieved_evidence", {}).items()}
         attempts = dict(state.get("retrieval_attempts", {}))
         trail = {cid: list(rounds) for cid, rounds in state.get("search_trail", {}).items()}
@@ -214,10 +291,139 @@ def make_retrieval_nodes(
             update["errors"] = errors
         return update
 
+    def retrieve_evidence_v2(state: PipelineState) -> dict:
+        """v2 round per claim: references (facts of record, first round, as v1), Tier 0
+        (first round, only with a fact-checker), then the round's bundle of PubMed queries.
+        The ``SearchRound`` keeps v1's shape: its query is the round's rung, its counts that
+        query's; ``retrieval_v2_trail`` has every query of the bundle."""
+        evidence = {cid: list(recs) for cid, recs in state.get("retrieved_evidence", {}).items()}
+        attempts = dict(state.get("retrieval_attempts", {}))
+        trail = {cid: list(rounds) for cid, rounds in state.get("search_trail", {}).items()}
+        v2trail = {cid: list(rounds) for cid, rounds in state.get("retrieval_v2_trail", {}).items()}
+        errors: list[NodeError] = []
+        claims = {c.claim_id: c for c in state.get("claims", [])}
+        for cid in r.claims_to_retrieve(state, budgets):
+            planned = state.get("retrieval_queries", {}).get(cid, [])
+            first_round = attempts.get(cid, 0) == 0
+            attempts[cid] = attempts.get(cid, 0) + 1
+            evidence.setdefault(cid, [])
+            before = len(evidence[cid])
+            step: dict = {"round": attempts[cid]}
+            v2: dict = {"round": attempts[cid]}
+            claim = claims.get(cid)
+            if (references is not None and first_round and claim is not None
+                    and claim.claim_kind == "fact_of_record"):
+                try:
+                    found = references.search(claim.claim_text)
+                except Exception as exc:  # noqa: BLE001 - recorded in state, not raised
+                    errors.append(NodeError(
+                        node=r.RETRIEVE_EVIDENCE, claim_id=cid, retryable=True,
+                        message=f"reference search failed: {type(exc).__name__}: {exc}"[:500],
+                    ))
+                    step["reference_error"] = type(exc).__name__
+                else:
+                    evidence[cid] = merge_evidence(evidence[cid], found.records)
+                    errors += [
+                        NodeError(node=r.RETRIEVE_EVIDENCE, claim_id=cid,
+                                  message=f"reference source degraded: {e}"[:500])
+                        for e in found.errors
+                    ]
+                    try:
+                        step["references"] = [consulted_view(i) for i in getattr(found, "consulted", [])]
+                    except Exception:  # noqa: BLE001
+                        step["references"] = []
+                    step["reference_passages"] = len(found.records)
+            if first_round and claim is not None:
+                if fact_checker is None:
+                    v2["fact_check_status"] = "not_configured"
+                else:
+                    try:
+                        fc = fact_checker.search(claim.claim_text)
+                        v2["fact_checks"] = list(fc.checks)
+                        v2["fact_check_status"] = fc.status
+                    except Exception as exc:  # noqa: BLE001 - Tier 0 is optional
+                        v2["fact_check_status"] = f"error:{type(exc).__name__}"
+            plan: Optional[V2Plan] = None
+            if claim is not None:
+                try:
+                    plan = plan_v2(state, claim)
+                except Exception:  # noqa: BLE001 - the trail only observes
+                    plan = None
+            if first_round and plan is not None:
+                step["plan"] = plan.describe()
+                v2["question"] = plan.question.describe()
+            already_ran = [rnd.pubmed_query for rnd in trail.get(cid, []) if rnd.pubmed_query]
+            already_ran += [q.query for rnd in v2trail.get(cid, []) for q in rnd.queries]
+            if planned and planned[-1] in already_ran and len(planned) <= len(trail.get(cid, [])):
+                step["ladder_exhausted"] = True
+                attempts[cid] = max(attempts[cid], budgets.max_retrieval_attempts)
+                trail.setdefault(cid, []).append(SearchRound(**step, new_records=len(evidence[cid]) - before))
+                v2trail.setdefault(cid, []).append(RetrievalV2Round(**v2))
+                continue
+            if not planned:
+                why = plan.base.no_query_reason if plan is not None and plan.base.no_query_reason else None
+                errors.append(NodeError(node=r.RETRIEVE_EVIDENCE, claim_id=cid,
+                                        message="no query planned" + (f": {why}" if why else "")))
+                if why:
+                    step["ladder_exhausted"] = True
+                    attempts[cid] = max(attempts[cid], budgets.max_retrieval_attempts)
+                trail.setdefault(cid, []).append(SearchRound(**step, new_records=len(evidence[cid]) - before))
+                v2trail.setdefault(cid, []).append(RetrievalV2Round(**v2))
+                continue
+            query = planned[-1]
+            step["pubmed_query"] = query
+            kind = plan.kind_of(query) if plan is not None else None
+            step["query_kind"] = kind or ("critic" if plan is not None else None)
+            bundle = plan.bundle(query, first_round) if plan is not None else []
+            if not any(b.query == query for b in bundle):
+                bundle.append(_bq(2, step["query_kind"] or "critic", query))
+            ran: list[V2Query] = []
+            primary = None
+            for b in bundle:
+                n0 = len(evidence[cid])
+                try:
+                    if r.RETRIEVAL_V3 and b.tier == 1 and qv3.TIER1_DEPTH > getattr(retriever, "max_results", 0):
+                        result = retriever.retrieve(b.query, max_results=qv3.TIER1_DEPTH)
+                    else:
+                        result = retriever.retrieve(b.query)
+                except Exception as exc:  # noqa: BLE001 - recorded in state, not raised
+                    errors.append(NodeError(
+                        node=r.RETRIEVE_EVIDENCE, claim_id=cid, retryable=True,
+                        message=f"PubMed retrieval failed for query {b.query!r}: {type(exc).__name__}: {exc}"[:500]))
+                    ran.append(V2Query(tier=b.tier, kind=b.kind, query=b.query, error=type(exc).__name__))
+                    if b.query == query:
+                        primary = ("error", type(exc).__name__)
+                    continue
+                evidence[cid] = merge_evidence(evidence[cid], result.records)
+                requests = getattr(result, "network_requests", None)
+                cached = (requests == 0) if isinstance(requests, int) else None
+                hits = int(getattr(result, "pmids_found", len(result.records)))
+                ran.append(V2Query(tier=b.tier, kind=b.kind, query=b.query, hits=hits,
+                                   records=len(result.records), new_records=len(evidence[cid]) - n0,
+                                   from_cache=cached))
+                if b.query == query:
+                    primary = ("ok", hits, len(result.records), cached)
+            v2["queries"] = ran
+            if primary is not None and primary[0] == "error":
+                step["pubmed_error"] = primary[1]
+                trail.setdefault(cid, []).append(SearchRound(**step, new_records=len(evidence[cid]) - before))
+            else:
+                _, hits, recs, cached = primary if primary is not None else ("ok", 0, 0, None)
+                trail.setdefault(cid, []).append(SearchRound(
+                    **step, pubmed_hits=hits, pubmed_records=recs, from_cache=cached,
+                    new_records=len(evidence[cid]) - before))
+            v2trail.setdefault(cid, []).append(RetrievalV2Round(**v2))
+        update: dict = {"retrieved_evidence": evidence, "retrieval_attempts": attempts,
+                        "search_trail": trail, "retrieval_v2_trail": v2trail}
+        if errors:
+            update["errors"] = errors
+        return update
+
     return {
         r.PLAN_RETRIEVAL: plan_retrieval,
         r.RETRIEVE_EVIDENCE: retrieve_evidence,
-        **make_rerank_node(reranker, library, find_study=find_study, planner=planner, budgets=budgets),
+        **make_rerank_node(reranker, library, find_study=find_study, planner=planner, budgets=budgets,
+                           question_planner=qplanner, abstract_filler=abstract_filler),
     }
 
 
@@ -228,6 +434,8 @@ def make_rerank_node(
     find_study: Optional[FindStudyStep] = None,
     planner: Optional[QueryPlanner] = None,
     budgets: Budgets = DEFAULT_BUDGETS,
+    question_planner: Optional[QuestionPlanner] = None,
+    abstract_filler: Optional[AbstractFiller] = None,
 ) -> dict[str, NodeFn]:
     """The real ``rerank_evidence`` node on its own, for graphs that keep other stubs.
 
@@ -240,8 +448,38 @@ def make_rerank_node(
     reranker = reranker or Reranker()
     if library is not None and library.reranker is not reranker:
         library = LibraryFallback(library.searcher, reranker, library.candidates)
+    qplanner = question_planner or QuestionPlanner(planner or QueryPlanner())
+    qplanner3 = QuestionPlannerV3(qplanner.planner)  # T81, used only with routing.RETRIEVAL_V3 on
+
+    def v2_frame(state: PipelineState, claim):
+        """T73: the claim's question frame (claim + context), for scoring."""
+        try:
+            ctx = tuple(c.claim_text for c in state.get("claims", []))
+            if r.RETRIEVAL_V3:
+                return plan_v3(qplanner3, state, claim, ctx).question.frame
+            hint = cx.planner_hint(cx.context_of(state, claim.claim_id))
+            return qplanner.plan(claim.claim_text, claim_kind=claim.claim_kind, context=ctx,
+                                 claim_context=hint).question.frame
+        except Exception:  # noqa: BLE001 - score against the claim alone
+            return None
 
     def rerank_evidence(state: PipelineState) -> dict:
+        v2_on = r.RETRIEVAL_V2
+        v2_info: dict[str, dict] = {}
+        frames: dict = {}
+
+        def rerank_claim(claim, records):
+            if not v2_on:
+                return reranker.rerank(claim.claim_text, records, claim.claim_kind).kept
+            if claim.claim_id not in frames:
+                frames[claim.claim_id] = v2_frame(state, claim)
+            res = reranker.rerank(claim.claim_text, records, claim.claim_kind,
+                                  frame=frames[claim.claim_id], v2=True)
+            info = v2_info.setdefault(claim.claim_id, {"drift": [], "reserved": []})
+            info["drift"] = list(dict.fromkeys([*info["drift"], *res.drift_demoted]))
+            info["reserved"] = list(dict.fromkeys([*info["reserved"], *res.tier1_reserved]))
+            return res.kept
+
         claims = {c.claim_id: c for c in state.get("claims", [])}
         reranked = {}
         library_evidence = {cid: list(recs) for cid, recs in state.get("library_evidence", {}).items()}
@@ -251,7 +489,7 @@ def make_rerank_node(
             if claim is None:
                 continue
             try:
-                reranked[cid] = reranker.rerank(claim.claim_text, records, claim.claim_kind).kept
+                reranked[cid] = rerank_claim(claim, records)
             except Exception as exc:  # noqa: BLE001 - recorded in state, not raised
                 errors.append(
                     NodeError(
@@ -314,7 +552,7 @@ def make_rerank_node(
         try:
             shared_trail = share_cited_studies(
                 claims, reranked, state.get("retrieved_evidence", {}), found, state.get("search_trail", {}),
-                lambda claim, recs: reranker.rerank(claim.claim_text, recs, claim.claim_kind).kept,
+                lambda claim, recs: rerank_claim(claim, recs),
                 on_error=lambda cid, exc: errors.append(NodeError(
                     node=r.RERANK_EVIDENCE, claim_id=cid,
                     message=f"reranking shared cited studies failed: {type(exc).__name__}: {exc}"[:500])))
@@ -329,7 +567,30 @@ def make_rerank_node(
                 reranked[cid] = (pinned + [rec for rec in reranked[cid] if rec.evidence_id not in ids
                                            and not (rec.pmid and any(p.pmid == rec.pmid for p in pinned))]
                                  )[:MAX_EVIDENCE_PER_CLAIM]
+        if v2_on:
+            tiers: dict[str, EvidenceTierTrail] = {}
+            for cid in list(reranked):
+                info = v2_info.get(cid, {})
+                filled: list[str] = []
+                missing: list[str] = []
+                fill_error = None
+                if abstract_filler is not None and reranked[cid]:
+                    try:
+                        res = abstract_filler.fill(reranked[cid])
+                    except Exception as exc:  # noqa: BLE001 - verification goes on with titles
+                        fill_error = type(exc).__name__
+                    else:
+                        reranked[cid], filled, missing, fill_error = res.records, res.filled, res.missing, res.error
+                kept_ids = {e.evidence_id for e in reranked[cid]}
+                tiers[cid] = EvidenceTierTrail(
+                    tiers={e.evidence_id: EvidenceTier(tier=t, basis=b)
+                           for e in reranked[cid] for t, b in [evidence_tier(e)]},
+                    abstracts_filled=filled, abstracts_missing=missing, abstract_fill_error=fill_error,
+                    drift_demoted=list(info.get("drift", [])),
+                    tier1_reserved=[x for x in info.get("reserved", []) if x in kept_ids])
         update: dict = {"reranked_evidence": reranked}
+        if v2_on:
+            update["evidence_tiers"] = tiers
         if library is not None:
             update["library_evidence"] = library_evidence
         if find_study is not None or found:
@@ -342,6 +603,24 @@ def make_rerank_node(
         return update
 
     return {r.RERANK_EVIDENCE: rerank_evidence}
+
+
+def plan_v3(qplanner3: QuestionPlannerV3, state: PipelineState, claim, context: tuple[str, ...]):
+    """T81: the claim's v3 plan. A specific claim gets v2's context hint; a universal one only
+    its grounded subject / outcome (``query_v3.referent_hint``); the video topic may fill a
+    missing intervention. Context is read only with ``routing.CLAIM_CONTEXT`` on, as v2 does."""
+    hint = cx.planner_hint(cx.context_of(state, claim.claim_id))
+    raw = (state.get("claim_contexts") or {}).get(claim.claim_id) if r.CLAIM_CONTEXT else None
+    topic = state.get("video_topic")
+    return qplanner3.plan(claim.claim_text, claim_kind=claim.claim_kind, context=context, claim_context=hint,
+                          referents=referent_hint(raw, specific_hint=hint),
+                          topic=getattr(topic, "text", None) if topic is not None else None)
+
+
+def _bq(tier: int, kind: str, query: str):
+    from app.core.retrieval.question import BundleQuery
+
+    return BundleQuery(tier, kind, query)
 
 
 def _screen_hints(claim, state: PipelineState, reason: Optional[str] = None) -> list[str]:

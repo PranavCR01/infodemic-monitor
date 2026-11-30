@@ -1,0 +1,69 @@
+{
+ "assumptions": {
+  "output_price_ratio": 5.0,
+  "stance_repair_rate": 0.1,
+  "tokens": "chars/4",
+  "verify_repair_rate": 0.05
+ },
+ "basis": "T66 recorded model_calls on its 19 tune video records (18 finished + v21 cut by the cap)",
+ "estimate_usd": {
+  "analyze_stance": 5.8,
+  "increment_over_t66": 5.87,
+  "other_steps_unchanged": 5.11,
+  "total_full_rerun": 28.77,
+  "verify_claims": 17.43,
+  "video_frame": 0.42
+ },
+ "proposed_cap_usd_standalone": 35.0,
+ "proposed_increment_for_combined_phase2_run_usd": 8.0,
+ "stance_input_tokens_per_call": {
+  "t66": 3895,
+  "v5": 13653
+ },
+ "status": "PROPOSED, NOT RUN: needs the lead's direct approval and cap",
+ "t66_actual_usd": 22.91,
+ "t66_by_step": {
+  "analyze_stance": {
+   "calls": 178,
+   "cost_usd": 1.732,
+   "input_tokens": 693326,
+   "output_tokens": 34544
+  },
+  "critique": {
+   "calls": 325,
+   "cost_usd": 4.307,
+   "input_tokens": 1619189,
+   "output_tokens": 25951
+  },
+  "extract_claims": {
+   "calls": 19,
+   "cost_usd": 0.546,
+   "input_tokens": 181387,
+   "output_tokens": 18275
+  },
+  "find_study": {
+   "calls": 30,
+   "cost_usd": 0.096,
+   "input_tokens": 854228,
+   "output_tokens": 20252
+  },
+  "judge_explanation": {
+   "calls": 19,
+   "cost_usd": 0.164,
+   "input_tokens": 59172,
+   "output_tokens": 4577
+  },
+  "verify_claims": {
+   "calls": 326,
+   "cost_usd": 15.444,
+   "input_tokens": 2893048,
+   "output_tokens": 193585
+  }
+ },
+ "t66_videos": 19,
+ "verify_input_tokens_per_call": {
+  "t66": 8874,
+  "v5": 9613
+ },
+ "video_tokens_avg": 8252
+}

@@ -287,7 +287,8 @@ def test_claim_citing_fused_segments_gets_them_as_context():
 
 
 def test_node_writes_only_stance_results_and_errors():
-    assert NODE_OUTPUTS[r.ANALYZE_STANCE] == frozenset({"stance_results"})
+    # T74 adds video_frame and stance_details, written only with routing.VERIFY_V5 on.
+    assert NODE_OUTPUTS[r.ANALYZE_STANCE] == frozenset({"stance_results", "video_frame", "stance_details"})
     out = sa.make_analyze_stance(FakeCaller({"bad": 1}))(garlic_state())
     assert set(out) <= {"stance_results", "errors"}
 

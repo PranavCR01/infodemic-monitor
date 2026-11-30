@@ -102,12 +102,15 @@ class EvidenceRetriever:
         self.filters = filters
         self.ttl = ttl
 
-    def search(self, query: str) -> list[str]:
-        key = search_key(query, self.max_results, self.filters.cache_key())
+    def search(self, query: str, max_results: Optional[int] = None) -> list[str]:
+        """``max_results`` (T81, retrieval v3's deeper Tier 1) overrides the retriever's depth
+        for this query; it is part of the cache key, as the depth always was."""
+        depth = self.max_results if max_results is None else max_results
+        key = search_key(query, depth, self.filters.cache_key())
         cached = self.cache.get(key)
         if cached is not None:
             return [str(p) for p in cached]
-        pmids = self.client.search(query, self.max_results, self.filters)
+        pmids = self.client.search(query, depth, self.filters)
         self.cache.set(key, pmids, ttl=self.ttl if pmids else EMPTY_RESULT_TTL_SECONDS)
         return pmids
 
@@ -126,9 +129,9 @@ class EvidenceRetriever:
                 found[art.pmid] = art
         return [found[p] for p in pmids if p in found]
 
-    def retrieve(self, query: str) -> RetrievalResult:
+    def retrieve(self, query: str, max_results: Optional[int] = None) -> RetrievalResult:
         before = self.client.request_count
-        pmids = self.search(query)
+        pmids = self.search(query, max_results)
         kept: list[EvidenceRecord] = []
         dropped: list[str] = []
         excluded = {t.lower() for t in self.filters.exclude_types}

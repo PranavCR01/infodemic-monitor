@@ -2551,6 +2551,126 @@ Numbers: `evals/reports/T68/README.md`.
   among the synthetic tasks rather than that they are all of them, because T68's records are
   synthetic too.
 
+## 7am. Claim Context: Judge Each Claim as Meant (T70; design §4, §6, §7, §9)
+
+Built by the automated build on 2026-11-28 (lead approved; no spend, no migrations). It ships **off**: `routing.CLAIM_CONTEXT = False`. Turning it on also needs routing.yaml to route `extract_claims` to `extract_v5` and `verify_claims` to `verify_v4`; `claim_context.check_prompts` refuses to build the nodes otherwise. Numbers are in `evals/reports/T70/report.md`.
+
+- **Module.** `app/core/graph/claim_context.py` holds the extract_v5 schema, grounding, the scope guardrail, rendering, the planner hint and the stored payload.
+- **New state.** `ClaimContext`, `ContextItem` and `VideoTopic`, with the state fields `claim_contexts` and `video_topic`. Both are owned by `extract_claims` and written only when the switch is on and there is something to write.
+- **Grounding.** A context item is kept only if every cited block exists and at least half of its content words are in those blocks (the claim rule, `grounding_overlap`). A bad item is dropped without a repair round and named in `dropped`. The topic is grounded the same way and is asked exactly once (`WindowContext.topic_asked`).
+- **Scope.** A claim is `specific` only when the model says so and at least one item survives grounding. Otherwise it is `universal`. `context_of(state, cid)` returns context only for a specific claim with the switch on, so a universal claim reaches the planner and the verifier as stated.
+- **Dedup.** A merged claim takes the context of its first copy that has specific context (`dedup_with_members`).
+- **Planner.** `QueryPlanner.plan(claim_context=...)` runs `context_rungs` first:
+  - the claim's (or the subject's) intervention AND exposure facets from `CONTEXT_FACETS` (5 hand-made facets);
+  - plus the context population or outcome through the lexicon.
+  - An empty hint gives the same cache key, plan and `describe()` as before.
+- **One verifier field (reconciled with T69).**
+  - T69's `evidence_context` gains the value `partial` and is required for every verdict when T70 is on.
+  - `setting_match` is derived from it (`routing.SETTING_MATCH`) and stored as the limitation code `setting_match:<v>`.
+  - `contradicted_as_stated` (claims in context only) is about the verdict, not the evidence context. It is the only new model field, and it gives the code `softened_by_context`.
+  - With the switch off, `check_switches` rejects both T70 fields exactly as the pre-T70 strict schema did. `verify_tool()` with no arguments is still `VERIFY_TOOL`.
+- **Universal claims under T70** keep only `setting_match` (informational; the judge never reads it). They keep no T69 code. This is stricter than T69 alone, by design (row (e)).
+- **Judge.**
+  - `set_aside_reason` adds `softened_by_context`.
+  - T69's rule runs under `routing.context_mismatch_rule_on()` (T69's switch or T70's).
+  - Set-aside claims are now also excluded from `denied_true` and `unproven`. This is a no-op for T67 and T69, which only set aside CONTRADICTED claims.
+  - The new reason is in `REVIEW_REASONS`/`REASON_TEXT`, `_FLAG_TEXT` and `frontend/lib/vocabulary.ts`.
+- **Persistence and API (no migration).**
+  - The context payload, with the topic and the planner facets, goes into the claim's search-trail JSON under `claim_context`, as T65 (f) did for `source_meta`.
+  - `ClaimView` gains `context`, `context_text`, `quote_source` and `screen_quote`. These fields are dropped from the JSON when None (`model_serializer`).
+  - Screen-only claims get "On screen" only with the switch on or a stored context.
+  - T69/T70 codes are filtered out of the limitations shown to readers (`is_context_code`).
+- **Flag off is byte-identical.** `scripts/t70_off_fingerprint.py` was run in this tree and in a worktree of `origin/langgraph-build` @ c5fdec5, over two inputs. It covers requests, state, classification, persisted rows and API views: 10/10 fingerprints are identical.
+- **Gate** (`scripts/t70_claim_context_gate.py`; harness `app/evaluation/claim_context_gate.py`). The model replies are mocked.
+  - v135 ×3: NO_MISINFO + review when the verifier judges as meant or flags the setting; MISINFO when it ignores the context.
+  - Vitamin K ×3: unchanged.
+  - T66 A 11/18 and golden B 43/48: unchanged with the switch on.
+  - The softening upper bound (counterfactual) gives a milder label for 12 of 18 gold-MISINFO videos on B, every one sent to review.
+- **Deviations.**
+  - `outcome` is added to the context fields (needed to supersede T64(d)).
+  - `contradicted_as_stated` is added.
+  - The paid run is proposed only: `evals/reports/T70/run_t70.py`, estimate about $24-26 for 20 videos, cap $30 proposed, runner hard cap $35.
+- **Test changes.** New `test_claim_context_t70.py` (46 tests) and `frontend/lib/api/t70.test.tsx` (5 tests). No existing test changed.
+
+## 7an. Retrieval v2: Tiered Evidence and PICO Question Queries (T73; design §6)
+
+Built by the automated build on 2026-11-29 (lead approved; no spend, no migrations). It ships **off** (`routing.RETRIEVAL_V2 = False`). Numbers are in `evals/reports/T73/report.md`.
+
+- **Why the first round matters.** A claim gets a second round only when its first search is empty or the critic asks. So v2 puts its work in round 1, which runs a bundle (`question.V2Plan.bundle`):
+  - Tier 1 (`TIER1_FILTER`: SR / MA / guideline / Cochrane `[ta]`) of the question and of its core;
+  - the question itself;
+  - the bare claim words.
+
+  Later rounds run the next ladder rung at both tiers. `retrieval_queries` and `SearchRound` keep v1's shape: one rung per round. Every bundle query is in the new `retrieval_v2_trail`.
+- **The question** (`question.question_frame`) is the claim's frame completed from T70 context. It uses `cx.context_of`, so context is used only with `CLAIM_CONTEXT` on.
+  - The subject fills a missing intervention or condition, or replaces a generic heading with a narrower one (by `parent_mesh`).
+  - Population, outcome and route fill only what the claim leaves empty.
+  - Outcomes are ORed; two interventions with no outcome are ANDed, as in v1.
+  - `EXTRA_LEXICON` (16 entries) is v2-only, so v1 queries are unchanged. It was grown from the T72 videos, and the ablation shows it helps only them.
+- **Tiers.** Each kept record's tier is recorded in `evidence_tiers` (`tiers.evidence_tier`, a lookup on source, study type and journal), so stored records can be re-tiered.
+  - I did not add a field to `EvidenceRecord`. It would change every dump, the MCP contract and persistence.
+  - Tier 0 fact-checks stay in the trail and are never passed to the verifier as evidence. How the verifier uses them is for T74 / the lead to decide.
+- **Reranker (v2 only).**
+  - Records are scored against the question frame.
+  - A claim with no concepts of its own (all came from context) is scored on its leftover words.
+  - The drift check covers causal claims only: no risk wording ×0.8, and ×0.5 more for a treatment or mechanism title.
+  - Up to 3 Tier 1 records that clear the threshold are always kept.
+  - The v1 call path (`rerank(text, recs, kind)`) is unchanged.
+- **Tier 0** (`fact_check.py`) is built on a hand-written fixture in the API format and is not wired. `fact_checker_from_env` needs both `FACT_CHECK_ENABLED=true` and `GOOGLE_FACT_CHECK_API_KEY`, and nothing calls it yet. The host `factchecktools.googleapis.com` is blocked here (403).
+- **(c) Abstracts.** `abstracts.AbstractFiller` runs in `rerank_evidence` on kept records, by PMID, or by DOI → PMID with a DOI match check. On T66, 0 of the 57 title-only PMIDs gain an abstract: PubMed has none for them.
+- **Off is byte-identical.** `scripts/t73_off_fingerprint.py` was run here and in a worktree of origin/langgraph-build @ 20c03b9: 37/37 fingerprints are identical. They cover the mocked graph for sample and v135 (requests, state, persistence, API views) and plan + rerank over the 18 T66 states.
+- **Measurement** (live PubMed, tune only; `scripts/t73_gold_recall.py`): claims keeping at least one gold-cited PMID.
+  - (i) 18 T72 videos: 4/40 → 21/40.
+  - (ii) other tune: 6/34 → 9/34.
+  - T72's 26 system claims: 2/26 → 8/26 kept, 2 → 9 retrieved (T72's own number was 3/26).
+  - No claim loses a gold record v1 kept.
+  - (ii) was partly seen: 3 generic fixes followed its first measurement, which was 6 → 7.
+- **Cost.** About 4× NCBI requests per claim on the first round. Set `NCBI_API_KEY` before turning v2 on.
+- **Test changes.** New `test_retrieval_v2_t73.py` (44 tests) and fixtures `pubmed_t73` (real, trimmed) and `fact_check_t73` (synthetic). No existing test changed.
+
+## 7an. Result Page: Grouped Review Flags and Quieter Unsettled Claims (T77; design §11)
+
+Built by the automated build on 2026-11-29 (lead approved; frontend only, no spend, no backend change). Files: `frontend/lib/vocabulary.ts`, `frontend/components/result/*`.
+
+- **Review flags are grouped.** `REASON_GROUP_OF` (vocabulary) maps each review rule to one of five groups; anything else, including codes this frontend does not know yet, goes to "Other reasons". Groups, in display order: evidence thin/missing/mixed; evidence doesn't match the claim's setting; a second check disagreed or asked for a person; the speaker's position needs a person's check; the analysis was incomplete; other. A job usually shows 3-4 of them. The task suggested 3-4 groups in total; the speaker-position flags (`unclear_stance`, `false_claim_not_refuted`, `possible_debunk`, ...) fit none of the four examples, so they got a fifth group rather than being forced into "other".
+  - `user_requested` and `prompt_injection_suspected` sit in "Other reasons" on purpose: neither is about the evidence or the analysis.
+  - Each group is a `<button aria-expanded aria-controls>`, collapsed by default, with a count in text ("12 reasons, 7 claims"). Opening it lists each reason exactly as before ("Claim 3: ..."). Nothing is removed.
+  - The panel is a labelled region, not `role="status"`: opening a group must not be announced as a live update.
+  - It moved from above the assessment card to directly below it (below label, explanation and "How it was reached"). The "Pending review" tag next to the label still marks the result provisional before the panel is read.
+- **Quiet claims.** `isQuietClaim`: verdict INSUFFICIENT_EVIDENCE, NOT_VERIFIABLE or none (unknown verdict values parse to none), and not deciding. A deciding claim is never quiet. `orderClaims`: deciding, then settled (SUPPORTED, CONTRADICTED, MIXED, UNSUPPORTED), then quiet; time order inside each; claim numbers unchanged. UNSUPPORTED counts as settled: it can make a video MISINFO (unproven).
+  - Quiet cards: dashed border, sunken background, smaller text, under a "Not settled by the evidence (n)" heading, collapsed behind a `Claim N` disclosure button. The verdict name is shown in text, so colour is not the only cue. Opening shows the unchanged card, including T70's on-screen quoting and "In context:".
+  - The drawer returns focus to the card's toggle when its "Details" button is hidden (quiet card collapsed), via `toggleButtonId`.
+  - The timeline, transcript and drawer keep time order; only the card list is reordered.
+- **No switch.** CLAUDE.md rule 1 asks for new behaviour behind an off switch. This is a display-only change the task asked for directly; labels, verdicts, reasons and the API are untouched. Flagged in the PR for the lead.
+- **Later merges (T74/T75).** A new reason code needs only a `REVIEW_REASONS` entry and a `REASON_GROUP_OF` entry; until then it shows under "Other reasons" with the generic sentence. A new verdict value shows as "Not checked" in the quiet section until `VERDICT_VALUES` knows it.
+- Tests: `components/result/T77.test.tsx` (18) with an invented 22-reason, 12-claim fixture (`t77-fixture.ts`) in the API shape. Two existing tests changed to open a collapsed group or card first.
+
+## 7aq. No-Audio Videos Out of Scope (T82; design §2, §3, §11)
+
+Lead decision 2026-11-29: OCR is not used; videos with no audio are out of scope. Switch `routing.NO_AUDIO_OUT_OF_SCOPE` (default off; one line; not in `LABEL_POLICIES`). Rule: `app.core.extraction.speech_scope.has_usable_speech(transcript_segments, duration_seconds=None)` and `NO_AUDIO_REASON = "out_of_scope:no_audio"` (T83 imports both by name). Report: `evals/reports/T82/README.md`.
+
+- **Threshold.** At least 3 content words after dropping Whisper's silence output: sound tags, whole segments made only of known silence phrases ("You", "Thank you.", "Thanks for watching!", the Amara.org credit, non-English forms), duplicate segments, and loops. When the length is known, also at least 3 words a minute. No-space scripts are counted by characters, and language is never a criterion. Tune (55): 4 out (v100, v144, v146 with no segments; v110 with one "You" over music). Every kept video with real speech has >= 23 words and >= 100.9 words a minute. v114 and v160 (song lyrics) stay in scope on purpose: a stricter rule would drop real short claims. Per-segment rate was tried and dropped (real segments reach 0.25 words a second).
+- **Where.** A conditional edge after `fuse_modalities` (`speech_scope.route_after_fusion`) goes to the judge. Extraction, stance, retrieval, verification, the critic and the explanation model are skipped: no model call. `judge.out_of_scope_classification` gives CANNOT_RECOGNIZE, rule `out_of_scope:no_audio`, the fixed explanation, and no claims or flags. `validation.check_consistency` accepts exactly that. The judge gives it only when no claims were extracted, so a run resumed from an earlier checkpoint keeps its claims. A state without a `transcript_segments` key means unknown speech, not no speech, so stored replay states are unchanged.
+- **OCR never decides.** Only `transcript_segments` is read. Tested with a claim card on screen.
+- **Not reviewed.** A person could only confirm the video is silent. To review these videos, add `NO_AUDIO_REASON` to that result's `review_flags`: both parsers already read `judge:out_of_scope:no_audio`.
+- **Wording.** `review_reasons.REASON_TEXT["out_of_scope:no_audio"]`, and in `vocabulary.ts`: `DECISION_RULE_TEXT`, `REVIEW_REASONS`, and a new T77 group `scope` ("Outside what the monitor analyses", listed first). `reasonRule` / `parse_reason` keep the scope as part of the code (`out_of_scope:<what>`). `decision_rule` fits String(64), so no migration.
+- **Production has no video length.** `video_duration_seconds` is not passed to the graph today, so only the 3-word floor applies. Passing the length would change every state, so it was left out.
+- **Ship.** Behind a switch (CLAUDE.md rule 1); recommended on. With the switch off, all fingerprints are identical to origin/langgraph-build. With it on, only the 4 silent tune videos change (`scripts/t82_off_fingerprint.py`).
+- **The single-call path** (`USE_GRAPH_PIPELINE` off, or a graph fallback) is unchanged.
+
+## 7aq. Eval Inputs Mirror Production: No OCR, No-Audio Out of Scope (T83; design §14)
+
+No product switch: eval harness and docs only. Report: `evals/reports/T83/report.md`.
+
+- **Loader default flipped, flag kept.** `load_dataset` / `transcript_input` / `load_inputs` take `include_ocr` (default False). Off: speech only, no `visual_text`, no `ocr_segments`, `metadata.include_ocr: false` and `duration_seconds`. On: the pre-T83 input byte for byte (a test rebuilds the old input and compares). Production has had OCR off since 2026-11-28, so the default is what production sees; the flag is for comparing with old runs only.
+- **Recorded on every run.** `RunConfig.inputs = {include_ocr, exclude_no_audio}`; `RunRecord.effective_config` (whole config, defaults filled) and `RunRecord.scope`. Changing the flag changes `config_hash`. Old run records load with both fields empty. `run_evaluation` refuses a dataset loaded with the other flag value.
+- **Scope in `app.evaluation.scope`, applied inside `run_evaluation` before any prediction.** No-audio videos are never sent to the system ($0 for them) and are listed with `out_of_scope:no_audio`. Screen-only gold claims are dropped from the scored gold and the video's label is re-derived by §9 (`metrics.judge_label`) only when it lost claims; labelled and scored gold are both reported. The scope code reads no files.
+- **T82 shim.** `app/core/extraction/speech_scope.py` is marked "replaced by T82" and copies the rule part of T82's file (PR #173 @ e17694e) unchanged: `has_usable_speech(transcript_segments, duration_seconds=None)`, `NO_AUDIO_REASON`, ≥ 3 content words after dropping sound tags and Whisper's silence phrases. A first shim (≥ 8 words) also excluded v114; dropped so the eval scope equals production's. Nothing in the pipeline imports it. **The second of T82/T83 to merge takes T82's file as it is**; re-run `scripts/t83_no_ocr_rebaseline.py` if T82's rule changes first.
+- **Golden-set question for the lead**: v114 and v110 are tagged `screen_only` but their claims are `claim_source = both`, so the screen-only rule keeps v114's MISINFO gold although a no-OCR system cannot see its claims. Not edited.
+- **Re-baseline method.** OCR-only claims (all `source_segment_ids` on screen) are removed with every per-claim map; mixed claims and answers citing `o*` segments are kept and listed, since only a new run can take that out. Each harness first reproduces its own recorded numbers (T67 b/f, T75 v1/v2/counterfactuals, T78's stored result for R0, T80's replay for R1/R3/R4); the script asserts it. T80's script and T78's states are read with `git show` (eval/T80 @ 63dc640, eval/T78 @ a09ea86), not merged.
+- **v2 changed since T75/T78.** #171 turned CENTRAL_AGGREGATION off in v2. The replay pins it on to reproduce T75's v2 and T78's R0, and also reports v2 as shipped now (= T80's R1).
+- **Not touched**: product pipeline, verifier, judge, prompts, `label_policy`, routing.yaml. T78's runner (eval/T78, unmerged) gets no-OCR inputs by default once both are merged.
+
 ## 8. Team
 
 | Person | Current issue | Notes |
@@ -2572,6 +2692,23 @@ replacement.
 
 _(Add a dated entry each week with what was done, what was found, and what's next.)_
 
+- **2026-11-29**: T81 (design §6) retrieval funnel on T78's real-model tune run and retrieval v3, built with the switch **off** (`routing.RETRIEVAL_V3`, only with RETRIEVAL_V2; not in LABEL_POLICIES). No model calls, no spend, no migration, tune split only. Funnel, screen-only claims excluded per the lead (OCR not used; 60 gold-cited PMIDs, 31 matched verified claims): never retrieved 47 / dropped 3 / kept not cited 0 / cited 10 (with screen-only: 50/4/0/10 of 64), so retrieval, not the verifier, is the bottleneck; 21 of the 47 come from a degenerate, lost-referent or wrong-concept best query, 40 of 47 are outside the top 200 of the queries run. v3: universal claims' T70 subject/outcome (never population/exposure/amount) fill an empty side, else the topic's single undenied intervention; stop-word / fragment / untranslated free-text rungs not run; rebuilt intervention+words rung. Live PubMed via file cache: real T78 claims with a gold record kept 7/31 -> 12/31 (T66 7/28 -> 12/28, other 0/3 -> 0/3), 0 lost; gold texts 29/73 unchanged. Tier 1 depth 50 measured and not adopted (pushes gold past the cap). Off byte-identical vs origin/langgraph-build (e285c4b). Paid verify+critic replay proposed (~$5 / ~$13), not run. A bare `git fetch origin` pulled the eval/T76 and data/golden-label-set refs; never checked out or read, refs deleted. Details §7aq; report evals/reports/T81/report.md.
+
+- **2026-11-29**: T82 (design §2, §3, §11): no-audio videos get an explicit out-of-scope result, built with **the switch off** (`routing.NO_AUDIO_OUT_OF_SCOPE`). No spend, no migration, no OCR, tune split only (the test split, eval/T76 and data/* not read). `speech_scope.has_usable_speech`: at least 3 content words after Whisper's silence output is removed (and at least 3 a minute when the length is known). With the switch on, no speech means CANNOT_RECOGNIZE `out_of_scope:no_audio` with no model call and no review. Tune: 4/55 out (v100, v110, v144, v146), none with real speech; lyrics v114 and v160 kept on purpose. Off: byte-identical to origin/langgraph-build. On: only those 4 change. Details §7aq; report evals/reports/T82/README.md.
+
+- **2026-11-29**: T83 (design §14) eval runners mirror production: no OCR input, no-audio videos excluded (lead decision 2026-11-29). Build-only, **$0, no model calls**, tune split only (test split, eval/T76, data/golden-label-set and data/t76-* not read). The shared loader (`app.evaluation.dataset`) no longer fuses the stored OCR text; `include_ocr` (default off) brings it back byte-identical for comparisons, and every run records `effective_config.inputs` and a `scope` report. Scope (T82's rule): 4 tune videos have no usable speech (v100, v110, v144, v146) and leave the scored set (44 remain); 16 screen-only gold claims are reported, not scored (v36's gold becomes CANNOT_RECOGNIZE). Offline re-baseline (T67/T72/T75 on T66's 18, T80 on T78's 20, network blocked): taking OCR-only claims out moves only v114 (all its claims were on-screen); v1 11/18 → 11/18, v2 (T75 and shipped) 12/18 → 11/18 (v114 lost), T78 R0 9/18 → 9/18, R1 10/18 → 10/18. Stored states still carry OCR-influenced extraction and stance, so a fair no-OCR number needs a paid run for every video except v120. `speech_scope` is a shim copying T82's rule (PR #173); see §7aq. Report `evals/reports/T83/`, registry `T83-*`. Branch `auto/T83`.
+- **2026-11-29**: T79 (design §7, §10) OCR quote-check fix and diagnostic-sign verifier rule, built with **both switches off** (`routing.OCR_QUOTE_MATCH`, `routing.VERIFY_V6`). No spend, no migration, tune split only (test split, eval/T76 and the trigger video not read). (1) quote_membership matches screen text space-, accent- and 0/1-insensitively across up to 3 adjacent OCR lines of one block; on 38 stored tune states (T66 18 + T78 20) 8 of 28 stored flags clear, none a fabrication; speech matching unchanged. Template fallback: quote_membership is not on `explain()`'s rejection path; `check_explanation`'s capitals/`false` patterns can reject verbatim screen quotes (reported, not fixed). (2) verify_v6 (= v5 + `claim_type`/`specificity_supported`/`specificity_evidence_ids`) with `apply_sign_post_check`: association-only SUPPORTED on a sign claim becomes CONTRADICTED (nonspecific, cited) or INSUFFICIENT_EVIDENCE; tune analogues v177, v86 (hand-written replies, synthetic). Off byte-identical vs origin/langgraph-build (d493a71). Backend 3.13 2464 passed / 199 skipped; 3.11 2465 / 198. Details §7ap; report evals/reports/T79/report.md.
+- **2026-11-29**: T75 (design §4, §9) claim selection, central-claim aggregation and one `label_policy` setting, built with **`label_policy: v1` (default)**. No spend, no migration, test split not read. extract_v6 adds a structured `role` and `check_worthy` per claim; code verifies the top 5 (central, check-worthy first) and stores the rest as not checked (`claim_roles`, API `verification_status: not_selected`). With `CENTRAL_AGGREGATION` only central claims decide; MISINFO / DEBUNKING need a check-worthy claim, contradictions need no material conflict and applicable evidence; a contradicted peripheral claim raises `partly_inaccurate`; the T74 frame only adds `frame_disagrees`. `label_policy` (routing.yaml) v1 = shipped, v2 = all on except THIN (recommended off: fixes nothing, v88/v119/v177 worse). v1 byte-identical to origin/auto/T74 @ a9a0560 (17 fingerprints). Replay: T66 18 v1 11/18 → v2 12/18 (hand-written roles + T74 answers; none lost; v11/v23/v65 no longer decided by peripheral claims, still wrong); gold-verdict CF v1 14 → v2 16; softened MISINFO 3 (v11, v23, v65, none gold MISINFO); other 30 tune videos (golden claims) 26/30 both, 0 changes. Selected claims vs gold (meaning match): P 0.667 / R 0.632 (all claims 0.444 / 0.947). Must merge after #160. Decisions in §7ao. Branch `auto/T75`.
+- **2026-11-29**: T74 (design §5, §7) verifier and stance v5, built and **switched off** (`routing.VERIFY_V5`). No spend, no migration, test split not read, no PubMed calls. verify_v5 asks `evidence_conflict` (none/minor/material) and `evidence_context` for every verdict; a code post-check makes a material conflict MIXED (or INSUFFICIENT without a supporting record) and non-applicable evidence INSUFFICIENT, never CONTRADICTED. stance_v3: one grounded video frame (`video_frame`), whole video in view, myth/list/header rules, `stance_details` with consistency checks; low-confidence stances reviewed. Flag off byte-identical to 20c03b9 (12 fingerprints). Gate with recorded (hand-written) replies: code-only post-check changes 0/162 stored T66 verdicts and 0 gold verdicts (18 + 30 other tune videos); with recorded replies 12/18 (v114 fixed; v11, v65 MISINFO→DEBUNKING via peripheral c1, T75). Paid run proposed only (≈$28.8 standalone, $35 cap; ≈+$8 in the combined phase-2 run). Decisions in §7an. Branch `auto/T74`.
+
+- **2026-11-29**: T73 (design §6) retrieval v2, built and **switched off** (`routing.RETRIEVAL_V2`). No spend, no migration, test split not read.
+  - What it does: PICO question queries from the claim plus its T70 context, the bare claim words as the last rung, and a first-round bundle with a Tier 1 review/guideline filter. Each record's tier is recorded. Cause-vs-treatment drift is demoted, and missing abstracts are filled by EFetch. Tier 0 fact-checks are built on fixtures and disabled.
+  - Off is byte-identical (37/37 fingerprints vs 20c03b9).
+  - Live-PubMed gold recall (claims keeping a gold-cited record): T72 videos 4/40 → 21/40; other tune 6/34 → 9/34; T72's 26 system claims 2 → 8.
+  - Decisions in §7an. Branch `auto/T73`.
+
+- **2026-11-29**: T77 (design §11) result page: review reasons in 5 plain-language groups plus "Other", collapsed with counts, below the assessment; INSUFFICIENT_EVIDENCE / NOT_VERIFIABLE / unchecked non-deciding claims collapsed, quieter and listed last. Frontend only, no spend, no switch (display only; flagged for the lead). Unknown codes go to "Other". Lint, tsc, vitest (608) and next build pass. Decisions in §7an. Branch `auto/T77`.
+- **2026-11-28**: T70 (design §4, §6, §7, §9) claim context, built and **switched off** (`routing.CLAIM_CONTEXT`). No spend, no migration, test split not read. extract_v5 adds a grounded per-claim context and a one-line topic. The planner adds the context's route and setting facets. verify_v4 judges claims as meant, reusing T69's `evidence_context` (+`partial`; `setting_match` derived) and adding `contradicted_as_stated`; softened claims are set aside and reviewed, and universal claims are judged as stated. The report and API show "In context:" and "On screen:". Flag off is byte-identical to c5fdec5 (fingerprints). Gate, with mocked replies: v135 ×3 NO_MISINFO + review, and still MISINFO if the model ignores the context; vitamin K and T66 unchanged. Paid tune run proposed only (about $26, $30 cap), awaiting the lead. Decisions in §7am. Branch `auto/T70`.
 - **2026-11-28**: T69 (design §7, §9) `contradiction_context_mismatch` label rule, built and
   **switched off** (`routing.CONTEXT_MISMATCH_RULE`). No spend, no migration, test split not
   read. Verifier gets a structured `evidence_context` field (only when the switch is on); judge sets aside the
@@ -3044,3 +3181,58 @@ _(Add a dated entry each week with what was done, what was found, and what's nex
 - Reference the GitHub issue (`Closes #N`).
 - Update this file as decisions are made (who owns which issue, trigger decision, budget changes),
   so it reflects the *current* design.
+
+
+## 7an. Verifier and Stance v5: Contested Evidence, Frame, Myth-Then-Correction (T74; design §5, §7)
+
+Switch `routing.VERIFY_V5` (default off); prompts `verify_v5`, `stance_v3` (routing.yaml unchanged; the switch refuses other prompts at build time). Report: `evals/reports/T74/report.md`.
+
+- **Post-check in code, not prose** (`verifier.apply_v5_post_check`): reads `evidence_conflict`, `evidence_context` and cited records' study/publication types. Conflict raised to material when a credible record is cited on each side. CONTRADICTED + non-applicable evidence → INSUFFICIENT_EVIDENCE (`evidence_not_applicable:<kind>`); CONTRADICTED + material → MIXED if a supporting ID is cited, else INSUFFICIENT_EVIDENCE (MIXED's citation rule can't be met by code). Applies to CONTRADICTED only (T72: INSUFFICIENT already over-used). Idempotent.
+- **Codes in `limitations`** (T69/T70 precedent), so the record schema and off output are unchanged: `evidence_conflict:<none|minor|material>`, `verdict_adjusted:contradicted_to_<mixed|insufficient>`, `evidence_not_applicable:<kind>`. Accessors `evidence_conflict_of`, `verdict_adjustment_of`, `is_v5_code` (hidden from readers). T69's mismatch code is dropped under v5 (superseded).
+- **Video frame** on the existing `analyze_stance` route with tool `record_video_frame` (a new routing step would change the routing hash and pipeline_version with the switch off). State `video_frame: VideoFrame`; API `JobResultResponse.video_frame` (omitted when None); persisted in each claim's search-trail JSON under `verify_v5` (no migration). Asked only when there are claims; ungrounded → not stored.
+- **Stance v3**: whole video (≤300 segments, claim's own kept) instead of ±15 s; `stance_details[cid]: StanceDetail(framing, correction_segment_ids, stance_confidence, low_confidence, post_check)`; inconsistent answers repaired once then UNCLEAR + `guardrail:analyze_stance:stance_inconsistent:<cid>`; low confidence kept + `guardrail:analyze_stance:low_confidence_stance:<cid>` (existing guardrail review path; review_policy is not T74's; T75 may add a dedicated rule). `StanceResult.confidence` stays None (§5).
+- **For T75**: `state["video_frame"].frame`; `verifier.evidence_conflict_of(v.limitations)`; `state["stance_details"][cid]`. API: `claims[].evidence_conflict`, `claims[].verdict_adjustment`, `claims[].stance_detail`, `video_frame`.
+- **Measured**: only on the 18 T66/T72 videos for the designed effect (a fit, not generalisation); on 30 other tune videos only the code-only rule, which overrides no gold verdict. The calibration rests on the model answering `material`; only the paid run can show that.
+
+## 7ao. Claim Selection, Central-Claim Aggregation and label_policy (T75; design §4, §9)
+
+Switches `routing.CLAIM_SELECTION`, `routing.CENTRAL_AGGREGATION` (default off), set together with every earlier rule switch by `label_policy` in `config/routing.yaml` (default `v1`). Prompt `extract_v6`. Report: `evals/reports/T75/report.md`.
+
+- **One policy table** (`routing.LABEL_POLICIES`, `LABEL_POLICY_SWITCHES`): v1 = the module defaults today (a test keeps them equal), v2 = every newer rule on. `graph_provider.apply_label_policy` applies it at start-up and refuses v2 unless extract_v6 / stance_v3 / verify_v5 are routed. Individual switches still exist (tests and replays set them); `matching_label_policy()` names the live combination or returns None for a hand mix. `RETRIEVAL_V2` (T73, parallel) is set only when the attribute exists, so the coordinator's merge needs no edit here.
+- **Hash**: `RoutingConfig.label_policy` is in `to_yaml_dict` and the routing snapshot/hash only when not v1, so v1 keeps `pipeline_version` and the config hash byte-identical and a v2 result names its policy.
+- **Roles in a separate state key** (`claim_roles: dict[str, ClaimRole]`), not new `GraphClaim` fields, so v1 states and checkpoints are unchanged (T70/T74 precedent). Persisted in each claim's search-trail JSON (`claim_selection`), no migration.
+- **Selection is code**: rank check-worthy, then thesis > supporting > quoted > aside, then video order; ≤5 verified, fill to 3 with central claims. Unselected claims leave `routing.verifiable_claim_ids`, so retrieval, verification and the critic never see them; stance still runs on every claim (cheap, and the API shows it).
+- **Central = thesis or supporting.** A claim without a role record counts as central and check-worthy, so nothing softens without a structured answer. Peripheral claims never decide any rule; flags v1 collects from every claim are still collected from every claim (a peripheral denial still raises `denies_supported`).
+- **Frame as supporting signal**: review reason `frame_disagrees` only; it never changes a label (the task's "not the decider").
+- **Not edited beyond the owned files** (all additive, off-neutral): `state.py` (ClaimRole, key, checkpoint registration), `nodes.py` (ownership), `claim_context.py` (extract_v6 added to `CONTEXT_PROMPTS`), `validation.py` (passes the frame to `decide`), `routing/config.py` and `routing/version.py` (the setting and hash), `graph_provider.py` (applies it), `result_models.py`, `result_view_service.py`, `pipeline_result_service.py` (API), `review_reasons.py` (backend text for the four new reasons; `frontend/lib/vocabulary.ts` is T77's and still needs them), and T70's ownership test (one added key).
+- **Gate inputs are synthetic**: 162 hand-written role answers (`app/evaluation/claim_selection_gate.py`), written after reading T72's material, so the T66 result is a fit. The replay flips each answer: 14 of 162 change a v2 label; v11 c1 (quoted vs thesis) and v87 c6 (thesis vs aside) are the readings the gate turns on. `partly_inaccurate` and `frame_disagrees` never fired in the replay (selection drops the peripheral contradicted claims; the three recorded frames fit their labels).
+- **THIN_CONTRADICTION_RULE stays off in v2**: on the same replays it fixes nothing and makes v88 (T66) and v119, v177 (golden) worse; central aggregation already covers v65's thin peripheral claim.
+- **Left for a person**: the paid extract_v6 run (≈ +$0.10 extraction for 18 videos; selection would cut verify+critic spend by roughly $11 on the same videos, arithmetic on T66 usage), choosing v2, the vocabulary entries (T77).
+
+## 7ap. OCR Quote Check and Diagnostic-Sign Verifier Rule (T79; design §7, §10)
+
+Switches `routing.OCR_QUOTE_MATCH` and `routing.VERIFY_V6` (both default off; neither in `LABEL_POLICIES`). Prompt `verify_v6` (verify_v5 + one section). Report: `evals/reports/T79/report.md`.
+
+- **(1) Screen text only.** The extra match runs only after the existing check fails, and only against OCR windows (`validation.ocr_windows`): each line, plus runs of up to 3 lines that start at the same time (±0.05 s) or before the previous one leaves the screen, joined in screen order. Compact form on both sides (`_compact`): no spaces, accents folded, 0/1 read as o/l. A quote must be one contiguous stretch of one window (elided pieces in order). Speech is unchanged: the tune misses there are ASR word errors, which would need fuzzy matching.
+- **(1) Switch, not unconditional.** It is a bug fix, but it changes v1 review reasons and routing, and rule 1 asks for off = byte-identical. Labels never read it. Recommended on; one line in routing.py. The lead decides.
+- **(1) Fallback finding.** `judge.explain()` falls back to the template on: a call error, a schema violation, `check_explanation` (label words, enum-like capitals, claim IDs, "false" on an unproven basis, uncited evidence IDs or PMIDs), or empty text. None of these is the quote check. A judge-explanation quote issue instead triggers the §10 repair, which also gives the template, silently. The tune states have 2 fallbacks, both "false". `check_explanation` can reject verbatim screen capitals ("MYTH DEBUNKED", "X_Y"). Left for the lead.
+- **(2) Structured field plus code.** `claim_type` (diagnostic_sign / other), `specificity_supported` (yes / no / unclear) and `specificity_evidence_ids` (which must be cited supporting papers for yes). `verifier.apply_sign_post_check` runs before T74's post-check. It only touches SUPPORTED, drops the association-only supporting IDs, and stores the codes `diagnostic_sign:specificity_<v>` and `sign_adjusted:supported_to_<contradicted|insufficient>` (hidden from readers through `is_v5_code`). `VerificationResult` and the API's `verdict_adjustment` Literal are unchanged.
+- **(2) Direction matters.** "Y involves X" (gold v177 c1, schizophrenia and hallucinations) is `other`; "X means you have Y" is a sign claim. The prompt's examples avoid the trigger video's wording.
+- **Tune analogues**: v177 and v86 (sign sentences copied verbatim from the tune transcripts; golden claims as controls). They are in neither the T66 nor the T78 stored states, so all verifier replies are hand-written (synthetic).
+- **To add to label_policy v2** (the lead's call): add `("routing", "VERIFY_V6", "T79")` to `LABEL_POLICY_SWITCHES`, set v1 False and v2 True, and set `LABEL_POLICY_PROMPTS["v2"]["verify_claims"] = "verify_v6"`.
+
+## 7aq. Retrieval Funnel and Retrieval v3: Referent Fill, Degenerate Queries (T81; design §6)
+
+Switch `routing.RETRIEVAL_V3` (default off; acts only with `RETRIEVAL_V2` on; in no label policy). Module `app/core/retrieval/query_v3.py`. Report: `evals/reports/T81/report.md`.
+
+- **Funnel first, on T78's stored states** (`scripts/t81_funnel.py`). T72's automatic matcher is used as in T80, and the 33 matched claims with a gold PMID reproduce T80's 7/33 kept. Kept-but-not-cited is 0, so verifier work would not recover these records: none reached it. The reranker loses 4 records (2 over the cap, 2 at relevance 0.0 from lexicon rigidity, not built).
+- **Root cause found in code, not prompts.** `claim_context.planner_hint` returns nothing for a universal claim, so a universal claim's grounded subject never reached the search ("There's no amount…" with context alcohol/cancer → `there's protective none`). T73's harness gave every claim scope `specific` (gold topic subject), so it never saw this. That is a large part of why its offline gain did not carry over.
+- **Referent fill is retrieval-only and side-filling.** Universal claims get `subject` and `outcome` only. A route facet derived from the subject is stripped ("eat almonds every day" must not add an oral-route filter). v2's `question_frame` rules apply unchanged: the context never replaces what the claim names. Verifier, judge and `claim_context.context_of` are untouched, so a universal claim is still judged as stated. This relaxes §4's guardrail for retrieval; the lead decides.
+- **Topic referent.** The topic fills an intervention only when it names exactly one in the v2 lexicon that it does not deny (a negation within 6 words). Without the negation guard, v71's topic "not plaque, cholesterol or calcium" would have given calcium.
+- **Rung rejection** (`classify_query`) applies only to free-text kinds (`keywords`, `claim_text`). Stop-word-only rungs are always rejected. Fragments and untranslated rungs are rejected unless nothing else remains (the least degenerate is kept). The `v3` block in the first round's plan records the referents used and each rejected rung with its class.
+- **Depth.** `TIER1_DEPTH` stays at 20. At 50, 3 gold-text claims and 2 real claims that depth 20 kept lost their gold record to extra Tier 1 syntheses. `EvidenceRetriever.search/retrieve(max_results=None)` is additive (cache key unchanged at the default).
+- **Measurement** (`scripts/t81_recall.py`, harness `retrieval_recall`: `VideoCase.contexts/topic`, configs `v3_ctx`, `v3_ctx_depth50`). Live NCBI through one file cache. Real input: T78 claim text, contexts and topic. Gold input: as T73. 29/33 real claims reproduce T78's queries exactly; the other 4 match on round 1 (T78 ran critic rounds).
+- **Fingerprint** (`scripts/t81_off_fingerprint.py`): T79's harness, T73's T66 retrieval nodes, and the v2 path on all 20 T78 states (plan, one retrieve round on an empty fake PubMed, rerank on stored records), plus the recall harness rows. Byte-identical against a worktree of origin/langgraph-build.
+- **Process incident.** A bare `git fetch origin` (default refspec) fetched the `eval/T76` and `data/golden-label-set` refs mid-task. They were never checked out, shown or read. I deleted the remote-tracking refs (the object prune was refused by the sandbox; the container is ephemeral). Later fetches name their branch.
+- **Screen-only claims** (lead decision relayed 2026-11-29 ~19:00: OCR not used, no-audio videos out of scope). A claim is screen-only when its system segments are all `o*` or its gold claim has `claim_source = screen`. These are reported apart and excluded from headlines in both scripts. Real input: v114 c1, c2. Gold input: v100 c1. None changed under v3. v3 reads no OCR segment; context and topic text come from speech once OCR is off.
+- **Left for a person:** (1) the scope-guardrail change for retrieval; (2) the paid verify+critic replay on T78's claims with v3 (~$5 for the 33 matched claims, 31 speech-sourced, cap $8; ~$13 for all 85, cap $18); (3) translation (`translate_claims`) for the 33 untranslated Spanish queries; (4) the 29 never-retrieved records behind well-formed queries are concept and indexing gaps (seed oils vs linoleic acid, butter vs saturated fat). Lexicon growth risks overfitting tune, as T73 saw, and `plan_search` is paid.

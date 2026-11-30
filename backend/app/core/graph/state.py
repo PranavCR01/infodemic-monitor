@@ -20,11 +20,16 @@ from __future__ import annotations
 
 import enum
 import operator
-from typing import Annotated, Any, Literal, Optional, TypedDict
+from typing import Annotated, Any, Literal, Optional
+
+# typing_extensions.TypedDict, not typing.TypedDict: pydantic can only build a schema for the
+# state (TypeAdapter(PipelineState), used by tests) from the former on Python < 3.12 (CI is 3.11).
+from typing_extensions import TypedDict
 
 from pydantic import BaseModel, ConfigDict, Field
 
 from app.core.retrieval.schemas import ClaimKind, EvidenceRecord
+from app.core.retrieval.tiers import EvidenceTier, EvidenceTierTrail, FactCheck, RetrievalV2Round, V2Query  # T73
 from app.core.schemas.pipeline import MisinfoLabel
 
 STATE_SCHEMA_VERSION = "1.0.0"
@@ -152,6 +157,47 @@ class GraphClaim(_Record):
     claim_kind: ClaimKind = "research_question"
 
 
+CONTEXT_FIELDS = ("subject", "exposure", "amount", "population", "outcome")
+
+
+class ContextItem(_Record):
+    """One piece of a claim's context (T70), as the video states it elsewhere: its words
+    and the transcript / OCR pieces (``t*`` / ``o*``) they come from. Kept only when
+    grounded in the pieces it cites. Untrusted video content (§15)."""
+
+    text: str
+    segment_ids: list[str]
+
+
+class ClaimContext(_Record):
+    """What a claim means in its video (T70, prompt ``extract_v5``): the subject or
+    product, exposure route or setting, amount or dose, population and outcome the video
+    attaches to it elsewhere, each grounded in cited segments. ``claim_text`` stays the
+    verbatim claim. ``scope`` is ``specific`` only when the model said so and at least one
+    item survived grounding; a ``universal`` claim is judged as stated. ``dropped`` names
+    items removed as ungrounded."""
+
+    claim_id: str
+    subject: Optional[ContextItem] = None
+    exposure: Optional[ContextItem] = None
+    amount: Optional[ContextItem] = None
+    population: Optional[ContextItem] = None
+    outcome: Optional[ContextItem] = None
+    scope: Literal["specific", "universal"] = "universal"
+    dropped: list[str] = Field(default_factory=list)
+
+    def items(self) -> list[tuple[str, ContextItem]]:
+        return [(f, getattr(self, f)) for f in CONTEXT_FIELDS if getattr(self, f) is not None]
+
+
+class VideoTopic(_Record):
+    """The video's topic in one line (T70), produced once by extraction and grounded in
+    the segments it cites. Claim context is read against it. Untrusted video content."""
+
+    text: str
+    segment_ids: list[str]
+
+
 class StanceResult(_Record):
     """The speaker's stance on one claim (§5). ``confidence`` stays empty until
     calibrated (§5, §11)."""
@@ -165,6 +211,52 @@ class StanceResult(_Record):
     # checkpoints written before T04 still load; ``None`` for stub or fallback results.
     model: Optional[str] = None
     prompt_version: Optional[str] = None
+
+
+VIDEO_FRAMES = ("promoting", "myth_busting", "testimonial", "news_report", "satire", "mixed")
+STANCE_FRAMINGS = ("direct", "myth_then_correction", "list_item", "screen_header", "quoted_other")
+
+
+class VideoFrame(_Record):
+    """How the whole video presents its claims (T74, switch ``routing.VERIFY_V5``): asked
+    once per video, grounded in the segments it cites. A model's reading of untrusted video
+    material; it never decides a stance. Consumed by the judge (T75)."""
+
+    frame: Literal["promoting", "myth_busting", "testimonial", "news_report", "satire", "mixed"]
+    segment_ids: list[str]
+    rationale: str = ""
+    model: Optional[str] = None
+    prompt_version: Optional[str] = None
+
+
+CLAIM_ROLES = ("thesis_or_recommendation", "supporting_fact", "aside", "quoted_or_opposing")
+
+
+class ClaimRole(_Record):
+    """T75 (switch ``routing.CLAIM_SELECTION``): a claim's place in the video's argument and
+    whether it is check-worthy (health-harm relevant), from extraction (prompt extract_v6),
+    and what selection did with it. ``selected`` False: not searched or verified, shown as
+    not checked. ``rank`` is the claim's place in the selection order (1 = first)."""
+
+    claim_id: str
+    role: Literal["thesis_or_recommendation", "supporting_fact", "aside", "quoted_or_opposing"]
+    check_worthy: bool
+    selected: bool = True
+    rank: Optional[int] = None
+
+
+class StanceDetail(_Record):
+    """T74 (switch ``routing.VERIFY_V5``): the stance step's structured answers next to a
+    ``StanceResult``. ``low_confidence`` sends the claim to review; ``post_check`` names the
+    code check that rejected the model's answer (the stance is then UNCLEAR)."""
+
+    claim_id: str
+    framing: Optional[Literal["direct", "myth_then_correction", "list_item", "screen_header",
+                              "quoted_other"]] = None
+    correction_segment_ids: list[str] = Field(default_factory=list)
+    stance_confidence: Optional[Literal["high", "low"]] = None
+    low_confidence: bool = False
+    post_check: Optional[str] = None
 
 
 # ``EvidenceRecord`` (§6) is defined in the retrieval package, which has no LangGraph
@@ -349,7 +441,13 @@ CHECKPOINT_TYPES: tuple[type, ...] = (
     ScreenDocument,
     FusedSegment,
     GraphClaim,
+    ContextItem,
+    ClaimContext,
+    VideoTopic,
     StanceResult,
+    VideoFrame,
+    StanceDetail,
+    ClaimRole,
     EvidenceRecord,
     VerificationResult,
     CriticResult,
@@ -360,6 +458,12 @@ CHECKPOINT_TYPES: tuple[type, ...] = (
     ReferenceConsulted,
     SearchRound,
     NodeError,
+    # Retrieval v2 (T73)
+    V2Query,
+    FactCheck,
+    RetrievalV2Round,
+    EvidenceTier,
+    EvidenceTierTrail,
 )
 
 
@@ -395,7 +499,21 @@ class PipelineState(TypedDict, total=False):
 
     # Claims and stance (§4–§5).
     claims: list[GraphClaim]
+    # Claim context (T70, switch ``routing.CLAIM_CONTEXT``): per claim, what it means in the
+    # video, and the video's one-line topic. Optional and additive: written by
+    # extract_claims only when the switch is on and there is something to write.
+    claim_contexts: dict[str, ClaimContext]
+    video_topic: VideoTopic
     stance_results: dict[str, StanceResult]
+    # Verifier and stance v5 (T74, switch ``routing.VERIFY_V5``): the video's rhetorical
+    # frame, asked once, and per claim the stance step's structured answers. Optional and
+    # additive: written by analyze_stance only when the switch is on.
+    video_frame: VideoFrame
+    stance_details: dict[str, StanceDetail]
+    # Claim selection (T75, switch ``routing.CLAIM_SELECTION``): per claim, its role, whether it
+    # is check-worthy and whether it was selected for verification. Optional and additive:
+    # written by extract_claims only when the switch is on.
+    claim_roles: dict[str, ClaimRole]
 
     # Retrieval loop (§6–§8).
     retrieval_queries: dict[str, list[str]]
@@ -421,6 +539,12 @@ class PipelineState(TypedDict, total=False):
     # from (``shared_from``) and whether the reranker and the on-topic check kept it.
     # Rebuilt by rerank_evidence every round. Optional and additive.
     shared_study_trail: dict[str, list[SharedStudy]]
+    # Retrieval v2 (T73, switch ``routing.RETRIEVAL_V2``): per claim, each round's bundle of
+    # queries with its tier, and prior fact-checks (Tier 0); written by retrieve_evidence.
+    # The tier of every kept record, abstracts filled by EFetch, drift demotions and Tier 1
+    # reserves; written by rerank_evidence. Both optional and additive: only with the switch on.
+    retrieval_v2_trail: dict[str, list[RetrievalV2Round]]
+    evidence_tiers: dict[str, EvidenceTierTrail]
     verification_results: dict[str, VerificationResult]
     verification_revisions: dict[str, int]
     critic_results: dict[str, CriticResult]

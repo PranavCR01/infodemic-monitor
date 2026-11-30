@@ -313,9 +313,9 @@ class Match:
     concept: Concept
 
 
-def _compile() -> list[tuple[re.Pattern[str], LexiconEntry, str]]:
+def _compile(entries: tuple[LexiconEntry, ...] = LEXICON) -> list[tuple[re.Pattern[str], LexiconEntry, str]]:
     patterns = []
-    for entry in LEXICON:
+    for entry in entries:
         for phrase in entry.phrases:
             pat = re.compile(r"(?<![\w-])" + re.escape(phrase) + r"(?![\w-])")
             patterns.append((pat, entry, phrase))
@@ -327,13 +327,14 @@ def _compile() -> list[tuple[re.Pattern[str], LexiconEntry, str]]:
 _PATTERNS = _compile()
 
 
-def find_concepts(normalized_text: str) -> list[Match]:
+def find_concepts(normalized_text: str, patterns=None) -> list[Match]:
     """All non-overlapping lexicon matches in ``normalized_text`` (lower case), in
-    order of appearance. Each concept key appears once."""
+    order of appearance. Each concept key appears once. ``patterns`` (T73) is another
+    compiled lexicon (``_compile``); ``None`` is the shipped one."""
     taken: list[tuple[int, int]] = []
     seen: set[str] = set()
     out: list[Match] = []
-    for pat, entry, _ in _PATTERNS:
+    for pat, entry, _ in (_PATTERNS if patterns is None else patterns):
         for m in pat.finditer(normalized_text):
             s, e = m.span()
             if any(s < te and ts < e for ts, te in taken):

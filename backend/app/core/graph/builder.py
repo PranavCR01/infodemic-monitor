@@ -1,7 +1,8 @@
 """Builds and compiles the pipeline graph (§4 flow).
 
-    load → (transcribe ∥ ocr) → fuse → claims → stance ─┬─ no verifiable claims → judge
-                                                        └─ plan → retrieve → rerank → verify → critic
+    load → (transcribe ∥ ocr) → fuse ─┬─ no usable speech (T82, switch off) → judge
+                                      └─ claims → stance ─┬─ no verifiable claims → judge
+                                                          └─ plan → retrieve → rerank → verify → critic
     retrieve ─┬─ nothing found, budget left → plan (broader terms, §6)
               └─ otherwise                  → rerank
     critic ─┬─ RETRIEVE_MORE (budget left)        → plan
@@ -18,6 +19,7 @@ from typing import Mapping
 from langgraph.checkpoint.base import BaseCheckpointSaver
 from langgraph.graph import END, START, StateGraph
 
+from app.core.extraction import speech_scope
 from app.core.graph import routing as r
 from app.core.graph.nodes import NODE_OUTPUTS, NodeFn, make_stub_nodes
 from app.core.graph.routing import Budgets, DEFAULT_BUDGETS
@@ -63,7 +65,10 @@ def build_graph(
     g.add_edge(r.LOAD_ARTIFACTS, r.TRANSCRIBE_AUDIO)
     g.add_edge(r.LOAD_ARTIFACTS, r.EXTRACT_OCR)
     g.add_edge([r.TRANSCRIBE_AUDIO, r.EXTRACT_OCR], r.FUSE_MODALITIES)
-    g.add_edge(r.FUSE_MODALITIES, r.EXTRACT_CLAIMS)
+    # T82: no usable speech (switch routing.NO_AUDIO_OUT_OF_SCOPE, off) -> judge, no model calls.
+    g.add_conditional_edges(
+        r.FUSE_MODALITIES, speech_scope.route_after_fusion, [r.EXTRACT_CLAIMS, r.JUDGE_CLASSIFICATION]
+    )
     g.add_edge(r.EXTRACT_CLAIMS, r.ANALYZE_STANCE)
     g.add_conditional_edges(
         r.ANALYZE_STANCE, r.route_after_stance, [r.PLAN_RETRIEVAL, r.JUDGE_CLASSIFICATION]

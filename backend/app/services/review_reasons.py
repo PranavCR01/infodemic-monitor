@@ -66,9 +66,26 @@ REASON_TEXT: dict[str, str] = {
     "contradiction_context_mismatch": "The evidence against {claim} comes only from reviews or modelling "
                                       "about a different population or exposure setting, so it did not "
                                       "decide the label on its own.",
+    # T70: per claim; the claim did not decide the label (switch off by default)
+    "softened_by_context": "The evidence contradicts {claim} as worded, but not as the video means it in "
+                           "context, so it did not decide the label. Check the context it was judged in.",
+    # T75 (label_policy v2; switches CENTRAL_AGGREGATION): the claim did not decide the label.
+    # The frontend's wording (lib/vocabulary.ts) is T77's; until it has these, it shows this text.
+    "partly_inaccurate": "The video is partly inaccurate: the evidence contradicts {claim}, which is a "
+                         "side point rather than one of the video's main claims, so it did not decide the label.",
+    "contested_contradiction": "Credible sources disagree about {claim}, so the evidence against it did "
+                               "not decide the label.",
+    "evidence_not_applicable": "The evidence against {claim} is about a different population or setting, "
+                               "so it did not decide the label.",
+    # T75: video-level; the label is unchanged
+    "frame_disagrees": "How the video presents its claims as a whole does not fit the label. Check the "
+                       "speaker's stance on the claims that decided it.",
     # guardrails (§15)
     "prompt_injection_suspected": "Text in {source} looks like an attempt to instruct the system.",
     "guardrail": "A safety check stopped part of the analysis{on_claim}.",
+    # T82: the video has no usable speech, so it is out of scope (``out_of_scope:no_audio``;
+    # also the result's decision rule). The whole code is the key: other scopes may follow.
+    "out_of_scope:no_audio": "This video has no speech, so it is outside what the monitor analyses.",
     # asked for by a person (T32), not raised by a rule
     "user_requested": "Someone asked for a person to check this result.",
 }
@@ -111,7 +128,9 @@ def parse_reason(raw: str) -> ReasonView:
     head, _, rest = raw.partition(":")
     parts = rest.split(":") if rest else []
     code, claim_id, detail = head, None, None
-    if head == "judge":
+    if head == "judge" and len(parts) > 1 and parts[0] == "out_of_scope":
+        code = f"out_of_scope:{parts[1]}"  # T82, if the scope reason is ever sent to review
+    elif head == "judge":
         code = parts[0] if parts else "judge"
         claim_id = parts[1] if len(parts) > 1 else None
     elif head in _CLAIM_RULES:
@@ -121,6 +140,10 @@ def parse_reason(raw: str) -> ReasonView:
             claim_id = parts[-1]
             parts = parts[:-1]
         detail = ":".join(parts).replace("_", " ") or None
+    elif head == "out_of_scope":
+        # out_of_scope:<what> (T82): the scope is part of the code, not a detail
+        code = f"{head}:{parts[0]}" if parts else head
+        detail = ":".join(parts[1:]) or None
     elif head == "prompt_injection_suspected":
         # prompt_injection_suspected:<source>:<item_id>; the item is a segment or a
         # paper, not a claim

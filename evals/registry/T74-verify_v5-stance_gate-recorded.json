@@ -1,0 +1,21 @@
+{
+  "schema_version": "1",
+  "date": "2026-11-29",
+  "task": "T74",
+  "split": "tune",
+  "ci95": null,
+  "cost_usd": 0.0,
+  "report_path": "evals/reports/T74/report.md",
+  "golden_set_ref": null,
+  "run_id": "T74-verify_v5-stance_gate-recorded",
+  "run_group": "T74-verify-v5-stance-gate",
+  "pipeline_step": "analyze_stance",
+  "synthetic": true,
+  "models": [],
+  "variant": "recorded_replies",
+  "metric_name": "stance_cases_as_expected",
+  "value": 1.0,
+  "n_items": 4,
+  "n_unit": "hand-written stance cases (v114 c1, v23 c5, v23 c6, v39 c13)",
+  "notes": "SYNTHETIC (hand-written model replies). Synthetic: segments and stance_v3 answers hand-written from the golden notes (T66 states omit transcripts). Tests code behaviour: whole-video view, frame asked once and fenced, consistency repair (v23 c6), low-confidence review (v23 c5), screen header (v114), list item (v39). Not a model measurement. split=tune because the cases are tune videos. No CI."
+}
