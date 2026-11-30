@@ -1,0 +1,63 @@
+{
+  "label_policy_base": "v1",
+  "switches": {
+    "CLAIM_CONTEXT": true,
+    "RETRIEVAL_V2": true,
+    "RETRIEVAL_V3": true,
+    "RETRIEVAL_V4": true,
+    "RERANK_LLM": true,
+    "VERIFY_V5": false,
+    "CLAIM_SELECTION": false,
+    "CENTRAL_AGGREGATION": false,
+    "CONTEXT_MISMATCH_RULE": false,
+    "NO_AUDIO_OUT_OF_SCOPE": true,
+    "KEEP_VERDICT_WHEN_CRITIC_BUDGET_EXHAUSTED": true
+  },
+  "europepmc": false,
+  "routing": {
+    "extract_claims": {
+      "provider": "anthropic",
+      "model": "claude-sonnet-5-5",
+      "prompt": "extract_v5"
+    },
+    "analyze_stance": {
+      "provider": "anthropic",
+      "model": "claude-sonnet-5-5",
+      "prompt": "stance_v1"
+    },
+    "plan_search": {
+      "provider": "anthropic",
+      "model": "claude-haiku-5-5",
+      "prompt": "search_assist_v1"
+    },
+    "translate_claim": {
+      "provider": "anthropic",
+      "model": "claude-haiku-5-5",
+      "prompt": "translate_v1"
+    },
+    "find_study": {
+      "provider": "anthropic",
+      "model": "claude-haiku-5-5",
+      "prompt": "find_study_v1"
+    },
+    "verify_claims": {
+      "provider": "anthropic",
+      "model": "claude-opus-5-5",
+      "prompt": "verify_v4"
+    },
+    "critique": {
+      "provider": "openai",
+      "model": "gpt-4o-2024-08-06",
+      "prompt": "critic_v1"
+    },
+    "judge_explanation": {
+      "provider": "anthropic",
+      "model": "claude-sonnet-5-5",
+      "prompt": "explain_v2"
+    }
+  },
+  "switch_routes": {
+    "search_assist": "provider='anthropic' model='claude-haiku-5-5' prompt='search_assist_v3' fallback=None params={} reasoning_effort=None",
+    "rerank_llm": "provider='anthropic' model='claude-haiku-5-5' prompt='rerank_v1' fallback=None params={} reasoning_effort=None"
+  }
+}
