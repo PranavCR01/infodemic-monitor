@@ -337,6 +337,7 @@ OCR_QUOTE_MATCH = False
 # INSUFFICIENT_EVIDENCE. OFF: byte-identical. Not in ``LABEL_POLICIES`` (v1 or v2): adding it to
 # v2 is the lead's decision (see the T79 PR).
 VERIFY_V6 = False
+NO_AUDIO_OUT_OF_SCOPE = False  # T82 (§2, §11): no usable speech -> CANNOT_RECOGNIZE out_of_scope:no_audio, no model calls; rule in app.core.extraction.speech_scope. Not a label policy.
 
 
 # ------------------------------------------------------------------ label policy (T75)
