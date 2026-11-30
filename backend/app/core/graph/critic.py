@@ -38,9 +38,16 @@ How it works:
   ``issues``; the claim then abstains and goes to review (``routing.verdicts_for_judge``,
   ``routing.critic_review_reasons``).
 - Writes only ``critic_results`` (plus the shared, append-only ``errors``).
+- **Mode (T88, ``routing.CRITIC_MODE``, default "on").** "skip" builds a node that does nothing (no
+  model call, no code checks, no ``critic_results``). "structured" asks with prompt critic_v2, whose
+  tool adds the required field ``proposed_verdict``; a model REVISE_VERIFICATION then counts only when
+  that field differs from the verdict under review (otherwise the model's decision is APPROVE and the
+  check ``model:revise_not_counted`` is recorded). The proposed verdict is recorded in ``checks`` as
+  ``model:proposed:<VERDICT>``. "on" is byte-identical to before T88.
 """
 from __future__ import annotations
 
+import copy
 import re
 from dataclasses import dataclass
 from typing import Any, Callable, Iterable, Optional, Sequence
@@ -61,7 +68,7 @@ from app.core.graph.state import (
 from app.core.graph.stance import PromptNotFoundError, load_prompt
 from app.core.graph.verifier import StepCaller, evidence_index
 from app.core.guardrails.injection import GUARDRAIL_ERROR_PREFIX
-from app.core.guardrails.outputs import CriticOutput, OutputViolation, parse_output
+from app.core.guardrails.outputs import CriticOutput, CriticOutputV2, OutputViolation, parse_output
 from app.core.guardrails.untrusted import (
     DEFAULT_MAX_BLOCK_CHARS,
     GuardedPrompt,
@@ -90,7 +97,7 @@ _SEVERITY = {
 
 __all__ = [
     "STEP", "DEFAULT_PROMPT_VERSION", "TOOL_NAME", "CRITIC_TOOL", "TOOL_CHOICE",
-    "WEAK_STUDY_TYPES", "Finding", "PromptNotFoundError",
+    "WEAK_STUDY_TYPES", "Finding", "PromptNotFoundError", "STRUCTURED_PROMPTS", "CRITIC_TOOL_V2",
     "code_checks", "build_prompt", "build_request", "review_claim", "make_critique_verification",
 ]
 
@@ -124,6 +131,16 @@ CRITIC_TOOL: dict = {
     },
 }
 TOOL_CHOICE: dict = {"type": "tool", "name": TOOL_NAME}
+
+# T88: critic prompts that ask for ``proposed_verdict`` (CRITIC_MODE "structured" only).
+STRUCTURED_PROMPTS: frozenset[str] = frozenset({"critic_v2"})
+CRITIC_TOOL_V2: dict = copy.deepcopy(CRITIC_TOOL)
+CRITIC_TOOL_V2["input_schema"]["properties"]["proposed_verdict"] = {
+    "type": "string",
+    "enum": [v.value for v in Verdict],
+    "description": "The verdict you think the evidence supports. The proposed verdict itself if you agree with it.",
+}
+CRITIC_TOOL_V2["input_schema"]["required"] = [*CRITIC_TOOL["input_schema"]["required"], "proposed_verdict"]
 
 
 # ------------------------------------------------------------------ code checks
@@ -237,10 +254,10 @@ def build_prompt(
     return prompt.model_copy(update={"system": guarded_system_prompt(system_prompt)})
 
 
-def build_request(prompt: GuardedPrompt) -> dict:
+def build_request(prompt: GuardedPrompt, tool: dict = CRITIC_TOOL) -> dict:
     return {
         "messages": [{"role": "user", "content": prompt.render()}],
-        "tools": [CRITIC_TOOL],
+        "tools": [tool],
         "tool_choice": TOOL_CHOICE,
         "max_tokens": 1024,
         "temperature": 0,
@@ -278,8 +295,11 @@ def review_claim(
     revisions: int = 0,
     budgets: Budgets = DEFAULT_BUDGETS,
     max_chars: int = DEFAULT_MAX_BLOCK_CHARS,
+    structured: bool = False,
 ) -> tuple[CriticResult, list[NodeError]]:
-    """Review one verdict. Never raises for model trouble."""
+    """Review one verdict. Never raises for model trouble. ``structured`` (T88, CRITIC_MODE
+    "structured"): ask for ``proposed_verdict`` and count a model REVISE_VERIFICATION only when it
+    differs from the verdict under review."""
     cid = claim.claim_id
     errors: list[NodeError] = []
     findings = code_checks(
@@ -298,7 +318,8 @@ def review_claim(
     if caller is not None and evidence:
         prompt = build_prompt(claim, stance, verification, evidence, system_prompt, max_chars=max_chars)
         try:
-            result = caller.call(STEP, build_request(prompt), system=prompt.system)
+            request = build_request(prompt, CRITIC_TOOL_V2) if structured else build_request(prompt)
+            result = caller.call(STEP, request, system=prompt.system)
         except Exception as exc:  # outage: fall back to the code checks (see module doc)
             errors.append(NodeError(
                 node=r.CRITIQUE_VERIFICATION, claim_id=cid, retryable=True,
@@ -308,7 +329,8 @@ def review_claim(
         else:
             model, version = _record_meta(result)
             try:
-                out: CriticOutput = parse_output(STEP, getattr(result, "output", None), CriticOutput)  # type: ignore[assignment]
+                schema = CriticOutputV2 if structured else CriticOutput
+                out: CriticOutput = parse_output(STEP, getattr(result, "output", None), schema)  # type: ignore[assignment]
             except OutputViolation as exc:
                 errors.append(NodeError(
                     node=r.CRITIQUE_VERIFICATION, claim_id=cid,
@@ -319,8 +341,16 @@ def review_claim(
                 checks.append("guardrail")
             else:
                 checks.append("model")
-                if _SEVERITY[out.decision] > _SEVERITY[decision]:
-                    decision = out.decision
+                model_decision = out.decision
+                if structured:
+                    proposed = out.proposed_verdict  # type: ignore[attr-defined]
+                    checks.append(f"model:proposed:{proposed.value}")
+                    if model_decision == CriticDecision.REVISE_VERIFICATION and proposed == verification.verdict:
+                        # T88: the issues agree with the verdict; a note, not a challenge.
+                        model_decision = CriticDecision.APPROVE
+                        checks.append("model:revise_not_counted")
+                if _SEVERITY[model_decision] > _SEVERITY[decision]:
+                    decision = model_decision
                 issues += _clean_issues(out.issues)
                 queries = _clean_queries(out.suggested_queries)
                 requires_review = out.requires_review or out.decision == CriticDecision.ESCALATE
@@ -374,8 +404,26 @@ def make_critique_verification(
 
     ``caller=None`` gives the code-checks-only critic (no model call). Otherwise the
     prompt file is loaded here, so a bad routing config fails at start-up.
+
+    T88: ``routing.CRITIC_MODE`` is read here. "skip" returns a node that writes nothing;
+    "structured" needs a critic_v2 route (and critic_v2 needs "structured").
     """
+    mode = r.CRITIC_MODE
+    if mode not in r.CRITIC_MODES:
+        raise ValueError(f"routing.CRITIC_MODE is {mode!r}; known: {list(r.CRITIC_MODES)}")
+    if mode == "skip":
+        def critique_skipped(state: PipelineState) -> dict:
+            return {}
+
+        return critique_skipped
     version = resolve_prompt_version(caller, prompt_version) if caller is not None else DEFAULT_PROMPT_VERSION
+    structured = caller is not None and mode == "structured"
+    if caller is not None:
+        if structured and version not in STRUCTURED_PROMPTS:
+            raise ValueError(f"routing.CRITIC_MODE is 'structured' but critique routes to {version!r}; "
+                             f"needs one of {sorted(STRUCTURED_PROMPTS)}")
+        if not structured and version in STRUCTURED_PROMPTS:
+            raise ValueError(f"critique routes to {version!r}, which needs routing.CRITIC_MODE 'structured'")
     system_prompt = load_prompt(version) if caller is not None else ""
 
     def critique_verification(state: PipelineState) -> dict:
@@ -394,6 +442,7 @@ def make_critique_verification(
                 system_prompt, version,
                 retrieved=retrieved.get(cid, []), attempts=attempts.get(cid, 0),
                 revisions=revisions.get(cid, 0), budgets=budgets, max_chars=max_chars,
+                **({"structured": True} if structured else {}),
             )
             results[cid] = result
             errors += errs

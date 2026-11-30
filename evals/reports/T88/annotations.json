@@ -1,0 +1,678 @@
+{
+ "_about": "T88 hand annotation (one annotator, the build agent) of every stored critic review whose decision is not APPROVE and whose checks include 'model' (T66, T78, tune prod fixtures). Measurement only: no label rule reads it (CLAUDE.md rule 2). category: agrees_explicit (the issues say the verdict is appropriate/correct and ask only for wording), agrees_implicit (every issue is consistent with the verdict, e.g. 'no paper addresses the claim' on INSUFFICIENT_EVIDENCE, or 'paper X contradicts the claim' on CONTRADICTED), different_explicit (the issues name another verdict or say the verdict is too strong/too weak), different_implicit (the issues only undercut the cited support for a SUPPORTED/CONTRADICTED verdict), search (asks for another search, not another verdict), unclear (no direction, or no issues). proposed: the verdict the issues point to; 'weaker' = SUPPORTED/CONTRADICTED should be MIXED or INSUFFICIENT_EVIDENCE.",
+ "n": 168,
+ "annotations": {
+  "T66/v11/c2": {
+   "category": "different_implicit",
+   "proposed": "weaker"
+  },
+  "T66/v11/c3": {
+   "category": "unclear",
+   "proposed": null
+  },
+  "T66/v11/c4": {
+   "category": "different_explicit",
+   "proposed": "weaker"
+  },
+  "T66/v23/c1": {
+   "category": "agrees_implicit",
+   "proposed": null
+  },
+  "T66/v23/c2": {
+   "category": "unclear",
+   "proposed": null
+  },
+  "T66/v23/c6": {
+   "category": "agrees_explicit",
+   "proposed": null
+  },
+  "T66/v39/c1": {
+   "category": "search",
+   "proposed": null
+  },
+  "T66/v39/c3": {
+   "category": "different_explicit",
+   "proposed": "CONTRADICTED"
+  },
+  "T66/v39/c4": {
+   "category": "unclear",
+   "proposed": null
+  },
+  "T66/v39/c6": {
+   "category": "agrees_explicit",
+   "proposed": null
+  },
+  "T66/v39/c7": {
+   "category": "agrees_implicit",
+   "proposed": null
+  },
+  "T66/v39/c9": {
+   "category": "agrees_implicit",
+   "proposed": null
+  },
+  "T66/v39/c10": {
+   "category": "agrees_implicit",
+   "proposed": null
+  },
+  "T66/v39/c14": {
+   "category": "different_implicit",
+   "proposed": "weaker"
+  },
+  "T66/v39/c15": {
+   "category": "agrees_implicit",
+   "proposed": null
+  },
+  "T66/v39/c16": {
+   "category": "agrees_explicit",
+   "proposed": null
+  },
+  "T66/v65/c1": {
+   "category": "different_explicit",
+   "proposed": "weaker"
+  },
+  "T66/v65/c2": {
+   "category": "different_explicit",
+   "proposed": "weaker"
+  },
+  "T66/v65/c3": {
+   "category": "different_explicit",
+   "proposed": "weaker"
+  },
+  "T66/v65/c5": {
+   "category": "unclear",
+   "proposed": null
+  },
+  "T66/v65/c6": {
+   "category": "different_implicit",
+   "proposed": "weaker"
+  },
+  "T66/v65/c7": {
+   "category": "different_explicit",
+   "proposed": "CONTRADICTED"
+  },
+  "T66/v65/c9": {
+   "category": "different_explicit",
+   "proposed": "weaker"
+  },
+  "T66/v65/c12": {
+   "category": "different_implicit",
+   "proposed": "weaker"
+  },
+  "T66/v65/c13": {
+   "category": "agrees_explicit",
+   "proposed": null
+  },
+  "T66/v65/c14": {
+   "category": "agrees_explicit",
+   "proposed": null
+  },
+  "T66/v65/c16": {
+   "category": "different_explicit",
+   "proposed": "weaker"
+  },
+  "T66/v65/c18": {
+   "category": "different_implicit",
+   "proposed": "weaker"
+  },
+  "T66/v69/c1": {
+   "category": "search",
+   "proposed": null
+  },
+  "T66/v69/c5": {
+   "category": "agrees_implicit",
+   "proposed": null
+  },
+  "T66/v69/c6": {
+   "category": "agrees_explicit",
+   "proposed": null
+  },
+  "T66/v69/c7": {
+   "category": "agrees_explicit",
+   "proposed": null
+  },
+  "T66/v69/c8": {
+   "category": "different_implicit",
+   "proposed": "weaker"
+  },
+  "T66/v69/c11": {
+   "category": "agrees_implicit",
+   "proposed": null
+  },
+  "T66/v69/c15": {
+   "category": "agrees_implicit",
+   "proposed": null
+  },
+  "T66/v69/c17": {
+   "category": "different_explicit",
+   "proposed": "weaker"
+  },
+  "T66/v71/c2": {
+   "category": "agrees_explicit",
+   "proposed": null
+  },
+  "T66/v71/c5": {
+   "category": "agrees_explicit",
+   "proposed": null
+  },
+  "T66/v71/c6": {
+   "category": "agrees_implicit",
+   "proposed": null
+  },
+  "T66/v71/c7": {
+   "category": "agrees_explicit",
+   "proposed": null
+  },
+  "T66/v71/c8": {
+   "category": "different_implicit",
+   "proposed": "weaker"
+  },
+  "T66/v71/c9": {
+   "category": "different_implicit",
+   "proposed": "weaker"
+  },
+  "T66/v71/c10": {
+   "category": "unclear",
+   "proposed": null
+  },
+  "T66/v71/c11": {
+   "category": "agrees_explicit",
+   "proposed": null
+  },
+  "T66/v71/c13": {
+   "category": "agrees_implicit",
+   "proposed": null
+  },
+  "T66/v71/c14": {
+   "category": "different_explicit",
+   "proposed": "INSUFFICIENT_EVIDENCE"
+  },
+  "T66/v71/c15": {
+   "category": "different_implicit",
+   "proposed": "weaker"
+  },
+  "T66/v71/c16": {
+   "category": "search",
+   "proposed": null
+  },
+  "T66/v71/c17": {
+   "category": "agrees_explicit",
+   "proposed": null
+  },
+  "T66/v71/c18": {
+   "category": "different_implicit",
+   "proposed": "CONTRADICTED"
+  },
+  "T66/v71/c19": {
+   "category": "agrees_explicit",
+   "proposed": null
+  },
+  "T66/v71/c20": {
+   "category": "different_explicit",
+   "proposed": "weaker"
+  },
+  "T66/v78/c1": {
+   "category": "agrees_implicit",
+   "proposed": null
+  },
+  "T66/v78/c3": {
+   "category": "different_explicit",
+   "proposed": "weaker"
+  },
+  "T66/v78/c4": {
+   "category": "different_implicit",
+   "proposed": "weaker"
+  },
+  "T66/v87/c1": {
+   "category": "agrees_explicit",
+   "proposed": null
+  },
+  "T66/v87/c2": {
+   "category": "different_explicit",
+   "proposed": "SUPPORTED"
+  },
+  "T66/v87/c5": {
+   "category": "agrees_explicit",
+   "proposed": null
+  },
+  "T66/v87/c6": {
+   "category": "different_implicit",
+   "proposed": "weaker"
+  },
+  "T66/v87/c7": {
+   "category": "agrees_implicit",
+   "proposed": null
+  },
+  "T66/v87/c8": {
+   "category": "search",
+   "proposed": null
+  },
+  "T66/v87/c9": {
+   "category": "agrees_implicit",
+   "proposed": null
+  },
+  "T66/v88/c1": {
+   "category": "search",
+   "proposed": null
+  },
+  "T66/v88/c5": {
+   "category": "different_explicit",
+   "proposed": "MIXED"
+  },
+  "T66/v92/c2": {
+   "category": "different_explicit",
+   "proposed": "INSUFFICIENT_EVIDENCE"
+  },
+  "T66/v92/c3": {
+   "category": "agrees_explicit",
+   "proposed": null
+  },
+  "T66/v92/c4": {
+   "category": "agrees_explicit",
+   "proposed": null
+  },
+  "T66/v92/c5": {
+   "category": "agrees_explicit",
+   "proposed": null
+  },
+  "T66/v94/c1": {
+   "category": "agrees_implicit",
+   "proposed": null
+  },
+  "T66/v94/c4": {
+   "category": "agrees_implicit",
+   "proposed": null
+  },
+  "T66/v95/c1": {
+   "category": "agrees_explicit",
+   "proposed": null
+  },
+  "T66/v95/c4": {
+   "category": "agrees_explicit",
+   "proposed": null
+  },
+  "T66/v95/c5": {
+   "category": "agrees_implicit",
+   "proposed": null
+  },
+  "T66/v95/c7": {
+   "category": "agrees_explicit",
+   "proposed": null
+  },
+  "T66/v95/c9": {
+   "category": "agrees_implicit",
+   "proposed": null
+  },
+  "T66/v109/c1": {
+   "category": "agrees_explicit",
+   "proposed": null
+  },
+  "T66/v109/c2": {
+   "category": "different_implicit",
+   "proposed": "weaker"
+  },
+  "T66/v109/c4": {
+   "category": "different_implicit",
+   "proposed": "weaker"
+  },
+  "T66/v109/c5": {
+   "category": "agrees_implicit",
+   "proposed": null
+  },
+  "T66/v109/c6": {
+   "category": "unclear",
+   "proposed": null
+  },
+  "T66/v109/c8": {
+   "category": "agrees_implicit",
+   "proposed": null
+  },
+  "T66/v114/c1": {
+   "category": "different_explicit",
+   "proposed": "weaker"
+  },
+  "T66/v114/c2": {
+   "category": "agrees_implicit",
+   "proposed": null
+  },
+  "T66/v120/c1": {
+   "category": "search",
+   "proposed": null
+  },
+  "T66/v122/c1": {
+   "category": "different_implicit",
+   "proposed": "weaker"
+  },
+  "T66/v122/c2": {
+   "category": "unclear",
+   "proposed": null
+  },
+  "T66/v122/c3": {
+   "category": "agrees_implicit",
+   "proposed": null
+  },
+  "T66/v122/c5": {
+   "category": "agrees_explicit",
+   "proposed": null
+  },
+  "T66/v122/c6": {
+   "category": "different_explicit",
+   "proposed": "weaker"
+  },
+  "T66/v122/c7": {
+   "category": "different_explicit",
+   "proposed": "SUPPORTED"
+  },
+  "T66/v122/c8": {
+   "category": "agrees_implicit",
+   "proposed": null
+  },
+  "T66/v122/c9": {
+   "category": "agrees_explicit",
+   "proposed": null
+  },
+  "T66/v122/c10": {
+   "category": "agrees_explicit",
+   "proposed": null
+  },
+  "T66/v176/c1": {
+   "category": "agrees_explicit",
+   "proposed": null
+  },
+  "T78/v11/c1": {
+   "category": "agrees_implicit",
+   "proposed": null
+  },
+  "T78/v11/c2": {
+   "category": "different_explicit",
+   "proposed": "CONTRADICTED"
+  },
+  "T78/v11/c3": {
+   "category": "agrees_explicit",
+   "proposed": null
+  },
+  "T78/v11/c4": {
+   "category": "agrees_explicit",
+   "proposed": null
+  },
+  "T78/v11/c6": {
+   "category": "unclear",
+   "proposed": null
+  },
+  "T78/v21/c3": {
+   "category": "agrees_explicit",
+   "proposed": null
+  },
+  "T78/v21/c5": {
+   "category": "different_explicit",
+   "proposed": "weaker"
+  },
+  "T78/v21/c8": {
+   "category": "agrees_explicit",
+   "proposed": null
+  },
+  "T78/v21/c10": {
+   "category": "agrees_explicit",
+   "proposed": null
+  },
+  "T78/v23/c1": {
+   "category": "different_explicit",
+   "proposed": "CONTRADICTED"
+  },
+  "T78/v23/c2": {
+   "category": "different_explicit",
+   "proposed": "INSUFFICIENT_EVIDENCE"
+  },
+  "T78/v23/c3": {
+   "category": "agrees_explicit",
+   "proposed": null
+  },
+  "T78/v23/c5": {
+   "category": "agrees_explicit",
+   "proposed": null
+  },
+  "T78/v23/c6": {
+   "category": "different_explicit",
+   "proposed": "weaker"
+  },
+  "T78/v39/c1": {
+   "category": "agrees_explicit",
+   "proposed": null
+  },
+  "T78/v39/c3": {
+   "category": "agrees_implicit",
+   "proposed": null
+  },
+  "T78/v39/c8": {
+   "category": "different_implicit",
+   "proposed": "weaker"
+  },
+  "T78/v39/c11": {
+   "category": "search",
+   "proposed": null
+  },
+  "T78/v65/c1": {
+   "category": "unclear",
+   "proposed": null
+  },
+  "T78/v65/c2": {
+   "category": "agrees_implicit",
+   "proposed": null
+  },
+  "T78/v65/c3": {
+   "category": "search",
+   "proposed": null
+  },
+  "T78/v69/c5": {
+   "category": "agrees_explicit",
+   "proposed": null
+  },
+  "T78/v69/c13": {
+   "category": "different_explicit",
+   "proposed": "SUPPORTED"
+  },
+  "T78/v69/c14": {
+   "category": "agrees_implicit",
+   "proposed": null
+  },
+  "T78/v71/c1": {
+   "category": "agrees_explicit",
+   "proposed": null
+  },
+  "T78/v71/c4": {
+   "category": "agrees_implicit",
+   "proposed": null
+  },
+  "T78/v71/c7": {
+   "category": "different_explicit",
+   "proposed": "weaker"
+  },
+  "T78/v78/c1": {
+   "category": "agrees_implicit",
+   "proposed": null
+  },
+  "T78/v78/c2": {
+   "category": "different_implicit",
+   "proposed": "weaker"
+  },
+  "T78/v78/c4": {
+   "category": "agrees_explicit",
+   "proposed": null
+  },
+  "T78/v87/c1": {
+   "category": "agrees_explicit",
+   "proposed": null
+  },
+  "T78/v87/c3": {
+   "category": "different_explicit",
+   "proposed": "INSUFFICIENT_EVIDENCE"
+  },
+  "T78/v87/c4": {
+   "category": "agrees_explicit",
+   "proposed": null
+  },
+  "T78/v88/c2": {
+   "category": "search",
+   "proposed": null
+  },
+  "T78/v88/c3": {
+   "category": "agrees_implicit",
+   "proposed": null
+  },
+  "T78/v88/c4": {
+   "category": "agrees_implicit",
+   "proposed": null
+  },
+  "T78/v92/c2": {
+   "category": "different_explicit",
+   "proposed": "SUPPORTED"
+  },
+  "T78/v92/c3": {
+   "category": "different_explicit",
+   "proposed": "INSUFFICIENT_EVIDENCE"
+  },
+  "T78/v92/c4": {
+   "category": "different_implicit",
+   "proposed": "weaker"
+  },
+  "T78/v92/c5": {
+   "category": "agrees_explicit",
+   "proposed": null
+  },
+  "T78/v94/c4": {
+   "category": "agrees_explicit",
+   "proposed": null
+  },
+  "T78/v95/c3": {
+   "category": "agrees_implicit",
+   "proposed": null
+  },
+  "T78/v109/c1": {
+   "category": "different_explicit",
+   "proposed": "NOT_VERIFIABLE"
+  },
+  "T78/v109/c2": {
+   "category": "search",
+   "proposed": null
+  },
+  "T78/v109/c3": {
+   "category": "agrees_implicit",
+   "proposed": null
+  },
+  "T78/v114/c1": {
+   "category": "different_explicit",
+   "proposed": "NOT_VERIFIABLE"
+  },
+  "T78/v114/c2": {
+   "category": "agrees_explicit",
+   "proposed": null
+  },
+  "T78/v120/c6": {
+   "category": "search",
+   "proposed": null
+  },
+  "T78/v120/c7": {
+   "category": "unclear",
+   "proposed": null
+  },
+  "T78/v122/c1": {
+   "category": "different_explicit",
+   "proposed": "weaker"
+  },
+  "T78/v122/c2": {
+   "category": "agrees_explicit",
+   "proposed": null
+  },
+  "T78/v122/c3": {
+   "category": "different_implicit",
+   "proposed": "weaker"
+  },
+  "T78/v122/c4": {
+   "category": "agrees_explicit",
+   "proposed": null
+  },
+  "T78/v122/c5": {
+   "category": "unclear",
+   "proposed": null
+  },
+  "T78/v135/c1": {
+   "category": "unclear",
+   "proposed": null
+  },
+  "T78/v135/c3": {
+   "category": "agrees_implicit",
+   "proposed": null
+  },
+  "T78/v135/c4": {
+   "category": "different_implicit",
+   "proposed": "weaker"
+  },
+  "T78/v176/c1": {
+   "category": "agrees_implicit",
+   "proposed": null
+  },
+  "prod_008c97a3/v135/c4": {
+   "category": "different_implicit",
+   "proposed": "weaker"
+  },
+  "prod_008c97a3/v135/c6": {
+   "category": "different_implicit",
+   "proposed": "weaker"
+  },
+  "prod_008c97a3/v135/c7": {
+   "category": "agrees_implicit",
+   "proposed": null
+  },
+  "prod_008c97a3/v135/c9": {
+   "category": "different_explicit",
+   "proposed": "weaker"
+  },
+  "prod_008c97a3/v135/c10": {
+   "category": "agrees_explicit",
+   "proposed": null
+  },
+  "prod_008c97a3/v135/c12": {
+   "category": "unclear",
+   "proposed": null
+  },
+  "prod_008c97a3/v135/c15": {
+   "category": "different_explicit",
+   "proposed": "weaker"
+  },
+  "prod_008c97a3/v135/c17": {
+   "category": "agrees_implicit",
+   "proposed": null
+  },
+  "prod_008c97a3/v135/c18": {
+   "category": "agrees_implicit",
+   "proposed": null
+  },
+  "prod_cf2ea579/v135/c2": {
+   "category": "unclear",
+   "proposed": null
+  },
+  "prod_cf2ea579/v135/c3": {
+   "category": "different_explicit",
+   "proposed": "weaker"
+  },
+  "prod_cf2ea579/v135/c9": {
+   "category": "agrees_explicit",
+   "proposed": null
+  },
+  "prod_cf2ea579/v135/c10": {
+   "category": "different_explicit",
+   "proposed": "weaker"
+  },
+  "prod_cf2ea579/v135/c12": {
+   "category": "agrees_implicit",
+   "proposed": null
+  },
+  "prod_f85f2daa/v135/c3": {
+   "category": "different_implicit",
+   "proposed": "weaker"
+  },
+  "prod_f85f2daa/v135/c9": {
+   "category": "agrees_implicit",
+   "proposed": null
+  }
+ }
+}

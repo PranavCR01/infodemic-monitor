@@ -347,6 +347,23 @@ OCR_QUOTE_MATCH = False
 # INSUFFICIENT_EVIDENCE. OFF: byte-identical. Not in ``LABEL_POLICIES`` (v1 or v2): adding it to
 # v2 is the lead's decision (see the T79 PR).
 VERIFY_V6 = False
+# T88 (design §8; measurement in evals/reports/T88): how the critic runs. Read when the critique node
+# is built (critic.make_critique_verification). Not a label rule and not in LABEL_POLICIES.
+# - "on" (default): today's behaviour, byte-identical to before T88 (sha256 test in test_critic_mode_t88.py).
+# - "skip": the critic is not run: no model call and no code checks, so no critic_results, no
+#   re-verification or critic-driven search round, and no critic_escalated / budget_exhausted /
+#   second_check_disagreed reasons. Note: an UNSUPPORTED verdict then rarely reaches the judge (T30 needs
+#   the full search budget, which the critic's search_budget check drives), so v120-style "unproven" labels
+#   are lost (T88 replay).
+# - "structured": the critic answers with prompt critic_v2, whose tool adds the required field
+#   ``proposed_verdict``. A model REVISE_VERIFICATION counts only when ``proposed_verdict`` differs from
+#   the verdict under review; otherwise the model's decision is APPROVE (its issues are kept as notes and
+#   the check ``model:revise_not_counted`` is recorded). Code checks, RETRIEVE_MORE and ESCALATE are unchanged.
+#   Needs routing.yaml to route ``critique`` to critic_v2 (checked when the node is built).
+# Changing it is the lead's decision.
+CRITIC_MODE = "on"
+CRITIC_MODES = ("on", "skip", "structured")
+
 NO_AUDIO_OUT_OF_SCOPE = True  # ON by the lead's decision of 2026-11-29 (no-audio videos are out of scope). T82 (§2, §11): no usable speech -> CANNOT_RECOGNIZE out_of_scope:no_audio, no model calls; rule in app.core.extraction.speech_scope. Not a label policy.
 
 
