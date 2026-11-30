@@ -104,6 +104,11 @@ def main(argv=None) -> int:
     ap.add_argument("cmd", choices=("check", "run"))
     ap.add_argument("--data", required=True)
     ap.add_argument("--max-usd", type=float, default=25.0)
+    # Resume (lead, T87 session, after the OpenAI top-up): same cap; earlier spend counted; finished videos skipped;
+    # the stop rule's "max per-video cost so far" seeded with the largest cost seen (incl. the unfinished v69).
+    ap.add_argument("--already-spent", type=float, default=0.0)
+    ap.add_argument("--seed-max", type=float, default=0.0)
+    ap.add_argument("--log-name", default="run_log.json")
     a = ap.parse_args(argv)
 
     eff = apply_overrides()
@@ -120,11 +125,14 @@ def main(argv=None) -> int:
         return 0
 
     (HERE / "effective_config.json").write_text(json.dumps(eff, indent=2, default=str))
-    system, guard, flags, routing = t66.build_system(a.max_usd, 0.0)
+    system, guard, flags, routing = t66.build_system(a.max_usd, a.already_spent)
     log = []
-    max_cost = 0.0
+    max_cost = a.seed_max
+    done = {p.stem for p in t66.VIDEOS_DIR.glob("*.json") if json.loads(p.read_text())["status"] == "finished"}
     stop_reason = None
     for i, vid in enumerate(order):
+        if vid in done:
+            continue  # a finished video is never paid for twice
         if guard.spent_usd + max_cost > a.max_usd:
             stop_reason = f"cap: spent ${guard.spent_usd:.2f} + max per-video ${max_cost:.2f} > ${a.max_usd:.2f} before {vid}"
             break
@@ -147,12 +155,12 @@ def main(argv=None) -> int:
         log.append({"video_id": vid, "status": rec["status"], "label": rec["label"], "cost_usd": rec["cost_usd"],
                     "spent_total": round(guard.spent_usd, 4), "abort_checks": reasons})
         print(json.dumps(log[-1]), flush=True)
-        (HERE / "run_log.json").write_text(json.dumps({"log": log, "stop_reason": stop_reason}, indent=1))
+        (HERE / a.log_name).write_text(json.dumps({"log": log, "stop_reason": stop_reason}, indent=1))
         if i < 2 and reasons:
             stop_reason = f"abort: {vid}: {reasons[:3]}"
             break
     t66.write_spend(guard, flags)
-    (HERE / "run_log.json").write_text(json.dumps({"log": log, "stop_reason": stop_reason,
+    (HERE / a.log_name).write_text(json.dumps({"log": log, "stop_reason": stop_reason,
                                                    "spend": guard.summary()}, indent=1, default=str))
     print(json.dumps({"stop_reason": stop_reason, "spend": guard.summary()}, indent=2, default=str))
     return 0
