@@ -17,8 +17,9 @@ Spend guard (CLAUDE.md rule 3; lead's HARD CAP $50 across Anthropic + OpenAI):
 - before each video: stop if spent + max per-video cost seen so far > cap;
 - abort if either of the first 2 videos errors, falls back to the single call, or has a
   model/refusal/degraded-node failure. The judge "explanation rejected; template used"
-  fallback does not abort (lead, 2026-11-29); it is recorded per video. "explanation
-  model call failed; template used" is a model failure and DOES abort (T86 decision).
+  fallback does not abort (lead, 2026-11-29); it is recorded per video. Both variants
+  ("explanation rejected" and "explanation model call failed"; template used) count as
+  that fallback, per the standing ruling restated by the orchestrator on 2026-11-30.
 
 The test split is reserved: ``dryrun`` and ``run`` never read labels. ``score`` reads
 the gold label only of the 49 sample videos that finished. Keys: Anthropic from
@@ -290,8 +291,9 @@ def run(cap: float) -> int:  # pragma: no cover - paid path
         if status.startswith("not_run"):
             break
         n_attempted = sum(1 for v in SAMPLE[: idx + 1] if (VIDEOS_DIR / f"{v}.json").exists())
-        early_bad = (status in ("errored", "graph_fallback") or errs["other"] or errs["template_model_failed"]
-                     or call_errors)
+        judge_call_errors = [c for c in call_errors if c.get("step") == "judge_explanation"]
+        early_bad = (status in ("errored", "graph_fallback") or errs["other"]
+                     or len(call_errors) > len(judge_call_errors))
         if n_attempted <= 2 and early_bad:
             print(f"ABORT: early video {vid} errored/fell back: {status} {errs['other'][:3]} "
                   f"{errs['template_model_failed'][:1]} call_errors={len(call_errors)}")
