@@ -84,6 +84,13 @@ class CriticOutput(_Out):
     requires_review: bool = False
 
 
+class CriticOutputV2(CriticOutput):
+    """T88 (``routing.CRITIC_MODE == "structured"``, prompt critic_v2): the verdict the critic thinks
+    the evidence supports. Required, so an answer without it is a guardrail error."""
+
+    proposed_verdict: Verdict
+
+
 class ExplanationOutput(_Out):
     explanation: str = Field(max_length=MAX_TEXT_FIELD)
 
