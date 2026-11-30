@@ -61,7 +61,17 @@ def test_dataset_loads_both_levels(ds):
     assert ds.video("v04").review_reason_kinds == ["deciding_insufficient", "nothing_judged"]
     assert ds.video("v05").claims[0].kind == "fact_of_record"
     assert ds.video("v06").claims == []
+    # T83: no stored OCR text by default (production runs without OCR).
+    assert ds.inputs["v02"].fusion.visual_text == ""
+    assert "MYTH" not in ds.inputs["v02"].fusion.combined_content
+    assert ds.include_ocr is False
+
+
+def test_dataset_include_ocr_restores_the_stored_screen_text():
+    ds = load_dataset(FIXTURES, version="fixture-1", include_ocr=True)
+    assert ds.include_ocr is True
     assert ds.inputs["v02"].fusion.visual_text == "MYTH: GARLIC STOPS COLDS"
+    assert "[ON-SCREEN TEXT]\nMYTH: GARLIC STOPS COLDS" in ds.inputs["v02"].fusion.combined_content
 
 
 def test_split_is_by_video_with_no_overlap(ds):

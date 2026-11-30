@@ -104,6 +104,8 @@ Every step has its own test set and metric, and every change is compared against
 
 These numbers are early and the sample is small. They are reported as they are.
 
+All evaluation and test results, with caveats and the spend ledger, are compiled in [evals/RESULTS.md](evals/RESULTS.md).
+
 ---
 
 ## Getting started

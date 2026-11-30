@@ -73,7 +73,7 @@ def stored_runs(t78_ref: str | None, tune: set[str]) -> list[tuple[str, dict]]:
 
 def rebuilt_state(rec: dict) -> PipelineState:
     vid = rec["video_id"]
-    ts, ocr, _ = segments_from_fusion(transcript_input(DATASET, vid).fusion)
+    ts, ocr, _ = segments_from_fusion(transcript_input(DATASET, vid, include_ocr=True).fusion)  # T79 measured OCR quotes
     state = _STATE.validate_python(rec["state"])
     state.update(transcript_segments=ts, ocr_segments=ocr, fused_segments=fuse_by_overlap(ts, ocr))
     return state

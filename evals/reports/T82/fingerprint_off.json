@@ -1,0 +1,81 @@
+{
+ "t79_harness": {
+  "t75_harness": {
+   "judge_replays": {
+    "golden_claims": "779b154334856da545d07ddde59e4412c082a1602db853c1ceaeee0877a1b1eb",
+    "golden_n": 48,
+    "t66_labels": {
+     "v109": "NO_MISINFO",
+     "v11": "MISINFO",
+     "v114": "DEBUNKING",
+     "v120": "MISINFO",
+     "v122": "MISINFO",
+     "v150": "CANNOT_RECOGNIZE",
+     "v176": "CANNOT_RECOGNIZE",
+     "v23": "MISINFO",
+     "v39": "DEBUNKING",
+     "v65": "MISINFO",
+     "v69": "NO_MISINFO",
+     "v71": "NO_MISINFO",
+     "v78": "MISINFO",
+     "v87": "MISINFO",
+     "v88": "MISINFO",
+     "v92": "MISINFO",
+     "v94": "CANNOT_RECOGNIZE",
+     "v95": "CANNOT_RECOGNIZE"
+    },
+    "t66_n": 18,
+    "t66_states": "c27b8af0d0bded8fb2c12c7f3400caf34fe583827f912bd1e1a604805a6f2124"
+   },
+   "label_policy_applied": "v1",
+   "routing": {
+    "config_hash": "56d5a07ede024aded995e740c8c888f0059be89bc8ab764d315d487b08ab2069",
+    "routing_hash": "70b785e4",
+    "snapshot": "bc3d203700ce3a7ff50c4c3a6a07f2f380c5ffcfec2e28cb2d0363b21a496cdb"
+   },
+   "sample": {
+    "api_claim_views": "f0380f9125b47c2e74e78560d9e38d1669f0cae4931327a6553da8c80ca1b17d",
+    "classification": "fc69eba69bfbd058cc12153e1a43b0ebfe44257d6647c5666e106a997ea065d8",
+    "job_result": "65a8ea68fd562032b209b015170cc486b46eb98055e27f1948273ad013134a08",
+    "label": "MISINFO",
+    "n_claims": 2,
+    "n_requests": 8,
+    "persisted": "26c43ee051ea089ad1ad94c2739cb2d508d22f8aae89d7ed681e9687fcea0365",
+    "requests": "f19ef4f1c4eb2da112b362d4940d3355ef848c257e79f33e6b3bc53350eb71c2",
+    "state": "ebf3e938be5b00608cfd15a10c42a5f0e530e0c48fe9192b259898972260d4c8"
+   },
+   "v135_008c97a3": {
+    "api_claim_views": "238bba3ad874d40eae05c674d73f18a29654b118cff353ab9e63e0c8a80be0a8",
+    "classification": "9d42d6665c7f0d953dcb41c420576017bcc49c68edc148927005356c15a92902",
+    "job_result": "02f979c944b3b9afceecf85edc418db799b22a522d2cd6b9451fae28ad49a633",
+    "label": "CANNOT_RECOGNIZE",
+    "n_claims": 30,
+    "n_requests": 62,
+    "persisted": "a203bb8d837f9a40f4fb4b79931a193e68052c54d33a99ccaf954cf16143d53b",
+    "requests": "65c054e2edbcfbd28a68d005bc6bc0dcc22c8d701eab2cac1b7a860ffce1368a",
+    "state": "e5718f17b99be841402fc27028c5bb1a85d639d2c493511a9ece86ac2a03b241"
+   }
+  },
+  "validation_tune_states": {
+   "issues": 77,
+   "sha": "ca01b4ff507207dedc563f79ce5fffcb9e5627e9c9134756bc360fd251faf291",
+   "videos": 38
+  },
+  "verifier_v5": {
+   "cases": 4,
+   "sha": "d936c84dd0c2805cd2b9a3f5b2881923794c2a811523bf42d4791b1ca514e3d3"
+  }
+ },
+ "tune_graph": {
+  "no_speech_per_video": {
+   "v100": "77c28838713995df066ef0780a421ec9ad211f467aefcf827dfae636b53d9210",
+   "v110": "a526dd0bbb1e1719df3df53090752b3e160e517e60186334be790c0a78280ce1",
+   "v144": "2d75a731c9bbe41d8fa18f5d31f479749bf081567b12b425fbacd6a59e636a4f",
+   "v146": "fa80193bcd058704cfe2bac3f0dacdbe48663672558f6953e008d64767da35c0"
+  },
+  "no_speech_sha": "fac0a0035a00de20675898cf2ad3fafa99efc838b9f344ef0f51ffda54a70c8e",
+  "no_speech_videos": 4,
+  "speech_sha": "a395b2d0e568ca1283980b3f449aef597ed6bfc6ce7f407f70ad7287d64dd05b",
+  "speech_videos": 51
+ }
+}

@@ -3,6 +3,11 @@
 A run stores its config hash, the git revision, the dataset hash, model and
 prompt versions, every prediction and every trace, so any number can be
 reproduced and any error traced back to the step that caused it.
+
+Inputs mirror production (T83): no stored OCR text unless ``inputs.include_ocr`` is set
+(comparison with runs before T83 only), and the scope rules of ``app.evaluation.scope``
+(no-audio videos excluded, screen-only gold claims reported but not scored). The run
+record keeps both flags in ``effective_config`` and what they changed in ``scope``.
 """
 from __future__ import annotations
 
@@ -22,6 +27,7 @@ from app.core.routing.config import RoutingConfig
 from app.core.schemas.pipeline import MisinfoLabel
 from app.evaluation.dataset import Dataset, VideoInput, load_dataset
 from app.evaluation.records import RunRecord, VideoPrediction
+from app.evaluation.scope import apply_scope
 from app.evaluation.scoring import METRIC_NAMES, score_predictions
 
 BACKEND_DIR = Path(__file__).resolve().parents[2]
@@ -46,10 +52,18 @@ class SaveOptions(BaseModel):
     traces: bool = True
 
 
+class InputOptions(BaseModel):
+    """What the systems under test are given, and which videos are scored (T83)."""
+
+    include_ocr: bool = False       # fuse the stored OCR text; only to compare with runs before T83
+    exclude_no_audio: bool = True   # leave out videos with no usable speech (T82's rule)
+
+
 class RunConfig(BaseModel):
     benchmark: str
     dataset: DatasetRef
     split: str = "test"
+    inputs: InputOptions = Field(default_factory=InputOptions)
     pipeline: PipelineRef = Field(default_factory=PipelineRef)
     metrics: list[str] = Field(default_factory=lambda: ["macro_f1"])
     save: SaveOptions = Field(default_factory=SaveOptions)
@@ -113,15 +127,20 @@ def run_evaluation(
     if dataset is None:
         dataset = load_dataset(
             resolve(config.dataset.path), version=config.dataset.version,
-            expected_hash=config.dataset.hash,
+            expected_hash=config.dataset.hash, include_ocr=config.inputs.include_ocr,
         )
     elif config.dataset.hash and config.dataset.hash != dataset.hash:
         raise ValueError(f"dataset hash mismatch: config pins {config.dataset.hash}, got {dataset.hash}")
+    if dataset.include_ocr != config.inputs.include_ocr:
+        raise ValueError(f"inputs.include_ocr is {config.inputs.include_ocr} but the dataset was loaded "
+                         f"with include_ocr={dataset.include_ocr}")
 
     videos = dataset.split(config.split)
     missing = [v.video_id for v in videos if v.video_id not in dataset.inputs]
     if missing:
         raise ValueError(f"no inputs for videos {missing}; add them to inputs.jsonl")
+    videos, scope = apply_scope(videos, dataset.inputs, include_ocr=config.inputs.include_ocr,
+                                exclude_no_audio=config.inputs.exclude_no_audio)
 
     started = _now()
     predictions: dict[str, VideoPrediction] = {}
@@ -166,6 +185,8 @@ def run_evaluation(
         n_errors=sum(1 for p in predictions.values() if p.error),
         metrics=selected,
         tracked_failures=failures,
+        effective_config=config.model_dump(mode="json"),
+        scope=scope.model_dump(mode="json"),
     )
 
     out_root = Path(output_dir) if output_dir else resolve(config.output_dir)

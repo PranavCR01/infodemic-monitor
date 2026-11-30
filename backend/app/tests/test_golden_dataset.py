@@ -17,6 +17,7 @@ from app.evaluation.dataset import (
     STANCES,
     dataset_hash,
     load_dataset,
+    transcript_input,
 )
 
 GOLDEN = Path(__file__).resolve().parents[3] / "research" / "claim-level" / "dataset"
@@ -101,7 +102,12 @@ def test_tune_video_input_is_built_from_its_transcript(golden):
     fusion = golden.input(vid).fusion
     assert fusion.transcript and fusion.metadata["transcript_segments"]
     assert fusion.combined_content.startswith("[SPEECH]")
-    for seg in fusion.metadata["ocr_segments"]:
+    # T83: no OCR by default; with include_ocr the stored captions come back.
+    assert fusion.visual_text == "" and "ocr_segments" not in fusion.metadata
+    assert "[ON-SCREEN TEXT]" not in fusion.combined_content
+    with_ocr = transcript_input(GOLDEN, vid, include_ocr=True).fusion
+    assert with_ocr.transcript == fusion.transcript
+    for seg in with_ocr.metadata["ocr_segments"]:
         assert seg["end"] >= seg["start"]
     with pytest.raises(KeyError):
         golden.input(golden.excluded[0].video_id)  # out of scope: no input
