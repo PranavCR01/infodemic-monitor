@@ -90,11 +90,13 @@ from app.core.retrieval.library.fallback import LibraryFallback, merge_library_e
 from app.core.retrieval.planning import QueryPlanner, SearchPlan
 from app.core.retrieval.question import QuestionPlanner, V2Plan
 from app.core.retrieval import query_v3 as qv3
+from app.core.retrieval import query_v4 as qv4
+from app.core.retrieval.query_v4 import QuestionPlannerV4
 from app.core.retrieval.query_v3 import QuestionPlannerV3, referent_hint
 from app.core.retrieval.pubmed import PubMedClient
 from app.core.retrieval.references.search import ReferenceSearcher
 from app.core.retrieval.rerank import MAX_EVIDENCE_PER_CLAIM, Reranker
-from app.core.retrieval.retriever import EvidenceRetriever, merge_evidence
+from app.core.retrieval.retriever import EvidenceRetriever, _dedup_keys, merge_evidence
 from app.core.retrieval.tiers import (
     EvidenceTier,
     EvidenceTierTrail,
@@ -114,13 +116,18 @@ def make_retrieval_nodes(
     find_study: Optional[FindStudyStep] = None,
     fact_checker=None,
     abstract_filler: Optional[AbstractFiller] = None,
+    query_writer=None,
+    europepmc=None,
 ) -> dict[str, NodeFn]:
     """``fact_checker`` (T73 Tier 0, e.g. ``fact_check.FactCheckClient``) and
     ``abstract_filler`` are used only with ``routing.RETRIEVAL_V2`` on; with it on and no
-    filler given, one is built on the retriever's PubMed client."""
+    filler given, one is built on the retriever's PubMed client. ``query_writer``
+    (``query_v4.ModelQueryWriter``) and ``europepmc`` (``europepmc.EuropePmcSearcher``) are used
+    only with ``routing.RETRIEVAL_V4`` on (T84); either may be None (v4 then runs without it)."""
     planner = planner or QueryPlanner()
     qplanner = QuestionPlanner(planner)
     qplanner3 = QuestionPlannerV3(planner)  # T81, used only with routing.RETRIEVAL_V3 on
+    qplanner4 = QuestionPlannerV4(writer=query_writer, europepmc=europepmc is not None)  # T84, RETRIEVAL_V4 only
     if abstract_filler is None and getattr(retriever, "client", None) is not None:
         abstract_filler = AbstractFiller(retriever.client)
 
@@ -136,10 +143,14 @@ def make_retrieval_nodes(
 
     def plan_v2(state: PipelineState, claim) -> V2Plan:
         if r.RETRIEVAL_V3:
-            return plan_v3(qplanner3, state, claim, context_of(state))
-        hint = cx.planner_hint(cx.context_of(state, claim.claim_id))
-        return qplanner.plan(claim.claim_text, claim_kind=claim.claim_kind, context=context_of(state),
-                             claim_context=hint)
+            inner = plan_v3(qplanner3, state, claim, context_of(state))
+        else:
+            hint = cx.planner_hint(cx.context_of(state, claim.claim_id))
+            inner = qplanner.plan(claim.claim_text, claim_kind=claim.claim_kind, context=context_of(state),
+                                  claim_context=hint)
+        if r.RETRIEVAL_V4:
+            return plan_v4(qplanner4, state, claim, inner)
+        return inner
 
     def plan_retrieval_v2(state: PipelineState) -> dict:
         queries = {cid: list(qs) for cid, qs in state.get("retrieval_queries", {}).items()}
@@ -382,14 +393,22 @@ def make_retrieval_nodes(
             for b in bundle:
                 n0 = len(evidence[cid])
                 try:
-                    if r.RETRIEVAL_V3 and b.tier == 1 and qv3.TIER1_DEPTH > getattr(retriever, "max_results", 0):
+                    if r.RETRIEVAL_V4 and qv4.is_epmc(b.kind):
+                        if europepmc is None:
+                            continue
+                        pool = frozenset(k for e in evidence[cid] for k in _dedup_keys(e))
+                        result = europepmc.retrieve(b.query, qv4.V4_DEPTH, pool)
+                    elif r.RETRIEVAL_V4 and qv4.is_llm(b.kind):
+                        result = retriever.retrieve(b.query, max_results=qv4.V4_DEPTH)
+                    elif r.RETRIEVAL_V3 and b.tier == 1 and qv3.TIER1_DEPTH > getattr(retriever, "max_results", 0):
                         result = retriever.retrieve(b.query, max_results=qv3.TIER1_DEPTH)
                     else:
                         result = retriever.retrieve(b.query)
                 except Exception as exc:  # noqa: BLE001 - recorded in state, not raised
+                    src = "Europe PMC" if r.RETRIEVAL_V4 and qv4.is_epmc(b.kind) else "PubMed"
                     errors.append(NodeError(
                         node=r.RETRIEVE_EVIDENCE, claim_id=cid, retryable=True,
-                        message=f"PubMed retrieval failed for query {b.query!r}: {type(exc).__name__}: {exc}"[:500]))
+                        message=f"{src} retrieval failed for query {b.query!r}: {type(exc).__name__}: {exc}"[:500]))
                     ran.append(V2Query(tier=b.tier, kind=b.kind, query=b.query, error=type(exc).__name__))
                     if b.query == query:
                         primary = ("error", type(exc).__name__)
@@ -423,7 +442,8 @@ def make_retrieval_nodes(
         r.PLAN_RETRIEVAL: plan_retrieval,
         r.RETRIEVE_EVIDENCE: retrieve_evidence,
         **make_rerank_node(reranker, library, find_study=find_study, planner=planner, budgets=budgets,
-                           question_planner=qplanner, abstract_filler=abstract_filler),
+                           question_planner=qplanner, abstract_filler=abstract_filler,
+                           question_planner4=qplanner4),
     }
 
 
@@ -436,6 +456,7 @@ def make_rerank_node(
     budgets: Budgets = DEFAULT_BUDGETS,
     question_planner: Optional[QuestionPlanner] = None,
     abstract_filler: Optional[AbstractFiller] = None,
+    question_planner4: Optional[QuestionPlannerV4] = None,
 ) -> dict[str, NodeFn]:
     """The real ``rerank_evidence`` node on its own, for graphs that keep other stubs.
 
@@ -450,11 +471,20 @@ def make_rerank_node(
         library = LibraryFallback(library.searcher, reranker, library.candidates)
     qplanner = question_planner or QuestionPlanner(planner or QueryPlanner())
     qplanner3 = QuestionPlannerV3(qplanner.planner)  # T81, used only with routing.RETRIEVAL_V3 on
+    qplanner4 = question_planner4 or QuestionPlannerV4()  # T84, used only with routing.RETRIEVAL_V4 on
 
     def v2_frame(state: PipelineState, claim):
         """T73: the claim's question frame (claim + context), for scoring."""
         try:
             ctx = tuple(c.claim_text for c in state.get("claims", []))
+            if r.RETRIEVAL_V4:
+                if r.RETRIEVAL_V3:
+                    inner = plan_v3(qplanner3, state, claim, ctx)
+                else:
+                    inner = qplanner.plan(claim.claim_text, claim_kind=claim.claim_kind, context=ctx,
+                                          claim_context=cx.planner_hint(cx.context_of(state, claim.claim_id)))
+                p4 = plan_v4(qplanner4, state, claim, inner)
+                return qv4.frame_with_terms(p4.question.frame, p4.searches)
             if r.RETRIEVAL_V3:
                 return plan_v3(qplanner3, state, claim, ctx).question.frame
             hint = cx.planner_hint(cx.context_of(state, claim.claim_id))
@@ -615,6 +645,15 @@ def plan_v3(qplanner3: QuestionPlannerV3, state: PipelineState, claim, context: 
     return qplanner3.plan(claim.claim_text, claim_kind=claim.claim_kind, context=context, claim_context=hint,
                           referents=referent_hint(raw, specific_hint=hint),
                           topic=getattr(topic, "text", None) if topic is not None else None)
+
+
+def plan_v4(qplanner4: QuestionPlannerV4, state: PipelineState, claim, inner: V2Plan):
+    """T84: ``inner`` (the claim's v2 or v3 plan) plus the model's searches. The writer sees the
+    claim, its grounded context (universal claims: subject / outcome only) and the topic, never an
+    item grounded only on screen. Context and topic are read only with ``routing.CLAIM_CONTEXT`` on."""
+    raw = (state.get("claim_contexts") or {}).get(claim.claim_id) if r.CLAIM_CONTEXT else None
+    topic = state.get("video_topic") if r.CLAIM_CONTEXT else None
+    return qplanner4.plan(inner, claim.claim_text, context=qv4.model_context(raw), topic=qv4.model_topic(topic))
 
 
 def _bq(tier: int, kind: str, query: str):

@@ -199,6 +199,29 @@ def retrieval_helpers(caller: Any, retriever: Any, references: Any, options: Pip
     return planner, find_study
 
 
+def retrieval_v4_helpers(caller: Any, retriever: Any) -> dict:
+    """T84 (``routing.RETRIEVAL_V4`` on only): the ``search_assist`` query writer and the Europe
+    PMC searcher. The writer runs on a router over the same clients and call records as
+    ``caller`` (so its cost is counted with the video's), with ``search_assist`` routed from
+    ``switch_routes.RETRIEVAL_V4`` in routing.yaml. Either part is None when it can't be built
+    (no route, a caller that isn't a router, a retriever without a PubMed client); v4 then
+    runs without it."""
+    from app.core.retrieval import query_v4 as qv4
+    from app.core.retrieval.europepmc import EuropePmcClient, EuropePmcSearcher
+    from app.core.routing.router import ModelRouter
+
+    writer = None
+    route = qv4.switch_route()
+    cfg, clients = getattr(caller, "config", None), getattr(caller, "clients", None)
+    if route is not None and cfg is not None and isinstance(clients, dict):
+        sub = ModelRouter(qv4.with_route(cfg, route), clients)
+        if isinstance(getattr(caller, "records", None), list):
+            sub.records = caller.records
+        writer = qv4.ModelQueryWriter(sub)
+    epmc = EuropePmcSearcher(EuropePmcClient(), retriever) if getattr(retriever, "client", None) is not None else None
+    return {"query_writer": writer, "europepmc": epmc}
+
+
 def build_nodes(caller: Any, retriever: Any, *, budgets: Budgets = DEFAULT_BUDGETS,
                 library: Any = None, references: Any = None,
                 pipeline_options: Optional[PipelineOptions] = None) -> dict[str, NodeFn]:
@@ -215,7 +238,8 @@ def build_nodes(caller: Any, retriever: Any, *, budgets: Budgets = DEFAULT_BUDGE
         r.EXTRACT_CLAIMS: wrap_extract_node(make_extract_claims(caller), options),
         r.ANALYZE_STANCE: make_analyze_stance(caller),
         **make_retrieval_nodes(retriever, planner=planner, budgets=budgets, library=library,
-                               references=references, find_study=find_study),
+                               references=references, find_study=find_study,
+                               **(retrieval_v4_helpers(caller, retriever) if r.RETRIEVAL_V4 else {})),
         r.VERIFY_CLAIMS: make_verify_claims(caller, budgets=budgets),
         r.CRITIQUE_VERIFICATION: make_critique_verification(caller, budgets=budgets),
         r.JUDGE_CLASSIFICATION: make_judge_classification(caller, budgets=budgets),

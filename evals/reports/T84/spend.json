@@ -1,0 +1,40 @@
+{
+ "dry_run": {
+  "model": "claude-haiku-5-5",
+  "prompt": "search_assist_v3",
+  "price_per_mtok": {
+   "input": 0.1,
+   "output": 0.5
+  },
+  "calls": 107,
+  "calls_not_cached": 107,
+  "calls_by_input": {
+   "real": 33,
+   "gold": 74
+  },
+  "queries_per_call": "3-5 (one call writes all of a claim's searches)",
+  "mean_input_tokens_est": 1865,
+  "expected_output_tokens": 550,
+  "max_output_tokens": 1200,
+  "expected_usd": 0.0494,
+  "worst_case_usd": 0.0891
+ },
+ "live": {
+  "guard": {
+   "cap_usd": 1.94,
+   "spent_usd": 0.055777,
+   "calls": 107,
+   "refused_calls": 0,
+   "stopped_at_cap": false,
+   "by_model": {
+    "claude-haiku-5-5": 0.055777
+   }
+  },
+  "live_calls": 107,
+  "cache_hits": 0,
+  "statuses": {
+   "ok": 107
+  },
+  "stopped": null
+ }
+}

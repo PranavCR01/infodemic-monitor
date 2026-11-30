@@ -1,0 +1,28 @@
+{
+  "schema_version": "1",
+  "task": "T84",
+  "split": "tune",
+  "ci95": null,
+  "synthetic": false,
+  "report_path": "evals/reports/T84/report.md",
+  "golden_set_ref": "in-repo research/claim-level/dataset (tune split only)",
+  "pipeline_step": "rerank_evidence",
+  "date": "2026-11-30",
+  "run_group": "T84-recall",
+  "run_id": "T84-recall-real_all-v4_ctx",
+  "variant": "v4_ctx",
+  "models": [
+    {
+      "provider": "anthropic",
+      "model": "claude-haiku-5-5",
+      "prompt": "search_assist_v3",
+      "role": "search_assist query writer (one call per claim, cached; no verifier or critic)"
+    }
+  ],
+  "cost_usd": 0.1097,
+  "metric_name": "claims_with_gold_pmid_kept",
+  "value": 13.0,
+  "n_items": 31,
+  "n_unit": "claims (T78 real claims, all tune) with a gold-cited PMID; screen-only excluded",
+  "notes": "Tune split: development numbers. Live NCBI E-utilities and Europe PMC through one file cache (2026-11-30); search_assist answers from the response cache (paid once, Haiku, evaluation account); no verifier, no critic: measures what reaches the verifier. Kept = a gold PMID among the <=10 reranked records. Gold records kept 19 of 60; claims retrieved 22. cost_usd is the whole T84 group's Haiku spend (both prompt versions). No CI."
+}
