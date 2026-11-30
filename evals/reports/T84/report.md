@@ -74,6 +74,8 @@ Each cell is claims with a gold record retrieved / **kept**, with gold records k
 | v4 without the term rerank | 20 / **9** (15) | 2 / **1** (1) | 22 / **10** (16) | 31 / **18** (26) | 23 / **11** (12) | 54 / **29** (38) |
 | v4 with 20-deep pools | 18 / **12** (17) | 2 / **1** (1) | 20 / **13** (18) | 29 / **21** (28) | 22 / **12** (13) | 51 / **33** (41) |
 
+**No-audio scope (T82/T83, merged during this task).** The gold-text input still holds one claim from a no-audio video, v110 c1 (as T81's did). No configuration keeps it, so excluding it changes only the denominators: gold all x/72, gold other x/32. The real input has no no-audio video.
+
 **Screen-only, reported apart** (v114 c1, c2; 4 gold records): v2/v3 keep 0 claims. v4 keeps 1 (v114 c2, via the synthesis search) and retrieves another (v114 c1), which is then dropped.
 
 ## Funnel, before and after (real claims, 60 gold-cited records)
@@ -205,7 +207,7 @@ The first run was stopped mid-way, and the cache entries written after its last 
 
 ## Switch off: byte-identical
 
-`scripts/t84_off_fingerprint.py` was run in this tree and with `FP_BACKEND` pointing at a worktree of `origin/langgraph-build`. The outputs were **byte-identical** (`cmp`; 15,091 bytes each), and each side printed its own code path. Fingerprinted:
+`scripts/t84_off_fingerprint.py` was run in this tree and with `FP_BACKEND` pointing at a worktree of `origin/langgraph-build`: at d540981 before the rebase and at 7eb0c4b after it. Both times the outputs were **byte-identical** (`cmp`; 15,091 bytes each), and each side printed its own code path. Fingerprinted:
 - T75's full mocked graph runs (sample + v135, with the job result);
 - the judge + review replay on T66's tune states;
 - routing hashes;
