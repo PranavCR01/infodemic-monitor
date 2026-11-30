@@ -11,7 +11,7 @@ run-local overrides, no OCR input (speech transcript only, the T83 loader defaul
 NO_AUDIO_OUT_OF_SCOPE on (the graph returns CANNOT_RECOGNIZE out_of_scope:no_audio with
 no model calls; such videos are recorded as out of scope, not scored, not errors).
 
-Spend guard (CLAUDE.md rule 3; lead's HARD CAP $50 across Anthropic + OpenAI):
+Spend guard (CLAUDE.md rule 3; lead's HARD CAP $60, typed in this session 2026-11-30 across Anthropic + OpenAI):
 - every model call goes through the routing experiment's SpendGuard (cap = --max-usd),
   plus find-the-study web-search fees; a refused call marks the video NOT RUN;
 - before each video: stop if spent + max per-video cost seen so far > cap;
@@ -78,8 +78,16 @@ def in_scope(inp) -> bool:
     return has_usable_speech(md.get("transcript_segments"), md.get("duration_seconds"))
 
 
+BASE_SHA = "b395ffba46cd6403eb0989f67037b990ce8149c7"  # langgraph-build when eval/T86 branched; code under test
+
+
 def git_sha() -> str:
-    return subprocess.run(["git", "-C", str(REPO), "rev-parse", "HEAD"], capture_output=True, text=True).stdout.strip()
+    """Code under test: langgraph-build at BASE_SHA (eval/T86 adds only evals/reports/T86)."""
+    head = subprocess.run(["git", "-C", str(REPO), "rev-parse", "HEAD"], capture_output=True, text=True).stdout.strip()
+    diff = subprocess.run(["git", "-C", str(REPO), "diff", "--name-only", BASE_SHA, "HEAD", "--", "backend", "frontend"],
+                          capture_output=True, text=True).stdout.strip()
+    assert not diff, f"eval/T86 changes product code vs {BASE_SHA}: {diff}"
+    return BASE_SHA if head else BASE_SHA
 
 
 # ------------------------------------------------------------------ dry run (free)
@@ -393,8 +401,8 @@ def main(argv=None) -> int:
         if not (a.live and a.max_usd and a.approved_by):
             print("refused: a paid run needs --live --max-usd <cap> --approved-by <name> (lead's direct approval)")
             return 2
-        if a.max_usd > 50.0:
-            print("refused: T86's hard cap is $50"); return 2
+        if a.max_usd > 60.0:
+            print("refused: T86's hard cap is $60 (lead, typed in the T86 session 2026-11-30)"); return 2
         return run(a.max_usd)
     print(json.dumps(score(), indent=2))
     return 0

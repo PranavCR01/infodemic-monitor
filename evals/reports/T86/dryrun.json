@@ -64,15 +64,15 @@
   "t76_v2_reference_usd_per_video": 0.54,
   "note": "T76's $0.54/video was v2 (claim selection caps verified claims at 5) on 2 videos; v1 verifies every extracted claim, so T66's v1 mean is the better prior.",
   "simulated_under_cap": {
-    "cap_usd": 50.0,
+    "cap_usd": 60.0,
     "seed": 20261130,
     "resamples": 10000,
-    "spend_p50": 47.71,
-    "spend_p95": 49.25,
-    "finished_p5": 32,
-    "finished_p50": 39,
+    "spend_p50": 56.61,
+    "spend_p95": 58.88,
+    "finished_p5": 40,
+    "finished_p50": 47,
     "finished_p95": 47,
-    "p_all_in_scope_finish": 0.08
+    "p_all_in_scope_finish": 0.603
   },
   "langgraph_build_sha": "b395ffba46cd6403eb0989f67037b990ce8149c7"
 }
