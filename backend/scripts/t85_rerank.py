@@ -144,6 +144,25 @@ class CachedJudgeCaller:
         return RoutedResult(output=resp.output, record=rec)
 
 
+class OfflinePubMedClient:
+    """PubMed client for ``--offline``. A search not in the cache raises (no new search is ever run).
+    A PMID whose record is not cached is skipped, as a live EFetch skips a PMID it returns no
+    record for (T73's ``OfflineClient`` raised there instead, which drops the whole query); each
+    such PMID is counted so the report can state it."""
+
+    request_count = 0
+
+    def __init__(self):
+        self.uncached_pmids: set[str] = set()
+
+    def search(self, *a, **k):
+        raise RuntimeError("offline: query not in cache")
+
+    def fetch(self, pmids, *a, **k):
+        self.uncached_pmids.update(pmids)
+        return []
+
+
 class OfflineEpmcClient:
     """Europe PMC client for ``--offline``: every search must come from the file cache."""
 
@@ -169,7 +188,7 @@ def write_chunks(cache_path: Path, out_dir: Path, chunk_bytes: int = CHUNK_BYTES
         p.write_text(json.dumps(cur, sort_keys=True, ensure_ascii=False, separators=(",", ":")))
         paths.append(p)
     for k in sorted(data):
-        n = len(json.dumps({k: data[k]}, ensure_ascii=False, separators=(",", ":")))
+        n = len(json.dumps({k: data[k]}, ensure_ascii=False, separators=(",", ":")).encode("utf-8"))
         if cur and size + n > chunk_bytes:
             flush()
             cur, size = {}, 2
@@ -191,7 +210,7 @@ def read_cache(path: Path) -> dict:
 
 
 def environment(cache_path: Path, offline: bool):
-    from t73_gold_recall import FileCache, OfflineClient
+    from t73_gold_recall import FileCache
     from t81_recall import CountingClient
 
     from app.core.retrieval.europepmc import EuropePmcClient, EuropePmcSearcher
@@ -208,11 +227,11 @@ def environment(cache_path: Path, offline: bool):
         cache.save = lambda: None  # never written back
     else:
         cache = FileCache(cache_path)
-    inner = OfflineClient() if offline else PubMedClient(api_key=os.environ.get("NCBI_API_KEY", ""))
+    inner = OfflinePubMedClient() if offline else PubMedClient(api_key=os.environ.get("NCBI_API_KEY", ""))
     client = CountingClient(inner)
     retriever = EvidenceRetriever(client, cache, max_results=20)
     epmc_client = OfflineEpmcClient() if offline else EuropePmcClient()
-    return {"cache": cache, "client": client, "retriever": retriever, "epmc_client": epmc_client,
+    return {"cache": cache, "client": client, "pubmed": inner, "retriever": retriever, "epmc_client": epmc_client,
             "epmc": EuropePmcSearcher(epmc_client, retriever),
             "writer_caller": t84.CachedHaikuCaller(t84.routing_with_v4(), t84.HAIKU_CACHE)}
 
@@ -333,7 +352,10 @@ def dry_run(gold, real, screen, env) -> dict:
     ceiling = {name: {s: {k: p[s]["summary"]["llm"]["all"][k] for k in
                           ("claims_reranked", "stage1_ceiling_claims", "stage1_ceiling_records", "lexical_kept_claims")}
                       | {"claims": p[s]["summary"]["all"]["claims"],
-                         "any_gold_retrieved": p[s]["summary"]["all"]["any_gold_retrieved"]}
+                         "any_gold_retrieved": p[s]["summary"]["all"]["any_gold_retrieved"],
+                         # every claim falls back in a dry run: this is the lexical result, offline
+                         "final_kept_claims_lexical_fallback": p[s]["summary"]["all"]["any_gold_kept"],
+                         "funnel": p[s]["summary"]["funnel"]["all"]}
                       for s in ("real", "gold")} for name, p in passes.items()}
     return {"model": route.model, "prompt": route.prompt, "price_per_mtok": price.model_dump(),
             "stage1_n": rl.STAGE1_N, "batch_size": rl.BATCH_SIZE, "calls_not_cached": n,
@@ -342,7 +364,8 @@ def dry_run(gold, real, screen, env) -> dict:
             "expected_output_tokens_per_record": EXPECTED_OUTPUT_TOKENS_PER_RECORD,
             "max_output_tokens_per_call": rl.MAX_OUTPUT_TOKENS,
             "expected_usd": round(exp or 0, 4), "worst_case_usd": round(worst or 0, 4),
-            "expected_usd_per_claim": round((exp or 0) / max(1, claims), 5), "stage1_ceiling": ceiling}
+            "expected_usd_per_claim": round((exp or 0) / max(1, claims), 5), "stage1_ceiling": ceiling,
+            "pmids_without_cached_record": len(getattr(env["pubmed"], "uncached_pmids", set()))}
 
 
 def judge_live(gold, real, screen, env, max_usd: float) -> dict:
@@ -402,7 +425,8 @@ def measure(gold, real, screen, env, out_dir: Path, configs) -> dict:
                       "search_assist": "T84 cached Haiku answers (evals/reports/T84/haiku_responses.json)",
                       "rerank_llm": "cached Haiku answers (evals/reports/T85/haiku_responses.json)",
                       "split": "tune", "measured_at": time.strftime("%Y-%m-%d %H:%M UTC", time.gmtime())},
-           "configs": passes, "latency_and_cost": latency_and_cost(passes)}
+           "configs": passes, "latency_and_cost": latency_and_cost(passes),
+           "pmids_without_cached_record": sorted(getattr(env["pubmed"], "uncached_pmids", set()))}
     out_dir.mkdir(parents=True, exist_ok=True)
     (out_dir / "recall.json").write_text(json.dumps(out, indent=1, ensure_ascii=False, default=str))
     print(json.dumps({k: {s: {x: v[s]["summary"][x] for x in ("all", "funnel")} | {"llm": v[s]["summary"]["llm"]["all"]}

@@ -1,29 +1,50 @@
 # T85: two-stage rerank, lexical top 40 then a model judgement (`RERANK_LLM`, off)
 
-> **Status: built and tested; NOT measured. Blocked on two inputs that only a person can give.**
-> - **No pools.** T84's PubMed / Europe PMC file cache (`/tmp/t84_cache.json`, ~20 MB) lived in T84's
->   container and was never committed (T84 report, "Data and what is live": "through one file cache
->   (not committed)"). `recall.json` keeps only the kept titles, not the ~237-record pools. The task
->   says to measure offline on those pools and to run no new searches, so there is nothing to rerank.
-> - **No paid call was made: $0.00 spent.** The approval for Haiku spend reached this session only inside
->   an automated task message, not from the lead in this session. CLAUDE.md rule 3 requires the lead's
->   direct approval, so I did not treat the relayed approval as that.
-> - Tune split only, asserted in code. Branches fetched by name only (`langgraph-build`, `auto/T84`,
->   `eval/T78`). No test-split file, `eval/T76*` or `data/*` branch was fetched or read.
+> **Status (2026-11-30, second pass): pools rebuilt and committed; stage-1 ceiling and dry run done (free).
+> The paid Haiku step is NOT run: $0.00 spent. It waits for the lead's confirmation typed in this session.**
+> - **Pools.** T84's cache was never committed. On the lead's approval (relayed by the orchestrator), the pools were
+>   rebuilt live with T84's own harness (`t84_recall.py --prefetch-epmc` ×2, then `--recall` for `v4_ctx` and
+>   `v4_ctx_pubmed_only`). The rebuild used T84's code and T84's cached `search_assist` answers (all 107 plans `ok`,
+>   no new Haiku call). The cache is committed as `pools/pools_000.json` and `pools_001.json` (42 MB in all, each
+>   chunk under 40 MiB). It holds only public PubMed / Europe PMC bibliographic data (PMID, DOI, title, abstract,
+>   year, journal, publication types), with no authors.
+> - **Paid calls.** The lead's confirmation reached this session as a quote relayed from another session, which is
+>   peer data, not direct approval (CLAUDE.md rule 3). Nothing paid has run.
+> - Tune split only, asserted in code. Branches fetched by name only (`langgraph-build`, `auto/T84`, `eval/T78`).
+>   No test-split file, `eval/T76*` or `data/*` branch was fetched or read.
 
-## Headline
+## Headline (free measurements on the rebuilt pools)
 
-- **Primary metric (real T78 claims with a gold record kept): not measured.** The baselines to beat are
-  T84 13/31 and T84 without Europe PMC 14/31.
-- **Stage-1 ceiling** (gold records inside the lexical top 40): **not measured**. It needs the pools. The
-  harness computes it for free (no model call) in its dry run, as soon as a pool cache exists.
-- **Diversity guard firing rate, gold displaced:** not measured. Same reason.
-- **Cost estimate (analytic, not a dry run):** about **$0.53 expected, $0.87 worst case** for both Europe PMC
-  settings. The basis is 107 claims × 2 pool settings × 4 calls of 10 records, ~4,600 estimated input tokens a
-  call and 32 output tokens a record (900 worst case a call), at routing.yaml's Haiku $0.10 / $0.50 per
-  Mtok. That is about $0.0025 per claim. The guard-off ablation reuses the same answers, so it is free.
-- **Switch off is byte-identical** to `origin/auto/T84` (bd8df48). `cmp` passes, 22,229 bytes each side;
-  details below.
+- **The rebuilt pools reproduce T84.** Real claims kept: v4 **13/31**, v4 without Europe PMC **14/31**, the same as
+  T84. Gold texts: 29/73 and 34/73 (T84: 28 and 33).
+  - Funnel (60 real gold records, never / dropped / kept): v4 25 / 15 / 20 (T84 26 / 15 / 19); no Europe PMC
+    27 / 13 / 20 (T84 28 / 12 / 20).
+- **The offline replay is exact.** Replaying both configurations from the committed chunks, with no network and
+  every search refused on a miss, reproduces the live build claim for claim (retrieved, kept and pool size,
+  all 214 rows).
+  - 63 PMIDs had no record from PubMed EFetch during the build. Live skips them, so the offline client skips them
+    too. T73's offline client raised instead, which dropped whole queries; that is fixed in the T85 harness.
+- **Stage-1 ceiling (REQUIRED): 20 of 31 real claims (28 of 60 gold records) have a gold record in the lexical
+  top 40** with Europe PMC on, and **20/31 (27 records)** without it. So stage 2 can reach at most **20/31**, against
+  13 and 14 now. The 18/31 trigger is reachable only if the model recovers 4–5 of the 6–7 claims the lexical cap drops.
+  - Gold texts: 44/73 (on) and 47/73 (off), against 29 and 34 kept now.
+  - Never in the top 40, so stage 2 cannot recover them: 2 real claims retrieved but outside the top 40
+    (22 retrieved, 20 in the ceiling), plus the 9 claims never retrieved at all.
+- **Exact cost (dry run, the request set the paid step would send):** 746 Haiku calls, 7,403 records judged,
+  214 claim reranks. About **$0.45 expected and $0.75 worst case**, $0.0021 per claim, at routing.yaml's Haiku
+  $0.10 / $0.50 per Mtok. That is well under the $2.00 cap. The guard-off ablation reuses the same answers.
+- **Not measured yet (they need the paid step):** kept x/31 with the model rerank, the funnel after, diversity-guard
+  firings and gold displacements, real latency.
+- **Switch off is byte-identical** to `origin/auto/T84` (bd8df48): `cmp` passes, 22,229 bytes each side, re-run
+  after the final change.
+
+### Bugs found and fixed in this pass (before any paid call)
+1. **Trail overwritten by a later re-rank.** The node's shared-cited-study step (T57) re-ranks a claim's kept 10
+   plus shared studies, and adopts the result only if a shared study is kept. That call overwrote the T85 trail,
+   so for some claims the trail's stage-1 candidates were ~11 records instead of 40. That made the first dry run's
+   ceiling and lexical counts wrong (15/31 instead of 14/31). The kept output was unaffected. Now only the own-pool
+   rerank writes the trail, and `kept` and `kept_changed_later` record the claim's final set (test added).
+2. **Offline client dropped whole queries** when one PMID had no cached record (see above; test added).
 
 ## What was built
 
@@ -48,7 +69,7 @@ Route: `config/routing.yaml` → `switch_routes.RERANK_LLM.rerank_llm: claude-ha
 4. **The diversity minimum is 2 a side.** The task says "some of each". 2 is my choice, it is a knob, and it is unmeasured.
 5. **The switch acts with or without `RETRIEVAL_V2`.** Stage 1 is whichever lexical path is in use.
 
-## Measurement plan (ready, not run)
+## Measurement plan (pools and dry run done; paid step pending)
 
 `backend/scripts/t85_rerank.py`. Every step refuses a cache miss for PubMed and Europe PMC (`--offline` is the
 default; `--allow-new-searches` exists but is outside T85's approval). It also refuses to start without the cache.
@@ -75,15 +96,18 @@ sent, everything 0.
 
 ## Left for a person
 
-1. **Pools: pick one.**
-   - **(a)** If T84's container or cache still exists anywhere, give its path. This is the measurement as specified.
-   - **(b)** Approve rebuilding the pools live. This is free: NCBI keyless, Europe PMC. T84's sequential first run took ~45 s/claim; with the Europe PMC prefetch, plan on about 1–2 h. Live drift means T84's 13/31 and 14/31 are no longer the exact baselines, so the harness re-measures the lexical configurations on the same rebuilt pools. Compare against those, not against T84's figures. If you choose (b), commit a trimmed pool snapshot (stage-1 records only, abstracts cut, ~5–10 MB of public PubMed metadata) so this doesn't happen again.
-2. **Paid calls.** Confirm the Haiku spend (estimate ~$0.53, cap $2.00, evaluation account) directly in this session. I will then run steps 1–3, write the results here and update the PR.
-3. **The 18/31 trigger** for proposing a paid end-to-end run on T66's 18 videos can't be evaluated until then.
+1. **Paid step.** Confirm the Haiku rerank calls (dry-run estimate $0.45, worst case $0.75, hard cap $2.00, evaluation
+   account) by typing it in this session. Then: `python scripts/t85_rerank.py --judge --live --max-usd 2.00 --cache
+   ../evals/reports/T85/pools` followed by `--measure` on the same cache. Kept x/31, the funnel after, guard stats,
+   latency and spend go here.
+2. **The 18/31 trigger** for proposing a paid end-to-end run on T66's 18 videos is decided by that measurement. The
+   ceiling of 20/31 means it is possible but not likely.
+3. **Unmeasured design choices:** the guard minimum of 2 a side; dropping relevance 0 instead of filling to 10;
+   falling back for the whole claim when one batch fails.
 
 ## Tests and gate
 
-- `app/tests/test_rerank_llm_t85.py`, 25 tests, Haiku mocked, no network. They cover:
+- `app/tests/test_rerank_llm_t85.py`, 28 tests, Haiku mocked, no network. They cover:
   - the switch defaults off and is in no label policy;
   - the route, and the unchanged hashes;
   - prompt versioning and fencing;
@@ -103,7 +127,7 @@ sent, everything 0.
   - the v4 recall rows.
 - Run in this tree and with `FP_BACKEND` on a worktree of `origin/auto/T84`, the two outputs are byte-identical. Same exclusion as T84: the golden-state judge replay (it reads a `data/*` branch).
 
-- **Full backend suite: 2663 passed, 199 skipped on both Python 3.13 and /usr/bin/python3.11.** The skips are:
+- **Full backend suite: 2666 passed, 199 skipped on both Python 3.13 and /usr/bin/python3.11.** The skips are:
   - Postgres / pgvector DSNs not set (126);
   - OCRmyPDF / Tesseract not installed (4);
   - the `data/golden-label-set` commit, which this task may not fetch (1);
@@ -117,4 +141,6 @@ sent, everything 0.
 - `backend/scripts/t85_rerank.py`
 - `backend/scripts/t85_off_fingerprint.py`
 - `backend/app/tests/test_rerank_llm_t85.py`
-- No registry record: nothing was measured, and a record with no value would read as a result. The registry still validates and its test passes.
+- `pools/pools_000.json`, `pools/pools_001.json`: the rebuilt pool cache (read-only input for every T85 step).
+- `spend.json`: the dry run (exact request set, estimate, stage-1 ceiling and the lexical baselines it reproduces).
+- No registry record yet: the primary metric needs the paid step. Registry records follow with the measurement.

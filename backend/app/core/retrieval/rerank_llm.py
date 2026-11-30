@@ -147,7 +147,10 @@ class RerankLlmTrail(BaseModel):
     candidates: list[str] = Field(default_factory=list)  # stage-1 ids, lexical order
     judgements: dict[str, dict] = Field(default_factory=dict)  # id -> relevance / tests_claim / direction
     unjudged: list[str] = Field(default_factory=list)
-    kept: list[str] = Field(default_factory=list)
+    kept: list[str] = Field(default_factory=list)  # the claim's final kept ids (empty on fallback, unless changed later)
+    # True when a later step of the node (shared cited studies, find-the-study pins, library
+    # fallback) changed what this rerank kept; ``kept`` then holds the final ids.
+    kept_changed_later: bool = False
     lexical_kept: list[str] = Field(default_factory=list)  # what the lexical reranker alone keeps
     diversity_fired: bool = False
     diversity_added: list[str] = Field(default_factory=list)

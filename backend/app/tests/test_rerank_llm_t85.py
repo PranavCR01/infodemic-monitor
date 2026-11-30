@@ -443,3 +443,31 @@ def test_pool_cache_chunks_round_trip(tmp_path):
     assert env["cache"].get("k3") == data["k3"]
     with pytest.raises(SystemExit, match="read-only"):
         t85.environment(tmp_path / "pools", offline=False)
+
+
+def test_a_later_rerank_never_overwrites_the_trail_and_kept_is_final(llm_on, v2, monkeypatch):
+    """Shared cited studies (T57) re-rank a claim's kept records plus shared ones; the trail keeps the
+    own-pool rerank (its stage-1 candidates) and ``kept`` reports what the claim finally keeps."""
+    import app.core.graph.retrieval_nodes as rn
+
+    def fake_share(claims, reranked, retrieved, found, trail, rerank, on_error=None):
+        for cid, claim in claims.items():
+            if cid in reranked:
+                reranked[cid] = list(rerank(claim, reranked[cid][:1]))  # a re-rank of a subset, adopted
+        return {}
+
+    monkeypatch.setattr(rn, "share_cited_studies", fake_share)
+    caller = MockJudgeCaller({"study 15": (3, "yes", "contradicts"), "study 14": (2, "partly", "supports")})
+    st = run_round(make_retrieval_nodes(FakeRetriever(pool(15)), record_judge=judge(caller)), seed_state())
+    trail = st["rerank_llm_trail"]["c1"]
+    assert len(trail.candidates) == 15  # the own-pool rerank, not the 1-record re-rank
+    assert trail.kept == [e.evidence_id for e in st["reranked_evidence"]["c1"]] == ["ev_15"]
+    assert trail.kept_changed_later is True
+
+
+def test_offline_pubmed_client_never_searches_and_skips_uncached_records_like_live():
+    t85 = _t85()
+    c = t85.OfflinePubMedClient()
+    with pytest.raises(RuntimeError, match="offline"):
+        c.search("q", 20)
+    assert c.fetch(["1", "2"]) == [] and c.uncached_pmids == {"1", "2"}

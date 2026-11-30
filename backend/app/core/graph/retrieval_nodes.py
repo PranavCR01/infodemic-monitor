@@ -506,20 +506,23 @@ def make_rerank_node(
         llm_on = r.RERANK_LLM
         llm_trail: dict[str, RerankLlmTrail] = {}
 
-        def two_stage_kept(claim, records, lexical_kept, frame, v2):
-            """T85: stage 2 over the lexical top N. Context and topic as plan_v4 reads them."""
+        def two_stage_kept(claim, records, lexical_kept, frame, v2, primary):
+            """T85: stage 2 over the lexical top N. Context and topic as plan_v4 reads them. Only the
+            claim's own-pool rerank (``primary``) writes the trail; a later re-rank (shared cited
+            studies) is reflected by ``kept`` / ``kept_changed_later`` at the end of the node."""
             raw = (state.get("claim_contexts") or {}).get(claim.claim_id) if r.CLAIM_CONTEXT else None
             topic = state.get("video_topic") if r.CLAIM_CONTEXT else None
             kept, trail = two_stage.rerank(reranker, claim.claim_text, records, claim.claim_kind,
                                            lexical_kept=lexical_kept, frame=frame, v2=v2,
                                            context=qv4.model_context(raw), topic=qv4.model_topic(topic))
-            llm_trail[claim.claim_id] = trail
+            if primary:
+                llm_trail[claim.claim_id] = trail
             return kept
 
-        def rerank_claim(claim, records):
+        def rerank_claim(claim, records, primary=True):
             if not v2_on:
                 kept = reranker.rerank(claim.claim_text, records, claim.claim_kind).kept
-                return two_stage_kept(claim, records, kept, None, False) if llm_on else kept
+                return two_stage_kept(claim, records, kept, None, False, primary) if llm_on else kept
             if claim.claim_id not in frames:
                 frames[claim.claim_id] = v2_frame(state, claim)
             res = reranker.rerank(claim.claim_text, records, claim.claim_kind,
@@ -528,7 +531,7 @@ def make_rerank_node(
             info["drift"] = list(dict.fromkeys([*info["drift"], *res.drift_demoted]))
             info["reserved"] = list(dict.fromkeys([*info["reserved"], *res.tier1_reserved]))
             if llm_on:
-                return two_stage_kept(claim, records, res.kept, frames[claim.claim_id], True)
+                return two_stage_kept(claim, records, res.kept, frames[claim.claim_id], True, primary)
             return res.kept
 
         claims = {c.claim_id: c for c in state.get("claims", [])}
@@ -603,7 +606,7 @@ def make_rerank_node(
         try:
             shared_trail = share_cited_studies(
                 claims, reranked, state.get("retrieved_evidence", {}), found, state.get("search_trail", {}),
-                lambda claim, recs: rerank_claim(claim, recs),
+                lambda claim, recs: rerank_claim(claim, recs, primary=False),
                 on_error=lambda cid, exc: errors.append(NodeError(
                     node=r.RERANK_EVIDENCE, claim_id=cid,
                     message=f"reranking shared cited studies failed: {type(exc).__name__}: {exc}"[:500])))
@@ -650,6 +653,10 @@ def make_rerank_node(
         if shared_trail or "shared_study_trail" in state:
             update["shared_study_trail"] = shared_trail
         if llm_on:
+            for cid, t in list(llm_trail.items()):
+                final = [e.evidence_id for e in reranked.get(cid, [])]
+                if final != (t.kept or t.lexical_kept):
+                    llm_trail[cid] = t.model_copy(update={"kept": final, "kept_changed_later": True})
             update["rerank_llm_trail"] = {**(state.get("rerank_llm_trail") or {}), **llm_trail}
         if errors:
             update["errors"] = errors
