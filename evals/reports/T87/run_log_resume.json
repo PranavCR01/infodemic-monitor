@@ -9,6 +9,22 @@
    "abort_checks": [
     "node error extract_claims: guardrail:claim_ungrounded [Excess body fat is] linked to 13 of them [cancers]."
    ]
+  },
+  {
+   "video_id": "v109",
+   "status": "finished",
+   "label": "NO_MISINFO",
+   "cost_usd": 2.017064,
+   "spent_total": 13.505,
+   "abort_checks": []
+  },
+  {
+   "video_id": "v150",
+   "status": "finished",
+   "label": "CANNOT_RECOGNIZE",
+   "cost_usd": 0.016876,
+   "spent_total": 13.5219,
+   "abort_checks": []
   }
  ],
  "stop_reason": null
