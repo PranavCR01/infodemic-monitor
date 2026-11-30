@@ -96,6 +96,7 @@ from app.core.retrieval.query_v3 import QuestionPlannerV3, referent_hint
 from app.core.retrieval.pubmed import PubMedClient
 from app.core.retrieval.references.search import ReferenceSearcher
 from app.core.retrieval.rerank import MAX_EVIDENCE_PER_CLAIM, Reranker
+from app.core.retrieval.rerank_llm import RerankLlmTrail, TwoStageReranker
 from app.core.retrieval.retriever import EvidenceRetriever, _dedup_keys, merge_evidence
 from app.core.retrieval.tiers import (
     EvidenceTier,
@@ -118,12 +119,15 @@ def make_retrieval_nodes(
     abstract_filler: Optional[AbstractFiller] = None,
     query_writer=None,
     europepmc=None,
+    record_judge=None,
 ) -> dict[str, NodeFn]:
     """``fact_checker`` (T73 Tier 0, e.g. ``fact_check.FactCheckClient``) and
     ``abstract_filler`` are used only with ``routing.RETRIEVAL_V2`` on; with it on and no
     filler given, one is built on the retriever's PubMed client. ``query_writer``
     (``query_v4.ModelQueryWriter``) and ``europepmc`` (``europepmc.EuropePmcSearcher``) are used
-    only with ``routing.RETRIEVAL_V4`` on (T84); either may be None (v4 then runs without it)."""
+    only with ``routing.RETRIEVAL_V4`` on (T84); either may be None (v4 then runs without it).
+    ``record_judge`` (``rerank_llm.RecordJudge``) is used only with ``routing.RERANK_LLM`` on (T85);
+    None keeps the lexical result."""
     planner = planner or QueryPlanner()
     qplanner = QuestionPlanner(planner)
     qplanner3 = QuestionPlannerV3(planner)  # T81, used only with routing.RETRIEVAL_V3 on
@@ -443,7 +447,7 @@ def make_retrieval_nodes(
         r.RETRIEVE_EVIDENCE: retrieve_evidence,
         **make_rerank_node(reranker, library, find_study=find_study, planner=planner, budgets=budgets,
                            question_planner=qplanner, abstract_filler=abstract_filler,
-                           question_planner4=qplanner4),
+                           question_planner4=qplanner4, record_judge=record_judge),
     }
 
 
@@ -457,6 +461,7 @@ def make_rerank_node(
     question_planner: Optional[QuestionPlanner] = None,
     abstract_filler: Optional[AbstractFiller] = None,
     question_planner4: Optional[QuestionPlannerV4] = None,
+    record_judge=None,
 ) -> dict[str, NodeFn]:
     """The real ``rerank_evidence`` node on its own, for graphs that keep other stubs.
 
@@ -472,6 +477,7 @@ def make_rerank_node(
     qplanner = question_planner or QuestionPlanner(planner or QueryPlanner())
     qplanner3 = QuestionPlannerV3(qplanner.planner)  # T81, used only with routing.RETRIEVAL_V3 on
     qplanner4 = question_planner4 or QuestionPlannerV4()  # T84, used only with routing.RETRIEVAL_V4 on
+    two_stage = TwoStageReranker(record_judge)  # T85, used only with routing.RERANK_LLM on
 
     def v2_frame(state: PipelineState, claim):
         """T73: the claim's question frame (claim + context), for scoring."""
@@ -497,10 +503,23 @@ def make_rerank_node(
         v2_on = r.RETRIEVAL_V2
         v2_info: dict[str, dict] = {}
         frames: dict = {}
+        llm_on = r.RERANK_LLM
+        llm_trail: dict[str, RerankLlmTrail] = {}
+
+        def two_stage_kept(claim, records, lexical_kept, frame, v2):
+            """T85: stage 2 over the lexical top N. Context and topic as plan_v4 reads them."""
+            raw = (state.get("claim_contexts") or {}).get(claim.claim_id) if r.CLAIM_CONTEXT else None
+            topic = state.get("video_topic") if r.CLAIM_CONTEXT else None
+            kept, trail = two_stage.rerank(reranker, claim.claim_text, records, claim.claim_kind,
+                                           lexical_kept=lexical_kept, frame=frame, v2=v2,
+                                           context=qv4.model_context(raw), topic=qv4.model_topic(topic))
+            llm_trail[claim.claim_id] = trail
+            return kept
 
         def rerank_claim(claim, records):
             if not v2_on:
-                return reranker.rerank(claim.claim_text, records, claim.claim_kind).kept
+                kept = reranker.rerank(claim.claim_text, records, claim.claim_kind).kept
+                return two_stage_kept(claim, records, kept, None, False) if llm_on else kept
             if claim.claim_id not in frames:
                 frames[claim.claim_id] = v2_frame(state, claim)
             res = reranker.rerank(claim.claim_text, records, claim.claim_kind,
@@ -508,6 +527,8 @@ def make_rerank_node(
             info = v2_info.setdefault(claim.claim_id, {"drift": [], "reserved": []})
             info["drift"] = list(dict.fromkeys([*info["drift"], *res.drift_demoted]))
             info["reserved"] = list(dict.fromkeys([*info["reserved"], *res.tier1_reserved]))
+            if llm_on:
+                return two_stage_kept(claim, records, res.kept, frames[claim.claim_id], True)
             return res.kept
 
         claims = {c.claim_id: c for c in state.get("claims", [])}
@@ -628,6 +649,8 @@ def make_rerank_node(
             update["find_study_trail"] = study_trail
         if shared_trail or "shared_study_trail" in state:
             update["shared_study_trail"] = shared_trail
+        if llm_on:
+            update["rerank_llm_trail"] = {**(state.get("rerank_llm_trail") or {}), **llm_trail}
         if errors:
             update["errors"] = errors
         return update

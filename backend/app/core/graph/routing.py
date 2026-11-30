@@ -304,6 +304,11 @@ RETRIEVAL_V3 = False
 # PMC (deduplicated by PMID/DOI); rerank also scores the model's concepts. OFF: byte-identical. Not in any label policy.
 RETRIEVAL_V4 = False
 
+# T85 (design §6): two-stage rerank. The lexical reranker narrows each pool to its top 40 (rerank_llm.STAGE1_N); the rerank_llm
+# step (Haiku, prompt rerank_v1; route in routing.yaml switch_routes) judges each against the claim + grounded context; code keeps
+# the top 10 by model relevance (ties: evidence tier, lexical score) with a diversity guard. OFF: byte-identical. Not in any label policy.
+RERANK_LLM = False
+
 
 # T74 (design §5, §7): verifier and stance v5 (prompts verify_v5, stance_v3): contested evidence
 # is MIXED, non-applicable evidence is INSUFFICIENT (code post-checks in verifier.py), one

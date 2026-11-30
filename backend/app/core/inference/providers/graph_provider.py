@@ -222,6 +222,25 @@ def retrieval_v4_helpers(caller: Any, retriever: Any) -> dict:
     return {"query_writer": writer, "europepmc": epmc}
 
 
+def rerank_llm_helpers(caller: Any) -> dict:
+    """T85 (``routing.RERANK_LLM`` on only): the ``rerank_llm`` record judge, on a router over the
+    same clients and call records as ``caller`` (so its cost is counted with the video's), routed
+    from ``switch_routes.RERANK_LLM`` in routing.yaml. None when it can't be built; the claim then
+    keeps the lexical result."""
+    from app.core.retrieval import query_v4 as qv4
+    from app.core.retrieval import rerank_llm as rl
+    from app.core.routing.router import ModelRouter
+
+    route = rl.switch_route()
+    cfg, clients = getattr(caller, "config", None), getattr(caller, "clients", None)
+    if route is None or cfg is None or not isinstance(clients, dict):
+        return {"record_judge": None}
+    sub = ModelRouter(qv4.with_route(cfg, route, rl.STEP), clients)
+    if isinstance(getattr(caller, "records", None), list):
+        sub.records = caller.records
+    return {"record_judge": rl.RecordJudge(sub)}
+
+
 def build_nodes(caller: Any, retriever: Any, *, budgets: Budgets = DEFAULT_BUDGETS,
                 library: Any = None, references: Any = None,
                 pipeline_options: Optional[PipelineOptions] = None) -> dict[str, NodeFn]:
@@ -239,7 +258,8 @@ def build_nodes(caller: Any, retriever: Any, *, budgets: Budgets = DEFAULT_BUDGE
         r.ANALYZE_STANCE: make_analyze_stance(caller),
         **make_retrieval_nodes(retriever, planner=planner, budgets=budgets, library=library,
                                references=references, find_study=find_study,
-                               **(retrieval_v4_helpers(caller, retriever) if r.RETRIEVAL_V4 else {})),
+                               **(retrieval_v4_helpers(caller, retriever) if r.RETRIEVAL_V4 else {}),
+                               **(rerank_llm_helpers(caller) if r.RERANK_LLM else {})),
         r.VERIFY_CLAIMS: make_verify_claims(caller, budgets=budgets),
         r.CRITIQUE_VERIFICATION: make_critique_verification(caller, budgets=budgets),
         r.JUDGE_CLASSIFICATION: make_judge_classification(caller, budgets=budgets),

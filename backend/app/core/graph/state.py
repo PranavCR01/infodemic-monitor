@@ -29,6 +29,7 @@ from typing_extensions import TypedDict
 from pydantic import BaseModel, ConfigDict, Field
 
 from app.core.retrieval.schemas import ClaimKind, EvidenceRecord
+from app.core.retrieval.rerank_llm import RerankLlmTrail  # T85
 from app.core.retrieval.tiers import EvidenceTier, EvidenceTierTrail, FactCheck, RetrievalV2Round, V2Query  # T73
 from app.core.schemas.pipeline import MisinfoLabel
 
@@ -545,6 +546,9 @@ class PipelineState(TypedDict, total=False):
     # reserves; written by rerank_evidence. Both optional and additive: only with the switch on.
     retrieval_v2_trail: dict[str, list[RetrievalV2Round]]
     evidence_tiers: dict[str, EvidenceTierTrail]
+    # Two-stage rerank (T85, switch ``routing.RERANK_LLM``): per claim, the stage-1 candidates, the
+    # model's judgements, what was kept and whether the diversity guard fired. Only with the switch on.
+    rerank_llm_trail: dict[str, RerankLlmTrail]
     verification_results: dict[str, VerificationResult]
     verification_revisions: dict[str, int]
     critic_results: dict[str, CriticResult]
