@@ -172,19 +172,22 @@ def _sha(state) -> str:
     return hashlib.sha256(json.dumps(state, default=enc, sort_keys=True).encode()).hexdigest()
 
 
-def test_switch_defaults_to_off_and_is_not_a_label_policy():
-    assert r.NO_AUDIO_OUT_OF_SCOPE is False
+def test_switch_is_on_by_lead_decision_and_is_not_a_label_policy():
+    # Lead decision 2026-11-29: videos with no audio are out of scope.
+    assert r.NO_AUDIO_OUT_OF_SCOPE is True
     assert all("NO_AUDIO_OUT_OF_SCOPE" not in v for v in r.LABEL_POLICIES.values())
     assert all(name != "NO_AUDIO_OUT_OF_SCOPE" for _, name, _ in r.LABEL_POLICY_SWITCHES)
 
 
-def test_switch_off_no_speech_runs_as_before():
+def test_switch_off_no_speech_runs_as_before(monkeypatch):
+    monkeypatch.setattr(r, "NO_AUDIO_OUT_OF_SCOPE", False)
     state, called = _run([])
     assert r.EXTRACT_CLAIMS in called  # unchanged: extraction still runs on whatever there is
     assert state["final_result"].decision_rule != NO_AUDIO_REASON
 
 
 def test_switch_on_does_not_change_a_video_with_speech(monkeypatch):
+    monkeypatch.setattr(r, "NO_AUDIO_OUT_OF_SCOPE", False)
     off, called_off = _run(SampleVideo().transcript)
     monkeypatch.setattr(r, "NO_AUDIO_OUT_OF_SCOPE", True)
     on, called_on = _run(SampleVideo().transcript)
