@@ -268,7 +268,7 @@ def run(cap: float) -> int:  # pragma: no cover - paid path
         for k in OMIT:
             st.pop(k, None)
         calls = _jsonable(outcome.model_calls) if outcome else []
-        call_errors = [c for c in calls if isinstance(c, dict) and c.get("error")]
+        call_errors = [c for c in calls if isinstance(c, dict) and (c.get("error") or c.get("fallback_used"))]
         rec = {
             "video_id": vid, "order_index": idx, "status": status, "error": err,
             "pipeline": outcome.pipeline if outcome else None,
