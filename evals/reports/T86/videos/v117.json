@@ -1,0 +1,1071 @@
+{
+ "video_id": "v117",
+ "order_index": 34,
+ "status": "finished",
+ "error": null,
+ "pipeline": "graph",
+ "fallback_reason": null,
+ "label": "NO_MISINFO",
+ "requires_human_review": true,
+ "decision_rule": "judged_nothing_false_endorsed",
+ "misinfo_basis": null,
+ "cost_usd": 0.156892,
+ "latency_ms": 31364,
+ "template_fallback": false,
+ "node_errors": {
+  "template_rejected": [],
+  "template_model_failed": [],
+  "routine": [],
+  "other": []
+ },
+ "model_call_errors": 0,
+ "pipeline_version": "graph_v1+unknown+p70b785e4",
+ "langgraph_build_sha": "b395ffba46cd6403eb0989f67037b990ce8149c7",
+ "segment_counts_omitted": {
+  "transcript_segments": 11,
+  "ocr_segments": 0,
+  "fused_segments": 11
+ },
+ "model_calls": [
+  {
+   "step": "extract_claims",
+   "provider": "anthropic",
+   "model": "claude-sonnet-5-5",
+   "prompt_version": "extract_v3",
+   "attempts": 1,
+   "fallback_used": false,
+   "fallback_reason": null,
+   "latency_ms": 1286,
+   "input_tokens": 4189,
+   "output_tokens": 189,
+   "reasoning_tokens": 0,
+   "response_model": "claude-sonnet-5-5",
+   "reasoning_effort": null,
+   "cost_usd": 0.010268,
+   "error": null
+  },
+  {
+   "step": "analyze_stance",
+   "provider": "anthropic",
+   "model": "claude-sonnet-5-5",
+   "prompt_version": "stance_v1",
+   "attempts": 1,
+   "fallback_used": false,
+   "fallback_reason": null,
+   "latency_ms": 1206,
+   "input_tokens": 2413,
+   "output_tokens": 160,
+   "reasoning_tokens": 0,
+   "response_model": "claude-sonnet-5-5",
+   "reasoning_effort": null,
+   "cost_usd": 0.006426,
+   "error": null
+  },
+  {
+   "step": "analyze_stance",
+   "provider": "anthropic",
+   "model": "claude-sonnet-5-5",
+   "prompt_version": "stance_v1",
+   "attempts": 1,
+   "fallback_used": false,
+   "fallback_reason": null,
+   "latency_ms": 1307,
+   "input_tokens": 2349,
+   "output_tokens": 153,
+   "reasoning_tokens": 0,
+   "response_model": "claude-sonnet-5-5",
+   "reasoning_effort": null,
+   "cost_usd": 0.006228,
+   "error": null
+  },
+  {
+   "step": "find_study",
+   "provider": "anthropic",
+   "model": "claude-haiku-5-5",
+   "prompt_version": "find_study_v1",
+   "attempts": 1,
+   "fallback_used": false,
+   "fallback_reason": null,
+   "latency_ms": 3996,
+   "input_tokens": 25837,
+   "output_tokens": 745,
+   "reasoning_tokens": 0,
+   "response_model": "claude-haiku-5-5",
+   "reasoning_effort": null,
+   "cost_usd": 0.0029562000000000004,
+   "error": null
+  },
+  {
+   "step": "verify_claims",
+   "provider": "anthropic",
+   "model": "claude-opus-5-5",
+   "prompt_version": "verify_v3",
+   "attempts": 1,
+   "fallback_used": false,
+   "fallback_reason": null,
+   "latency_ms": 3798,
+   "input_tokens": 4203,
+   "output_tokens": 447,
+   "reasoning_tokens": 0,
+   "response_model": "claude-opus-5-5",
+   "reasoning_effort": null,
+   "cost_usd": 0.025752,
+   "error": null
+  },
+  {
+   "step": "verify_claims",
+   "provider": "anthropic",
+   "model": "claude-opus-5-5",
+   "prompt_version": "verify_v3",
+   "attempts": 1,
+   "fallback_used": false,
+   "fallback_reason": null,
+   "latency_ms": 3523,
+   "input_tokens": 5592,
+   "output_tokens": 389,
+   "reasoning_tokens": 0,
+   "response_model": "claude-opus-5-5",
+   "reasoning_effort": null,
+   "cost_usd": 0.030148,
+   "error": null
+  },
+  {
+   "step": "critique",
+   "provider": "openai",
+   "model": "gpt-4o-2024-08-06",
+   "prompt_version": "critic_v1",
+   "attempts": 1,
+   "fallback_used": false,
+   "fallback_reason": null,
+   "latency_ms": 1774,
+   "input_tokens": 1953,
+   "output_tokens": 71,
+   "reasoning_tokens": 0,
+   "response_model": "gpt-4o-2024-08-06",
+   "reasoning_effort": null,
+   "cost_usd": 0.0055925,
+   "error": null
+  },
+  {
+   "step": "critique",
+   "provider": "openai",
+   "model": "gpt-4o-2024-08-06",
+   "prompt_version": "critic_v1",
+   "attempts": 1,
+   "fallback_used": false,
+   "fallback_reason": null,
+   "latency_ms": 677,
+   "input_tokens": 2864,
+   "output_tokens": 10,
+   "reasoning_tokens": 0,
+   "response_model": "gpt-4o-2024-08-06",
+   "reasoning_effort": null,
+   "cost_usd": 0.00726,
+   "error": null
+  },
+  {
+   "step": "verify_claims",
+   "provider": "anthropic",
+   "model": "claude-opus-5-5",
+   "prompt_version": "verify_v3",
+   "attempts": 1,
+   "fallback_used": false,
+   "fallback_reason": null,
+   "latency_ms": 5753,
+   "input_tokens": 4444,
+   "output_tokens": 626,
+   "reasoning_tokens": 0,
+   "response_model": "claude-opus-5-5",
+   "reasoning_effort": null,
+   "cost_usd": 0.030296,
+   "error": null
+  },
+  {
+   "step": "critique",
+   "provider": "openai",
+   "model": "gpt-4o-2024-08-06",
+   "prompt_version": "critic_v1",
+   "attempts": 1,
+   "fallback_used": false,
+   "fallback_reason": null,
+   "latency_ms": 1100,
+   "input_tokens": 1970,
+   "output_tokens": 79,
+   "reasoning_tokens": 0,
+   "response_model": "gpt-4o-2024-08-06",
+   "reasoning_effort": null,
+   "cost_usd": 0.005715,
+   "error": null
+  },
+  {
+   "step": "judge_explanation",
+   "provider": "anthropic",
+   "model": "claude-sonnet-5-5",
+   "prompt_version": "explain_v2",
+   "attempts": 1,
+   "fallback_used": false,
+   "fallback_reason": null,
+   "latency_ms": 2538,
+   "input_tokens": 2205,
+   "output_tokens": 184,
+   "reasoning_tokens": 0,
+   "response_model": "claude-sonnet-5-5",
+   "reasoning_effort": null,
+   "cost_usd": 0.00625,
+   "error": null
+  }
+ ],
+ "state": {
+  "state_schema_version": "1.0.0",
+  "job_id": "t86-v117",
+  "video_id": "v117",
+  "pipeline_version": "graph_v1+unknown+p70b785e4",
+  "media_uri": "fusion://t86-v117",
+  "video_duration_seconds": 61.46,
+  "artifacts": [
+   {
+    "kind": "video",
+    "uri": "fusion://t86-v117",
+    "sha256": null
+   }
+  ],
+  "claims": [
+   {
+    "claim_id": "c1",
+    "claim_text": "you can get a nasty allergy from glue on your skin",
+    "claim_category": "safety",
+    "source_segment_ids": [
+     "t4",
+     "t5"
+    ],
+    "start_seconds": 23.48,
+    "end_seconds": 34.28,
+    "requires_verification": true,
+    "claim_kind": "research_question"
+   },
+   {
+    "claim_id": "c2",
+    "claim_text": "she could definitely be causing some irritation to the skin",
+    "claim_category": "causation",
+    "source_segment_ids": [
+     "t7",
+     "t8"
+    ],
+    "start_seconds": 39.36,
+    "end_seconds": 47.64,
+    "requires_verification": true,
+    "claim_kind": "research_question"
+   }
+  ],
+  "stance_results": {
+   "c1": {
+    "claim_id": "c1",
+    "stance": "ENDORSES",
+    "stance_segment_ids": [
+     "t4",
+     "t5"
+    ],
+    "rationale": "The speaker, speaking as a dermatologist, states as fact: \"you can get a nasty allergy from glue on your skin,\" and calls the gluing alarming.",
+    "confidence": null,
+    "model": "claude-sonnet-5-5",
+    "prompt_version": "stance_v1"
+   },
+   "c2": {
+    "claim_id": "c2",
+    "stance": "ENDORSES",
+    "stance_segment_ids": [
+     "t7",
+     "t8"
+    ],
+    "rationale": "The speaker says \"she's being very aggressive and removing these... she could definitely be causing some irritation to the skin,\" stating it as their own view.",
+    "confidence": null,
+    "model": "claude-sonnet-5-5",
+    "prompt_version": "stance_v1"
+   }
+  },
+  "retrieval_queries": {
+   "c1": [
+    "nasty allergy glue",
+    "nasty allergy"
+   ],
+   "c2": [
+    "definitely causing irritation"
+   ]
+  },
+  "retrieved_evidence": {
+   "c1": [
+    {
+     "evidence_id": "ev_30158828",
+     "source": "pubmed",
+     "title": "A Tale of Two Knee Implants in the Same Person: Narcotics for the First and Anti-inflammatory Drugs for the Second.",
+     "abstract": "Opioid addiction is a world-wide tragedy, with severe consequences for both the victims and the society that must care for them. The pathways to addiction are multiple but postoperative opioid prescriptions for pain management are a major contributor to this crisis. This case report describes the differences in pain management during 2 different arthroplasties of the knees in the same person. After the first arthroplasty of the right knee 10 years ago, postoperative opioids were used, but after the second arthroplasty of the left knee in 2007, anti-inflammatory drugs took the place of opioids. The first postoperative treatment with opioids was marked by addiction and a nasty withdrawal. The recovery of knee function, driving, and return to work were prolonged. After the second arthroplasty in 2007, a combination of meloxicam (COX-2 inhibitor), high-dose acetaminophen (COX-1 inhibitor at higher doses), and diclofenac topical gel (COX-1 inhibitor with local effects) produced excellent pain control and significant reduction in swelling of the operated knee. The clinical course was smooth and recovery was rapid. The patient was walking normally and driving a car at 2 weeks and took an airplane trip at 4 weeks. After arthroplasty, postoperative opioids may not be necessary for most people.",
+     "pmid": "30158828",
+     "doi": "10.1177/1179547618794650",
+     "document_id": null,
+     "page": null,
+     "publication_year": 2018,
+     "publication_type": [
+      "Case Reports",
+      "Journal Article"
+     ],
+     "source_url": "https://pubmed.ncbi.nlm.nih.gov/30158828/",
+     "query": "nasty allergy",
+     "relevance_score": null,
+     "study_type": null,
+     "quality_score": null,
+     "publisher": null,
+     "retrieved_at": null,
+     "snapshot_sha256": null,
+     "journal": "Clin Med Insights Case Rep",
+     "pub_date": "2018-08-27"
+    },
+    {
+     "evidence_id": "ev_28005962",
+     "source": "pubmed",
+     "title": "Health-Related Factors Associated with Discrepancies between Children's Potential and Attained Secondary School Level: A Longitudinal Study.",
+     "abstract": "OBJECTIVES: This longitudinal study examines children's health-related characteristics in relation to discrepancies between their educational potential assessed by a cognitive test in primary school at age 11 and their attained secondary school level at age 14.\nMETHODS: Data were used from 1510 participants of the Dutch PIAMA (Prevention and Incidence of Asthma and Mite Allergy) birth cohort. Multiple multinomial logistic regression analyses were used to estimate the associations between indicators of physical health, psychosocial health, lifestyle, sleeping patterns and stressful life events and attending a higher or lower level of secondary education than indicated by the cognitive test.\nRESULTS: We found no evidence that physical health contributes to discrepancies between the potential and attained level of secondary education, but attention disorders and stressful life events (nasty experiences and parents' divorce) were associated with educational attainment below children's potential level. Furthermore, substance use (alcohol, drugs and smoking) were strongly associated with attending a lower level of secondary education than expected (odds ratios from 2.2 (CI: 1.5-3.3) to 5.0 (CI: 2.8-8.7)).\nCONCLUSION: In this general population study, attention disorders, stressful life events and especially substance use seemed to be more important than physical health for the discrepancy between expected and attained level of secondary education. The longitudinal design of the present study and the broad range of health-related factors that were studied, adds insights to the process of health-selection.",
+     "pmid": "28005962",
+     "doi": "10.1371/journal.pone.0168110",
+     "document_id": null,
+     "page": null,
+     "publication_year": 2016,
+     "publication_type": [
+      "Journal Article"
+     ],
+     "source_url": "https://pubmed.ncbi.nlm.nih.gov/28005962/",
+     "query": "nasty allergy",
+     "relevance_score": null,
+     "study_type": null,
+     "quality_score": null,
+     "publisher": null,
+     "retrieved_at": null,
+     "snapshot_sha256": null,
+     "journal": "PLoS One",
+     "pub_date": "2016-12-22"
+    }
+   ],
+   "c2": [
+    {
+     "evidence_id": "ev_29094888",
+     "source": "pubmed",
+     "title": "Bladder Cancer: Diagnosis and Treatment.",
+     "abstract": "Bladder cancer is the sixth most prevalent malignancy in the United States and causes more than 16,000 deaths annually. The most common clinical presentation is asymptomatic hematuria, which should prompt evaluation with cystoscopy, renal function testing, and upper urinary tract imaging in adults 35 years and older and in those with irritative voiding symptoms, risk factors for bladder cancer, or gross hematuria at any age. Transurethral resection of the bladder tumor allows for definitive diagnosis, staging, and primary treatment. Non-muscle-invasive disease is treated with transurethral resection, most often followed by intravesical bacille Calmette-Gu\u00e9rin or intravesical chemotherapy. Bladder cancer that invades the muscle layer is typically treated with radical cystectomy and neoadjuvant chemotherapy because of higher rates of progression and recurrence. No major organization recommends screening asymptomatic adults for bladder cancer, and the U.S. Preventive Services Task Force concluded that current evidence is insufficient to assess the balance of benefits and harms of screening.",
+     "pmid": "29094888",
+     "doi": null,
+     "document_id": null,
+     "page": null,
+     "publication_year": 2017,
+     "publication_type": [
+      "Journal Article",
+      "Review"
+     ],
+     "source_url": "https://pubmed.ncbi.nlm.nih.gov/29094888/",
+     "query": "definitely causing irritation",
+     "relevance_score": null,
+     "study_type": null,
+     "quality_score": null,
+     "publisher": null,
+     "retrieved_at": null,
+     "snapshot_sha256": null,
+     "journal": "Am Fam Physician",
+     "pub_date": "2017-10-15"
+    },
+    {
+     "evidence_id": "ev_29852054",
+     "source": "pubmed",
+     "title": "Nicotine replacement therapy versus control for smoking cessation.",
+     "abstract": "BACKGROUND: Nicotine replacement therapy (NRT) aims to temporarily replace much of the nicotine from cigarettes to reduce motivation to smoke and nicotine withdrawal symptoms, thus easing the transition from cigarette smoking to complete abstinence.\nOBJECTIVES: To determine the effectiveness and safety of nicotine replacement therapy (NRT), including gum, transdermal patch, intranasal spray and inhaled and oral preparations, for achieving long-term smoking cessation, compared to placebo or 'no NRT' interventions.\nSEARCH METHODS: We searched the Cochrane Tobacco Addiction Group trials register for papers mentioning 'NRT' or any type of nicotine replacement therapy in the title, abstract or keywords. Date of most recent search is July 2017.\nSELECTION CRITERIA: Randomized trials in people motivated to quit which compared NRT to placebo or to no treatment. We excluded trials that did not report cessation rates, and those with follow-up of less than six months, except for those in pregnancy (where less than six months, these were excluded from the main analysis). We recorded adverse events from included and excluded studies that compared NRT with placebo. Studies comparing different types, durations, and doses of NRT, and studies comparing NRT to other pharmacotherapies, are covered in separate reviews.\nDATA COLLECTION AND ANALYSIS: Screening, data extraction and 'Risk of bias' assessment followed standard Cochrane methods. The main outcome measure was abstinence from smoking after at least six months of follow-up. We used the most rigorous definition of abstinence for each trial, and biochemically validated rates if available. We calculated the risk ratio (RR) for each study. Where appropriate, we performed meta-analysis using a Mantel-Haenszel fixed-effect model.\nMAIN RESULTS: We identified 136 studies; 133 with 64,640 participants contributed to the primary comparison between any type of NRT and a placebo or non-NRT control group. The majority of studies were conducted in adults and had similar numbers of men and women. People enrolled in the studies typically smoked at least 15 cigarettes a day at the start of the studies. We judged the evidence to be of high quality; we judged most studies to be at high or unclear risk of bias but restricting the analysis to only those studies at low risk of bias did not significantly alter the result. The RR of abstinence for any form of NRT relative to control was 1.55 (95% confidence interval (CI) 1.49 to 1.61). The pooled RRs for each type were 1.49 (95% CI 1.40 to 1.60, 56 trials, 22,581 participants) for nicotine gum; 1.64 (95% CI 1.53 to 1.75, 51 trials, 25,754 participants) for nicotine patch; 1.52 (95% CI 1.32 to 1.74, 8 trials, 4439 participants) for oral tablets/lozenges; 1.90 (95% CI 1.36 to 2.67, 4 trials, 976 participants) for nicotine inhalator; and 2.02 (95% CI 1.49 to 2.73, 4 trials, 887 participants) for nicotine nasal spray. The effects were largely independent of the definition of abstinence, the intensity of additional support provided or the setting in which the NRT was offered. A subset of six trials conducted in pregnant women found a statistically significant benefit of NRT on abstinence close to the time of delivery (RR 1.32, 95% CI 1.04 to 1.69; 2129 participants); in the four trials that followed up participants post-partum the result was no longer statistically significant (RR 1.29, 95% CI 0.90 to 1.86; 1675 participants). Adverse events from using NRT were related to the type of product, and include skin irritation from patches and irritation to the inside of the mouth from gum and tablets. Attempts to quantitatively synthesize the incidence of various adverse effects were hindered by extensive variation in reporting the nature, timing and duration of symptoms. The odds ratio (OR) of chest pains or palpitations for any form of NRT relative to control was 1.88 (95% CI 1.37 to 2.57, 15 included and excluded trials, 11,074 participants). However, chest pains and palpitations were rare in both groups and serious adverse events were extremely rare.\nAUTHORS' CONCLUSIONS: There is high-quality evidence that all of the licensed forms of NRT (gum, transdermal patch, nasal spray, inhalator and sublingual tablets/lozenges) can help people who make a quit attempt to increase their chances of successfully stopping smoking. NRTs increase the rate of quitting by 50% to 60%, regardless of setting, and further research is very unlikely to change our confidence in the estimate of the effect. The relative effectiveness of NRT appears to be largely independent of the intensity of additional support provided to the individual. Provision of more intense levels of support, although beneficial in facilitating the likelihood of quitting, is not essential to the success of NRT. NRT often causes minor irritation of the site through which it is administered, and in rare cases can cause non-ischaemic chest pain and palpitations.",
+     "pmid": "29852054",
+     "doi": "10.1002/14651858.cd000146.pub5",
+     "document_id": null,
+     "page": null,
+     "publication_year": 2018,
+     "publication_type": [
+      "Journal Article",
+      "Meta-Analysis",
+      "Systematic Review"
+     ],
+     "source_url": "https://pubmed.ncbi.nlm.nih.gov/29852054/",
+     "query": "definitely causing irritation",
+     "relevance_score": null,
+     "study_type": null,
+     "quality_score": null,
+     "publisher": null,
+     "retrieved_at": null,
+     "snapshot_sha256": null,
+     "journal": "Cochrane Database Syst Rev",
+     "pub_date": "2018-05-31"
+    },
+    {
+     "evidence_id": "ev_33942514",
+     "source": "pubmed",
+     "title": "Moisture-associated skin damage (MASD): A best practice recommendation from Wund-D.A.CH.",
+     "abstract": "Wund-D.A.CH., as the umbrella organization of German-speaking wound treatment societies, has currently developed a best practice recommendation for skin damage caused by body fluids, which is known as moisture-associated skin damage (MASD) in English-speaking countries. In this expert consensus, the diseases incontinence-associated dermatitis (IAD), intertriginous dermatitis, including intertrigo, gram-negative bacterial toe web infection and toxic contact dermatitis, including periwound and peristomal dermatitis are presented in a differentiated manner. A common feature of these clinical diseases is a deterioration of skin integrity due to prolonged exposure to body fluids such as urine, stool, sweat or wound exudate with associated physical-irritative and/or chemical irritation. In addition, other comorbidities and cofactors play an important role. The diagnosis of these interdisciplinary and interprofessionally relevant MASD is difficult in everyday clinical practice because there are currently no uniform definitions and many relevant differential diagnoses. Effective strategies for the prevention and therapy of these skin diseases are, for example, continence management, use of efficient, absorbent aids with good retention as well as consistent skin protection and adequate skin care. Another important aspect is the education of patients and relatives about the origin, treatment and prevention of MASD.",
+     "pmid": "33942514",
+     "doi": "10.1111/ddg.14388",
+     "document_id": null,
+     "page": null,
+     "publication_year": 2021,
+     "publication_type": [
+      "Journal Article",
+      "Review"
+     ],
+     "source_url": "https://pubmed.ncbi.nlm.nih.gov/33942514/",
+     "query": "definitely causing irritation",
+     "relevance_score": null,
+     "study_type": null,
+     "quality_score": null,
+     "publisher": null,
+     "retrieved_at": null,
+     "snapshot_sha256": null,
+     "journal": "J Dtsch Dermatol Ges",
+     "pub_date": "2021-05-04"
+    },
+    {
+     "evidence_id": "ev_37716858",
+     "source": "pubmed",
+     "title": "Cantharidin.",
+     "abstract": "Cantharidin is the toxic component of blister beetles of the genus Epicauta. Cantharidin is a potent vesicant which causes blisters, erosions, and ulcerations in the gastrointestinal and urinary tracts, and can cause myocardial necrosis. Blister beetles are found over most of North America and specifically contaminate alfalfa at harvest. History of alfalfa feeding, with colic, dysuria, hypocalcemia, and hypomagnesemia are suggestive of blister beetle toxicosis. Myocardial damage causes increased serum cardiac troponin 1. Tentative diagnosis can be made by finding the beetles in feed or ingesta. Definitive diagnosis requires detection of cantharidin in urine or gastric contents. Treatment involves ending exposure, decreasing absorption, controlling pain, using gastroprotectants, and fluids and electrolyte replacement. Prognosis is guarded to poor.",
+     "pmid": "37716858",
+     "doi": "10.1016/j.cveq.2023.08.002",
+     "document_id": null,
+     "page": null,
+     "publication_year": 2024,
+     "publication_type": [
+      "Journal Article",
+      "Review"
+     ],
+     "source_url": "https://pubmed.ncbi.nlm.nih.gov/37716858/",
+     "query": "definitely causing irritation",
+     "relevance_score": null,
+     "study_type": null,
+     "quality_score": null,
+     "publisher": null,
+     "retrieved_at": null,
+     "snapshot_sha256": null,
+     "journal": "Vet Clin North Am Equine Pract",
+     "pub_date": "2024-04"
+    },
+    {
+     "evidence_id": "ev_35820617",
+     "source": "pubmed",
+     "title": "Irritant-Induced Asthma.",
+     "abstract": "Irritant-induced asthma (IIA) is a phenotype of asthma caused by the inhalation of irritant agents. Definite, probable, or possible IIA have been described, depending on the concentration of the inhaled irritants and the onset of respiratory symptoms respective to the time of exposure. Definite IIA represents approximately 4% to 14% of all cases of new-onset work-related asthma. Agents responsible for IIA can be encountered as fumes, gases, aerosols, or dusts. The most frequent are chlorine, nitrogen oxides, sulfur dioxide, ammonia, acetic acid, solvents, and cleaning materials. Although the diagnosis of definite IIA is based on a suggestive clinical history along with evidence of reversible airflow limitation and/or nonspecific bronchial hyperresponsiveness, possible IIA cannot be diagnosed with certainty because the relationship between exposure and the onset of symptoms is difficult to establish. This article reviews the epidemiology, pathophysiology, diagnostic approach, and management of IIA.",
+     "pmid": "35820617",
+     "doi": "10.1016/j.jaip.2022.06.045",
+     "document_id": null,
+     "page": null,
+     "publication_year": 2022,
+     "publication_type": [
+      "Review",
+      "Journal Article"
+     ],
+     "source_url": "https://pubmed.ncbi.nlm.nih.gov/35820617/",
+     "query": "definitely causing irritation",
+     "relevance_score": null,
+     "study_type": null,
+     "quality_score": null,
+     "publisher": null,
+     "retrieved_at": null,
+     "snapshot_sha256": null,
+     "journal": "J Allergy Clin Immunol Pract",
+     "pub_date": "2022-07-09"
+    },
+    {
+     "evidence_id": "ev_40899761",
+     "source": "pubmed",
+     "title": "Epulis: A Narrative Review of Epidemiology, Clinical Features, Pathogenesis, and Management.",
+     "abstract": "PURPOSE: Epulis represents a group of reactive hyperplastic lesions occurring in the gingival area, distinct from true hypertrophy, as these lesions involve tissue proliferation rather than enlargement of existing cells. These lesions present significant clinical challenges in diagnosis and management.\nMETHODS: This narrative review synthesises current literature on epulis, examining epidemiological patterns, clinical characteristics, pathogenic mechanisms, and treatment approaches across different subtypes.\nRESULTS: Epulis primarily affects young and middle-aged adults with female predilection. The molecular pathogenesis involves complex interactions between local irritants and signalling pathways, particularly aryl hydrocarbon receptor (AhR) and RAS-PI3K-AKT-NF-\u03baB activation. Definitive diagnosis requires histopathological examination, with fibrous, vascular, and giant cell variants exhibiting distinctive features. Surgical excision remains the primary treatment, though emerging evidence supports laser therapy, sclerotherapy, and combination approaches. Preventing recurrence necessitates elimination of local irritants, regular periodontal maintenance, and awareness of patient-specific risk factors.\nCONCLUSIONS: Clinicians should perform thorough clinical and radiographic examinations to differentiate epulis from malignancies, and consider subtype-specific management strategies, implement comprehensive prevention protocols, and conduct long-term follow-up, especially for high-risk cases. Future research should focus on developing targeted molecular therapies, standardised treatment guidelines, and personalised recurrence prevention strategies.",
+     "pmid": "40899761",
+     "doi": "10.3290/j.ohpd.c_2258",
+     "document_id": null,
+     "page": null,
+     "publication_year": 2025,
+     "publication_type": [
+      "Journal Article",
+      "Review"
+     ],
+     "source_url": "https://pubmed.ncbi.nlm.nih.gov/40899761/",
+     "query": "definitely causing irritation",
+     "relevance_score": null,
+     "study_type": null,
+     "quality_score": null,
+     "publisher": null,
+     "retrieved_at": null,
+     "snapshot_sha256": null,
+     "journal": "Oral Health Prev Dent",
+     "pub_date": "2025-09-03"
+    },
+    {
+     "evidence_id": "ev_14624216",
+     "source": "pubmed",
+     "title": "Vulvodynia.",
+     "abstract": "PURPOSE OF REVIEW: An increasing number of patients present with symptoms of vulvar pain, soreness, burning or irritation, which become chronic. Clinicians are often uncertain of the diagnosis. Terminology and an understanding of aetiology and therapy are evolving.\nRECENT FINDINGS: Previous descriptions of vulvodynia have grouped patients according to whether pain is provoked by coitus (vulvar vestibulitis syndrome) or generalized and neuropathic pain (dysesthetic vulvodynia). Recent terminology debates have questioned whether 'vulvodynia' should be replaced by 'dysesthesia' and the term 'vestibulitis' avoided. Definitions of pain provocation, quality, duration, and distribution vary. Prevalence studies suggest one in six women may experience vulvodynia, although such a figure reflects clinic, patient or author reporting bias. Symptoms are as likely to be found in non-white as in white women. Although infection is often blamed, evidence for its role or that of inflammation is minimal. Immunohistochemistry has shown altered density of nerve endings and oestrogen receptors. There may be overlap with other pain syndromes. Several reviews have examined the many therapies available. Pharmacological alteration of nerve conduction (tricyclic antidepressants, gabapentin, local anaesthetics), biofeedback and sometimes surgery are helpful, but not always. Counselling and an understanding between patient and clinician/therapist are important for long-term results.\nSUMMARY: Gynaecologists should be aware that they will encounter patients with vulvodynia who will need assessment and management. There are increasing numbers of clinics or clinicians with expertise to whom these patients can be referred.",
+     "pmid": "14624216",
+     "doi": "10.1097/00001703-200312000-00007",
+     "document_id": null,
+     "page": null,
+     "publication_year": 2003,
+     "publication_type": [
+      "Journal Article",
+      "Review"
+     ],
+     "source_url": "https://pubmed.ncbi.nlm.nih.gov/14624216/",
+     "query": "definitely causing irritation",
+     "relevance_score": null,
+     "study_type": null,
+     "quality_score": null,
+     "publisher": null,
+     "retrieved_at": null,
+     "snapshot_sha256": null,
+     "journal": "Curr Opin Obstet Gynecol",
+     "pub_date": "2003-12"
+    },
+    {
+     "evidence_id": "ev_1895167",
+     "source": "pubmed",
+     "title": "Chemotherapeutic treatment of extensive optic pathway tumors in infants.",
+     "abstract": "Two infants, ages 14 and 4 months, with extensive optic pathway tumors were treated with intensive chemotherapy called MADDOC: nitrogen mustard, doxorubicin, cis-platinum, dacarbazine, vincristine, and cyclophosphamide. The first child had hydrocephalus with an enhancing mass at the hypothalamus which followed the optic radiation to include the lateral geniculate body and medial temporal lobe. A v-p shunt was placed, and biopsy revealed a Grade II astrocytoma. One month later, the child developed malignant ascites. Intensive induction chemotherapy was then begun with cis-platinum 100 mg/m2 and cyclophosphamide 3 g/m2 for two initial cycles. The ascites resolved within one week, and chemotherapy was continued for 10 courses of the 6-drug MADDOC regimen. CT scans showed a gradual shrinkage of the tumor mass by approximately 70%. The enhancing areas continued to decrease in size through 20 months after completing MADDOC. The child has not received radiation and is well 4 years 7 months post diagnosis. The second infant had massive enlargement of the right optic nerve with an enhancing chiasmatic mass extending into the suprasellar space, hypothalamus, and brain stem. This infant was not biopsied; she also received induction MADDOC chemotherapy for 12 cycles. CT scans showed a definite decrease in the chiasmatic mass by the fifth cycle, with continued reduction by approximately 40% after 10 months. Twenty-three months from diagnosis there was asymptomatic evidence of tumor growth. The child is being treated with carboplatinum and remains ophthalmologically and radiographically stable 43 months from diagnosis.",
+     "pmid": "1895167",
+     "doi": "10.1007/bf00177539",
+     "document_id": null,
+     "page": null,
+     "publication_year": 1991,
+     "publication_type": [
+      "Case Reports",
+      "Journal Article",
+      "Review"
+     ],
+     "source_url": "https://pubmed.ncbi.nlm.nih.gov/1895167/",
+     "query": "definitely causing irritation",
+     "relevance_score": null,
+     "study_type": null,
+     "quality_score": null,
+     "publisher": null,
+     "retrieved_at": null,
+     "snapshot_sha256": null,
+     "journal": "J Neurooncol",
+     "pub_date": "1991-06"
+    },
+    {
+     "evidence_id": "ev_40966485",
+     "source": "pubmed",
+     "title": "ONS/ASCO Guideline on the Management of Antineoplastic Extravasation.",
+     "abstract": "UNLABELLED: ASCO Guidelines provide recommendations with comprehensive review and analyses of the relevant literature for each recommendation, following the guideline development process as outlined in the ASCO Guidelines Methodology Manual. ASCO Guidelines follow the ASCO Conflict of Interest Policy for Clinical Practice Guidelines.Clinical Practice Guidelines and other guidance (\"Guidance\") provided by ASCO is not a comprehensive or definitive guide to treatment options. It is intended for voluntary use by clinicians and should be used in conjunction with independent professional judgement. Guidance may not be applicable to all patients, interventions, diseases or stages of diseases. Guidance is based on review and analysis of relevant literature, and is not intended as a statement of the standard of care. ASCO does not endorse third-party drugs, devices, services, or therapies and assumes no responsibility for any harm arising from or related to the use of this information. See complete disclaimer in Appendix 1 and 2 (online only) for more.\nPURPOSE: Extravasation is an uncommon but high-risk adverse event that occurs when an agent with the potential to cause tissue damage leaks out of the intended administration space into the surrounding area. This guideline presents evidence-based side effect management recommendations to support interprofessional teams in decision making to minimize severity or progression of extravasation injury from antineoplastic treatment in individuals with cancer.\nMETHODS: The Oncology Nursing Society and American Society of Clinical Oncology appointed health care professionals and patient representative members to a panel for guideline development focused on antineoplastic vesicants and irritants with vesicant properties. The panel applied GRADE (Grading of Recommendations Assessment, Development, and Evaluation) methodology and followed the National Academies of Sciences, Engineering, and Medicine criteria for trustworthy guidelines. A systematic review of studies examining outcomes of antineoplastic agent extravasation in adults informed the guideline. The panel assessed the certainty of the evidence using the GRADE approach.\nRESULTS: The panel agreed on recommendations related to the use of antidotes for antineoplastic vesicants and irritants with vesicant properties, thermal compress application and duration, and early surgical referral or escalation to specialty care for central venous access device extravasation.\nRECOMMENDATIONS: This guideline summarizes evidence-based interventions for the management of extravasation of antineoplastic vesicants or irritants with vesicant properties to guide clinical care.",
+     "pmid": "40966485",
+     "doi": "10.1200/op-25-00579",
+     "document_id": null,
+     "page": null,
+     "publication_year": 2026,
+     "publication_type": [
+      "Journal Article",
+      "Practice Guideline"
+     ],
+     "source_url": "https://pubmed.ncbi.nlm.nih.gov/40966485/",
+     "query": "definitely causing irritation",
+     "relevance_score": null,
+     "study_type": null,
+     "quality_score": null,
+     "publisher": null,
+     "retrieved_at": null,
+     "snapshot_sha256": null,
+     "journal": "JCO Oncol Pract",
+     "pub_date": "2026-06"
+    },
+    {
+     "evidence_id": "ev_22327170",
+     "source": "pubmed",
+     "title": "Irritant-induced asthma.",
+     "abstract": "PURPOSE OF REVIEW: To describe the recent insights into the definition, causes, natural outcome, and key elements of irritant-induced asthma (IIA) management.\nRECENT FINDINGS: IIA is a subtype of occupational asthma without immunologic sensitization and includes the typical reactive airway dysfunction syndrome (RADS) and a more gradual form called not-so-sudden IIA, when onset of asthma follows repeated low-dose exposure to irritants. The World Trade Center tragedy brought new insight in the understanding of IIA, suggesting that it can exhibit a prolonged interval between exposure and recognition of clinical symptoms and disease. Dimethyl sulfate has been recently reported to cause RADS and repeated diesel exhaust exposure to cause not-so-sudden IIA in patients who worked in a bus garage. Cleaning workers who are exposed to a large variety of irritants and sensitizers are especially at risk of occupational asthma and IIA.\nSUMMARY: IIA includes RADS and not-so-sudden IIA. Outcome of IIA is as poor as occupational asthma with sensitization. Treatment of IIA does not differ from standard asthma treatment, but high-dose vitamin D could be assessed further for possible therapeutic benefit.",
+     "pmid": "22327170",
+     "doi": "10.1097/aci.0b013e32835143b8",
+     "document_id": null,
+     "page": null,
+     "publication_year": 2012,
+     "publication_type": [
+      "Journal Article",
+      "Review"
+     ],
+     "source_url": "https://pubmed.ncbi.nlm.nih.gov/22327170/",
+     "query": "definitely causing irritation",
+     "relevance_score": null,
+     "study_type": null,
+     "quality_score": null,
+     "publisher": null,
+     "retrieved_at": null,
+     "snapshot_sha256": null,
+     "journal": "Curr Opin Allergy Clin Immunol",
+     "pub_date": "2012-04"
+    },
+    {
+     "evidence_id": "ev_9853721",
+     "source": "pubmed",
+     "title": "Hidradenitis suppurativa.",
+     "abstract": "BACKGROUND: Hidradenitis suppurativa (HS) is a recurrent, suppurative disease manifested by abscesses, fistulas, and scarring.\nMETHODS: We reviewed the literature to identify reliable information regarding epidemiology, pathogenesis, clinical manifestations, evaluation and differential diagnosis, treatment, complications, and prognosis.\nRESULTS: Hidradenitis suppurativa usually affects young women, with a prevalence of 0.3% to 4% in industrialized countries. Once considered to be \"apocrine acne,\" HS is actually a defect of terminal follicular epithelium. Obesity, chemical irritants, or hyperandrogenism are not consistently associated; bacterial involvement is secondary. Hidradenitis suppurativa should be suspected in young adults with recurrent, deep furuncular lesions in flexural sites, especially when such lesions respond poorly to antibiotic therapy. Clindamycin and isotretinoin may be useful, though wide excision with healing by granulation is considered most efficacious. Anemia, arthropathy, and squamous cell carcinoma are potential complications.\nCONCLUSIONS: Since spontaneous resolution is rare and progressive disability the rule, early definitive surgical treatment of HS is advisable.",
+     "pmid": "9853721",
+     "doi": "10.1097/00007611-199812000-00003",
+     "document_id": null,
+     "page": null,
+     "publication_year": 1998,
+     "publication_type": [
+      "Journal Article",
+      "Review"
+     ],
+     "source_url": "https://pubmed.ncbi.nlm.nih.gov/9853721/",
+     "query": "definitely causing irritation",
+     "relevance_score": null,
+     "study_type": null,
+     "quality_score": null,
+     "publisher": null,
+     "retrieved_at": null,
+     "snapshot_sha256": null,
+     "journal": "South Med J",
+     "pub_date": "1998-12"
+    },
+    {
+     "evidence_id": "ev_21034705",
+     "source": "pubmed",
+     "title": "[Pseudofolliculitis barbae].",
+     "abstract": "Pseudofolliculitis barbae is a chronic, irritating, and potentially disfiguring condition that develops as a result of attempts to eliminate hair from the beard area, usually by shaving. It is difficult to determine the incidence of the disorder, but some studies report that it affects up to 1 of every 5 caucasian individuals and that it is much more common in black persons. Clinically it is characterized by the appearance of inflammatory papules and pustules. Once pseudofolliculitis has become established, treatment consists of avoiding shaving and the use of medical treatment similar to that used in acne. However, the long-term result is much more dependent on prevention through a correct shaving technique. In severe cases or when a definitive solution is sought, the treatment of choice is photodepilation.",
+     "pmid": "21034705",
+     "doi": null,
+     "document_id": null,
+     "page": null,
+     "publication_year": 2010,
+     "publication_type": [
+      "Journal Article",
+      "Review"
+     ],
+     "source_url": "https://pubmed.ncbi.nlm.nih.gov/21034705/",
+     "query": "definitely causing irritation",
+     "relevance_score": null,
+     "study_type": null,
+     "quality_score": null,
+     "publisher": null,
+     "retrieved_at": null,
+     "snapshot_sha256": null,
+     "journal": "Actas Dermosifiliogr",
+     "pub_date": "2010-11"
+    },
+    {
+     "evidence_id": "ev_9048524",
+     "source": "pubmed",
+     "title": "Contact dermatitis.",
+     "abstract": "LEARNING OBJECTIVES: Reading this article will reinforce the reader's knowledge of the definition, pathophysiology, differential diagnosis, evaluation, and management of the most common of all the \"eczemas,\" contact dermatitis, which can have an allergic and/or an irritant pathogenesis.\nDATA SOURCES: Relevant articles and current texts on contact dermatitis were referenced and reviewed. The personal experiences of the authors in an Environmental Medicine Clinic, their private practices, and their teaching of residents and other physicians were evaluated. A MEDLINE database using subject keywords was searched from 1986 to date.\nSTUDY SELECTION: Book chapters, pertinent articles, data source abstracts, guidelines for the management of contact dermatitis set by the American Academy of Dermatology, and the American Contact Dermatitis Society were critiqued.\nRESULTS: The recent elucidation of the pathoimmunology of contact dermatitis is concisely reviewed, highlighting its clinical implications. The protean clinical presentations of contact dermatitis, both \"allergic\" and \"irritant\" type are cited. The signs and symptoms warranting the search for a contactant are outlined. The most likely regional contactants are listed, but the need to reference a more complete textbook is often required. That patch testing is the gold standard to identify an allergenic agent causing allergic contact dermatitis is stressed. While the \"who\" and \"when\" to patch test is amply described, a cookbook \"how\" to patch test has been omitted in order to emphasize the importance of \"hands on\" experience for such testing. The advantages and limitations of the commercially available standard patch tests (Hermal, and T.R.U.E.) are described, plus the sources for \"nonstandard\" patch tests is made available. Therapeutic modalities, topical and systemic, for management of the uncomfortable patient are outlined.\nCONCLUSION: The physician who manages a patient with an \"eczematous\" rash must be aware of the complete differential diagnosis of that clinical presentation. Suspicion that a \"contactant\" is the cause must have high priority, especially when the rash is persistent, and fails to respond to \"appropriate\" therapy. The value of a skin biopsy is limited to confirming its eczematous (spongiotic) nature and ruling out other diseases. Appreciating the paradox of patch testing, namely the deceptive simplicity of application versus the required expertise for interpretation and recognition of clinical significance, is the key to the proper management of the patient with contact dermatitis.",
+     "pmid": "9048524",
+     "doi": "10.1016/s1081-1206(10)63383-2",
+     "document_id": null,
+     "page": null,
+     "publication_year": 1997,
+     "publication_type": [
+      "Journal Article",
+      "Research Support, Non-U.S. Gov't",
+      "Review"
+     ],
+     "source_url": "https://pubmed.ncbi.nlm.nih.gov/9048524/",
+     "query": "definitely causing irritation",
+     "relevance_score": null,
+     "study_type": null,
+     "quality_score": null,
+     "publisher": null,
+     "retrieved_at": null,
+     "snapshot_sha256": null,
+     "journal": "Ann Allergy Asthma Immunol",
+     "pub_date": "1997-02"
+    },
+    {
+     "evidence_id": "ev_27578081",
+     "source": "pubmed",
+     "title": "Psychogenic Itch Management.",
+     "abstract": "Pruritus is a bothersome and prevalent symptom reported by patients suffering from both cutaneous and extracutaneous diseases. Psychogenic pruritus, also referred to as functional itch disorder, is a distinct clinical entity. According to the definition proposed by the French Psychodermatology Group (FPDG) in 2007, the disorder is characterized by pruritus which is the chief complaint and psychologic factors that contribute to eliciting, worsening, and sustaining the symptoms. Specific diagnostic criteria were proposed, including 3 compulsory and 7 optional, of which 3 have to be met in order to establish the diagnosis. Psychogenic pruritus may require cooperation between dermatologists, psychiatrists, and psychologists. Psychotherapy and psychopharmacotherapy are mainstays of managing the disease. However, publications regarding psychogenic itch management are uncommon. Initially, general measures have to be taken, including avoiding irritating factors, preventing skin dryness, and frequent application of emollients. As in pruritus of other causes, several drugs are used, with more emphasis on substances that influence central nervous system: H1-antihistamines (hydroxyzine, chlorpheniramine, cyproheptadine, diphenhydramine, promethazine), tricyclic antidepressants (doxepin), tetracyclic antidepressants (mirtazapine), selective serotonin reuptake inhibitors (citalopram, escitalopram, fluoxetine, fluvoxamine, paroxetine, sertraline), antipsychotic drugs (pimozide), anticonvulsants (topiramate), and benzodiazepines (alprazolam), preferably depending on the coexisting symptoms.",
+     "pmid": "27578081",
+     "doi": "10.1159/000446055",
+     "document_id": null,
+     "page": null,
+     "publication_year": 2016,
+     "publication_type": [
+      "Journal Article",
+      "Review"
+     ],
+     "source_url": "https://pubmed.ncbi.nlm.nih.gov/27578081/",
+     "query": "definitely causing irritation",
+     "relevance_score": null,
+     "study_type": null,
+     "quality_score": null,
+     "publisher": null,
+     "retrieved_at": null,
+     "snapshot_sha256": null,
+     "journal": "Curr Probl Dermatol",
+     "pub_date": "2016-08-23"
+    }
+   ]
+  },
+  "retrieval_attempts": {
+   "c1": 2,
+   "c2": 1
+  },
+  "reranked_evidence": {
+   "c1": [
+    {
+     "evidence_id": "ev_38386590",
+     "source": "pubmed",
+     "title": "Allergic Contact Dermatitis to Octyl Cyanoacrylate Skin Glue After Surgical Wound Closure: A Systematic Review.",
+     "abstract": "The rising incidence of allergic contact dermatitis (ACD) after cyanoacrylate adhesive use necessitates a comprehensive understanding of its clinical presentations, risk factors, and management. In this systematic review, we conducted an exhaustive search following PRISMA guidelines within Medline and PubMed databases to identify studies reporting cases of ACD resulting from cyanoacrylate adhesive application in wound closure. A total of 47 studies, covering 193 ACD cases, were included in our analysis. These cases involved 35 male, 120 female patients, and 38 cases without gender information (M:F ratio = 1:3.43), with ages ranging from 7 to 92 years (mean age 43.9 years). The majority of cases (n = 140) were part of 6 orthopedic studies, focusing on joint replacements (n = 68), orthopedic surgeries (n = 38), and breast surgeries (n = 29). The remaining 58 cases encompassed various surgical procedures. Common clinical manifestations included swelling, pruritic rash, erythema, vesicles, and itching around the surgical sites, typically appearing around 10 days post-adhesive application (within a range of 6 hours to 6 weeks). Patients with prior exposure to 2-octyl cyanoacrylate tended to exhibit earlier symptoms. Similar rates of dermatitis were observed across different adhesive brands, suggesting brand independence. Treatment strategies involved adhesive removal, administration of steroids and antihistamines, meticulous wound care, and, in some cases, surgical intervention. Notably, 3.1% of the 193 cases required surgical intervention. Risk factors, including a history of atopic dermatitis, high body mass index, diabetes, prior adhesive exposure, and surgical history, were identified in the studies. Patch tests confirmed 2-octyl cyanoacrylate as the allergen in 21 studies. Our review aims to enhance health care professionals' understanding of ACD resulting from the use of cyanoacrylate adhesive, facilitating improved postsurgical management and prevention strategies. Recognizing diverse risk factors, understanding varying clinical presentations, distinguishing ACD from infection, and employing appropriate treatment approaches are essential for achieving optimal outcomes in such cases.",
+     "pmid": "38386590",
+     "doi": "10.1089/derm.2023.0342",
+     "document_id": null,
+     "page": null,
+     "publication_year": 2024,
+     "publication_type": [
+      "Journal Article",
+      "Systematic Review"
+     ],
+     "source_url": "https://pubmed.ncbi.nlm.nih.gov/38386590/",
+     "query": "find_study:nothing_on_topic",
+     "relevance_score": null,
+     "study_type": null,
+     "quality_score": null,
+     "publisher": null,
+     "retrieved_at": null,
+     "snapshot_sha256": null,
+     "journal": "Dermatitis",
+     "pub_date": "2024-02-21"
+    }
+   ],
+   "c2": [
+    {
+     "evidence_id": "ev_29852054",
+     "source": "pubmed",
+     "title": "Nicotine replacement therapy versus control for smoking cessation.",
+     "abstract": "BACKGROUND: Nicotine replacement therapy (NRT) aims to temporarily replace much of the nicotine from cigarettes to reduce motivation to smoke and nicotine withdrawal symptoms, thus easing the transition from cigarette smoking to complete abstinence.\nOBJECTIVES: To determine the effectiveness and safety of nicotine replacement therapy (NRT), including gum, transdermal patch, intranasal spray and inhaled and oral preparations, for achieving long-term smoking cessation, compared to placebo or 'no NRT' interventions.\nSEARCH METHODS: We searched the Cochrane Tobacco Addiction Group trials register for papers mentioning 'NRT' or any type of nicotine replacement therapy in the title, abstract or keywords. Date of most recent search is July 2017.\nSELECTION CRITERIA: Randomized trials in people motivated to quit which compared NRT to placebo or to no treatment. We excluded trials that did not report cessation rates, and those with follow-up of less than six months, except for those in pregnancy (where less than six months, these were excluded from the main analysis). We recorded adverse events from included and excluded studies that compared NRT with placebo. Studies comparing different types, durations, and doses of NRT, and studies comparing NRT to other pharmacotherapies, are covered in separate reviews.\nDATA COLLECTION AND ANALYSIS: Screening, data extraction and 'Risk of bias' assessment followed standard Cochrane methods. The main outcome measure was abstinence from smoking after at least six months of follow-up. We used the most rigorous definition of abstinence for each trial, and biochemically validated rates if available. We calculated the risk ratio (RR) for each study. Where appropriate, we performed meta-analysis using a Mantel-Haenszel fixed-effect model.\nMAIN RESULTS: We identified 136 studies; 133 with 64,640 participants contributed to the primary comparison between any type of NRT and a placebo or non-NRT control group. The majority of studies were conducted in adults and had similar numbers of men and women. People enrolled in the studies typically smoked at least 15 cigarettes a day at the start of the studies. We judged the evidence to be of high quality; we judged most studies to be at high or unclear risk of bias but restricting the analysis to only those studies at low risk of bias did not significantly alter the result. The RR of abstinence for any form of NRT relative to control was 1.55 (95% confidence interval (CI) 1.49 to 1.61). The pooled RRs for each type were 1.49 (95% CI 1.40 to 1.60, 56 trials, 22,581 participants) for nicotine gum; 1.64 (95% CI 1.53 to 1.75, 51 trials, 25,754 participants) for nicotine patch; 1.52 (95% CI 1.32 to 1.74, 8 trials, 4439 participants) for oral tablets/lozenges; 1.90 (95% CI 1.36 to 2.67, 4 trials, 976 participants) for nicotine inhalator; and 2.02 (95% CI 1.49 to 2.73, 4 trials, 887 participants) for nicotine nasal spray. The effects were largely independent of the definition of abstinence, the intensity of additional support provided or the setting in which the NRT was offered. A subset of six trials conducted in pregnant women found a statistically significant benefit of NRT on abstinence close to the time of delivery (RR 1.32, 95% CI 1.04 to 1.69; 2129 participants); in the four trials that followed up participants post-partum the result was no longer statistically significant (RR 1.29, 95% CI 0.90 to 1.86; 1675 participants). Adverse events from using NRT were related to the type of product, and include skin irritation from patches and irritation to the inside of the mouth from gum and tablets. Attempts to quantitatively synthesize the incidence of various adverse effects were hindered by extensive variation in reporting the nature, timing and duration of symptoms. The odds ratio (OR) of chest pains or palpitations for any form of NRT relative to control was 1.88 (95% CI 1.37 to 2.57, 15 included and excluded trials, 11,074 participants). However, chest pains and palpitations were rare in both groups and serious adverse events were extremely rare.\nAUTHORS' CONCLUSIONS: There is high-quality evidence that all of the licensed forms of NRT (gum, transdermal patch, nasal spray, inhalator and sublingual tablets/lozenges) can help people who make a quit attempt to increase their chances of successfully stopping smoking. NRTs increase the rate of quitting by 50% to 60%, regardless of setting, and further research is very unlikely to change our confidence in the estimate of the effect. The relative effectiveness of NRT appears to be largely independent of the intensity of additional support provided to the individual. Provision of more intense levels of support, although beneficial in facilitating the likelihood of quitting, is not essential to the success of NRT. NRT often causes minor irritation of the site through which it is administered, and in rare cases can cause non-ischaemic chest pain and palpitations.",
+     "pmid": "29852054",
+     "doi": "10.1002/14651858.cd000146.pub5",
+     "document_id": null,
+     "page": null,
+     "publication_year": 2018,
+     "publication_type": [
+      "Journal Article",
+      "Meta-Analysis",
+      "Systematic Review"
+     ],
+     "source_url": "https://pubmed.ncbi.nlm.nih.gov/29852054/",
+     "query": "definitely causing irritation",
+     "relevance_score": 0.42,
+     "study_type": "systematic_review",
+     "quality_score": 1.0,
+     "publisher": null,
+     "retrieved_at": null,
+     "snapshot_sha256": null,
+     "journal": "Cochrane Database Syst Rev",
+     "pub_date": "2018-05-31"
+    },
+    {
+     "evidence_id": "ev_33942514",
+     "source": "pubmed",
+     "title": "Moisture-associated skin damage (MASD): A best practice recommendation from Wund-D.A.CH.",
+     "abstract": "Wund-D.A.CH., as the umbrella organization of German-speaking wound treatment societies, has currently developed a best practice recommendation for skin damage caused by body fluids, which is known as moisture-associated skin damage (MASD) in English-speaking countries. In this expert consensus, the diseases incontinence-associated dermatitis (IAD), intertriginous dermatitis, including intertrigo, gram-negative bacterial toe web infection and toxic contact dermatitis, including periwound and peristomal dermatitis are presented in a differentiated manner. A common feature of these clinical diseases is a deterioration of skin integrity due to prolonged exposure to body fluids such as urine, stool, sweat or wound exudate with associated physical-irritative and/or chemical irritation. In addition, other comorbidities and cofactors play an important role. The diagnosis of these interdisciplinary and interprofessionally relevant MASD is difficult in everyday clinical practice because there are currently no uniform definitions and many relevant differential diagnoses. Effective strategies for the prevention and therapy of these skin diseases are, for example, continence management, use of efficient, absorbent aids with good retention as well as consistent skin protection and adequate skin care. Another important aspect is the education of patients and relatives about the origin, treatment and prevention of MASD.",
+     "pmid": "33942514",
+     "doi": "10.1111/ddg.14388",
+     "document_id": null,
+     "page": null,
+     "publication_year": 2021,
+     "publication_type": [
+      "Journal Article",
+      "Review"
+     ],
+     "source_url": "https://pubmed.ncbi.nlm.nih.gov/33942514/",
+     "query": "definitely causing irritation",
+     "relevance_score": 0.48,
+     "study_type": "narrative_review",
+     "quality_score": 0.35,
+     "publisher": null,
+     "retrieved_at": null,
+     "snapshot_sha256": null,
+     "journal": "J Dtsch Dermatol Ges",
+     "pub_date": "2021-05-04"
+    }
+   ]
+  },
+  "search_trail": {
+   "c1": [
+    {
+     "round": 1,
+     "pubmed_query": "nasty allergy glue",
+     "pubmed_hits": 0,
+     "pubmed_records": 0,
+     "from_cache": false,
+     "pubmed_error": null,
+     "references": [],
+     "reference_passages": null,
+     "reference_error": null,
+     "new_records": 0,
+     "query_kind": "keywords",
+     "ladder_exhausted": false,
+     "plan": {
+      "language": "en",
+      "translated": false,
+      "search_text": null,
+      "translation_error": null,
+      "context_concept": null,
+      "citation": null,
+      "assistant_used": false,
+      "assistant_error": null,
+      "no_query_reason": null,
+      "rungs": [
+       {
+        "kind": "keywords",
+        "query": "nasty allergy glue"
+       },
+       {
+        "kind": "keywords",
+        "query": "nasty allergy"
+       }
+      ]
+     }
+    },
+    {
+     "round": 2,
+     "pubmed_query": "nasty allergy",
+     "pubmed_hits": 2,
+     "pubmed_records": 2,
+     "from_cache": false,
+     "pubmed_error": null,
+     "references": [],
+     "reference_passages": null,
+     "reference_error": null,
+     "new_records": 2,
+     "query_kind": "keywords",
+     "ladder_exhausted": false,
+     "plan": null
+    }
+   ],
+   "c2": [
+    {
+     "round": 1,
+     "pubmed_query": "definitely causing irritation",
+     "pubmed_hits": 20,
+     "pubmed_records": 14,
+     "from_cache": false,
+     "pubmed_error": null,
+     "references": [],
+     "reference_passages": null,
+     "reference_error": null,
+     "new_records": 14,
+     "query_kind": "keywords",
+     "ladder_exhausted": false,
+     "plan": {
+      "language": "en",
+      "translated": false,
+      "search_text": null,
+      "translation_error": null,
+      "context_concept": null,
+      "citation": null,
+      "assistant_used": false,
+      "assistant_error": null,
+      "no_query_reason": null,
+      "rungs": [
+       {
+        "kind": "keywords",
+        "query": "definitely causing irritation"
+       },
+       {
+        "kind": "keywords",
+        "query": "definitely irritation"
+       }
+      ]
+     }
+    }
+   ]
+  },
+  "found_study_evidence": {
+   "c1": [
+    {
+     "evidence_id": "ev_38386590",
+     "source": "pubmed",
+     "title": "Allergic Contact Dermatitis to Octyl Cyanoacrylate Skin Glue After Surgical Wound Closure: A Systematic Review.",
+     "abstract": "The rising incidence of allergic contact dermatitis (ACD) after cyanoacrylate adhesive use necessitates a comprehensive understanding of its clinical presentations, risk factors, and management. In this systematic review, we conducted an exhaustive search following PRISMA guidelines within Medline and PubMed databases to identify studies reporting cases of ACD resulting from cyanoacrylate adhesive application in wound closure. A total of 47 studies, covering 193 ACD cases, were included in our analysis. These cases involved 35 male, 120 female patients, and 38 cases without gender information (M:F ratio = 1:3.43), with ages ranging from 7 to 92 years (mean age 43.9 years). The majority of cases (n = 140) were part of 6 orthopedic studies, focusing on joint replacements (n = 68), orthopedic surgeries (n = 38), and breast surgeries (n = 29). The remaining 58 cases encompassed various surgical procedures. Common clinical manifestations included swelling, pruritic rash, erythema, vesicles, and itching around the surgical sites, typically appearing around 10 days post-adhesive application (within a range of 6 hours to 6 weeks). Patients with prior exposure to 2-octyl cyanoacrylate tended to exhibit earlier symptoms. Similar rates of dermatitis were observed across different adhesive brands, suggesting brand independence. Treatment strategies involved adhesive removal, administration of steroids and antihistamines, meticulous wound care, and, in some cases, surgical intervention. Notably, 3.1% of the 193 cases required surgical intervention. Risk factors, including a history of atopic dermatitis, high body mass index, diabetes, prior adhesive exposure, and surgical history, were identified in the studies. Patch tests confirmed 2-octyl cyanoacrylate as the allergen in 21 studies. Our review aims to enhance health care professionals' understanding of ACD resulting from the use of cyanoacrylate adhesive, facilitating improved postsurgical management and prevention strategies. Recognizing diverse risk factors, understanding varying clinical presentations, distinguishing ACD from infection, and employing appropriate treatment approaches are essential for achieving optimal outcomes in such cases.",
+     "pmid": "38386590",
+     "doi": "10.1089/derm.2023.0342",
+     "document_id": null,
+     "page": null,
+     "publication_year": 2024,
+     "publication_type": [
+      "Journal Article",
+      "Systematic Review"
+     ],
+     "source_url": "https://pubmed.ncbi.nlm.nih.gov/38386590/",
+     "query": "find_study:nothing_on_topic",
+     "relevance_score": null,
+     "study_type": null,
+     "quality_score": null,
+     "publisher": null,
+     "retrieved_at": null,
+     "snapshot_sha256": null,
+     "journal": "Dermatitis",
+     "pub_date": "2024-02-21"
+    }
+   ]
+  },
+  "find_study_trail": {
+   "c1": {
+    "reason": "nothing_on_topic",
+    "round": 2,
+    "web_queries": [
+     "allergic contact dermatitis glue skin study",
+     "cyanoacrylate glue allergy skin study journal"
+    ],
+    "web_searches": 2,
+    "candidates": [
+     {
+      "pmid": "34887494",
+      "doi": "10.1038/s41598-021-03319-3",
+      "outcome": "mismatch",
+      "reason": "not about the claim's topic",
+      "evidence_id": null,
+      "via": "esearch_doi"
+     },
+     {
+      "pmid": "38386590",
+      "doi": "10.1089/derm.2023.0342",
+      "outcome": "verified_pubmed",
+      "reason": "",
+      "evidence_id": "ev_38386590",
+      "via": "esearch_doi"
+     },
+     {
+      "pmid": "40621709",
+      "doi": "10.1111/cod.14838",
+      "outcome": "mismatch",
+      "reason": "not about the claim's topic",
+      "evidence_id": null,
+      "via": "esearch_doi"
+     }
+    ],
+    "verified": 1,
+    "model": "claude-haiku-5-5",
+    "cost_usd": 0.022956,
+    "latency_ms": 6219,
+    "error": null
+   }
+  },
+  "shared_study_trail": {
+   "c2": [
+    {
+     "evidence_id": "ev_38386590",
+     "pmid": "38386590",
+     "doi": "10.1089/derm.2023.0342",
+     "title": "Allergic Contact Dermatitis to Octyl Cyanoacrylate Skin Glue After Surgical Wound Closure: A Systematic Review.",
+     "shared_from": "c1",
+     "outcome": "off_topic",
+     "reason": "not on topic for this claim's intervention (T49 check)",
+     "relevance_score": null
+    }
+   ]
+  },
+  "verification_results": {
+   "c1": {
+    "claim_id": "c1",
+    "verdict": "SUPPORTED",
+    "supporting_evidence_ids": [
+     "ev_38386590"
+    ],
+    "contradicting_evidence_ids": [],
+    "explanation": "A 2024 systematic review in Dermatitis covered 193 cases of allergic contact dermatitis caused by cyanoacrylate skin glue. Reactions included swelling, itchy rash, redness and blisters, and patch tests confirmed 2-octyl cyanoacrylate as the allergen. Some cases needed steroids, and 3.1% needed surgery. This backs the claim that glue on the skin can cause a significant allergic reaction.",
+    "limitations": [
+     "Covers only medical cyanoacrylate glue used to close surgical wounds, not household glue on intact skin (a point also raised by a second automated check)",
+     "Collects case reports and case series, so it shows the reaction can happen but gives no reliable rate",
+     "Damaged skin at a wound may react differently from intact skin"
+    ],
+    "raw_confidence": 0.72,
+    "model": "claude-opus-5-5",
+    "prompt_version": "verify_v3"
+   },
+   "c2": {
+    "claim_id": "c2",
+    "verdict": "NOT_VERIFIABLE",
+    "supporting_evidence_ids": [],
+    "contradicting_evidence_ids": [],
+    "explanation": "The claim does not say what \"she\" is, so it cannot be checked against the research. The retrieved papers cover unrelated causes of skin irritation: nicotine patches (Cochrane review on nicotine replacement therapy) and skin damage from moisture and body fluids (the Wund-D.A.CH. recommendation). Neither can be matched to the claim.",
+    "limitations": [
+     "The claim gives no clear subject, so it is unclear what supposedly irritates the skin",
+     "The retrieved papers are about other causes of skin irritation"
+    ],
+    "raw_confidence": 0.6,
+    "model": "claude-opus-5-5",
+    "prompt_version": "verify_v3"
+   }
+  },
+  "verification_revisions": {
+   "c1": 1
+  },
+  "critic_results": {
+   "c1": {
+    "claim_id": "c1",
+    "decision": "REVISE_VERIFICATION",
+    "issues": [
+     "Claim fidelity issue: The claim is general about glue causing allergies, but the evidence is specific to cyanoacrylate skin glue used in surgical contexts.",
+     "Relevance issue: The evidence focuses on surgical wound closure, not general skin exposure to glue.",
+     "Strength issue: The verdict is too strong given the specific context of the evidence.",
+     "revision budget exhausted (1 of 1): the claim abstains and goes to review"
+    ],
+    "suggested_queries": [],
+    "requires_review": false,
+    "reviewed_attempt": 2,
+    "reviewed_revision": 1,
+    "checks": [
+     "model"
+    ],
+    "model": "gpt-4o-2024-08-06",
+    "prompt_version": "critic_v1"
+   },
+   "c2": {
+    "claim_id": "c2",
+    "decision": "APPROVE",
+    "issues": [],
+    "suggested_queries": [],
+    "requires_review": false,
+    "reviewed_attempt": 1,
+    "reviewed_revision": 0,
+    "checks": [
+     "model"
+    ],
+    "model": "gpt-4o-2024-08-06",
+    "prompt_version": "critic_v1"
+   }
+  },
+  "final_result": {
+   "video_id": "v117",
+   "classification": "NO_MISINFO",
+   "claim_ids": [
+    "c1"
+   ],
+   "evidence_ids": [
+    "ev_38386590"
+   ],
+   "explanation": "The label is NO MISINFO. The speaker endorses the first claim, that you can get a nasty allergy from glue on your skin, and ev_38386590 supports it. That evidence is a systematic review of allergic contact dermatitis cases linked to skin glue, which describes reactions such as swelling, itchy rash and blisters. Since the speaker endorses a claim the evidence backs, nothing false is being promoted.",
+   "limitations": [
+    "c1: Covers only medical cyanoacrylate glue used to close surgical wounds, not household glue on intact skin (a point also raised by a second automated check)",
+    "c1: Collects case reports and case series, so it shows the reaction can happen but gives no reliable rate",
+    "c1: Damaged skin at a wound may react differently from intact skin",
+    "c1: a second automated check still disagreed with this verdict when the review budget ran out; the verdict is kept and sent to a person: Claim fidelity issue: The claim is general about glue causing allergies, but the evidence is specific to cyanoacrylate skin glue used in surgical contexts.; Releva",
+    "Not judged (no usable evidence): NOT_VERIFIABLE c2"
+   ],
+   "confidence": null,
+   "decision_rule": "judged_nothing_false_endorsed",
+   "review_flags": [],
+   "model": "claude-sonnet-5-5",
+   "prompt_version": "explain_v2",
+   "misinfo_basis": null
+  },
+  "validation_errors": [],
+  "validation_attempts": 1,
+  "requires_human_review": true,
+  "review_reasons": [
+   "budget_exhausted:c1",
+   "second_check_disagreed:c1"
+  ],
+  "review_status": "REVIEW_REQUIRED",
+  "persisted_result_ref": "artifacts/t86-v117/result.json",
+  "errors": []
+ }
+}
