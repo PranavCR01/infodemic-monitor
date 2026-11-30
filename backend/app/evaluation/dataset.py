@@ -21,6 +21,14 @@ schema authority) so every track scores against the same set:
   fixtures) or, when that file is absent, ``transcripts/<video_id>.json`` (the golden
   set's Whisper segments and raw OCR detections; see :func:`transcript_input`).
 
+**No OCR by default (T83).** Production runs without on-screen text (``OCR_PROVIDER``
+off since 2026-11-28; lead decision 2026-11-29), so the inputs mirror it: only the
+speech is given, ``visual_text`` is empty and no OCR segments are passed on. The
+stored OCR text is fused in only with ``include_ocr=True``, which exists to compare
+with runs made before T83 (every number recorded before T83 had it fused in). The
+flag is kept on ``Dataset.include_ocr`` and on the run record (``effective_config``).
+With ``include_ocr=True`` an input is byte-for-byte the one built before T83.
+
 **Out of scope.** A video tagged ``out_of_scope`` (no health content; it must be the
 only tag and the video has no claims) is not part of the set: it is kept on
 ``Dataset.excluded`` and left out of ``videos``, every split, count and metric, so it
@@ -192,6 +200,7 @@ class Dataset(BaseModel):
     excluded: list[GoldVideo] = Field(default_factory=list)  # out_of_scope (§14)
     inputs: dict[str, VideoInput] = Field(default_factory=dict)
     directory: Optional[str] = None
+    include_ocr: bool = False  # stored OCR text fused into the inputs (T83: off = production)
 
     def video(self, video_id: str) -> GoldVideo:
         for v in self.videos:
@@ -273,7 +282,7 @@ class Dataset(BaseModel):
         self.video(video_id)  # KeyError for unknown or out-of-scope videos
         if not self.directory:
             raise KeyError(video_id)
-        return transcript_input(Path(self.directory), video_id)
+        return transcript_input(Path(self.directory), video_id, include_ocr=self.include_ocr)
 
 
 # --- Loading ----------------------------------------------------------------
@@ -423,10 +432,12 @@ def load_dataset(
     test_fraction: float = 0.5,
     expected_hash: Optional[str] = None,
     with_inputs: bool = True,
+    include_ocr: bool = False,
 ) -> Dataset:
     """Load and validate the set. ``with_inputs=False`` skips building inputs from
     ``transcripts/`` (labels and counts only); ``Dataset.input`` still builds one on
-    demand."""
+    demand. ``include_ocr=True`` fuses the stored on-screen text into the inputs, only
+    for comparison with runs made before T83 (production runs without OCR)."""
     directory = Path(directory)
     digest = dataset_hash(directory)
     if expected_hash and expected_hash != digest:
@@ -471,19 +482,23 @@ def load_dataset(
 
     inputs_path = directory / "inputs.jsonl"
     if inputs_path.exists():
-        inputs = {k: x for k, x in load_inputs(inputs_path, known=set(videos)).items() if k in keep}
+        inputs = {k: x for k, x in load_inputs(inputs_path, known=set(videos), include_ocr=include_ocr).items()
+                  if k in keep}
     elif with_inputs and (directory / TRANSCRIPTS_DIR).is_dir():
-        inputs = {vid: transcript_input(directory, vid) for vid in keep
+        inputs = {vid: transcript_input(directory, vid, include_ocr=include_ocr) for vid in keep
                   if (directory / TRANSCRIPTS_DIR / f"{vid}.json").is_file()}
     else:
         inputs = {}
     return Dataset(
         name=name or directory.name, version=version, hash=digest,
         videos=in_scope, excluded=excluded, inputs=inputs, directory=str(directory),
+        include_ocr=include_ocr,
     )
 
 
-def load_inputs(path: Path, known: Iterable[str] = ()) -> dict[str, VideoInput]:
+def load_inputs(path: Path, known: Iterable[str] = (), *, include_ocr: bool = False) -> dict[str, VideoInput]:
+    """``inputs.jsonl``. Without ``include_ocr`` the stored ``visual_text`` is dropped and
+    ``combined_content`` is rebuilt from the speech alone (production has no OCR)."""
     if not path.exists():
         return {}
     known = set(known)
@@ -499,11 +514,16 @@ def load_inputs(path: Path, known: Iterable[str] = ()) -> dict[str, VideoInput]:
         if known and vid not in known:
             raise DatasetError(f"{path.name}:{n}: unknown video {vid!r}")
         transcript = obj.get("transcript", "")
-        visual = obj.get("visual_text", "")
+        if include_ocr:  # exactly the input as built before T83
+            visual = obj.get("visual_text", "")
+            combined = obj.get("combined_content") or _combined(transcript, visual)
+            metadata = obj.get("metadata", {})
+        else:
+            visual, combined = "", _combined(transcript, "")
+            metadata = {k: v for k, v in (obj.get("metadata") or {}).items() if k != "ocr_segments"}
+            metadata["include_ocr"] = False
         out[vid] = VideoInput(video_id=vid, fusion=FusionResult(
-            transcript=transcript, visual_text=visual,
-            combined_content=obj.get("combined_content") or _combined(transcript, visual),
-            metadata=obj.get("metadata", {}),
+            transcript=transcript, visual_text=visual, combined_content=combined, metadata=metadata,
         ))
     return out
 
@@ -515,15 +535,18 @@ def _combined(transcript: str, visual: str) -> str:
     )
 
 
-def transcript_input(directory: str | Path, video_id: str) -> VideoInput:
+def transcript_input(directory: str | Path, video_id: str, *, include_ocr: bool = False) -> VideoInput:
     """A video's input from the golden set's ``transcripts/<video_id>.json``.
 
     Speech: Whisper's timed segments, joined for ``transcript`` and kept in
     ``metadata["transcript_segments"]`` (what the graph provider reads, as with
-    ``fuse(keep_segments=True)``). Screen: the raw OCR detections collapsed into
-    captions by the routing experiment's deterministic rule (watermarks and noise
-    dropped, repeated frames merged), one caption per line in ``visual_text``; their
-    timings are kept in ``metadata["ocr_segments"]``.
+    ``fuse(keep_segments=True)``), with ``metadata["duration_seconds"]``.
+
+    Screen, only with ``include_ocr=True`` (comparison with runs before T83): the raw
+    OCR detections collapsed into captions by the routing experiment's deterministic
+    rule (watermarks and noise dropped, repeated frames merged), one caption per line in
+    ``visual_text``; their timings are kept in ``metadata["ocr_segments"]``. By default
+    (production, no OCR) ``visual_text`` is empty and there are no OCR segments.
     """
     # Imported here: the routing-experiment helpers pull in the graph modules.
     from app.evaluation.routing_experiment.items import ocr_segments, transcript_segments
@@ -536,20 +559,47 @@ def transcript_input(directory: str | Path, video_id: str) -> VideoInput:
     except json.JSONDecodeError as exc:
         raise DatasetError(f"{path.name}: invalid JSON ({exc})") from None
     speech = transcript_segments(data)
-    captions = ocr_segments(data)
     transcript = " ".join(s.text for s in speech)
-    visual = "\n".join(c.text for c in captions)
-    return VideoInput(video_id=video_id, fusion=FusionResult(
-        transcript=transcript, visual_text=visual,
-        combined_content=_combined(transcript, visual),
-        metadata={
+    segments = [s.model_dump(include={"start", "end", "text"}) for s in speech]
+    if include_ocr:  # exactly the input as built before T83
+        captions = ocr_segments(data)
+        visual = "\n".join(c.text for c in captions)
+        metadata = {
             "source": f"golden:{TRANSCRIPTS_DIR}/{video_id}.json",
             "audio_length_chars": len(transcript),
             "visual_length_chars": len(visual),
-            "transcript_segments": [s.model_dump(include={"start", "end", "text"}) for s in speech],
+            "transcript_segments": segments,
             "ocr_segments": [c.model_dump(include={"start", "end", "text"}) for c in captions],
-        },
+        }
+    else:
+        visual = ""
+        metadata = {
+            "source": f"golden:{TRANSCRIPTS_DIR}/{video_id}.json",
+            "include_ocr": False,
+            "audio_length_chars": len(transcript),
+            "visual_length_chars": 0,
+            "duration_seconds": _duration(data),
+            "transcript_segments": segments,
+        }
+    return VideoInput(video_id=video_id, fusion=FusionResult(
+        transcript=transcript, visual_text=visual,
+        combined_content=_combined(transcript, visual),
+        metadata=metadata,
     ))
+
+
+def _duration(data: dict) -> Optional[float]:
+    t = data.get("transcript")
+    if isinstance(t, str):
+        try:
+            t = json.loads(t)
+        except ValueError:
+            t = None
+    value = t.get("duration_seconds") if isinstance(t, dict) else None
+    try:
+        return float(value) if value is not None else None
+    except (TypeError, ValueError):
+        return None
 
 
 # --- Labeller agreement -----------------------------------------------------

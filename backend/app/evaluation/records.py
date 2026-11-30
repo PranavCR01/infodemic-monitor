@@ -67,4 +67,8 @@ class RunRecord(BaseModel):
     n_errors: int
     metrics: dict[str, Any]
     tracked_failures: dict[str, Any]
+    # The config as run, with every default filled in (``inputs.include_ocr`` among them),
+    # and what the scope rules changed (T83). Empty on records made before T83.
+    effective_config: dict[str, Any] = Field(default_factory=dict)
+    scope: dict[str, Any] = Field(default_factory=dict)
     output_dir: Optional[str] = None

@@ -429,7 +429,9 @@ def test_rule_weak_evidence_on_a_deciding_claim():
     assert "weak_evidence:c1" in reasons(s)
 
 
-def test_no_claims_video_is_not_sent_to_review():
+def test_no_claims_video_is_not_sent_to_review(monkeypatch):
+    # base_state() has no transcript; this test is about the no-claims rule, not T82's no-audio scope.
+    monkeypatch.setattr(r, "NO_AUDIO_OUT_OF_SCOPE", False)
     s = base_state(judge=False)
     s.update(jg.make_judge_classification()(s))
     assert s["final_result"].decision_rule == jg.RULE_NO_CLAIMS

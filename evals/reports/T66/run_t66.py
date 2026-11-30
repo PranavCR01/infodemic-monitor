@@ -25,6 +25,11 @@ below the per-video reserve. The single-call fallback is NOT called: when the gr
 fails, the outcome is recorded with ``pipeline = graph_fallback`` and its reason, and the
 report lists those videos separately.
 
+Inputs (T83): no OCR by default, as production runs. The T66 run itself (and T70 / T76 / T78,
+which reuse this runner) fused the golden set's stored EasyOCR text into every input; pass
+``--include-ocr`` to dryrun/run only to rebuild those inputs for a comparison. The flag is
+recorded in the run's ``effective_config``.
+
 Keys: Anthropic from EVAL_ANTHROPIC_API_KEY (passed to the SDK, never printed or
 written); OpenAI through the environment's proxy (a dummy key).
 """
@@ -90,10 +95,11 @@ def materialize(out: Path) -> dict:
     return {"golden_ref": GOLDEN_REF, "tune_videos": len(tune), "dir": str(out)}
 
 
-def load_tune(data: Path):
+def load_tune(data: Path, include_ocr: bool = False):
     from app.evaluation.dataset import load_dataset
 
-    ds = load_dataset(data, version=f"golden@{GOLDEN_REF[:7]}+tune-only", name="golden-tune")
+    ds = load_dataset(data, version=f"golden@{GOLDEN_REF[:7]}+tune-only", name="golden-tune",
+                      include_ocr=include_ocr)
     assert all(v.split == "tune" for v in ds.videos + ds.excluded), "non-tune video in the tune copy"
     return ds
 
@@ -357,6 +363,9 @@ def main(argv=None) -> int:
     d = sub.add_parser("dryrun"); d.add_argument("--data", required=True)
     r = sub.add_parser("run")
     r.add_argument("--data", required=True)
+    for p_ in (d, r):
+        p_.add_argument("--include-ocr", action="store_true",
+                        help="fuse the stored OCR text (pre-T83 inputs; comparison only, production has no OCR)")
     r.add_argument("--max-usd", type=float, required=True)
     r.add_argument("--already-spent", type=float, default=0.0)
     r.add_argument("--reserve", type=float, required=True, help="skip (not run) a video when less than this is left")
@@ -367,7 +376,7 @@ def main(argv=None) -> int:
     if a.cmd == "materialize":
         print(json.dumps(materialize(Path(a.out)), indent=2))
         return 0
-    ds = load_tune(Path(a.data))
+    ds = load_tune(Path(a.data), include_ocr=a.include_ocr)
     if a.cmd == "dryrun":
         est = estimate(ds)
         est["dataset_hash"] = ds.hash
@@ -375,7 +384,7 @@ def main(argv=None) -> int:
         print(json.dumps(est, indent=2))
         return 0
 
-    from app.evaluation.runner import DatasetRef, PipelineRef, RunConfig, run_evaluation
+    from app.evaluation.runner import DatasetRef, InputOptions, PipelineRef, RunConfig, run_evaluation
 
     order = json.loads(Path(a.order).read_text())["order"]
     assert order == fixed_order(ds), "order file differs from the declared order"
@@ -391,7 +400,8 @@ def main(argv=None) -> int:
     system, guard, flags, routing = build_system(a.max_usd, a.already_spent)
     system.reserve = a.reserve
     cfg = RunConfig(benchmark="T66-graph-tune", dataset=DatasetRef(path=str(a.data), version=ds.version, hash=ds.hash),
-                    split="tune", pipeline=PipelineRef(system="graph", routing="config/routing.yaml"),
+                    split="tune", inputs=InputOptions(include_ocr=a.include_ocr),
+                    pipeline=PipelineRef(system="graph", routing="config/routing.yaml"),
                     metrics=["accuracy", "macro_f1"], output_dir=str(HERE / "runs"))
     record = run_evaluation(cfg, system, dataset=ds_run, routing=routing, output_dir=HERE / "runs")
     (HERE / "runs" / record.run_id / "status.json").write_text(json.dumps(system.status, indent=2))

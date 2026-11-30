@@ -393,7 +393,9 @@ def test_rule4_nothing_judged_is_cannot_recognize(rows):
     assert final.explanation.startswith("No claim could be judged against the evidence: the first claim")
 
 
-def test_rule4_no_claims_says_so():
+def test_rule4_no_claims_says_so(monkeypatch):
+    # make_state() has no transcript; this test is about the no-claims rule, not T82's no-audio scope.
+    monkeypatch.setattr(r, "NO_AUDIO_OUT_OF_SCOPE", False)
     final, _ = run_judge(make_state())
     assert final.classification == MisinfoLabel.CANNOT_RECOGNIZE
     assert final.decision_rule == jg.RULE_NO_CLAIMS

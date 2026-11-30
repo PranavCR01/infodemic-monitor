@@ -514,6 +514,16 @@ def check_consistency(state: PipelineState, limits: ValidationLimits = DEFAULT_L
     final = state.get("final_result")
     if not isinstance(final, FinalClassification):
         return []
+    from app.core.extraction import speech_scope  # T82, switch routing.NO_AUDIO_OUT_OF_SCOPE
+
+    if speech_scope.out_of_scope_result(state):
+        if (final.classification.value, final.decision_rule, list(final.claim_ids)) != (
+                "CANNOT_RECOGNIZE", speech_scope.NO_AUDIO_REASON, []):
+            return [ValidationIssue(
+                CHECK_CONSISTENCY, r.JUDGE_CLASSIFICATION,
+                f"no usable speech, but the result is {final.classification.value} ({final.decision_rule})",
+            )]
+        return []
     views, _ = claim_views(state, limits.budgets)
     checkable = [c for c in state.get("claims") or [] if isinstance(c, GraphClaim) and c.requires_verification]
     d = decide(views, has_claims=bool(checkable), video_frame=state.get("video_frame"))  # T75
