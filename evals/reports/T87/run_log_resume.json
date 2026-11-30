@@ -1,0 +1,15 @@
+{
+ "log": [
+  {
+   "video_id": "v69",
+   "status": "finished",
+   "label": "NO_MISINFO",
+   "cost_usd": 2.647616,
+   "spent_total": 11.488,
+   "abort_checks": [
+    "node error extract_claims: guardrail:claim_ungrounded [Excess body fat is] linked to 13 of them [cancers]."
+   ]
+  }
+ ],
+ "stop_reason": null
+}
