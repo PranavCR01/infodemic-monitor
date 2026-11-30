@@ -429,3 +429,17 @@ def test_harness_refuses_a_missing_pool_cache_and_runs_no_new_search(tmp_path):
         t85.environment(tmp_path / "missing.json", offline=True)
     with pytest.raises(RuntimeError, match="offline"):
         t85.OfflineEpmcClient().search("q", 40)
+
+
+def test_pool_cache_chunks_round_trip(tmp_path):
+    t85 = _t85()
+    src = tmp_path / "c.json"
+    data = {f"k{i}": {"records": ["x" * 50] * (i % 4)} for i in range(40)}
+    src.write_text(json.dumps(data))
+    paths = t85.write_chunks(src, tmp_path / "pools", chunk_bytes=600)
+    assert len(paths) > 1 and all(p.stat().st_size <= 600 for p in paths)
+    assert t85.read_cache(tmp_path / "pools") == data
+    env = t85.environment(tmp_path / "pools", offline=True)
+    assert env["cache"].get("k3") == data["k3"]
+    with pytest.raises(SystemExit, match="read-only"):
+        t85.environment(tmp_path / "pools", offline=False)

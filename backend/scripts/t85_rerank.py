@@ -153,6 +153,43 @@ class OfflineEpmcClient:
         raise RuntimeError("offline: Europe PMC search not in cache")
 
 
+CHUNK_BYTES = 40 * 1024 * 1024  # committed pool cache: JSON chunks, each well under GitHub's 50 MB warning
+
+
+def write_chunks(cache_path: Path, out_dir: Path, chunk_bytes: int = CHUNK_BYTES) -> list[Path]:
+    """Split a T73-style file cache (one JSON object) into ``pools_NNN.json`` chunks under ``out_dir``,
+    keys sorted so the split is deterministic. Old chunks are removed first."""
+    data = json.loads(cache_path.read_text())
+    out_dir.mkdir(parents=True, exist_ok=True)
+    for old in out_dir.glob("pools_*.json"):
+        old.unlink()
+    paths, cur, size = [], {}, 2
+    def flush():
+        p = out_dir / f"pools_{len(paths):03d}.json"
+        p.write_text(json.dumps(cur, sort_keys=True, ensure_ascii=False, separators=(",", ":")))
+        paths.append(p)
+    for k in sorted(data):
+        n = len(json.dumps({k: data[k]}, ensure_ascii=False, separators=(",", ":")))
+        if cur and size + n > chunk_bytes:
+            flush()
+            cur, size = {}, 2
+        cur[k] = data[k]
+        size += n
+    if cur:
+        flush()
+    return paths
+
+
+def read_cache(path: Path) -> dict:
+    """A file cache from one JSON file, or from a directory of ``pools_*.json`` chunks."""
+    if path.is_dir():
+        out: dict = {}
+        for p in sorted(path.glob("pools_*.json")):
+            out.update(json.loads(p.read_text()))
+        return out
+    return json.loads(path.read_text())
+
+
 def environment(cache_path: Path, offline: bool):
     from t73_gold_recall import FileCache, OfflineClient
     from t81_recall import CountingClient
@@ -161,9 +198,16 @@ def environment(cache_path: Path, offline: bool):
     from app.core.retrieval.pubmed import PubMedClient
     from app.core.retrieval.retriever import EvidenceRetriever
 
-    if not cache_path.is_file():
+    if not (cache_path.is_file() or (cache_path.is_dir() and any(cache_path.glob("pools_*.json")))):
         raise SystemExit(f"no pool cache at {cache_path}: T85 runs on T84's cached pools and runs no new search")
-    cache = FileCache(cache_path)
+    if cache_path.is_dir():
+        if not offline:
+            raise SystemExit("a chunked pool cache is read-only: run offline")
+        cache = FileCache(Path("/nonexistent/t85-chunked-cache.json"))
+        cache.data = read_cache(cache_path)
+        cache.save = lambda: None  # never written back
+    else:
+        cache = FileCache(cache_path)
     inner = OfflineClient() if offline else PubMedClient(api_key=os.environ.get("NCBI_API_KEY", ""))
     client = CountingClient(inner)
     retriever = EvidenceRetriever(client, cache, max_results=20)
@@ -378,7 +422,11 @@ def main(argv=None) -> int:
                     help="NOT for T85 as approved: lets cache misses reach NCBI / Europe PMC")
     ap.add_argument("--out", type=Path, default=OUT)
     ap.add_argument("--configs", default=",".join(CONFIG_NAMES))
+    ap.add_argument("--write-chunks", type=Path, help="split --cache into pools_NNN.json chunks in this directory")
     args = ap.parse_args(argv)
+    if args.write_chunks:
+        print([str(p) for p in write_chunks(args.cache, args.write_chunks)])
+        return 0
     gold, real, _stored, screen = cases()
     env = environment(args.cache, offline=not args.allow_new_searches)
     if args.dry_run or args.judge:
