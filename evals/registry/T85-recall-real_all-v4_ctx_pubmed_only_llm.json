@@ -1,0 +1,34 @@
+{
+  "schema_version": "1",
+  "task": "T85",
+  "split": "tune",
+  "ci95": null,
+  "synthetic": false,
+  "report_path": "evals/reports/T85/report.md",
+  "golden_set_ref": "in-repo research/claim-level/dataset (tune split only)",
+  "pipeline_step": "rerank_evidence",
+  "date": "2026-11-30",
+  "run_group": "T85-recall",
+  "run_id": "T85-recall-real_all-v4_ctx_pubmed_only_llm",
+  "variant": "v4_ctx_pubmed_only_llm",
+  "models": [
+    {
+      "provider": "anthropic",
+      "model": "claude-haiku-5-5",
+      "prompt": "search_assist_v3",
+      "role": "T84 search_assist query writer (T84's cached answers; no new call)"
+    },
+    {
+      "provider": "anthropic",
+      "model": "claude-haiku-5-5",
+      "prompt": "rerank_v1",
+      "role": "rerank_llm record judge (10 records a call, cached; no verifier or critic)"
+    }
+  ],
+  "cost_usd": 0.5538,
+  "metric_name": "claims_with_gold_pmid_kept",
+  "value": 17.0,
+  "n_items": 31,
+  "n_unit": "claims (T78 real claims, all tune) with a gold-cited PMID; screen-only excluded",
+  "notes": "Tune split: development numbers. Pools: T84 v4 retrieval rebuilt live 2026-11-30 (NCBI E-utilities, Europe PMC) with T84's cached search_assist answers, committed as evals/reports/T85/pools and replayed offline (no new search; the replay reproduces the live build claim for claim). rerank_llm answers from the response cache (paid once, Haiku, evaluation account). No verifier, no critic: measures what reaches the verifier (kept = a gold PMID among the <=10 reranked records). Gold records kept 23 of 60; claims retrieved 22. Stage-1 ceiling (gold in lexical top 40) 20 claims; statuses {'fallback:invalid': 9, 'ok': 21, 'partial': 1}; diversity guard fired 2, gold displaced 0. cost_usd is the T85 group's Haiku rerank spend. No CI."
+}

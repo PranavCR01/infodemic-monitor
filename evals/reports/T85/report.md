@@ -1,42 +1,84 @@
 # T85: two-stage rerank, lexical top 40 then a model judgement (`RERANK_LLM`, off)
 
-> **Status (2026-11-30, second pass): pools rebuilt and committed; stage-1 ceiling and dry run done (free).
-> The paid Haiku step is NOT run: $0.00 spent. It waits for the lead's confirmation typed in this session.**
-> - **Pools.** T84's cache was never committed. On the lead's approval (relayed by the orchestrator), the pools were
->   rebuilt live with T84's own harness (`t84_recall.py --prefetch-epmc` ×2, then `--recall` for `v4_ctx` and
->   `v4_ctx_pubmed_only`). The rebuild used T84's code and T84's cached `search_assist` answers (all 107 plans `ok`,
->   no new Haiku call). The cache is committed as `pools/pools_000.json` and `pools_001.json` (42 MB in all, each
->   chunk under 40 MiB). It holds only public PubMed / Europe PMC bibliographic data (PMID, DOI, title, abstract,
->   year, journal, publication types), with no authors.
-> - **Paid calls.** The lead's confirmation reached this session as a quote relayed from another session, which is
->   peer data, not direct approval (CLAUDE.md rule 3). Nothing paid has run.
-> - Tune split only, asserted in code. Branches fetched by name only (`langgraph-build`, `auto/T84`, `eval/T78`).
->   No test-split file, `eval/T76*` or `data/*` branch was fetched or read.
+> **Development numbers on the TUNE split, not product accuracy.**
+> - `videos.csv` is filtered on `split == "tune"` before anything else is read, and every video is asserted tune in code.
+>   No test-split file was opened. Branches fetched by name only (`langgraph-build`, `auto/T84`, `eval/T78`). No
+>   `eval/T76*` or `data/*` branch was fetched or read.
+> - Screen-only claims (v114 c1, c2 for real input; v100 c1 for gold texts) are excluded from every headline
+>   number and reported apart, as in T81 and T84.
+> - **Paid calls: Haiku `rerank_llm` only, $0.5538 real of the $2.00 hard cap** (evaluation account). The lead
+>   confirmed this directly in the T85 session. No Opus, Sonnet, verifier, critic or pipeline run.
+> - **Pools:** T84's cache was never committed, so the pools were rebuilt live with T84's own harness and T84's cached
+>   `search_assist` answers, then committed (`pools/`, 42 MB, public bibliographic data only). Every number here
+>   replays them offline, with no new search, and the replay reproduces the live build claim for claim.
 
-## Headline (free measurements on the rebuilt pools)
+## Headline
 
-- **The rebuilt pools reproduce T84.** Real claims kept: v4 **13/31**, v4 without Europe PMC **14/31**, the same as
-  T84. Gold texts: 29/73 and 34/73 (T84: 28 and 33).
-  - Funnel (60 real gold records, never / dropped / kept): v4 25 / 15 / 20 (T84 26 / 15 / 19); no Europe PMC
-    27 / 13 / 20 (T84 28 / 12 / 20).
-- **The offline replay is exact.** Replaying both configurations from the committed chunks, with no network and
-  every search refused on a miss, reproduces the live build claim for claim (retrieved, kept and pool size,
-  all 214 rows).
-  - 63 PMIDs had no record from PubMed EFetch during the build. Live skips them, so the offline client skips them
-    too. T73's offline client raised instead, which dropped whole queries; that is fixed in the T85 harness.
-- **Stage-1 ceiling (REQUIRED): 20 of 31 real claims (28 of 60 gold records) have a gold record in the lexical
-  top 40** with Europe PMC on, and **20/31 (27 records)** without it. So stage 2 can reach at most **20/31**, against
-  13 and 14 now. The 18/31 trigger is reachable only if the model recovers 4–5 of the 6–7 claims the lexical cap drops.
-  - Gold texts: 44/73 (on) and 47/73 (off), against 29 and 34 kept now.
-  - Never in the top 40, so stage 2 cannot recover them: 2 real claims retrieved but outside the top 40
-    (22 retrieved, 20 in the ceiling), plus the 9 claims never retrieved at all.
-- **Exact cost (dry run, the request set the paid step would send):** 746 Haiku calls, 7,403 records judged,
-  214 claim reranks. About **$0.45 expected and $0.75 worst case**, $0.0021 per claim, at routing.yaml's Haiku
-  $0.10 / $0.50 per Mtok. That is well under the $2.00 cap. The guard-off ablation reuses the same answers.
-- **Not measured yet (they need the paid step):** kept x/31 with the model rerank, the funnel after, diversity-guard
-  firings and gold displacements, real latency.
-- **Switch off is byte-identical** to `origin/auto/T84` (bd8df48): `cmp` passes, 22,229 bytes each side, re-run
-  after the final change.
+- **Primary (T78 real claims with a gold record kept; 31 claims): the model rerank keeps 16/31 with Europe PMC on
+  and 17/31 with it off.** The lexical rerank on the same pools keeps 13/31 and 14/31, the same as T84.
+  - That is +3 in each setting: **3 gains, 0 losses**.
+  - The gains: v65 c2 and v135 c1 in both settings, plus v88 c4 (Europe PMC on) or v122 c1 (off).
+- **Stage-1 ceiling (REQUIRED): 20/31** in both settings (28 and 27 of 60 gold records in the lexical top 40). The
+  model rerank gets 16–17 of that possible 20.
+- **Below the 18/31 trigger, so no paid end-to-end run is proposed.** The best configuration, v4 without Europe PMC
+  plus the T85 rerank, is 17/31. ±1 claim is within live-source noise.
+- **Gold claim texts:** 29 → **37**/73 (Europe PMC on), 34 → **40**/73 (off). The ceilings are 44 and 47.
+- **Other tune videos (first measurement, nothing tuned):**
+  - real 1/3 → **2/3** in both settings (v135 c1 gained);
+  - gold texts 11 → **15**/33 (on), 12 → **16**/33 (off).
+- **Diversity guard:** fired on 5/31 (on) and 2/31 (off) real claims, and on 4/73 and 7/73 gold texts. It **never
+  displaced or added a gold record**. With it off, every kept count is identical.
+- **Reliability is the main weakness: 56 of 746 calls (7.5%) returned an invalid tool call.**
+  - 47 returned `judgements` as a malformed string holding a single truncated item.
+  - 9 were empty at the 900-token output cap.
+  - Because one bad batch sends the whole claim back to lexical (decision 2), **8/31 and 9/31 real claims fell back**.
+  - With Europe PMC on, 3 of those fallbacks had a gold record in the top 40 (v69 c14, v109 c2, v122 c1), so a fix
+    could add at most 3 claims there. With it off, no fallback claim had one, so the fix would add nothing.
+  - Nothing was changed after seeing this; see "Left for a person".
+- **Europe PMC:** off is better or equal everywhere (real 17 vs 16, gold 40 vs 37), consistent with T84's
+  recommendation.
+- **Cost and latency (measured):**
+  - **$0.5538 for 746 calls**, $0.00074 a call, about **$0.0026 per claim rerank** (214 claim reranks, 2 pool settings).
+  - Mean **5,483 input / 388 output tokens** a call. The dry-run estimate undershot input by ~24%: it predicted
+    $0.45, and actual spend was $0.55.
+  - Call latency p50 **1.5 s**, p90 **2.7 s**. A claim's batches run 4 in parallel, so about **5 s per claim** (p50
+    estimate) is added to the rerank step.
+  - **Production estimate:** a claim reranked once costs about $0.003 and adds about 5 s.
+
+### Funnel, before and after (real claims, 60 gold-cited records)
+
+| stage | v4 lexical | **v4 + T85** | v4 no-EPMC lexical | **v4 no-EPMC + T85** |
+|---|---|---|---|---|
+| never retrieved | 25 | 25 | 27 | 27 |
+| retrieved, outside the lexical top 40 | 7 | 7 | 6 | 6 |
+| in the top 40, not kept | 8 | 7 | 7 | 4 |
+| **kept** | **20** | **21** | **20** | **23** |
+| claims kept (of 31) | 13 | **16** | 14 | **17** |
+
+The "outside the top 40" row is records the lexical stage-1 cut loses before the model sees them. It is computed as
+retrieved minus the stage-1 ceiling records (35 − 28 and 33 − 27).
+
+### Recall by group (claims with a gold record kept)
+
+| config | real T66 (28) | real other (3) | **real all (31)** | gold T66 (40) | gold other (33) | gold all (73) |
+|---|---|---|---|---|---|---|
+| v4 lexical (rebuilt; T84 13/31, 28/73) | 12 | 1 | **13** | 18 | 11 | 29 |
+| **v4 + T85** | 14 | 2 | **16** | 22 | 15 | **37** |
+| v4 no-EPMC lexical (T84 14/31, 33/73) | 13 | 1 | **14** | 22 | 12 | 34 |
+| **v4 no-EPMC + T85** | 15 | 2 | **17** | 24 | 16 | **40** |
+| either + T85 with the guard off | same as with the guard | | | | | |
+
+Screen-only, reported apart: 1 of 2 real (v114 c2) kept in every configuration; v100 c1 is not kept.
+
+### Where the remaining claims are lost (no-EPMC + T85, 31 real claims)
+
+- 9 claims: gold never retrieved (T84 list: clots v71, butter v39 c8, "the vaccine" v78, …).
+- 2 claims: gold retrieved but outside the lexical top 40 (stage 1).
+- 3 claims: gold in the top 40, judged by the model and not kept, because other records outranked it:
+  - v69 c14: relevance 1, "no";
+  - v109 c1: relevance 2, "partly";
+  - v109 c2: relevance 2, "partly".
+  - These are the semaglutide claims where many trials score 3.
 
 ### Bugs found and fixed in this pass (before any paid call)
 1. **Trail overwritten by a later re-rank.** The node's shared-cited-study step (T57) re-ranks a claim's kept 10
@@ -69,7 +111,7 @@ Route: `config/routing.yaml` → `switch_routes.RERANK_LLM.rerank_llm: claude-ha
 4. **The diversity minimum is 2 a side.** The task says "some of each". 2 is my choice, it is a knob, and it is unmeasured.
 5. **The switch acts with or without `RETRIEVAL_V2`.** Stage 1 is whichever lexical path is in use.
 
-## Measurement plan (pools and dry run done; paid step pending)
+## How it was measured
 
 `backend/scripts/t85_rerank.py`. Every step refuses a cache miss for PubMed and Europe PMC (`--offline` is the
 default; `--allow-new-searches` exists but is outside T85's approval). It also refuses to start without the cache.
@@ -96,14 +138,24 @@ sent, everything 0.
 
 ## Left for a person
 
-1. **Paid step.** Confirm the Haiku rerank calls (dry-run estimate $0.45, worst case $0.75, hard cap $2.00, evaluation
-   account) by typing it in this session. Then: `python scripts/t85_rerank.py --judge --live --max-usd 2.00 --cache
-   ../evals/reports/T85/pools` followed by `--measure` on the same cache. Kept x/31, the funnel after, guard stats,
-   latency and spend go here.
-2. **The 18/31 trigger** for proposing a paid end-to-end run on T66's 18 videos is decided by that measurement. The
-   ceiling of 20/31 means it is possible but not likely.
-3. **Unmeasured design choices:** the guard minimum of 2 a side; dropping relevance 0 instead of filling to 10;
-   falling back for the whole claim when one batch fails.
+1. **No end-to-end proposal.** The best configuration is 17/31, below the 18/31 trigger.
+2. **If T85 is pursued:**
+   - Retry an invalid batch once, and fall back per batch rather than per claim. That is ~8% more calls.
+   - This was not built or measured, because it was seen only after the measurement.
+   - It can add at most 3 claims with Europe PMC on and 0 with it off.
+3. **Stage 1 is now the binding limit.**
+   - 7 / 6 gold records are retrieved but cut by the lexical top 40, and 25–27 are never retrieved.
+   - Raising `STAGE1_N` to 60–80 costs ~50–100% more calls (~$0.004 per claim). Its ceiling is free to compute
+     with `--dry-run` and the `stage1_n` config knob. Not done here: no tuning after seeing results.
+4. **Turning RERANK_LLM on** is a lead decision. It adds ~$0.003 and ~5 s per claim. Turn Europe PMC off too
+   (`query_v4.USE_EUROPEPMC = False`). If kept, move the route into the hashed `routing:` block, as T84 notes for
+   `search_assist`.
+5. **Unmeasured design choices:**
+   - the guard minimum of 2 a side (the guard changed no outcome either way);
+   - dropping relevance 0 instead of filling to 10.
+6. **Abstract fill.** 79 PMIDs had no cached record in the offline replay: 63 that PubMed returned nothing for, plus
+   kept records whose abstract fill was not cached. Abstract fill runs after rerank, so it does not change any kept
+   count.
 
 ## Tests and gate
 
@@ -143,4 +195,6 @@ sent, everything 0.
 - `backend/app/tests/test_rerank_llm_t85.py`
 - `pools/pools_000.json`, `pools/pools_001.json`: the rebuilt pool cache (read-only input for every T85 step).
 - `spend.json`: the dry run (exact request set, estimate, stage-1 ceiling and the lexical baselines it reproduces).
-- No registry record yet: the primary metric needs the paid step. Registry records follow with the measurement.
+- `recall.json`: every configuration x input: summary, funnel, stage-2 stats per group, per-claim rows with stage-1 gold, the model's judgement of each gold record, and guard additions and displacements; plus latency and cost.
+- `haiku_responses.json`: all 746 Haiku answers with usage and latency, the cache (no key, no personal data).
+- Registry: `evals/registry/T85-*.json` (35 records; split tune; cached vs live noted), from `backend/scripts/t85_registry.py`. Validated.

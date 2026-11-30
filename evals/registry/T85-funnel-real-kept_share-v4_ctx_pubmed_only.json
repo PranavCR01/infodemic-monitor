@@ -1,0 +1,28 @@
+{
+  "schema_version": "1",
+  "task": "T85",
+  "split": "tune",
+  "ci95": null,
+  "synthetic": false,
+  "report_path": "evals/reports/T85/report.md",
+  "golden_set_ref": "in-repo research/claim-level/dataset (tune split only)",
+  "pipeline_step": "rerank_evidence",
+  "date": "2026-11-30",
+  "run_group": "T85-recall",
+  "run_id": "T85-funnel-real-kept_share-v4_ctx_pubmed_only",
+  "variant": "v4_ctx_pubmed_only",
+  "models": [
+    {
+      "provider": "anthropic",
+      "model": "claude-haiku-5-5",
+      "prompt": "search_assist_v3",
+      "role": "T84 search_assist query writer (T84's cached answers; no new call)"
+    }
+  ],
+  "cost_usd": 0.5538,
+  "metric_name": "gold_records_kept_share",
+  "value": 0.333,
+  "n_items": 60,
+  "n_unit": "gold-cited PMIDs of T78 real speech-sourced matched claims",
+  "notes": "Tune. never/dropped/kept = 27/13/20. Pools: T84 v4 retrieval rebuilt live 2026-11-30 (NCBI E-utilities, Europe PMC) with T84's cached search_assist answers, committed as evals/reports/T85/pools and replayed offline (no new search; the replay reproduces the live build claim for claim). No CI."
+}
