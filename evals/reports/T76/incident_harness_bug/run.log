@@ -1,0 +1,24 @@
+[17:47:42] v18 start, spent $0.00, upper $4.70
+Traceback (most recent call last):
+  File "/home/user/infodemic-monitor/backend/../evals/reports/T76/run_t76.py", line 247, in main
+    system.predict(by_id[vid])
+    ~~~~~~~~~~~~~~^^^^^^^^^^^^
+  File "/home/user/infodemic-monitor/evals/reports/T66/run_t66.py", line 266, in predict
+    outcome = graph.run(video.fusion, job_id=f"t66-{vid}", video_id=vid)
+                        ^^^^^^^^^^^^
+  File "/usr/local/lib/python3.13/site-packages/pydantic/main.py", line 1042, in __getattr__
+    raise AttributeError(f'{type(self).__name__!r} object has no attribute {item!r}')
+AttributeError: 'GoldVideo' object has no attribute 'fusion'
+  -> errored None $None signals=['status errored: None']
+{
+  "stop": "ABORT: video 1 (v18) errored or fell back: ['status errored: None']",
+  "spend": {
+    "cap_usd": 29.5,
+    "spent_usd": 0,
+    "calls": 0,
+    "refused_calls": 0,
+    "stopped_at_cap": false,
+    "by_model": {},
+    "billing_error": null
+  }
+}

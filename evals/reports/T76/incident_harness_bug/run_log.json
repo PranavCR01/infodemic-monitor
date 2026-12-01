@@ -1,0 +1,30 @@
+{
+  "approved_by": "lead (direct, 2026-11-29, HARD CAP $30)",
+  "cap_usd": 29.5,
+  "started": "2026-11-29 17:47:42 UTC",
+  "pipeline_version": "graph_v1+unknown+pa02b26ea",
+  "videos": [
+    {
+      "video_id": "v18",
+      "position": 1,
+      "status": "errored",
+      "label": null,
+      "cost_usd": null,
+      "signals": [
+        "status errored: None"
+      ],
+      "error": "AttributeError: 'GoldVideo' object has no attribute 'fusion'"
+    }
+  ],
+  "stop": "ABORT: video 1 (v18) errored or fell back: ['status errored: None']",
+  "finished_at": "2026-11-29 17:47:42 UTC",
+  "spend": {
+    "cap_usd": 29.5,
+    "spent_usd": 0,
+    "calls": 0,
+    "refused_calls": 0,
+    "stopped_at_cap": false,
+    "by_model": {},
+    "billing_error": null
+  }
+}
