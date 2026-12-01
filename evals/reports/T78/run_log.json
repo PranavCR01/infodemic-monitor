@@ -1,0 +1,204 @@
+{
+  "order": [
+    "v135",
+    "v95",
+    "v65",
+    "v176",
+    "v69",
+    "v109",
+    "v150",
+    "v11",
+    "v39",
+    "v23",
+    "v120",
+    "v92",
+    "v114",
+    "v71",
+    "v88",
+    "v122",
+    "v94",
+    "v78",
+    "v87",
+    "v21"
+  ],
+  "videos": {
+    "v135": {
+      "index": 0,
+      "status": "finished",
+      "label": "NO_MISINFO",
+      "cost_usd": 0.993094,
+      "problems": [],
+      "wall_s": 127.3
+    },
+    "v95": {
+      "index": 1,
+      "status": "finished",
+      "label": "NO_MISINFO",
+      "cost_usd": 1.016011,
+      "problems": [],
+      "wall_s": 111.6
+    },
+    "v65": {
+      "index": 2,
+      "status": "finished",
+      "label": "DEBUNKING",
+      "cost_usd": 1.343887,
+      "problems": [],
+      "wall_s": 147.9
+    },
+    "v176": {
+      "index": 3,
+      "status": "finished",
+      "label": "CANNOT_RECOGNIZE",
+      "cost_usd": 0.131034,
+      "problems": [],
+      "wall_s": 23.6
+    },
+    "v69": {
+      "index": 4,
+      "status": "finished",
+      "label": "CANNOT_RECOGNIZE",
+      "cost_usd": 1.181228,
+      "problems": [],
+      "wall_s": 129.0
+    },
+    "v109": {
+      "index": 5,
+      "status": "finished",
+      "label": "CANNOT_RECOGNIZE",
+      "cost_usd": 1.082893,
+      "problems": [],
+      "wall_s": 118.0
+    },
+    "v150": {
+      "index": 6,
+      "status": "finished",
+      "label": "CANNOT_RECOGNIZE",
+      "cost_usd": 0.019734,
+      "problems": [],
+      "wall_s": 3.2
+    },
+    "v11": {
+      "index": 7,
+      "status": "finished",
+      "label": "DEBUNKING",
+      "cost_usd": 1.07642,
+      "problems": [],
+      "wall_s": 135.1
+    },
+    "v39": {
+      "index": 8,
+      "status": "finished",
+      "label": "DEBUNKING",
+      "cost_usd": 1.147793,
+      "problems": [],
+      "wall_s": 161.0
+    },
+    "v23": {
+      "index": 9,
+      "status": "finished",
+      "label": "CANNOT_RECOGNIZE",
+      "cost_usd": 1.272515,
+      "problems": [],
+      "wall_s": 141.0
+    },
+    "v120": {
+      "index": 10,
+      "status": "finished",
+      "label": "MISINFO",
+      "cost_usd": 0.811669,
+      "problems": [
+        "degraded node path: judge_classification: explanation rejected (an unproven claim is described as false); template used"
+      ],
+      "wall_s": 127.4
+    },
+    "v92": {
+      "index": 11,
+      "status": "finished",
+      "label": "MISINFO",
+      "cost_usd": 1.131208,
+      "problems": [],
+      "wall_s": 144.6
+    },
+    "v114": {
+      "index": 12,
+      "status": "finished",
+      "label": "CANNOT_RECOGNIZE",
+      "cost_usd": 0.480548,
+      "problems": [],
+      "wall_s": 60.4
+    },
+    "v71": {
+      "index": 13,
+      "status": "finished",
+      "label": "MISINFO",
+      "cost_usd": 1.287503,
+      "problems": [],
+      "wall_s": 125.4
+    },
+    "v88": {
+      "index": 14,
+      "status": "finished",
+      "label": "MISINFO",
+      "cost_usd": 0.569784,
+      "problems": [],
+      "wall_s": 83.7
+    },
+    "v122": {
+      "index": 15,
+      "status": "finished",
+      "label": "MISINFO",
+      "cost_usd": 1.172016,
+      "problems": [],
+      "wall_s": 146.2
+    },
+    "v94": {
+      "index": 16,
+      "status": "finished",
+      "label": "CANNOT_RECOGNIZE",
+      "cost_usd": 0.700771,
+      "problems": [],
+      "wall_s": 64.9
+    },
+    "v78": {
+      "index": 17,
+      "status": "finished",
+      "label": "MISINFO",
+      "cost_usd": 0.745313,
+      "problems": [],
+      "wall_s": 85.4
+    },
+    "v87": {
+      "index": 18,
+      "status": "finished",
+      "label": "NO_MISINFO",
+      "cost_usd": 0.91742,
+      "problems": [],
+      "wall_s": 127.7
+    },
+    "v21": {
+      "index": 19,
+      "status": "finished",
+      "label": "MISINFO",
+      "cost_usd": 1.031432,
+      "problems": [],
+      "wall_s": 143.3
+    }
+  },
+  "stopped": null,
+  "spend": {
+    "cap_usd": 30.0,
+    "spent_usd": 18.112275,
+    "calls": 557,
+    "refused_calls": 0,
+    "stopped_at_cap": false,
+    "by_model": {
+      "claude-sonnet-5-5": 4.91278,
+      "claude-haiku-5-5": 0.045576,
+      "web_search_fees": 0.28,
+      "claude-opus-5-5": 10.237916,
+      "gpt-4o-2024-08-06": 2.636003
+    },
+    "billing_error": null
+  }
+}

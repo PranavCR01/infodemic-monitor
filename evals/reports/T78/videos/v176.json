@@ -1,0 +1,1534 @@
+{
+ "video_id": "v176",
+ "status": "finished",
+ "pipeline": "graph",
+ "fallback_reason": null,
+ "label": "CANNOT_RECOGNIZE",
+ "cost_usd": 0.131034,
+ "latency_ms": 23580,
+ "guarded_calls": 7,
+ "pipeline_version": "graph_v1+unknown+pa02b26ea",
+ "segment_counts_omitted": {
+  "transcript_segments": 11,
+  "ocr_segments": 19,
+  "fused_segments": 11
+ },
+ "model_calls": [
+  {
+   "step": "extract_claims",
+   "provider": "anthropic",
+   "model": "claude-sonnet-5-5",
+   "prompt_version": "extract_v6",
+   "attempts": 1,
+   "fallback_used": false,
+   "fallback_reason": null,
+   "latency_ms": 4035,
+   "input_tokens": 9546,
+   "output_tokens": 634,
+   "reasoning_tokens": 0,
+   "response_model": "claude-sonnet-5-5",
+   "reasoning_effort": null,
+   "cost_usd": 0.025432,
+   "error": null
+  },
+  {
+   "step": "analyze_stance",
+   "provider": "anthropic",
+   "model": "claude-sonnet-5-5",
+   "prompt_version": "stance_v3",
+   "attempts": 1,
+   "fallback_used": false,
+   "fallback_reason": null,
+   "latency_ms": 1446,
+   "input_tokens": 5434,
+   "output_tokens": 176,
+   "reasoning_tokens": 0,
+   "response_model": "claude-sonnet-5-5",
+   "reasoning_effort": null,
+   "cost_usd": 0.012628,
+   "error": null
+  },
+  {
+   "step": "analyze_stance",
+   "provider": "anthropic",
+   "model": "claude-sonnet-5-5",
+   "prompt_version": "stance_v3",
+   "attempts": 1,
+   "fallback_used": false,
+   "fallback_reason": null,
+   "latency_ms": 1595,
+   "input_tokens": 5876,
+   "output_tokens": 251,
+   "reasoning_tokens": 0,
+   "response_model": "claude-sonnet-5-5",
+   "reasoning_effort": null,
+   "cost_usd": 0.014262,
+   "error": null
+  },
+  {
+   "step": "find_study",
+   "provider": "anthropic",
+   "model": "claude-haiku-5-5",
+   "prompt_version": "find_study_v1",
+   "attempts": 1,
+   "fallback_used": false,
+   "fallback_reason": null,
+   "latency_ms": 5289,
+   "input_tokens": 48984,
+   "output_tokens": 832,
+   "reasoning_tokens": 0,
+   "response_model": "claude-haiku-5-5",
+   "reasoning_effort": null,
+   "cost_usd": 0.0053144,
+   "error": null
+  },
+  {
+   "step": "verify_claims",
+   "provider": "anthropic",
+   "model": "claude-opus-5-5",
+   "prompt_version": "verify_v5",
+   "attempts": 1,
+   "fallback_used": false,
+   "fallback_reason": null,
+   "latency_ms": 3969,
+   "input_tokens": 5728,
+   "output_tokens": 466,
+   "reasoning_tokens": 0,
+   "response_model": "claude-opus-5-5",
+   "reasoning_effort": null,
+   "cost_usd": 0.032232,
+   "error": null
+  },
+  {
+   "step": "critique",
+   "provider": "openai",
+   "model": "gpt-4o-2024-08-06",
+   "prompt_version": "critic_v1",
+   "attempts": 1,
+   "fallback_used": false,
+   "fallback_reason": null,
+   "latency_ms": 843,
+   "input_tokens": 1907,
+   "output_tokens": 47,
+   "reasoning_tokens": 0,
+   "response_model": "gpt-4o-2024-08-06",
+   "reasoning_effort": null,
+   "cost_usd": 0.0052375,
+   "error": null
+  },
+  {
+   "step": "judge_explanation",
+   "provider": "anthropic",
+   "model": "claude-sonnet-5-5",
+   "prompt_version": "explain_v2",
+   "attempts": 1,
+   "fallback_used": false,
+   "fallback_reason": null,
+   "latency_ms": 2078,
+   "input_tokens": 2104,
+   "output_tokens": 172,
+   "reasoning_tokens": 0,
+   "response_model": "claude-sonnet-5-5",
+   "reasoning_effort": null,
+   "cost_usd": 0.005928,
+   "error": null
+  }
+ ],
+ "state": {
+  "state_schema_version": "1.0.0",
+  "job_id": "t66-v176",
+  "video_id": "v176",
+  "pipeline_version": "graph_v1+unknown+pa02b26ea",
+  "media_uri": "fusion://t66-v176",
+  "artifacts": [
+   {
+    "kind": "video",
+    "uri": "fusion://t66-v176",
+    "sha256": null
+   }
+  ],
+  "claims": [
+   {
+    "claim_id": "c1",
+    "claim_text": "He gives you a scripture to overcome",
+    "claim_category": "treatment_efficacy",
+    "source_segment_ids": [
+     "t8",
+     "o13"
+    ],
+    "start_seconds": 25.36,
+    "end_seconds": 27.44,
+    "requires_verification": true,
+    "claim_kind": "research_question"
+   }
+  ],
+  "claim_contexts": {
+   "c1": {
+    "claim_id": "c1",
+    "subject": {
+     "text": "scripture, second to Timothy 1 verse 7",
+     "segment_ids": [
+      "t9",
+      "t10"
+     ]
+    },
+    "exposure": null,
+    "amount": null,
+    "population": null,
+    "outcome": {
+     "text": "panic attack / anxiety attack",
+     "segment_ids": [
+      "t1",
+      "t3"
+     ]
+    },
+    "scope": "specific",
+    "dropped": []
+   }
+  },
+  "video_topic": {
+   "text": "Overcoming panic or anxiety attacks with a Bible scripture (2 Timothy 1:7)",
+   "segment_ids": [
+    "t1",
+    "t3",
+    "t8",
+    "t9",
+    "t10"
+   ]
+  },
+  "stance_results": {
+   "c1": {
+    "claim_id": "c1",
+    "stance": "ENDORSES",
+    "stance_segment_ids": [
+     "t8",
+     "t9",
+     "t10",
+     "t11"
+    ],
+    "rationale": "The speaker asserts \"He gives you a scripture to overcome,\" cites 2 Timothy 1:7 as the remedy for anxiety attacks, and urges \"Believe it.\"",
+    "confidence": null,
+    "model": "claude-sonnet-5-5",
+    "prompt_version": "stance_v3"
+   }
+  },
+  "video_frame": {
+   "frame": "promoting",
+   "segment_ids": [
+    "t4",
+    "t5",
+    "t7",
+    "t10",
+    "t11"
+   ],
+   "rationale": "The speaker asserts that anxiety attacks are \"not of God\" and recommends a scripture (2 Timothy 1:7) and belief in it as the remedy, presenting these as true.",
+   "model": "claude-sonnet-5-5",
+   "prompt_version": "stance_v3"
+  },
+  "stance_details": {
+   "c1": {
+    "claim_id": "c1",
+    "framing": "direct",
+    "correction_segment_ids": [],
+    "stance_confidence": "high",
+    "low_confidence": false,
+    "post_check": null
+   }
+  },
+  "claim_roles": {
+   "c1": {
+    "claim_id": "c1",
+    "role": "thesis_or_recommendation",
+    "check_worthy": true,
+    "selected": true,
+    "rank": 1
+   }
+  },
+  "retrieval_queries": {
+   "c1": [
+    "(\"Panic Disorder\"[MeSH Terms] OR \"panic attack\"[tiab])"
+   ]
+  },
+  "retrieved_evidence": {
+   "c1": [
+    {
+     "evidence_id": "ev_38014714",
+     "source": "pubmed",
+     "title": "Pharmacological treatments in panic disorder in adults: a network meta-analysis.",
+     "abstract": "BACKGROUND: A panic attack is a discrete period of fear or anxiety that has a rapid onset and reaches a peak within 10 minutes. The main symptoms involve bodily systems, such as racing heart, chest pain, sweating, shaking, dizziness, flushing, churning stomach, faintness and breathlessness. Other recognised panic attack symptoms involve fearful cognitions, such as the fear of collapse, going mad or dying, and derealisation (the sensation that the world is unreal). Panic disorder is common in the general population with a prevalence of 1% to 4%. The treatment of panic disorder includes psychological and pharmacological interventions, including antidepressants and benzodiazepines.\nOBJECTIVES: To compare, via network meta-analysis, individual drugs (antidepressants and benzodiazepines) or placebo in terms of efficacy and acceptability in the acute treatment of panic disorder, with or without agoraphobia. To rank individual active drugs for panic disorder (antidepressants, benzodiazepines and placebo) according to their effectiveness and acceptability. To rank drug classes for panic disorder (selective serotonin reuptake inhibitors (SSRIs), serotonin-norepinephrine reuptake inhibitors (SNRIs), tricyclic antidepressants (TCAs), mono-amine oxidase inhibitors (MAOIs) and benzodiazepines (BDZs) and placebo) according to their effectiveness and acceptability. To explore heterogeneity and inconsistency between direct and indirect evidence in a network meta-analysis.\nSEARCH METHODS: We searched the Cochrane Common Mental Disorders Specialised Register, CENTRAL, CDSR, MEDLINE, Ovid Embase and PsycINFO to 26 May 2022.\nSELECTION CRITERIA: We included randomised controlled trials (RCTs) of people aged 18 years or older of either sex and any ethnicity with clinically diagnosed panic disorder, with or without agoraphobia. We included trials that compared the effectiveness of antidepressants and benzodiazepines with each other or with a placebo.\nDATA COLLECTION AND ANALYSIS: Two authors independently screened titles/abstracts and full texts, extracted data and assessed risk of bias. We analysed dichotomous data and continuous data as risk ratios (RRs), mean differences (MD) or standardised mean differences (SMD): response to treatment (i.e. substantial improvement from baseline as defined by the original investigators: dichotomous outcome), total number of dropouts due to any reason (as a proxy measure of treatment acceptability: dichotomous outcome), remission (i.e. satisfactory end state as defined by global judgement of the original investigators: dichotomous outcome), panic symptom scales and global judgement (continuous outcome), frequency of panic attacks (as recorded, for example, by a panic diary; continuous outcome), agoraphobia (dichotomous outcome). We assessed the certainty of evidence using threshold analyses.\nMAIN RESULTS: Overall, we included 70 trials in this review. Sample sizes ranged between 5 and 445 participants in each arm, and the total sample size per study ranged from 10 to 1168. Thirty-five studies included sample sizes of over 100 participants. There is evidence from 48 RCTs (N = 10,118) that most medications are more effective in the response outcome than placebo. In particular, diazepam, alprazolam, clonazepam, paroxetine, venlafaxine, clomipramine, fluoxetine and adinazolam showed the strongest effect, with diazepam, alprazolam and clonazepam ranking as the most effective. We found heterogeneity in most of the comparisons, but our threshold analyses suggest that this is unlikely to impact the findings of the network meta-analysis. Results from 64 RCTs (N = 12,310) suggest that most medications are associated with either a reduced or similar risk of dropouts to placebo. Alprazolam and diazepam were associated with a lower dropout rate compared to placebo and were ranked as the most tolerated of all the medications examined. Thirty-two RCTs (N = 8569) were included in the remission outcome. Most medications were more effective than placebo, namely desipramine, fluoxetine, clonazepam, diazepam, fluvoxamine, imipramine, venlafaxine and paroxetine, and their effects were clinically meaningful. Amongst these medications, desipramine and alprazolam were ranked highest. Thirty-five RCTs (N = 8826) are included in the continuous outcome reduction in panic scale scores. Brofaromine, clonazepam and reboxetine had the strongest reductions in panic symptoms compared to placebo, but results were based on either one trial or very small trials. Forty-one RCTs (N = 7853) are included in the frequency of panic attack outcome. Only clonazepam and alprazolam showed a strong reduction in the frequency of panic attacks compared to placebo, and were ranked highest. Twenty-six RCTs (N = 7044) provided data for agoraphobia. The strongest reductions in agoraphobia symptoms were found for citalopram, reboxetine, escitalopram, clomipramine and diazepam, compared to placebo. For the pooled intervention classes, we examined the two primary outcomes (response and dropout). The classes of medication were: SSRIs, SNRIs, TCAs, MAOIs and BDZs. For the response outcome, all classes of medications examined were more effective than placebo. TCAs as a class ranked as the most effective, followed by BDZs and MAOIs. SSRIs as a class ranked fifth on average, while SNRIs were ranked lowest. When we compared classes of medication with each other for the response outcome, we found no difference between classes. Comparisons between MAOIs and TCAs and between BDZs and TCAs also suggested no differences between these medications, but the results were imprecise. For the dropout outcome, BDZs were the only class associated with a lower dropout compared to placebo and were ranked first in terms of tolerability. The other classes did not show any difference in dropouts compared to placebo. In terms of ranking, TCAs are on average second to BDZs, followed by SNRIs, then by SSRIs and lastly by MAOIs. BDZs were associated with lower dropout rates compared to SSRIs, SNRIs and TCAs. The quality of the studies comparing antidepressants with placebo was moderate, while the quality of the studies comparing BDZs with placebo and antidepressants was low.\nAUTHORS' CONCLUSIONS: In terms of efficacy, SSRIs, SNRIs (venlafaxine), TCAs, MAOIs and BDZs may be effective, with little difference between classes. However, it is important to note that the reliability of these findings may be limited due to the overall low quality of the studies, with all having unclear or high risk of bias across multiple domains. Within classes, some differences emerged. For example, amongst the SSRIs paroxetine and fluoxetine seem to have stronger evidence of efficacy than sertraline. Benzodiazepines appear to have a small but significant advantage in terms of tolerability (incidence of dropouts) over other classes.",
+     "pmid": "38014714",
+     "doi": "10.1002/14651858.cd012729.pub3",
+     "document_id": null,
+     "page": null,
+     "publication_year": 2023,
+     "publication_type": [
+      "Systematic Review",
+      "Journal Article",
+      "Research Support, Non-U.S. Gov't",
+      "Network Meta-Analysis"
+     ],
+     "source_url": "https://pubmed.ncbi.nlm.nih.gov/38014714/",
+     "query": "((\"Panic Disorder\"[MeSH Terms] OR \"panic attack\"[tiab])) AND (\"systematic review\"[pt] OR \"meta-analysis\"[pt] OR guideline[pt] OR \"practice guideline\"[pt] OR \"Cochrane Database Syst Rev\"[ta])",
+     "relevance_score": null,
+     "study_type": null,
+     "quality_score": null,
+     "publisher": null,
+     "retrieved_at": null,
+     "snapshot_sha256": null,
+     "journal": "Cochrane Database Syst Rev",
+     "pub_date": "2023-11-28"
+    },
+    {
+     "evidence_id": "ev_25932596",
+     "source": "pubmed",
+     "title": "Efficacy of treatments for anxiety disorders: a meta-analysis.",
+     "abstract": "To our knowledge, no previous meta-analysis has attempted to compare the efficacy of pharmacological, psychological and combined treatments for the three main anxiety disorders (panic disorder, generalized anxiety disorder and social phobia). Pre-post and treated versus control effect sizes (ES) were calculated for all evaluable randomized-controlled studies (n = 234), involving 37,333 patients. Medications were associated with a significantly higher average pre-post ES [Cohen's d = 2.02 (1.90-2.15); 28,051 patients] than psychotherapies [1.22 (1.14-1.30); 6992 patients; P < 0.0001]. ES were 2.25 for serotonin-noradrenaline reuptake inhibitors (n = 23 study arms), 2.15 for benzodiazepines (n = 42), 2.09 for selective serotonin reuptake inhibitors (n = 62) and 1.83 for tricyclic antidepressants (n = 15). ES for psychotherapies were mindfulness therapies, 1.56 (n = 4); relaxation, 1.36 (n = 17); individual cognitive behavioural/exposure therapy (CBT), 1.30 (n = 93); group CBT, 1.22 (n = 18); psychodynamic therapy 1.17 (n = 5); therapies without face-to-face contact (e.g. Internet therapies), 1.11 (n = 34); eye movement desensitization reprocessing, 1.03 (n = 3); and interpersonal therapy 0.78 (n = 4). The ES was 2.12 (n = 16) for CBT/drug combinations. Exercise had an ES of 1.23 (n = 3). For control groups, ES were 1.29 for placebo pills (n = 111), 0.83 for psychological placebos (n = 16) and 0.20 for waitlists (n = 50). In direct comparisons with control groups, all investigated drugs, except for citalopram, opipramol and moclobemide, were significantly more effective than placebo. Individual CBT was more effective than waiting list, psychological placebo and pill placebo. When looking at the average pre-post ES, medications were more effective than psychotherapies. Pre-post ES for psychotherapies did not differ from pill placebos; this finding cannot be explained by heterogeneity, publication bias or allegiance effects. However, the decision on whether to choose psychotherapy, medications or a combination of the two should be left to the patient as drugs may have side effects, interactions and contraindications.",
+     "pmid": "25932596",
+     "doi": "10.1097/yic.0000000000000078",
+     "document_id": null,
+     "page": null,
+     "publication_year": 2015,
+     "publication_type": [
+      "Journal Article",
+      "Meta-Analysis",
+      "Review"
+     ],
+     "source_url": "https://pubmed.ncbi.nlm.nih.gov/25932596/",
+     "query": "((\"Panic Disorder\"[MeSH Terms] OR \"panic attack\"[tiab])) AND (\"systematic review\"[pt] OR \"meta-analysis\"[pt] OR guideline[pt] OR \"practice guideline\"[pt] OR \"Cochrane Database Syst Rev\"[ta])",
+     "relevance_score": null,
+     "study_type": null,
+     "quality_score": null,
+     "publisher": null,
+     "retrieved_at": null,
+     "snapshot_sha256": null,
+     "journal": "Int Clin Psychopharmacol",
+     "pub_date": "2015-07"
+    },
+    {
+     "evidence_id": "ev_39180929",
+     "source": "pubmed",
+     "title": "The cognitive theory of panic disorder: A systematic narrative review.",
+     "abstract": "BACKGROUND: The cognitive theory of panic disorder proposes that individuals with panic disorder have a relatively enduring tendency to catastrophically misinterpret bodily sensations resulting in panic attacks.\nAIMS: We investigated whether the evidence is consistent with the theory and its predictions, if updates are required and sought to identify future research considerations.\nMETHODS: We searched Scopus, Web of Science, PsycInfo, EMBASE, MEDLINE and CINAHL (1986 to July 2024). Inclusion criteria were studies collecting quantitative data derived from panic disorder patients, testing one of the predictions and using appropriate outcome measures. Exclusion criteria were non-English language publications, all participants under the age of 18 and studies that were not published in a peer-reviewed journal. Quality was assessed using 'QualSyst' and synthesis was based on each prediction tested. PROPSERO registration #CRD42022332211.\nRESULTS: 53 studies were identified amongst 49 publications. There was substantial evidence for all predictions. Three studies did not support the prediction tested and none were inconsistent.\nLIMITATIONS: Most studies were 'medium' in quality and were predominately from female samples.\nCONCLUSIONS: Findings are consistent with the theory and its predictions. Higher quality research is needed and implications for future research are discussed.",
+     "pmid": "39180929",
+     "doi": "10.1016/j.cpr.2024.102483",
+     "document_id": null,
+     "page": null,
+     "publication_year": 2024,
+     "publication_type": [
+      "Journal Article",
+      "Systematic Review"
+     ],
+     "source_url": "https://pubmed.ncbi.nlm.nih.gov/39180929/",
+     "query": "((\"Panic Disorder\"[MeSH Terms] OR \"panic attack\"[tiab])) AND (\"systematic review\"[pt] OR \"meta-analysis\"[pt] OR guideline[pt] OR \"practice guideline\"[pt] OR \"Cochrane Database Syst Rev\"[ta])",
+     "relevance_score": null,
+     "study_type": null,
+     "quality_score": null,
+     "publisher": null,
+     "retrieved_at": null,
+     "snapshot_sha256": null,
+     "journal": "Clin Psychol Rev",
+     "pub_date": "2024-08-13"
+    },
+    {
+     "evidence_id": "ev_30287083",
+     "source": "pubmed",
+     "title": "Virtual reality exposure therapy for anxiety and related disorders: A meta-analysis of randomized controlled trials.",
+     "abstract": "Trials of virtual reality exposure therapy (VRET) for anxiety-related disorders have proliferated in number and diversity since our previous meta-analysis that examined 13 total trials, most of which were for specific phobias (Powers & Emmelkamp, 2008). Since then, new trials have compared VRET to more diverse anxiety and related disorders including social anxiety disorder (SAD), posttraumatic stress disorder (PTSD), and panic disorder (PD) with and without agoraphobia. With the availability of this data, it is imperative to re-examine the efficacy of VRET for anxiety. A literature search for randomized controlled trials of VRET versus control or in vivo exposure yielded 30 studies with 1057 participants. Fourteen studies tested VRET for specific phobias, 8 for SAD or performance anxiety, 5 for PTSD, and 3 for PD. A random effects analysis estimated a large effect size for VRET versus waitlist (g = 0.90) and a medium to large effect size for VRET versus psychological placebo conditions (g = 0.78). A comparison of VRET and in vivo conditions did not show significantly different effect sizes (g = -0.07). These findings were relatively consistent across disorders. A meta-regression analysis revealed that larger sample sizes were associated with lower effect sizes in VRET versus control comparisons (\u03b2 = -0.007, p < 0.05). These results indicate that VRET is an effective and equal medium for exposure therapy.",
+     "pmid": "30287083",
+     "doi": "10.1016/j.janxdis.2018.08.003",
+     "document_id": null,
+     "page": null,
+     "publication_year": 2019,
+     "publication_type": [
+      "Journal Article",
+      "Meta-Analysis"
+     ],
+     "source_url": "https://pubmed.ncbi.nlm.nih.gov/30287083/",
+     "query": "((\"Panic Disorder\"[MeSH Terms] OR \"panic attack\"[tiab])) AND (\"systematic review\"[pt] OR \"meta-analysis\"[pt] OR guideline[pt] OR \"practice guideline\"[pt] OR \"Cochrane Database Syst Rev\"[ta])",
+     "relevance_score": null,
+     "study_type": null,
+     "quality_score": null,
+     "publisher": null,
+     "retrieved_at": null,
+     "snapshot_sha256": null,
+     "journal": "J Anxiety Disord",
+     "pub_date": "2019-01"
+    },
+    {
+     "evidence_id": "ev_39271062",
+     "source": "pubmed",
+     "title": "Beta-blockers for the treatment of anxiety disorders: A systematic review and meta-analysis.",
+     "abstract": "BACKGROUND: Beta-blocker prescriptions for patients with anxiety increased substantially between 2003 and 2018, yet there is no clinical guidance concerning their use. A previous review of propranolol - a beta-blocker - in the treatment of anxiety concluded there was insufficient evidence to support its use. Additional data have been published in the eight years since that review including some evidence for other beta-blockers. We aimed to synthesise all available data on the effectiveness of beta-blockers in the treatment of anxiety disorders in adults.\nMETHODS: We searched Medline, Embase, PsycINFO, Web of Science, and Trial Registries (September 2023), including randomised controlled trials (RCT), non-randomised control group comparative studies and cross-over trials reporting self- or clinician-reported anxiety symptoms. Study quality was assessed using Cochrane's Risk of Bias tool, with meta-analyses conducted by comparator group using random-effects models.\nRESULTS: Searches produced 3068 records, with 10 studies included, of which five were included in meta-analyses (n = 179). There was no evidence for a beneficial effect of beta-blockers compared with either placebo or benzodiazepines in patients with social phobia or panic disorder with/without agoraphobia (p-value for all meta-analyses \u22650.54).\nLIMITATIONS: Many of the included studies had small sample sizes, missing data and high or unclear risk of bias.\nCONCLUSION: Beta-blockers are increasingly prescribed for anxiety, yet there is a lack of robust evidence of effectiveness. There is a need to understand when and why practitioners are using these drugs, and to undertake a large RCT to provide definitive evidence of whether beta-blockers are an effective and safe treatment for anxiety.",
+     "pmid": "39271062",
+     "doi": "10.1016/j.jad.2024.09.068",
+     "document_id": null,
+     "page": null,
+     "publication_year": 2025,
+     "publication_type": [
+      "Journal Article",
+      "Meta-Analysis",
+      "Systematic Review"
+     ],
+     "source_url": "https://pubmed.ncbi.nlm.nih.gov/39271062/",
+     "query": "((\"Panic Disorder\"[MeSH Terms] OR \"panic attack\"[tiab])) AND (\"systematic review\"[pt] OR \"meta-analysis\"[pt] OR guideline[pt] OR \"practice guideline\"[pt] OR \"Cochrane Database Syst Rev\"[ta])",
+     "relevance_score": null,
+     "study_type": null,
+     "quality_score": null,
+     "publisher": null,
+     "retrieved_at": null,
+     "snapshot_sha256": null,
+     "journal": "J Affect Disord",
+     "pub_date": "2025-01-01"
+    },
+    {
+     "evidence_id": "ev_11578982",
+     "source": "pubmed",
+     "title": "A review and meta-analysis of the genetic epidemiology of anxiety disorders.",
+     "abstract": "OBJECTIVE: The authors conducted meta-analyses of data from family and twin studies of panic disorder, generalized anxiety disorder, phobias, and obsessive-compulsive disorder (OCD) to explore the roles of genetic and environmental factors in their etiology.\nMETHOD: MEDLINE searches were performed to identify potential primary studies of these disorders. Data from studies that met inclusion criteria were incorporated into meta-analyses that estimated summary statistics of aggregate familial risk and heritability for each disorder.\nRESULTS: For family studies, odds ratios predicting association of illness in first-degree relatives with affection status of the proband (disorder present or absent) were homogeneous across studies for all disorders. The calculated summary odds ratios ranged from 4 to 6, depending on the disorder. Only for panic disorder and generalized anxiety disorder could the authors identify more than one large-scale twin study for meta-analysis. These yielded heritabilities of 0.43 for panic disorder and 0.32 for generalized anxiety disorder. For panic disorder, the remaining variance in liability could be attributed primarily to nonshared environment. For generalized anxiety disorder, this was true for men, but for women, a potentially significant role for common familial environment was also seen.\nCONCLUSIONS: Panic disorder, generalized anxiety disorder, phobias, and OCD all have significant familial aggregation. For panic disorder, generalized anxiety disorder, and probably phobias, genes largely explain this familial aggregation; the role of family environment in generalized anxiety disorder is uncertain. The role of nonshared environmental experience is significant, underscoring the importance of identifying putative environmental risk factors that predispose individuals to anxiety.",
+     "pmid": "11578982",
+     "doi": "10.1176/appi.ajp.158.10.1568",
+     "document_id": null,
+     "page": null,
+     "publication_year": 2001,
+     "publication_type": [
+      "Journal Article",
+      "Meta-Analysis",
+      "Research Support, U.S. Gov't, P.H.S."
+     ],
+     "source_url": "https://pubmed.ncbi.nlm.nih.gov/11578982/",
+     "query": "((\"Panic Disorder\"[MeSH Terms] OR \"panic attack\"[tiab])) AND (\"systematic review\"[pt] OR \"meta-analysis\"[pt] OR guideline[pt] OR \"practice guideline\"[pt] OR \"Cochrane Database Syst Rev\"[ta])",
+     "relevance_score": null,
+     "study_type": null,
+     "quality_score": null,
+     "publisher": null,
+     "retrieved_at": null,
+     "snapshot_sha256": null,
+     "journal": "Am J Psychiatry",
+     "pub_date": "2001-10"
+    },
+    {
+     "evidence_id": "ev_31839417",
+     "source": "pubmed",
+     "title": "Modifiable risk and protective factors for anxiety disorders among adults: A systematic review.",
+     "abstract": "Anxiety disorders are highly prevalent in the general population and associated with high rates of impairment and disability. This burden highlights the need to identify risk factors that individuals can modify without professional intervention. A systematic review was conducted to identify studies that examined modifiable risk and protective factors for anxiety disorders among adults in the general population. Searches were conducted in PubMed, PsycINFO and MEDLINE using medical subject headings and text words related to risk factors, protective factors, and each anxiety disorder. Screening, data extraction, and quality assessment were performed by three study authors. Modifiable risk and protective factors from 19 studies across seven countries were identified. Risk factors identified included cigarette smoking, alcohol use, cannabis use, negative appraisals of life events, avoidance, and occupational factors. Protective factors included social support, coping, and physical activity. Cigarette smoking was the most studied risk factor. Support was found for cigarette smoking as a risk factor for agoraphobia and panic disorder. Mixed results were found for generalized anxiety disorder and specific phobia. Across disorders, smoking frequency was associated with greater risk. Results indicate an important gap in the literature in that few studies have examined modifiable risk factors for anxiety disorders.",
+     "pmid": "31839417",
+     "doi": "10.1016/j.psychres.2019.112705",
+     "document_id": null,
+     "page": null,
+     "publication_year": 2020,
+     "publication_type": [
+      "Journal Article",
+      "Systematic Review"
+     ],
+     "source_url": "https://pubmed.ncbi.nlm.nih.gov/31839417/",
+     "query": "((\"Panic Disorder\"[MeSH Terms] OR \"panic attack\"[tiab])) AND (\"systematic review\"[pt] OR \"meta-analysis\"[pt] OR guideline[pt] OR \"practice guideline\"[pt] OR \"Cochrane Database Syst Rev\"[ta])",
+     "relevance_score": null,
+     "study_type": null,
+     "quality_score": null,
+     "publisher": null,
+     "retrieved_at": null,
+     "snapshot_sha256": null,
+     "journal": "Psychiatry Res",
+     "pub_date": "2020-03"
+    },
+    {
+     "evidence_id": "ev_35340102",
+     "source": "pubmed",
+     "title": "Heart rate variability in patients with anxiety disorders: A systematic review and meta-analysis.",
+     "abstract": "AIMS: Patients with anxiety disorders (AD) have been found to have lower heart rate variability (HRV) than healthy individuals in some studies, but this was inconsistent. Furthermore, the influence of distinct diagnoses, study design, and demographic factors on the results was not comprehensively examined.\nMETHODS: We gathered studies comparing HRV in patients with AD and in healthy controls. The parasympathetic activity in the hierarchical order principle was adopted in the main analysis. We adopted the random effects model to calculate the standardized mean difference.\nRESULTS: Of the 7805 screened studies, 99 were included in the quantitative analysis, with a total of 4897 AD patients and 5559 controls finally entered the meta-analysis. AD patients had a significantly lower resting-state HRV for parasympathetic activity compared to control (Hedges' g = -0.3897). For the diagnostic subgroup analysis relative to the controls, resting-state HRV was significantly lower in post-traumatic stress disorder, panic disorder, generalized anxiety disorder, and social anxiety disorder patients. HRV reactivity (all reactivity data, data on physiological challenge, and psychological challenge) did not show significant inter-group differences between AD patients and healthy subjects.\nCONCLUSIONS: The results supported that patients with AD had significantly lower resting-state HRV than the healthy population, but no alterations were found for HRV reactivity.",
+     "pmid": "35340102",
+     "doi": "10.1111/pcn.13356",
+     "document_id": null,
+     "page": null,
+     "publication_year": 2022,
+     "publication_type": [
+      "Journal Article",
+      "Meta-Analysis",
+      "Systematic Review"
+     ],
+     "source_url": "https://pubmed.ncbi.nlm.nih.gov/35340102/",
+     "query": "((\"Panic Disorder\"[MeSH Terms] OR \"panic attack\"[tiab])) AND (\"systematic review\"[pt] OR \"meta-analysis\"[pt] OR guideline[pt] OR \"practice guideline\"[pt] OR \"Cochrane Database Syst Rev\"[ta])",
+     "relevance_score": null,
+     "study_type": null,
+     "quality_score": null,
+     "publisher": null,
+     "retrieved_at": null,
+     "snapshot_sha256": null,
+     "journal": "Psychiatry Clin Neurosci",
+     "pub_date": "2022-04-27"
+    },
+    {
+     "evidence_id": "ev_35045991",
+     "source": "pubmed",
+     "title": "Drug treatment for panic disorder with or without agoraphobia: systematic review and network meta-analysis of randomised controlled trials.",
+     "abstract": "OBJECTIVE: To identify drug classes and individual selective serotonin reuptake inhibitors (SSRIs) with high rates of remission and low risk of adverse events in the treatment of panic disorder with or without agoraphobia.\nDESIGN: Systematic review and network meta-analysis.\nDATA SOURCES: Embase, Medline, and ClinicalTrials.gov from inception to 17 June 2021.\nELIGIBILITY CRITERIA FOR STUDY SELECTION: Randomised controlled trials that included adults aged \u226518 years with a diagnosis of panic disorder, compared drugs used to treat the panic disorder, and measured the outcomes of interest, including remissions, dropouts, and adverse events.\nMETHODS: Risk of bias in the included studies was assessed using the revised Cochrane risk of bias tool for randomised trials. Direct meta-analyses were performed using random effects models. A two stage network meta-analysis with surface under the cumulative ranking curve (SUCRA) was used to estimate the comparative efficacy of drug classes and individual SSRIs.\nRESULTS: 87 studies including a total of 12 800 participants and 12 drug classes were eligible for inclusion. Almost all the studies (86/87) had some concern or were at high risk of bias. Network meta-analysis of remission with consistent results indicated that tricyclic antidepressants, benzodiazepines, monoamine oxidase inhibitors, SSRIs, and serotonin-noradrenaline reuptake inhibitors (SNRIs) were associated with significantly higher remission rates than placebo, with risk ratios of 1.39 (95% confidence interval 1.26 to 1.54), 1.47 (1.36 to 1.60), 1.30 (1.00 to 1.69), 1.38 (1.26 to 1.50), and 1.27 (1.12 to 1.45), respectively. SUCRAs identified benzodiazepines (84.5%, mean rank=2.4), tricyclic antidepressants (68.7%, 3.8), and SSRIs (66.4%, 4.0) as the top three best treatments for remission. However, tricyclic antidepressants, benzodiazepines, and SSRIs were also significantly associated with increased risk of adverse events compared with placebo, with risk ratios of 1.79 (1.47 to 2.19), 1.76 (1.50 to 2.06), and 1.19 (1.01 to 1.41), respectively. Consistency assumption of adverse events was upheld but could still be present on removal of studies with high percentages of women participants and those with agoraphobia. A SUCRA cluster ranking plot considering both remission and adverse events among all drug classes indicated that SSRIs were associated with high remission and low risk of adverse events. Among individual SSRIs, sertraline and escitalopram provided high remission with an acceptable risk of adverse events.\nCONCLUSION: The findings suggest that SSRIs provide high rates of remission with low risk of adverse events for the treatment of panic disorder. Among SSRIs, sertraline and escitalopram were associated with high remission and low risk of adverse events. The findings were, however, based on studies of moderate to very low certainty levels of evidence, mostly as a result of within study bias, inconsistency, and imprecision of the findings reported.\nSYSTEMATIC REVIEW REGISTRATION: PROSPERO CRD42020180638.",
+     "pmid": "35045991",
+     "doi": "10.1136/bmj-2021-066084",
+     "document_id": null,
+     "page": null,
+     "publication_year": 2022,
+     "publication_type": [
+      "Journal Article",
+      "Systematic Review",
+      "Network Meta-Analysis"
+     ],
+     "source_url": "https://pubmed.ncbi.nlm.nih.gov/35045991/",
+     "query": "((\"Panic Disorder\"[MeSH Terms] OR \"panic attack\"[tiab])) AND (\"systematic review\"[pt] OR \"meta-analysis\"[pt] OR guideline[pt] OR \"practice guideline\"[pt] OR \"Cochrane Database Syst Rev\"[ta])",
+     "relevance_score": null,
+     "study_type": null,
+     "quality_score": null,
+     "publisher": null,
+     "retrieved_at": null,
+     "snapshot_sha256": null,
+     "journal": "BMJ",
+     "pub_date": "2022-01-19"
+    },
+    {
+     "evidence_id": "ev_35049483",
+     "source": "pubmed",
+     "title": "Comparative efficacy and acceptability of psychotherapies for panic disorder with or without agoraphobia: systematic review and network meta-analysis of randomised controlled trials.",
+     "abstract": "BACKGROUND: Psychotherapies are the treatment of choice for panic disorder, but which should be considered as first-line treatment is yet to be substantiated by evidence.\nAIMS: To examine the most effective and accepted psychotherapy for the acute phase of panic disorder with or without agoraphobia via a network meta-analysis.\nMETHOD: We conducted a systematic review and network meta-analysis of randomised controlled trials (RCTs) to examine the most effective and accepted psychotherapy for the acute phase of panic disorder. We searched MEDLINE, Embase, PsycInfo and CENTRAL, from inception to 1 Jan 2021 for RCTs. Cochrane and PRISMA guidelines were used. Pairwise and network meta-analyses were conducted using a random-effects model. Confidence in the evidence was assessed using Confidence in Network Meta-Analysis (CINeMA). The protocol was published in a peer-reviewed journal and in PROSPERO (CRD42020206258).\nRESULTS: We included 136 RCTs in the systematic review. Taking into consideration efficacy (7352 participants), acceptability (6862 participants) and the CINeMA confidence in evidence appraisal, the best interventions in comparison with treatment as usual (TAU) were cognitive-behavioural therapy (CBT) (for efficacy: standardised mean differences s.m.d. = -0.67, 95% CI -0.95 to -0.39; CINeMA: moderate; for acceptability: relative risk RR = 1.21, 95% CI -0.94 to 1.56; CINeMA: moderate) and short-term psychodynamic therapy (for efficacy: s.m.d. = -0.61, 95% CI -1.15 to -0.07; CINeMA: low; for acceptability: RR = 0.92, 95% CI 0.54-1.54; CINeMA: moderate). After removing RCTs at high risk of bias only CBT remained more efficacious than TAU.\nCONCLUSIONS: CBT and short-term psychodynamic therapy are reasonable first-line choices. Studies with high risk of bias tend to inflate the overall efficacy of treatments. Results from this systematic review and network meta-analysis should inform clinicians and guidelines.",
+     "pmid": "35049483",
+     "doi": "10.1192/bjp.2021.148",
+     "document_id": null,
+     "page": null,
+     "publication_year": 2022,
+     "publication_type": [
+      "Journal Article",
+      "Network Meta-Analysis",
+      "Systematic Review"
+     ],
+     "source_url": "https://pubmed.ncbi.nlm.nih.gov/35049483/",
+     "query": "((\"Panic Disorder\"[MeSH Terms] OR \"panic attack\"[tiab])) AND (\"systematic review\"[pt] OR \"meta-analysis\"[pt] OR guideline[pt] OR \"practice guideline\"[pt] OR \"Cochrane Database Syst Rev\"[ta])",
+     "relevance_score": null,
+     "study_type": null,
+     "quality_score": null,
+     "publisher": null,
+     "retrieved_at": null,
+     "snapshot_sha256": null,
+     "journal": "Br J Psychiatry",
+     "pub_date": "2022-09"
+    },
+    {
+     "evidence_id": "ev_19445787",
+     "source": "pubmed",
+     "title": "Panic disorder.",
+     "abstract": "INTRODUCTION: Panic disorder occurs in up to 3% of the adult population at some time, and is associated with other psychiatric and personality disorders, and with drug and alcohol abuse. The risk of suicide and attempted suicide has been found to be higher in people with panic disorder than in people with other psychiatric illness, including depression.\nMETHODS AND OUTCOMES: We conducted a systematic review and aimed to answer the following clinical questions: What are the effects of non-drug treatments for panic disorder? What are the effects of drug treatments for panic disorder? What are the effects of combined drug and psychological treatments for panic disorder? We searched: Medline, Embase, The Cochrane Library, and other important databases up to June 2007 (Clinical Evidence reviews are updated periodically, please check our website for the most up-to-date version of this review). We included harms alerts from relevant organisations such as the US Food and Drug Administration (FDA) and the UK Medicines and Healthcare products Regulatory Agency (MHRA).\nRESULTS: We found 36 systematic reviews, RCTs, or observational studies that met our inclusion criteria. We performed a GRADE evaluation of the quality of evidence for interventions.\nCONCLUSIONS: In this systematic review we present information relating to the effectiveness and safety of the following interventions: applied relaxation, benzodiazepines, breathing retraining, brief dynamic psychotherapy, buspirone, client-centred therapy, cognitive behavioural therapy (CBT) (alone or plus drug treatments), cognitive restructuring, couple therapy, exposure (external or interoceptive), insight-orientated therapy, monoamine oxidase inhibitors (MAOIs), psychoeducation, selective serotonin reuptake inhibitors (SSRIs), self-help, and tricyclic antidepressants (imipramine).",
+     "pmid": "19445787",
+     "doi": null,
+     "document_id": null,
+     "page": null,
+     "publication_year": 2008,
+     "publication_type": [
+      "Journal Article",
+      "Systematic Review"
+     ],
+     "source_url": "https://pubmed.ncbi.nlm.nih.gov/19445787/",
+     "query": "((\"Panic Disorder\"[MeSH Terms] OR \"panic attack\"[tiab])) AND (\"systematic review\"[pt] OR \"meta-analysis\"[pt] OR guideline[pt] OR \"practice guideline\"[pt] OR \"Cochrane Database Syst Rev\"[ta])",
+     "relevance_score": null,
+     "study_type": null,
+     "quality_score": null,
+     "publisher": null,
+     "retrieved_at": null,
+     "snapshot_sha256": null,
+     "journal": "BMJ Clin Evid",
+     "pub_date": "2008-12-16"
+    },
+    {
+     "evidence_id": "ev_34871964",
+     "source": "pubmed",
+     "title": "Effects of caffeine on anxiety and panic attacks in patients with panic disorder: A systematic review and meta-analysis.",
+     "abstract": "BACKGROUND: Caffeine has been purported to have anxiogenic and panicogenic properties, specifically salient in patients with panic disorder (PD). However, compilations of the magnitude of the effect of caffeine on anxiety and panic attacks are lacking and potential dose-response relationships have not been examined.\nOBJECTIVES: In the present systematic review and meta-analysis, we aimed to examine the acute effects of placebo-controlled caffeine challenge on occurrence of panic attacks and subjective anxiety in patients with PD and healthy controls (HC), including dose-response relationships.\nMETHODS: Systematic searches were performed in six databases. We included blinded placebo-controlled studies of acute caffeine challenge on panic attacks and/or subjective anxiety in adult patients with PD.\nRESULTS: Of the 1893 identified articles, ten met our inclusion criteria. The 9 studies investigating panic attacks included 237 patients, of which 51.1% had a panic attack following caffeine, but none after placebo. Six of these studies compared 128 patients with 115 healthy controls (HC), finding that patients (53.9%) were more vulnerable than HC (1.7%) for panic attacks following caffeine (log RR: 3.47; 95% CI 2.06-4.87). Six studies investigated subjective anxiety in 121 patients and 111 HC following caffeine, with an overall effect indicating increased sensitivity to the anxiogenic effects of caffeine in the patient group (Hedges' g = 1.02 [95% CI: 0.09-1.96]). The restricted range of caffeine employed [400-750 mg] and few studies (3) not using 480 mg prevented any meaningful analysis of a dose-response relationship.\nLIMITATIONS: Of the ten studies included, only 2 reported anxiety data for the placebo condition, precluding a proper meta-analysis comparing anxiogenic effects of caffeine and placebo. The restricted dose range used prevented assessment of dose-response relationships.\nCONCLUSIONS: The results confirm that caffeine at doses roughly equivalent to 5 cups of coffee induces panic attacks in a large proportion of PD patients and highly discriminates this population from healthy adults. Caffeine also increases anxiety in PD patients as well as among healthy adults at these doses although the exact relationship between caffeine-induced anxiety and panic attacks remains uncertain. The results suggest that caffeine targets important mechanisms related to the pathophysiology of PD.\nIMPLICATIONS: Future studies should employ a wider range of caffeine doses and investigate contributions of biological and psychological mechanisms underlying the anxiogenic and panicogenic effects of caffeine. In the clinic, patients with PD should be informed about the panicogenic and anxiogenic effects of caffeine, with the caveat that little is known regarding smaller doses than 480 mg. Registration. PROSPERO (www.crd.york.ac.uk/prospero) registration number CRD42019120220.",
+     "pmid": "34871964",
+     "doi": "10.1016/j.genhosppsych.2021.11.005",
+     "document_id": null,
+     "page": null,
+     "publication_year": 2022,
+     "publication_type": [
+      "Journal Article",
+      "Meta-Analysis",
+      "Research Support, Non-U.S. Gov't",
+      "Systematic Review"
+     ],
+     "source_url": "https://pubmed.ncbi.nlm.nih.gov/34871964/",
+     "query": "((\"Panic Disorder\"[MeSH Terms] OR \"panic attack\"[tiab])) AND (\"systematic review\"[pt] OR \"meta-analysis\"[pt] OR guideline[pt] OR \"practice guideline\"[pt] OR \"Cochrane Database Syst Rev\"[ta])",
+     "relevance_score": null,
+     "study_type": null,
+     "quality_score": null,
+     "publisher": null,
+     "retrieved_at": null,
+     "snapshot_sha256": null,
+     "journal": "Gen Hosp Psychiatry",
+     "pub_date": "2022"
+    },
+    {
+     "evidence_id": "ev_37190775",
+     "source": "pubmed",
+     "title": "Familial traits of bipolar disorder: A systematic review and meta-analysis.",
+     "abstract": "BACKGROUND: Genetic studies of bipolar disorder (BD) have shown varied results, which is in part because of the heterogeneity of the disorder. Identifying clinical phenotypes of BD could reduce variability and benefit research. Since BD has a robust genetic component, studies can investigate clinical traits that cluster in families to identify phenotypes with a probable genetic basis.\nMETHODS: We conducted a systematic review of the current literature on familial clinical traits of BD. Text screening and data extraction were performed independently by two reviewers, and random effects meta-analysis was used.\nRESULTS: Of 1117 unique records, 16 studies met inclusion criteria. These studies indicated 14 potentially familial traits of BD: age of onset (OR: 4.50; 95% CI: [3.25, 6.22]), bipolar type (OR: 2.05 [1.50, 2.79]), lithium response (OR: 3.71 [1.28, 10.82]), polarity at onset (OR: 1.17 [1.03, 1.34]), psychotic features (OR: 2.20 [1.51, 3.20]), mood-incongruent psychosis (OR: 2.52 [1.66, 3.83]), puerperal psychosis (OR: 6.54 [2.55, 16.77]), rapid cycling (OR: 4.95 [0.96, 25.40]), suicide attempt (OR: 1.04 [0.65, 1.67]), alcoholism (OR: 1.53 [1.09, 2.16]), obsessive-compulsive disorder (OR: 3.10 [1.31; 7.09]), panic disorder (OR: 2.69 [1.12; 6.48]), social anxiety disorder (OR: 1.00 [0.39, 2.55]), and specific phobia (OR: 1.94 [0.95; 3.96]). For most traits, tests of heterogeneity were significant and publication bias was likely.\nCONCLUSION: The results of our review and meta-analysis highlight the lack of studies investigating familial clinical traits of BD, despite the need to address heterogeneity. The large degree of variability between studies must be reduced for future research.",
+     "pmid": "37190775",
+     "doi": "10.1111/acps.13569",
+     "document_id": null,
+     "page": null,
+     "publication_year": 2023,
+     "publication_type": [
+      "Meta-Analysis",
+      "Systematic Review",
+      "Journal Article",
+      "Research Support, Non-U.S. Gov't"
+     ],
+     "source_url": "https://pubmed.ncbi.nlm.nih.gov/37190775/",
+     "query": "((\"Panic Disorder\"[MeSH Terms] OR \"panic attack\"[tiab])) AND (\"systematic review\"[pt] OR \"meta-analysis\"[pt] OR guideline[pt] OR \"practice guideline\"[pt] OR \"Cochrane Database Syst Rev\"[ta])",
+     "relevance_score": null,
+     "study_type": null,
+     "quality_score": null,
+     "publisher": null,
+     "retrieved_at": null,
+     "snapshot_sha256": null,
+     "journal": "Acta Psychiatr Scand",
+     "pub_date": "2023-05-15"
+    },
+    {
+     "evidence_id": "ev_39025836",
+     "source": "pubmed",
+     "title": "Neurochemical and genetic factors in panic disorder: a systematic review.",
+     "abstract": "This systematic review addresses the complex nature of Panic Disorder (PD), characterized by recurrent episodes of acute fear, with a focus on updating and consolidating knowledge regarding neurochemical, genetic, and epigenetic factors associated with PD. Utilizing the PRISMA methodology, 33 original peer-reviewed studies were identified, comprising 6 studies related to human neurochemicals, 10 related to human genetic or epigenetic alterations, and 17 animal studies. The review reveals patterns of altered expression in various biological systems, including neurotransmission, the Hypothalamic-Pituitary-Adrenal (HPA) axis, neuroplasticity, and genetic and epigenetic factors leading to neuroanatomical modifications. Noteworthy findings include lower receptor binding of GABAA and serotonin neurotransmitters in the amygdala. The involvement of orexin (ORX) neurons in the dorsomedial/perifornical region in triggering panic reactions is highlighted, with systemic ORX-1 receptor antagonists blocking panic responses. Elevated Interleukin 6 and leptin levels in PD patients suggest potential connections between stress-induced inflammatory changes and PD. Brain-derived neurotrophic factor (BDNF) and tyrosine receptor kinase B (TrkB) signaling are implicated in panic-like responses, particularly in the dorsal periaqueductal gray (dPAG), where BDNF's panicolytic-like effects operate through GABAA-dependent mechanisms. GABAergic neurons' inhibitory influence on dorsomedial and posterior hypothalamus nuclei is identified, potentially reducing the excitability of neurons involved in panic-like responses. The dorsomedial hypothalamus (DMH) is highlighted as a specific hypothalamic nucleus relevant to the genesis and maintenance of panic disorder. Altered brain lactate and glutamate concentrations, along with identified genetic polymorphisms linked to PD, further contribute to the intricate neurochemical landscape associated with the disorder. The review underscores the potential impact of neurochemical, genetic, and epigenetic factors on the development and expression of PD. The comprehensive insights provided by this systematic review contribute to advancing our understanding of the multifaceted nature of Panic Disorder and pave the way for targeted therapeutic strategies.",
+     "pmid": "39025836",
+     "doi": "10.1038/s41398-024-02966-0",
+     "document_id": null,
+     "page": null,
+     "publication_year": 2024,
+     "publication_type": [
+      "Journal Article",
+      "Systematic Review"
+     ],
+     "source_url": "https://pubmed.ncbi.nlm.nih.gov/39025836/",
+     "query": "((\"Panic Disorder\"[MeSH Terms] OR \"panic attack\"[tiab])) AND (\"systematic review\"[pt] OR \"meta-analysis\"[pt] OR guideline[pt] OR \"practice guideline\"[pt] OR \"Cochrane Database Syst Rev\"[ta])",
+     "relevance_score": null,
+     "study_type": null,
+     "quality_score": null,
+     "publisher": null,
+     "retrieved_at": null,
+     "snapshot_sha256": null,
+     "journal": "Transl Psychiatry",
+     "pub_date": "2024-07-18"
+    },
+    {
+     "evidence_id": "ev_41384511",
+     "source": "pubmed",
+     "title": "Beck Anxiety Inventory (BAI) for detecting anxiety disorders in adults.",
+     "abstract": "BACKGROUND: Despite being highly prevalent mental health conditions, anxiety disorders frequently go undiagnosed. The Beck Anxiety Inventory (BAI) is a widely used self-report scale for measuring the severity of anxiety, which has also been used for anxiety screening.\nOBJECTIVES: To assess the test accuracy of the Beck Anxiety Inventory (BAI) in adults against structured or semi-structured diagnostic interviews for the following target conditions: any anxiety disorder (AAD), generalised anxiety disorder (GAD), and panic disorder (PD).\nSECONDARY OBJECTIVES: - To explore sources of heterogeneity according to setting, the prevalence of anxiety disorders, the reference standard and the risk of bias. - To investigate how test accuracy changes with the test threshold.\nSEARCH METHODS: We searched Embase, MEDLINE, PubMed-not-MEDLINE subset and PsycINFO from 1990 to 12 July 2024. We checked the reference lists of included studies and review articles. We searched for errata or retractions of included studies via PubMed or Embase. We also checked relevant journal publishers' websites and conducted a search on the Retraction Watch database (retractiondatabase.org).\nSELECTION CRITERIA: Studies that included adults presenting with reasons unrelated to mental distress were eligible for this review. These studies involved the administration of the BAI alongside structured or semi-structured diagnostic interviews, allowing for the generation of 2 x 2 tables. We excluded case-control studies and studies with a time gap exceeding four weeks between administering the index test and the reference standard.\nDATA COLLECTION AND ANALYSIS: At least two reviewers independently decided on the eligibility of the articles, extracted the data and assessed the methodological quality of the included studies using the Quality Assessment of Diagnostic Accuracy Studies (QUADAS-2) tool. For each target condition, we present the sensitivity and specificity of each study along with 95% confidence intervals (CIs). We used the multiple thresholds model to obtain the summary test accuracy estimates of all available cut-offs.\nMAIN RESULTS: We identified 14 studies encompassing data from 6232 participants that were available for the analyses. Ten studies contributed to the analysis of the BAI for detecting AAD, eight for GAD, and four for PD. The median prevalence of AAD, GAD and PD was 0.27, 0.12 and 0.10, respectively. Nine studies were conducted in diverse specialised clinical settings, two in non-clinical, and three in mixed settings. A considerable number of studies showed a high or unclear risk of bias in the domains of patient selection (n = 7), index test (n = 8) and flow and timing (n = 8). A major applicability concern was the presence of prediagnosed anxiety prior to undergoing BAI or the fact that this information may not have been collected. According to the multiple thresholds model, the BAI had a summary sensitivity of 0.54 (95% CI 0.43 to 0.64) and a specificity of 0.87 (95% CI 0.78 to 0.92) in detecting AAD at the cut-off \u2265 16. The summary sensitivity was 0.72 (95% CI 0.65 to 0.78) and the specificity 0.80 (95% CI 0.71 to 0.87) for detecting GAD, and the summary sensitivity was 0.72 (95% CI 0.50 to 0.87) and specificity was 0.77 (95% CI 0.55 to 0.90) for detecting PD. The area under the multiple thresholds summary receiver operating characteristic (mtsROC) curve (AUC) was 0.76 (95% CI 0.72 to 0.80) for detecting AAD, 0.83 (95% CI 0.80 to 0.86) for GAD and 0.80 (95% CI 0.74 to 0.87) for PD. A formal investigation of heterogeneity was not feasible due to the limited number of included studies.\nAUTHORS' CONCLUSIONS: The conclusions that can be drawn from this review are restricted due to the clinical heterogeneity, and limited quality and quantity of the included studies. Furthermore, the sources of heterogeneity remain incompletely understood. Given these limitations and the existence of shorter developed questionnaires (specifically for screening purposes), the utility of the BAI for detecting anxiety disorders is currently uncertain.\nFUNDING: This Cochrane Review was funded by the German Federal Ministry of Education and Research (Grant Number: 01KG2105).\nREGISTRATION: Protocol (2022): doi.org/10.1002/14651858.CD015292.",
+     "pmid": "41384511",
+     "doi": "10.1002/14651858.cd015457",
+     "document_id": null,
+     "page": null,
+     "publication_year": 2025,
+     "publication_type": [
+      "Journal Article",
+      "Systematic Review",
+      "Meta-Analysis"
+     ],
+     "source_url": "https://pubmed.ncbi.nlm.nih.gov/41384511/",
+     "query": "((\"Panic Disorder\"[MeSH Terms] OR \"panic attack\"[tiab])) AND (\"systematic review\"[pt] OR \"meta-analysis\"[pt] OR guideline[pt] OR \"practice guideline\"[pt] OR \"Cochrane Database Syst Rev\"[ta])",
+     "relevance_score": null,
+     "study_type": null,
+     "quality_score": null,
+     "publisher": null,
+     "retrieved_at": null,
+     "snapshot_sha256": null,
+     "journal": "Cochrane Database Syst Rev",
+     "pub_date": "2025-12-12"
+    },
+    {
+     "evidence_id": "ev_33774557",
+     "source": "pubmed",
+     "title": "Remote cognitive behavioral therapy for panic disorder: A meta-analysis.",
+     "abstract": "Cognitive behavioral therapy (CBT) is an established treatment for panic disorder (PD). Remote CBT (RCBT) is becoming increasingly popular and has the potential to enhance access to this treatment. The aim of this study was to examine the efficacy of RCBT for PD using a meta-analytic approach. An electronic database search was used to identify relevant articles and the references of previously completed reviews. Twenty-one studies (n = 1,604; mean age range: 31.9-43.9; mean female representation = 71 %) were included in the meta-analysis. 14/21 (67 %; n = 817 of the included studies were randomised controlled trials and 7/21 (33 %; n = 787) were open trials or non-randomised controlled trials. Pooled within-group effect sizes across all remote treatments for PD symptoms were large from pre-treatment to post-treatment (Hedges' g = 1.18; 95 % CI: 0.99-1.36) and pre-treatment to follow-up (Hedges' g = 1.51; 95 % CI: 1.22-1.79). Pooled between-group findings indicate that remote CBT treatments are more effective than passive control (Hedges' g = 1.17; 95 % CI: 0.85-1.50), but are similar to other active treatments on measures of PD symptoms (e.g., face-to-face CBT) (Hedges' g = 0.02; 95 % CI: -0.43 to 0.48). Internet-delivered CBT (Hedges' g = 1.10, 95 % CI: 0.91-1.30), videoconferencing-delivered CBT (Hedges' g = 1.40, 95 % CI: 0.85-1.95) and bibliotherapy-delivered CBT (Hedges' g = 1.51, 95 % CI: 0.95-2.06) each produce large effect sizes on measures of PD symptoms. The results have important implications for the dissemination of entirely remote stepped-care treatments for PD.",
+     "pmid": "33774557",
+     "doi": "10.1016/j.janxdis.2021.102385",
+     "document_id": null,
+     "page": null,
+     "publication_year": 2021,
+     "publication_type": [
+      "Journal Article",
+      "Meta-Analysis",
+      "Review"
+     ],
+     "source_url": "https://pubmed.ncbi.nlm.nih.gov/33774557/",
+     "query": "((\"Panic Disorder\"[MeSH Terms] OR \"panic attack\"[tiab])) AND (\"systematic review\"[pt] OR \"meta-analysis\"[pt] OR guideline[pt] OR \"practice guideline\"[pt] OR \"Cochrane Database Syst Rev\"[ta])",
+     "relevance_score": null,
+     "study_type": null,
+     "quality_score": null,
+     "publisher": null,
+     "retrieved_at": null,
+     "snapshot_sha256": null,
+     "journal": "J Anxiety Disord",
+     "pub_date": "2021-03-16"
+    },
+    {
+     "evidence_id": "ev_34776038",
+     "source": "pubmed",
+     "title": "Association between panic disorder and childhood adversities: a systematic review and meta-analysis.",
+     "abstract": "BACKGROUND: Adverse childhood experiences (ACEs) increase the risk of mental health difficulties in general, but the link to panic disorder (PD) has received comparatively little attention. There are no data for the magnitudes between ACEs and PD. This systematic review and meta-analysis estimated the overall, as well as the subgroups, odds ratio of having PD in adults who report ACEs, compared to adults who do not.\nMETHODS: The study was pre-registered on PROSPERO [CRD42018111506] and the database was searched in June 2021. In order to overcome the violation of independent assumptions due to multiple estimations from the same samples, we utilized a robust variance estimation model that supports meta-analysis for clustered estimations. Accordingly, an advanced method relaxing the distributional and asymptotic assumptions was used to assess publication bias and sensitivity.\nRESULTS: The literature search and screening returned 34 final studies, comprising 192,182 participants. Ninety-six estimations of 20 types of ACEs were extracted. Pooled ORs are: overall 2.2, CI (1.82-2.58), sexual abuse 1.92, CI (1.37-2.46), physical abuse 1.71, CI (1.37-2.05), emotional abuse 1.61, CI (0.868-2.35), emotional neglect 1.53, CI (0.756-2.31), parental alcoholism 1.83, CI (1.24-2.43), and parental separation/loss 1.82, CI (1.14-2.50). No between-group difference was identified by either sociolegal classification (abuse, neglect, household dysfunction) or threat-deprivation dimensions (high on threat, high on deprivation and mixed).\nCONCLUSIONS: There are links of mild to medium strength between overall ACEs and PD as well as individual ACEs. The homogeneous effect sizes across ACEs either suggest the effects of ACEs on PD are comparable, or raised the question whether the categorical or dimensional approaches to classifying ACEs are the definitive ways to conceptualize the impact of ACEs on later mental health.",
+     "pmid": "34776038",
+     "doi": "10.1017/s0033291721004505",
+     "document_id": null,
+     "page": null,
+     "publication_year": 2023,
+     "publication_type": [
+      "Meta-Analysis",
+      "Systematic Review",
+      "Journal Article"
+     ],
+     "source_url": "https://pubmed.ncbi.nlm.nih.gov/34776038/",
+     "query": "((\"Panic Disorder\"[MeSH Terms] OR \"panic attack\"[tiab])) AND (\"systematic review\"[pt] OR \"meta-analysis\"[pt] OR guideline[pt] OR \"practice guideline\"[pt] OR \"Cochrane Database Syst Rev\"[ta])",
+     "relevance_score": null,
+     "study_type": null,
+     "quality_score": null,
+     "publisher": null,
+     "retrieved_at": null,
+     "snapshot_sha256": null,
+     "journal": "Psychol Med",
+     "pub_date": "2023-04"
+    },
+    {
+     "evidence_id": "ev_29042589",
+     "source": "pubmed",
+     "title": "GLRB variants regulate nearby gene expression in human brain tissues.",
+     "abstract": "A recent genome-wide association study (GWAS) identified four genetic variants rs78726293, rs191260602, rs17035816 and rs7688285 in GLRB gene to be associated with panic disorder (PD) risk. In fact, GWAS is an important first step to investigate the genetics of human complex diseases. In order to translate into opportunities for new diagnostics and therapies, we must identify the genes perturbed by these four variants, and understand how these variant functionally contributes to the underlying disease pathogenesis. Here, we investigated the effect of these four genetic variants and the expression of three nearby genes including PDGFC, GLRB and GRIA2 in human brain tissues using the GTEx (version 6) and Braineac eQTLs datasets. In GTEx (version 6) dataset, the results showed that both rs17035816 and rs7688285 variants could significantly regulate PDGFC and GLRB gene expression. In Braineac dataset, the results showed that rs17035816 variant could significantly regulate GLRB and GRIA2 gene expression. We believe that these findings further provide important supplementary information about the regulating mechanisms of rs17035816 and rs7688285 variants in PD risk.",
+     "pmid": "29042589",
+     "doi": "10.1038/s41598-017-13702-8",
+     "document_id": null,
+     "page": null,
+     "publication_year": 2017,
+     "publication_type": [
+      "Journal Article",
+      "Meta-Analysis"
+     ],
+     "source_url": "https://pubmed.ncbi.nlm.nih.gov/29042589/",
+     "query": "((\"Panic Disorder\"[MeSH Terms] OR \"panic attack\"[tiab])) AND (\"systematic review\"[pt] OR \"meta-analysis\"[pt] OR guideline[pt] OR \"practice guideline\"[pt] OR \"Cochrane Database Syst Rev\"[ta])",
+     "relevance_score": null,
+     "study_type": null,
+     "quality_score": null,
+     "publisher": null,
+     "retrieved_at": null,
+     "snapshot_sha256": null,
+     "journal": "Sci Rep",
+     "pub_date": "2017-10-17"
+    },
+    {
+     "evidence_id": "ev_33250190",
+     "source": "pubmed",
+     "title": "A systematic review and network meta-analysis of carbon dioxide provocation in psychiatric disorders.",
+     "abstract": "BACKGROUND: False suffocation alarm hypothesis has been widely used to explain carbon dioxide hypersensitivity in panic disorder (PD). However, hypersensitivity to carbon dioxide has been observed in other psychiatric disorders. We explored the specificity of carbon dioxide inhalation as a panic provocation test among psychiatric disorders via network meta-analysis.\nMETHODS: A systematic literature search on PubMed, EMBASE, and PsycNET was performed to acquire the studies using the carbon dioxide provocation test in accordance with the Preferred Reporting Items for Systematic Reviews and Meta-Analyses (PRISMA) guidelines and checklists. Odds ratios (OR) for a panic attack (PA) induced by the carbon dioxide inhalation tests were extracted from each of the original studies and were pooled using the random-effects model.\nRESULTS: Network meta-analysis on a pool of 2181 participants from 41 studies was used to compare the efficacy of carbon dioxide provocation tests among psychiatric disorders. The network meta-analysis showed that the odds for PA in response to carbon dioxide inhalation are higher in patients with PD, premenstrual dysphoric syndrome (PMDD), and social anxiety disorder (SAD) than healthy controls (HC). The odds for PA were not significantly different among patients with generalized anxiety disorder (GAD), obsessive-compulsive disorder (OCD), major depressive disorder (MDD), and healthy controls (HC).\nCONCLUSIONS: The vulnerability to the carbon dioxide provocation test is not limited to PD. The specificity of the test for PD is questionable, as individuals suffering from PMDD and SAD are also significantly more responsive to carbon dioxide inhalation compared to HC, OCD, MDD, and GAD. There may be shared underpinning biological mechanisms between PD, PMDD, and SAD.",
+     "pmid": "33250190",
+     "doi": "10.1016/j.jpsychires.2020.11.032",
+     "document_id": null,
+     "page": null,
+     "publication_year": 2021,
+     "publication_type": [
+      "Journal Article",
+      "Systematic Review",
+      "Network Meta-Analysis"
+     ],
+     "source_url": "https://pubmed.ncbi.nlm.nih.gov/33250190/",
+     "query": "((\"Panic Disorder\"[MeSH Terms] OR \"panic attack\"[tiab])) AND (\"systematic review\"[pt] OR \"meta-analysis\"[pt] OR guideline[pt] OR \"practice guideline\"[pt] OR \"Cochrane Database Syst Rev\"[ta])",
+     "relevance_score": null,
+     "study_type": null,
+     "quality_score": null,
+     "publisher": null,
+     "retrieved_at": null,
+     "snapshot_sha256": null,
+     "journal": "J Psychiatr Res",
+     "pub_date": "2021-11"
+    },
+    {
+     "evidence_id": "ev_41158004",
+     "source": "pubmed",
+     "title": "Pharmacological effects on 35% CO2 panic induction: A meta-analysis.",
+     "abstract": "BACKGROUND: A brief inhalation of 35% CO2 triggers subjective fear and physiological responses occurring during naturally occurring panic attacks (PAs). This CO2 model enables to study effects of pharmacological interventions on experimental panic provocation and examine the biological mechanisms involved in PAs.\nAIMS: To provide a quantification of the effects of pharmacological interventions on the response to CO2 inhalation, which was still lacking despite decades of research and numerous studies having addressed these effects.\nMETHODS: A systematic search was performed to identify peer-reviewed papers reporting effects of pharmacological interventions to the 35% CO2 inhalation. Multilevel meta-analyses were performed to quantify the effects of such interventions on self-reported anxiety and PA symptoms.\nRESULTS: Thirty-six studies, containing data of 980 participants (both panic disorder patients and healthy individuals), were included. Several studies reported effects of multiple pharmacological interventions, resulting in 48 effect sizes for the meta-analysis of the effects on anxiety and 34 for the effects on PA symptoms. Significant decreases in induced anxiety (-.55 (95% confidence interval (CI): -.81 to -.29), p < 0.0001) and PA symptoms (-0.31 (95%CI: -.51 to -.11), p = 0.0026) were seen after pharmacological interventions aimed at symptom reduction. Induced anxiety was significantly decreased (-.81 (95%CI: -1.13 to -.48), p < 0.0001) after pharmacological interventions that enhanced the serotonergic system.\nCONCLUSIONS: This meta-analysis supports the notion that specific drugs can reduce the sensitivity to 35% CO2 challenge, supporting a role for this procedure as experimental model to investigate panic pharmacology.",
+     "pmid": "41158004",
+     "doi": "10.1177/02698811251378756",
+     "document_id": null,
+     "page": null,
+     "publication_year": 2025,
+     "publication_type": [
+      "Journal Article",
+      "Meta-Analysis",
+      "Systematic Review"
+     ],
+     "source_url": "https://pubmed.ncbi.nlm.nih.gov/41158004/",
+     "query": "((\"Panic Disorder\"[MeSH Terms] OR \"panic attack\"[tiab])) AND (\"systematic review\"[pt] OR \"meta-analysis\"[pt] OR guideline[pt] OR \"practice guideline\"[pt] OR \"Cochrane Database Syst Rev\"[ta])",
+     "relevance_score": null,
+     "study_type": null,
+     "quality_score": null,
+     "publisher": null,
+     "retrieved_at": null,
+     "snapshot_sha256": null,
+     "journal": "J Psychopharmacol",
+     "pub_date": "2025-10-29"
+    },
+    {
+     "evidence_id": "ev_37477800",
+     "source": "pubmed",
+     "title": "Brain Mechanisms Underlying Panic Attack and Panic Disorder.",
+     "abstract": "Panic disorder is a psychiatric disorder characterized by recurrent panic attacks, with a prevalence of ~ 4% in the general population, causing heavy personal and socioeconomic burdens. The similarities of animal defense responses to clinical panic attack symptoms in humans make it possible to translate neuroanatomical pathways identified in animal studies to panic disorder in humans. Therefore, in this review we first present a basic overview of panic disorder in humans including the main subtypes, models commonly used to trigger panic attacks, related hypotheses, the neurotransmitter systems that may be involved, and the current clinical treatments to give the reader a comprehensive understanding of panic disorder. The animal section introduces the models that trigger panic-like behavior in animals and the brain regions that may be involved, providing insights for future elucidation of the neural circuit mechanisms behind panic attacks.",
+     "pmid": "37477800",
+     "doi": "10.1007/s12264-023-01088-9",
+     "document_id": null,
+     "page": null,
+     "publication_year": 2024,
+     "publication_type": [
+      "Journal Article",
+      "Review"
+     ],
+     "source_url": "https://pubmed.ncbi.nlm.nih.gov/37477800/",
+     "query": "(\"Panic Disorder\"[MeSH Terms] OR \"panic attack\"[tiab])",
+     "relevance_score": null,
+     "study_type": null,
+     "quality_score": null,
+     "publisher": null,
+     "retrieved_at": null,
+     "snapshot_sha256": null,
+     "journal": "Neurosci Bull",
+     "pub_date": "2024-06"
+    },
+    {
+     "evidence_id": "ev_20677723",
+     "source": "pubmed",
+     "title": "Panic attacks.",
+     "abstract": "Panic attack symptoms mimic other serious health problems and have implications for the occupational health nurse. In the workplace, the results of panic disorder may lead to poor job performance and affect the morale and effectiveness of the entire workplace.",
+     "pmid": "20677723",
+     "doi": "10.3928/08910162-20100526-07",
+     "document_id": null,
+     "page": null,
+     "publication_year": 2010,
+     "publication_type": [
+      "Journal Article"
+     ],
+     "source_url": "https://pubmed.ncbi.nlm.nih.gov/20677723/",
+     "query": "(\"Panic Disorder\"[MeSH Terms] OR \"panic attack\"[tiab])",
+     "relevance_score": null,
+     "study_type": null,
+     "quality_score": null,
+     "publisher": null,
+     "retrieved_at": null,
+     "snapshot_sha256": null,
+     "journal": "AAOHN J",
+     "pub_date": "2010-06"
+    },
+    {
+     "evidence_id": "ev_16451880",
+     "source": "pubmed",
+     "title": "Somatization in cancer.",
+     "abstract": "Somatic symptoms can occur in disease-free cancer patients. The causes of such symptoms in cancer can be many and varied. These could be due to anxiety, depression, somatization or a manifestation of illness behaviour. Somatic symptoms can also arise out of treatments for the cancer like radiation treatment or chemotherapy. Cancer related somatic symptoms have cognitive, psychological, and physiological causes, each of which is amenable to treatment. The occurrence of somatoform disorders in cancer patients is likely to complicate the treatment and outcome of the cancer. Common somatic symptoms in cancer have been found to be pain, fatigue, anorexia, tiredness or exhaustion, weakness, reduced energy, lethargy, and tremors. Breathlessness, muscle pain, dizziness, and palpitation are common symptoms of anxiety and panic attack which have also been noted in cancer patients. Somatic concern and preoccupation are also common. These symptoms create difficulty in diagnosing depression and anxiety in cancer patients, and leads to the need for modification of the standard diagnostic criteria. Somatic symptoms in cancer respond to counselling and psychopharmacotherapy. More research are needed on this area to understand the process of somatization in a somatic disease.",
+     "pmid": "16451880",
+     "doi": "10.1080/09540260500466881",
+     "document_id": null,
+     "page": null,
+     "publication_year": 2006,
+     "publication_type": [
+      "Journal Article",
+      "Review"
+     ],
+     "source_url": "https://pubmed.ncbi.nlm.nih.gov/16451880/",
+     "query": "(\"Panic Disorder\"[MeSH Terms] OR \"panic attack\"[tiab])",
+     "relevance_score": null,
+     "study_type": null,
+     "quality_score": null,
+     "publisher": null,
+     "retrieved_at": null,
+     "snapshot_sha256": null,
+     "journal": "Int Rev Psychiatry",
+     "pub_date": "2006-02"
+    },
+    {
+     "evidence_id": "ev_15264579",
+     "source": "pubmed",
+     "title": "[Panic attack].",
+     "abstract": "Panic attacks can occur unexpectedly and in almost any situation. The present article discusses the main features of anxiety states, the approach, the management and the practice guidelines for the treatment of panic disorder.",
+     "pmid": "15264579",
+     "doi": null,
+     "document_id": null,
+     "page": null,
+     "publication_year": 2004,
+     "publication_type": [
+      "Journal Article",
+      "Review"
+     ],
+     "source_url": "https://pubmed.ncbi.nlm.nih.gov/15264579/",
+     "query": "(\"Panic Disorder\"[MeSH Terms] OR \"panic attack\"[tiab])",
+     "relevance_score": null,
+     "study_type": null,
+     "quality_score": null,
+     "publisher": null,
+     "retrieved_at": null,
+     "snapshot_sha256": null,
+     "journal": "Rev Med Liege",
+     "pub_date": "2004-05"
+    },
+    {
+     "evidence_id": "ev_33459551",
+     "source": "pubmed",
+     "title": "[Panic attacks during sleep].",
+     "abstract": "Panic attack is a separate episode of fear or anxiety with the simultaneous development of typical autonomic and mental symptoms. Attack is a widespread phenomenon that makes up the central core of panic disorder and affects about 5% of the population. Up to 71% of patients suffering from attacks report panic episodes not only in wakefulness, but also during sleep. This review focuses on the distinctions of night panic attacks, the particular qualities of sleep disturbances associated with them, and methods of treating these conditions.",
+     "pmid": "33459551",
+     "doi": "10.17116/jnevro2020120121118",
+     "document_id": null,
+     "page": null,
+     "publication_year": 2020,
+     "publication_type": [
+      "Journal Article",
+      "Review"
+     ],
+     "source_url": "https://pubmed.ncbi.nlm.nih.gov/33459551/",
+     "query": "(\"Panic Disorder\"[MeSH Terms] OR \"panic attack\"[tiab])",
+     "relevance_score": null,
+     "study_type": null,
+     "quality_score": null,
+     "publisher": null,
+     "retrieved_at": null,
+     "snapshot_sha256": null,
+     "journal": "Zh Nevrol Psikhiatr Im S S Korsakova",
+     "pub_date": "2020"
+    },
+    {
+     "evidence_id": "ev_21448113",
+     "source": "pubmed",
+     "title": "Duloxetine-related panic attacks.",
+     "abstract": "Side-effects arising on the grounds of antidepressant administration pose as a substantial obstacle hindering successful depressive disorder treatment. Side-effects, especially those severe or those manifested through dramatic clinical presentations such as panic attacks, make the treatment far more difficult and shake patients' trust in both the treatment and the treating physician. This case report deals with a patient experiencing a moderately severe depressive episode, who responded to duloxetine treatment administered in the initial dose of 30 mg per day with as many as three panic attacks in two days. Upon duloxetine withdrawal, these panic attacks ceased as well. The patient continued tianeptine and alprazolam treatment during which no significant side-effects had been seen, so that she gradually recovered. Some of the available literature sources have suggested the possibility of duloxetine administration to the end of generalised anxiety disorder and panic attack treatment. However, they are outnumbered by the contributions reporting about duloxetine-related anxiety, aggressiveness and panic attacks. In line with the foregoing, further monitoring of each and every duloxetine-administered patient group needs to be pursued so as to be able to evaluate treatment benefits and weigh them against risks of anxiety or panic attack onset.",
+     "pmid": "21448113",
+     "doi": null,
+     "document_id": null,
+     "page": null,
+     "publication_year": 2011,
+     "publication_type": [
+      "Journal Article"
+     ],
+     "source_url": "https://pubmed.ncbi.nlm.nih.gov/21448113/",
+     "query": "(\"Panic Disorder\"[MeSH Terms] OR \"panic attack\"[tiab])",
+     "relevance_score": null,
+     "study_type": null,
+     "quality_score": null,
+     "publisher": null,
+     "retrieved_at": null,
+     "snapshot_sha256": null,
+     "journal": "Psychiatr Danub",
+     "pub_date": "2011-03"
+    },
+    {
+     "evidence_id": "ev_8979592",
+     "source": "pubmed",
+     "title": "Panic attack syndrome.",
+     "abstract": "",
+     "pmid": "8979592",
+     "doi": null,
+     "document_id": null,
+     "page": null,
+     "publication_year": 1996,
+     "publication_type": [
+      "Case Reports",
+      "Journal Article",
+      "Review"
+     ],
+     "source_url": "https://pubmed.ncbi.nlm.nih.gov/8979592/",
+     "query": "(\"Panic Disorder\"[MeSH Terms] OR \"panic attack\"[tiab])",
+     "relevance_score": null,
+     "study_type": null,
+     "quality_score": null,
+     "publisher": null,
+     "retrieved_at": null,
+     "snapshot_sha256": null,
+     "journal": "Indian Pediatr",
+     "pub_date": "1996-05"
+    },
+    {
+     "evidence_id": "ev_37907373",
+     "source": "pubmed",
+     "title": "Understanding and Managing Anxiety Sensitivity During Critical Illness and Long-Term Recovery.",
+     "abstract": "Anxiety sensitivity is a fear of symptoms associated with anxiety (eg, rapid respiration and heart rate, perspiration), also known as \"fear of fear.\" This fear is a misinterpretation of nonthreatening symptoms as threatening across 3 domains: physical (\"When my heart rate increases, I'm afraid I may have a heart attack\"), social (\"If people see me perspire, I fear they will negatively evaluate me\"), and cognitive (\"When I feel these symptoms, I fear it means I'm going crazy or will lose control and do something dangerous like disconnect my IV\"). These thoughts stimulate the sympathetic nervous system, resulting in stronger sensations and further catastrophic misinterpretations, which may spiral into a panic attack. Strategies to address anxiety sensitivity include pharmacologic and nonpharmacologic interventions. In intensive care unit settings, anxiety sensitivity may be related to common monitoring and interventional procedures (eg, oxygen therapy, repositioning, use of urine collection systems). Anxiety sensitivity can be a barrier to weaning from mechanical ventilation when patients are uncomfortable following instructions to perform awakening or breathing trials. Fortunately, anxiety sensitivity is a malleable trait with evidence-based intervention options. However, few health care providers are aware of this psychological construct and available treatment. This article describes the nature of anxiety sensitivity, its potential impact on intensive care, how to assess and interpret scores from validated instruments such as the Anxiety Sensitivity Index, and treatment approaches across the critical care trajectory, including long-term recovery. Implications for critical care practice and future directions are also addressed.",
+     "pmid": "37907373",
+     "doi": "10.4037/ajcc2023975",
+     "document_id": null,
+     "page": null,
+     "publication_year": 2023,
+     "publication_type": [
+      "Journal Article",
+      "Research Support, N.I.H., Extramural",
+      "Research Support, Non-U.S. Gov't"
+     ],
+     "source_url": "https://pubmed.ncbi.nlm.nih.gov/37907373/",
+     "query": "(\"Panic Disorder\"[MeSH Terms] OR \"panic attack\"[tiab])",
+     "relevance_score": null,
+     "study_type": null,
+     "quality_score": null,
+     "publisher": null,
+     "retrieved_at": null,
+     "snapshot_sha256": null,
+     "journal": "Am J Crit Care",
+     "pub_date": "2023-11-01"
+    },
+    {
+     "evidence_id": "ev_38361409",
+     "source": "pubmed",
+     "title": "Panicolytic-like effects of environment enrichment on male mice threatened by Bothrops jararaca lancehead pit vipers.",
+     "abstract": "Environment enrichment (EE) is a well-known eustress model showing beneficial effects in different psychiatric diseases, but its positive properties in panic disorders are not yet established. The confrontation between prey and predator in complex arenas has been validated as a putative panic attack model. The principal aim of this work was to investigate the role of the EE on panic-like defensive responses elicited by mice threatened by venomous snakes. After 6 weeks of exposure either to an enriched or standard environments, 36 male mice were habituated in a complex polygonal arena for snakes containing an artificial burrow and elevated platforms for escape. The animals were confronted by Bothrops jararaca for 5 min, and the following antipredatory responses were recorded: defensive attention, stretched attend posture, flat back approach, prey versus predator interaction, oriented escape behavior, time spent in a safe place, and number of crossings. Mice threatened by snakes displayed several antipredatory reactions as compared to the exploratory behavior of those animals submitted to a nonthreatening situation (toy snake) in the same environment. Notably, EE causes anxiolytic- and panicolytic-like effects significantly decreasing the defensive attention and time spent in safe places and significantly increasing both prey versus predator interaction and exploratory behavior. In conclusion, our data demonstrate that EE can alter the processing of fear modulation regarding both anxiety- and panic-like responses in a dangerous condition, significantly modifying the decision-making defensive strategy.",
+     "pmid": "38361409",
+     "doi": "10.1002/jnr.25300",
+     "document_id": null,
+     "page": null,
+     "publication_year": 2024,
+     "publication_type": [
+      "Journal Article",
+      "Research Support, Non-U.S. Gov't"
+     ],
+     "source_url": "https://pubmed.ncbi.nlm.nih.gov/38361409/",
+     "query": "(\"Panic Disorder\"[MeSH Terms] OR \"panic attack\"[tiab])",
+     "relevance_score": null,
+     "study_type": null,
+     "quality_score": null,
+     "publisher": null,
+     "retrieved_at": null,
+     "snapshot_sha256": null,
+     "journal": "J Neurosci Res",
+     "pub_date": "2024-02"
+    },
+    {
+     "evidence_id": "ev_39207450",
+     "source": "pubmed",
+     "title": "Association between 5-HT1A receptor C-1019G, 5-HTTLPR polymorphisms and panic disorder: a meta-analysis.",
+     "abstract": "HTR1A C-1019G polymorphism (rs6295) and serotonin transporter promoter polymorphism (5-HTTLPR) have been linked with panic disorder (PD) in different ethnic backgrounds. Both these polymorphisms are in the promoter regions. However, results are inconsistent and contrasting evidence makes reliable conclusions even more challenging. A meta-analysis was conducted to test whether C-1019G polymorphism and 5-HTTLPR were involved in the etiology of PD. Articles researching the link between C-1019G, 5-HTTLPR polymorphisms, and PD were retrieved by database searching and systematically selected on the basis of selected inclusion parameters. 21 studies were included that examined the relationship of rs6295,5-HTTLPR polymorphisms with PD risk susceptibility (rs62957 polymorphism - 7 articles, and 5-HTTLPR polymorphism - 14 articles). A significant association was seen between the rs6295 polymorphism and PD pathogenesis, especially in Caucasian PD patients. No significant genetic linkage was found between the 5-HTTLPR polymorphism and PD. C-1019G polymorphism was involved in the etiology of PD in Caucasian patients. The 5-HTTLPR polymorphism was not a susceptibility factor of PD.",
+     "pmid": "39207450",
+     "doi": "10.18632/aging.206087",
+     "document_id": null,
+     "page": null,
+     "publication_year": 2024,
+     "publication_type": [
+      "Journal Article",
+      "Meta-Analysis"
+     ],
+     "source_url": "https://pubmed.ncbi.nlm.nih.gov/39207450/",
+     "query": "(\"Panic Disorder\"[MeSH Terms] OR \"panic attack\"[tiab])",
+     "relevance_score": null,
+     "study_type": null,
+     "quality_score": null,
+     "publisher": null,
+     "retrieved_at": null,
+     "snapshot_sha256": null,
+     "journal": "Aging (Albany NY)",
+     "pub_date": "2024-08-28"
+    },
+    {
+     "evidence_id": "ev_8098164",
+     "source": "pubmed",
+     "title": "[Panic attacks].",
+     "abstract": "A panic attack is characterized by the abrupt onset of apprehension or fear, accompanied by symptoms such as dyspnea, palpitations, chest pain, dizziness, sweating, the feeling of going mad or the fear of dying. The feeling of anxiety often recedes into the background and such patients present to nonpsychiatric physicians with mainly somatic symptoms. The consequences of frequent panic attacks, named panic disorder, are agoraphobia with impairment of psychic and social functioning, increased prevalence of alcohol abuse, depression and, in particular, suicidal attempts. It is of the utmost importance that physicians recognize the somatic symptoms of panic anxiety and plan integrated treatment. The main therapeutic resources at present include antidepressants, selected benzodiazepines and behavioral treatments and are very successful in improving panic attacks and their consequences, which may long go undiagnosed.",
+     "pmid": "8098164",
+     "doi": null,
+     "document_id": null,
+     "page": null,
+     "publication_year": 1993,
+     "publication_type": [
+      "English Abstract",
+      "Journal Article",
+      "Review"
+     ],
+     "source_url": "https://pubmed.ncbi.nlm.nih.gov/8098164/",
+     "query": "(\"Panic Disorder\"[MeSH Terms] OR \"panic attack\"[tiab])",
+     "relevance_score": null,
+     "study_type": null,
+     "quality_score": null,
+     "publisher": null,
+     "retrieved_at": null,
+     "snapshot_sha256": null,
+     "journal": "Schweiz Med Wochenschr",
+     "pub_date": "1993-04-24"
+    },
+    {
+     "evidence_id": "ev_10698825",
+     "source": "pubmed",
+     "title": "Salivary cortisol in panic attacks.",
+     "abstract": "OBJECTIVE: Documentation of hypothalamic-pituitary-adrenal (HPA) axis disturbance in panic disorder has been inconsistent. Increased cortisol levels have been associated with altered HPA function due to stress. The authors examined salivary cortisol levels in spontaneously occurring, unprovoked panic attacks.\nMETHOD: Patients with panic disorder (N=25) collected saliva samples when panic attacks occurred. Levels of cortisol in the saliva samples were determined and were compared with levels in comparison samples of saliva obtained 24 hours after the panic attack occurred.\nRESULTS: During spontaneous panic attacks there was a subtle but significant elevation of cortisol levels, compared with levels obtained 24 hours later. No significant correlations were found between the cortisol elevations during panic attacks and the severity of the attack as measured by using the Acute Panic Inventory or the severity of illness as measured by using the Panic and Agoraphobia Scale.\nCONCLUSIONS: Saliva sampling may be a useful method for investigating neuroendocrine parameters during spontaneously occurring panic attacks.",
+     "pmid": "10698825",
+     "doi": "10.1176/appi.ajp.157.3.454",
+     "document_id": null,
+     "page": null,
+     "publication_year": 2000,
+     "publication_type": [
+      "Comparative Study",
+      "Journal Article"
+     ],
+     "source_url": "https://pubmed.ncbi.nlm.nih.gov/10698825/",
+     "query": "(\"Panic Disorder\"[MeSH Terms] OR \"panic attack\"[tiab])",
+     "relevance_score": null,
+     "study_type": null,
+     "quality_score": null,
+     "publisher": null,
+     "retrieved_at": null,
+     "snapshot_sha256": null,
+     "journal": "Am J Psychiatry",
+     "pub_date": "2000-03"
+    },
+    {
+     "evidence_id": "ev_9138941",
+     "source": "pubmed",
+     "title": "[Panic disorder and panic attack].",
+     "abstract": "Panic disorder first appeared as a specific diagnostic entity in 1980, in the third Edition of \"Diagnostic and Statistical Manual of Mental Disorders\" (DSM III). The classical anxiety neurosis was divided into two separate entities: panic disorder and generalized anxiety disorder, whose major criteria for distinction was based, in a simplified manner, on the presence or absence of panic attacks in the patient's history. Validity of the concept of panic disorder as a clinical and autonomous entity is now widely accepted. It is based on numerous epidemiological, phenomenological, biological, genetic and therapeutic studies that have established, that panic disorder may be clearly distinguished from other anxiety and mood disorders. However, this disorder still has unknown aetiology and criteria for definition remain purely clinical. Controversies as regards the validity of diagnostic criteria for panic disorders may account for its successive definitions in the DSM III-R, then in the DSM IV. In fact, in contrast to the definition of panic attacks that has remained practically constant, panic disorder was initially defined by the recurrence of panic attacks. It is now considered by the authors of the DSM IV as a disorder characterized by a chronic anxiety, focused on the risk for panic attacks showing symptoms evocative of autonomic dysregulation. In the DSM IV, panic attack is now considered as a syndrome which is not specific for panic disorder. Panic disorder may be diagnosed in a patient who has suffered from recurrent panic attacks, provided that one at least of the latter have been associated with one of the following symptoms: persisting fear from other panic attacks; concerns about possible implications of panic attacks or their consequences; major behavioural changes related to the attacks. Evolving positions of the successive authors of the DSM contrast with more conservative attitudes of the authors of the CIM 10, who still consider agoraphobia as a key symptom. Whatever the issues of these definitions, it must be kept in mind that panic disorder is a severe syndrome, and leads to major suffering and significant impairment of the patients' quality of life as well as their social life and interpersonal relationships. Comorbidity with depressive and addictive disorders is frequent, and panic disorder is considered by numerous authors as a risk factor for suicide. Due to the severity of panic disorder, its frequency and the fact that it is too often undiagnosed (although there are effective therapeutic strategies), efforts are fully warranted, so that patients may benefit from early diagnosis and adequate treatment.",
+     "pmid": "9138941",
+     "doi": null,
+     "document_id": null,
+     "page": null,
+     "publication_year": 1996,
+     "publication_type": [
+      "English Abstract",
+      "Journal Article",
+      "Review"
+     ],
+     "source_url": "https://pubmed.ncbi.nlm.nih.gov/9138941/",
+     "query": "(\"Panic Disorder\"[MeSH Terms] OR \"panic attack\"[tiab])",
+     "relevance_score": null,
+     "study_type": null,
+     "quality_score": null,
+     "publisher": null,
+     "retrieved_at": null,
+     "snapshot_sha256": null,
+     "journal": "Encephale",
+     "pub_date": "1996-12"
+    },
+    {
+     "evidence_id": "ev_26635099",
+     "source": "pubmed",
+     "title": "Treatment-resistant panic disorder: a systematic review.",
+     "abstract": "INTRODUCTION: The prevalence of panic disorder (PD) in the population is high and these patients have work impairment, high unemployment rates, seek medical treatment more frequently and have more hospitalizations than people without panic symptoms. Despite the availability of pharmacological, psychological and combined treatments, approximately one-third of all PD patients have persistent panic attacks and other PD symptoms after treatment.\nAREAS COVERED: MEDLINE/Pubmed, CENTRAL, PsycINFO and Web of Science databases were searched for clinical trials in treatment-resistant PD. Only studies published between 1980 and 2015, in English, with human subjects, considered \"journal articles\" and clinical trial were included. We included trials recruiting only adult subjects with treatment-resistant PD, consistent with criteria from DSM-III to DSM5. We included all prospective experimental studies. Case, case series, retrospective studies or studies with <10 PD subjects were not included.\nEXPERT OPINION: Only 11 articles were included in this review. There were few quality studies, only two were randomized, controlled and double blind. Augmentation of the pharmacological treatment with cognitive-behavioral therapy demonstrated some short-term efficacy in treatment-resistant PD. There were also preliminary evidences of efficacy for monotherapy with reboxetine and olanzapine, and augmentation with pindolol, divalproex sodium, aripiprazole and olanzapine in short-term treatment.",
+     "pmid": "26635099",
+     "doi": "10.1517/14656566.2016.1109628",
+     "document_id": null,
+     "page": null,
+     "publication_year": 2016,
+     "publication_type": [
+      "Journal Article",
+      "Research Support, Non-U.S. Gov't",
+      "Systematic Review"
+     ],
+     "source_url": "https://pubmed.ncbi.nlm.nih.gov/26635099/",
+     "query": "(\"Panic Disorder\"[MeSH Terms] OR \"panic attack\"[tiab])",
+     "relevance_score": null,
+     "study_type": null,
+     "quality_score": null,
+     "publisher": null,
+     "retrieved_at": null,
+     "snapshot_sha256": null,
+     "journal": "Expert Opin Pharmacother",
+     "pub_date": "2016"
+    },
+    {
+     "evidence_id": "ev_31786029",
+     "source": "pubmed",
+     "title": "Panic attack provocation in panic disorder patients with a computer simulation.",
+     "abstract": "BACKGROUND: Computer simulations (CS) and virtual reality exposure are promising techniques for research and treatment of panic disorder with agoraphobia (PDA). The objective of this study was to ascertain whether a given CS was a stimulus capable of producing panic attacks (PAs), anxiety and psychophysiological changes in patients with PDA.\nMETHODS: Thirty PDA patients and 30 healthy subjects were recruited for this study. Subjects were exposed to a 3-min CS of a situation relevant to agoraphobic patients. Anxiety, panic symptoms, PAs, heart rate, skin conductance and respiration were recorded before, during and after the CS exposure.\nRESULTS: The CS effectively induced anxiety, hyperventilation and electrodermal responses in PDA patients but not in healthy subjects. Forty percent of PDA patients had a PA while none of the control subjects had a PA. A subgroup of patients who were less sensitive to the CS than the other subgroup of PDA patients and did not present full-blown PAs still had more panic symptoms, higher anxiety levels and more respiratory irregularities than the controls.\nLIMITATIONS: Low immersion and low sense of presence, lack of interaction with the environment.\nCONCLUSIONS: Exposure to the CS produced effects similar to in vivo exposure, respiratory and caffeine challenges. Subsequent studies should: make direct comparisons between CS and other challenges for PDA; investigate if CS can be a tool for predicting effects of medication; determine the potential of CS as a desensitization technique for situational PAs.",
+     "pmid": "31786029",
+     "doi": "10.1016/j.jad.2019.11.081",
+     "document_id": null,
+     "page": null,
+     "publication_year": 2020,
+     "publication_type": [
+      "Journal Article",
+      "Research Support, Non-U.S. Gov't"
+     ],
+     "source_url": "https://pubmed.ncbi.nlm.nih.gov/31786029/",
+     "query": "(\"Panic Disorder\"[MeSH Terms] OR \"panic attack\"[tiab])",
+     "relevance_score": null,
+     "study_type": null,
+     "quality_score": null,
+     "publisher": null,
+     "retrieved_at": null,
+     "snapshot_sha256": null,
+     "journal": "J Affect Disord",
+     "pub_date": "2020-03-01"
+    },
+    {
+     "evidence_id": "ev_19954091",
+     "source": "pubmed",
+     "title": "Sertraline-induced panic attack.",
+     "abstract": "Selective Serotonin Reuptake Inhibitors are the treatment of choice for depression and anxiety disorders due to its tolerability, safety and side effects profile. However, with the current and frequent use of these medications in patients with these disorders, new side effects have been reported. This case report describes the development of panic attacks in a 24-year-old-female patient with depressive and anxiety symptoms, and no previous predisposing history for panic attacks.",
+     "pmid": "19954091",
+     "doi": null,
+     "document_id": null,
+     "page": null,
+     "publication_year": 2009,
+     "publication_type": [
+      "Case Reports",
+      "Journal Article"
+     ],
+     "source_url": "https://pubmed.ncbi.nlm.nih.gov/19954091/",
+     "query": "(\"Panic Disorder\"[MeSH Terms] OR \"panic attack\"[tiab])",
+     "relevance_score": null,
+     "study_type": null,
+     "quality_score": null,
+     "publisher": null,
+     "retrieved_at": null,
+     "snapshot_sha256": null,
+     "journal": "Bol Asoc Med P R",
+     "pub_date": "2009"
+    },
+    {
+     "evidence_id": "ev_10094243",
+     "source": "pubmed",
+     "title": "Epinephrine-induced panic attacks and hyperventilation.",
+     "abstract": "To assess the effects of epinephrine on ventilation in patients with panic disorder and in social phobics, analyses were performed on pooled data from two previous infusion studies. Throughout the infusion, changes in transcutaneous PCO2 (tcPCO2), subjective anxiety, heart rate and blood pressure were recorded continuously. Twenty-nine patients received epinephrine, ten patients received placebo. Thirteen patients (45%) had a panic attack during epinephrine. The fall in tcPCO2 and the cardiovascular response was greater in panicking patients than patients who did not panic. Although the fall in tcPCO2 associated with panic was not substantial and did not indicate clinically significant acute hyperventilation, it appears to be a sensitive index for epinephrine-induced panic. The fall in tcPCO2 was predicted rather by the frequency of occurrence of anxiety-related somatic symptoms than by the fear of these symptoms. These findings further reduce a role for fear of bodily sensations in epinephrine-induced panic attacks and favor a biological sensitivity to sympathetic stimulation.",
+     "pmid": "10094243",
+     "doi": "10.1016/s0022-3956(98)00051-x",
+     "document_id": null,
+     "page": null,
+     "publication_year": 1999,
+     "publication_type": [
+      "Clinical Trial",
+      "Comparative Study",
+      "Journal Article",
+      "Randomized Controlled Trial"
+     ],
+     "source_url": "https://pubmed.ncbi.nlm.nih.gov/10094243/",
+     "query": "(\"Panic Disorder\"[MeSH Terms] OR \"panic attack\"[tiab])",
+     "relevance_score": null,
+     "study_type": null,
+     "quality_score": null,
+     "publisher": null,
+     "retrieved_at": null,
+     "snapshot_sha256": null,
+     "journal": "J Psychiatr Res",
+     "pub_date": "1999"
+    },
+    {
+     "evidence_id": "ev_10335326",
+     "source": "pubmed",
+     "title": "Coping with panic disorder.",
+     "abstract": "Have you ever had a spell when your heart suddenly began to pound and you felt light-headed and shaky? You may have had a panic attack. These episodes are very frightening. People often think they have some life-threatening problem, are going crazy, or are utterly losing control, but these calamities don't really happen. The attack usually lasts only a few minutes and then gradually fades and it completely gone within an hour. THe following information may help you understand and cope with dismaying episodes.",
+     "pmid": "10335326",
+     "doi": "10.3810/pgm.1999.05.1.742",
+     "document_id": null,
+     "page": null,
+     "publication_year": 1999,
+     "publication_type": [
+      "Journal Article"
+     ],
+     "source_url": "https://pubmed.ncbi.nlm.nih.gov/10335326/",
+     "query": "(\"Panic Disorder\"[MeSH Terms] OR \"panic attack\"[tiab])",
+     "relevance_score": null,
+     "study_type": null,
+     "quality_score": null,
+     "publisher": null,
+     "retrieved_at": null,
+     "snapshot_sha256": null,
+     "journal": "Postgrad Med",
+     "pub_date": "1999-05-01"
+    },
+    {
+     "evidence_id": "ev_9276785",
+     "source": "pubmed",
+     "title": "A neuro-evolutionary approach to the anxiety disorders.",
+     "abstract": "BACKGROUND: Advances in our understanding of the anxiety disorders and in the application of evolutionary principles to medicine provide the possible basis for a neuro-evolutionary approach to these conditions. In this paper, initial steps taken towards such an approach are described.\nMETHODS: Neuro-evolutionary accounts of each of the anxiety disorders have been offered. Notably, several of these accounts have suggested that particular anxiety disorders are mediated by specific brain-based false alarms. This paper reviews the strengths and weaknesses of such accounts.\nRESULTS: The false suffocation alarm of panic attack is the most fully elaborated of the neuro-evolutionary accounts of an anxiety disorder. However, viable neuro-evolutionary approaches have also been offered for other anxiety disorders, such as obsessive-compulsive disorder and social phobia.\nCONCLUSIONS: Further work is necessary to consolidate a neuro-evolutionary approach to the anxiety disorders. Although the theoretical basis for such an approach has become increasingly appealing over the last several years, this foundation requires supplementation by further empirical research.",
+     "pmid": "9276785",
+     "doi": "10.1016/s0887-6185(97)00019-4",
+     "document_id": null,
+     "page": null,
+     "publication_year": 1997,
+     "publication_type": [
+      "Journal Article",
+      "Research Support, Non-U.S. Gov't",
+      "Review"
+     ],
+     "source_url": "https://pubmed.ncbi.nlm.nih.gov/9276785/",
+     "query": "(\"Panic Disorder\"[MeSH Terms] OR \"panic attack\"[tiab])",
+     "relevance_score": null,
+     "study_type": null,
+     "quality_score": null,
+     "publisher": null,
+     "retrieved_at": null,
+     "snapshot_sha256": null,
+     "journal": "J Anxiety Disord",
+     "pub_date": "1997"
+    }
+   ]
+  },
+  "retrieval_attempts": {
+   "c1": 1
+  },
+  "reranked_evidence": {
+   "c1": [
+    {
+     "evidence_id": "ev_34776038",
+     "source": "pubmed",
+     "title": "Association between panic disorder and childhood adversities: a systematic review and meta-analysis.",
+     "abstract": "BACKGROUND: Adverse childhood experiences (ACEs) increase the risk of mental health difficulties in general, but the link to panic disorder (PD) has received comparatively little attention. There are no data for the magnitudes between ACEs and PD. This systematic review and meta-analysis estimated the overall, as well as the subgroups, odds ratio of having PD in adults who report ACEs, compared to adults who do not.\nMETHODS: The study was pre-registered on PROSPERO [CRD42018111506] and the database was searched in June 2021. In order to overcome the violation of independent assumptions due to multiple estimations from the same samples, we utilized a robust variance estimation model that supports meta-analysis for clustered estimations. Accordingly, an advanced method relaxing the distributional and asymptotic assumptions was used to assess publication bias and sensitivity.\nRESULTS: The literature search and screening returned 34 final studies, comprising 192,182 participants. Ninety-six estimations of 20 types of ACEs were extracted. Pooled ORs are: overall 2.2, CI (1.82-2.58), sexual abuse 1.92, CI (1.37-2.46), physical abuse 1.71, CI (1.37-2.05), emotional abuse 1.61, CI (0.868-2.35), emotional neglect 1.53, CI (0.756-2.31), parental alcoholism 1.83, CI (1.24-2.43), and parental separation/loss 1.82, CI (1.14-2.50). No between-group difference was identified by either sociolegal classification (abuse, neglect, household dysfunction) or threat-deprivation dimensions (high on threat, high on deprivation and mixed).\nCONCLUSIONS: There are links of mild to medium strength between overall ACEs and PD as well as individual ACEs. The homogeneous effect sizes across ACEs either suggest the effects of ACEs on PD are comparable, or raised the question whether the categorical or dimensional approaches to classifying ACEs are the definitive ways to conceptualize the impact of ACEs on later mental health.",
+     "pmid": "34776038",
+     "doi": "10.1017/s0033291721004505",
+     "document_id": null,
+     "page": null,
+     "publication_year": 2023,
+     "publication_type": [
+      "Meta-Analysis",
+      "Systematic Review",
+      "Journal Article"
+     ],
+     "source_url": "https://pubmed.ncbi.nlm.nih.gov/34776038/",
+     "query": "((\"Panic Disorder\"[MeSH Terms] OR \"panic attack\"[tiab])) AND (\"systematic review\"[pt] OR \"meta-analysis\"[pt] OR guideline[pt] OR \"practice guideline\"[pt] OR \"Cochrane Database Syst Rev\"[ta])",
+     "relevance_score": 0.5916,
+     "study_type": "systematic_review",
+     "quality_score": 1.0,
+     "publisher": null,
+     "retrieved_at": null,
+     "snapshot_sha256": null,
+     "journal": "Psychol Med",
+     "pub_date": "2023-04"
+    }
+   ]
+  },
+  "search_trail": {
+   "c1": [
+    {
+     "round": 1,
+     "pubmed_query": "(\"Panic Disorder\"[MeSH Terms] OR \"panic attack\"[tiab])",
+     "pubmed_hits": 20,
+     "pubmed_records": 20,
+     "from_cache": false,
+     "pubmed_error": null,
+     "references": [],
+     "reference_passages": null,
+     "reference_error": null,
+     "new_records": 39,
+     "query_kind": "question",
+     "ladder_exhausted": false,
+     "plan": {
+      "language": "en",
+      "translated": false,
+      "search_text": null,
+      "translation_error": null,
+      "context_concept": null,
+      "citation": null,
+      "assistant_used": false,
+      "assistant_error": null,
+      "no_query_reason": null,
+      "rungs": [
+       {
+        "kind": "keywords",
+        "query": "he scripture overcome"
+       },
+       {
+        "kind": "keywords",
+        "query": "scripture overcome"
+       }
+      ],
+      "v2": {
+       "question": {
+        "intervention": [],
+        "outcome": [
+         "panic"
+        ],
+        "population": [],
+        "route": [],
+        "from_context": [
+         {
+          "field": "outcome",
+          "value": "panic"
+         }
+        ]
+       },
+       "rungs": [
+        {
+         "kind": "question",
+         "query": "(\"Panic Disorder\"[MeSH Terms] OR \"panic attack\"[tiab])"
+        },
+        {
+         "kind": "keywords",
+         "query": "he scripture overcome"
+        },
+        {
+         "kind": "keywords",
+         "query": "scripture overcome"
+        }
+       ]
+      }
+     }
+    }
+   ]
+  },
+  "found_study_evidence": {
+   "c1": []
+  },
+  "find_study_trail": {
+   "c1": {
+    "reason": "nothing_on_topic",
+    "round": 1,
+    "web_queries": [
+     "study religious scripture coping overcome study social media claim \"scripture\"",
+     "\"scripture\" reading study health outcomes published journal",
+     "Krause Pargament 2018 reading the Bible stressful life events hope Journal of Religion and Health"
+    ],
+    "web_searches": 3,
+    "candidates": [
+     {
+      "pmid": "29594651",
+      "doi": "10.1007/s10943-018-0610-6",
+      "outcome": "mismatch",
+      "reason": "not about the claim's topic",
+      "evidence_id": null,
+      "via": "esearch_doi"
+     },
+     {
+      "pmid": "35950085",
+      "doi": "10.1111/jssr.12728",
+      "outcome": "mismatch",
+      "reason": "not about the claim's topic",
+      "evidence_id": null,
+      "via": "esearch_doi"
+     }
+    ],
+    "verified": 0,
+    "model": "claude-haiku-5-5",
+    "cost_usd": 0.035314,
+    "latency_ms": 7802,
+    "error": null
+   }
+  },
+  "retrieval_v2_trail": {
+   "c1": [
+    {
+     "round": 1,
+     "queries": [
+      {
+       "tier": 1,
+       "kind": "question",
+       "query": "((\"Panic Disorder\"[MeSH Terms] OR \"panic attack\"[tiab])) AND (\"systematic review\"[pt] OR \"meta-analysis\"[pt] OR guideline[pt] OR \"practice guideline\"[pt] OR \"Cochrane Database Syst Rev\"[ta])",
+       "hits": 20,
+       "records": 20,
+       "new_records": 20,
+       "from_cache": false,
+       "error": null
+      },
+      {
+       "tier": 2,
+       "kind": "question",
+       "query": "(\"Panic Disorder\"[MeSH Terms] OR \"panic attack\"[tiab])",
+       "hits": 20,
+       "records": 20,
+       "new_records": 19,
+       "from_cache": false,
+       "error": null
+      }
+     ],
+     "question": {
+      "intervention": [],
+      "outcome": [
+       "panic"
+      ],
+      "population": [],
+      "route": [],
+      "from_context": [
+       {
+        "field": "outcome",
+        "value": "panic"
+       }
+      ]
+     },
+     "fact_checks": [],
+     "fact_check_status": "not_configured"
+    }
+   ]
+  },
+  "evidence_tiers": {
+   "c1": {
+    "tiers": {
+     "ev_34776038": {
+      "tier": 1,
+      "basis": "study_type:systematic_review"
+     }
+    },
+    "abstracts_filled": [],
+    "abstracts_missing": [],
+    "abstract_fill_error": null,
+    "drift_demoted": [
+     "ev_39180929",
+     "ev_35340102",
+     "ev_34871964",
+     "ev_37190775",
+     "ev_33774557",
+     "ev_37477800",
+     "ev_20677723",
+     "ev_15264579",
+     "ev_8979592",
+     "ev_8098164",
+     "ev_26635099",
+     "ev_10335326",
+     "ev_9276785"
+    ],
+    "tier1_reserved": []
+   }
+  },
+  "verification_results": {
+   "c1": {
+    "claim_id": "c1",
+    "verdict": "INSUFFICIENT_EVIDENCE",
+    "supporting_evidence_ids": [],
+    "contradicting_evidence_ids": [],
+    "explanation": "Not determined: the search kept no record about this claim's intervention, so it is unknown whether any study tests the claim.",
+    "limitations": [
+     "The retrieved meta-analysis is about risk factors for panic disorder (childhood adversities), not about treatment",
+     "No studies of scripture reading or religious coping for panic attacks were retrieved",
+     "setting_match:different",
+     "evidence_conflict:none",
+     "search_found_nothing_on_topic"
+    ],
+    "raw_confidence": 0.8,
+    "model": "claude-opus-5-5",
+    "prompt_version": "verify_v5"
+   }
+  },
+  "verification_revisions": {},
+  "critic_results": {
+   "c1": {
+    "claim_id": "c1",
+    "decision": "ESCALATE",
+    "issues": [
+     "Claim c1 is unclear and lacks context, making it impossible to verify.",
+     "No relevant evidence is cited or available to assess the claim."
+    ],
+    "suggested_queries": [],
+    "requires_review": true,
+    "reviewed_attempt": 1,
+    "reviewed_revision": 0,
+    "checks": [
+     "model"
+    ],
+    "model": "gpt-4o-2024-08-06",
+    "prompt_version": "critic_v1"
+   }
+  },
+  "final_result": {
+   "video_id": "v176",
+   "classification": "CANNOT_RECOGNIZE",
+   "claim_ids": [],
+   "evidence_ids": [],
+   "explanation": "The label is CANNOT RECOGNIZE because the rules found nothing in this video that could be judged. The speaker endorses the first claim, that \"He gives you a scripture to overcome\", but the evidence step returned insufficient evidence for it. That means no study was found that tests it, and it does not mean the claim is false. No evidence is cited for or against the claim, and it did not decide the label. Needs review: no claim in this video could be checked against the evidence.",
+   "limitations": [],
+   "confidence": null,
+   "decision_rule": "nothing_judged",
+   "review_flags": [
+    "nothing_judged"
+   ],
+   "model": "claude-sonnet-5-5",
+   "prompt_version": "explain_v2",
+   "misinfo_basis": null
+  },
+  "validation_errors": [],
+  "validation_attempts": 1,
+  "requires_human_review": true,
+  "review_reasons": [
+   "critic_escalated:c1",
+   "high_risk_uncertain:c1",
+   "judge:nothing_judged"
+  ],
+  "review_status": "REVIEW_REQUIRED",
+  "persisted_result_ref": "artifacts/t66-v176/result.json",
+  "errors": []
+ }
+}
