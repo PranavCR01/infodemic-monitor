@@ -53,6 +53,18 @@ def _mock_factory():
     return lambda: {"anthropic": MockModelClient(responder, input_tokens=6000, output_tokens=400)}
 
 
+def _anthropic_factory():
+    """Anthropic only: both candidates are Claude models. The runner's default factory also
+    builds an OpenAI client, which fails without an OpenAI key. The key is read from the
+    environment here and passed straight to the SDK; it is never logged or written."""
+    import os
+
+    from app.core.routing.clients import AnthropicModelClient
+
+    key = os.environ.get("EVAL_ANTHROPIC_API_KEY") or os.environ.get("ANTHROPIC_API_KEY", "")
+    return {"anthropic": AnthropicModelClient(api_key=key)}
+
+
 def main(argv=None) -> int:
     p = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     p.add_argument("--frozen-evidence", required=True)
@@ -87,7 +99,7 @@ def main(argv=None) -> int:
         print(f"refused before any call: {exc}", file=sys.stderr)
         return 2
 
-    factory = _mock_factory() if a.mock else ex.default_client_factory
+    factory = _mock_factory() if a.mock else _anthropic_factory
     guard = c.SpendGuard(cap_usd=float(a.max_usd), pricing=dict(routing.pricing))
     clients = {name: guard.wrap(cl) for name, cl in factory().items()}
     base = ex.experiment_base(routing)
