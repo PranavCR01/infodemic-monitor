@@ -53,3 +53,9 @@ sample.
 ## Prior result (context, not reused)
 T38 (same models, prompt and evidence; older gold; 174 claims; no per-item output, so no CI):
 Opus 0.676, Sonnet 0.607 macro-F1.
+
+## Cap (added at run time, 2026-12-02)
+The lead confirmed in this session: "I confirm T71, HARD CAP $11." That is $2 above the
+planned $9 and covers the calibrated $8.95 estimate. Overnight spend before T71 was $67.64
+(T85 $0.55, T86 $46.41, T87 $20.68), so with T71 the total is at most $78.64 of the $95 plan
+cap. The decision rule above is unchanged.
