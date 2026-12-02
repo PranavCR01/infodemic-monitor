@@ -1,0 +1,666 @@
+{
+  "primary_all_complete_pairs": {
+    "n": 172,
+    "gold_counts": {
+      "MIXED": 12,
+      "SUPPORTED": 47,
+      "INSUFFICIENT_EVIDENCE": 66,
+      "UNSUPPORTED": 7,
+      "CONTRADICTED": 28,
+      "NOT_VERIFIABLE": 12
+    },
+    "claude-opus-5-5": {
+      "macro_f1": 0.4939,
+      "accuracy": 0.7035,
+      "per_class": {
+        "SUPPORTED": {
+          "precision": 0.8864,
+          "recall": 0.8298,
+          "f1": 0.8571,
+          "support": 47
+        },
+        "CONTRADICTED": {
+          "precision": 0.7917,
+          "recall": 0.6786,
+          "f1": 0.7308,
+          "support": 28
+        },
+        "MIXED": {
+          "precision": 0.4286,
+          "recall": 0.25,
+          "f1": 0.3158,
+          "support": 12
+        },
+        "UNSUPPORTED": {
+          "precision": null,
+          "recall": 0.0,
+          "f1": null,
+          "support": 7
+        },
+        "INSUFFICIENT_EVIDENCE": {
+          "precision": 0.6264,
+          "recall": 0.8636,
+          "f1": 0.7261,
+          "support": 66
+        },
+        "NOT_VERIFIABLE": {
+          "precision": 0.5,
+          "recall": 0.25,
+          "f1": 0.3333,
+          "support": 12
+        }
+      },
+      "confusion": {
+        "SUPPORTED": {
+          "SUPPORTED": 39,
+          "CONTRADICTED": 0,
+          "MIXED": 1,
+          "UNSUPPORTED": 0,
+          "INSUFFICIENT_EVIDENCE": 7,
+          "NOT_VERIFIABLE": 0
+        },
+        "CONTRADICTED": {
+          "SUPPORTED": 0,
+          "CONTRADICTED": 19,
+          "MIXED": 1,
+          "UNSUPPORTED": 0,
+          "INSUFFICIENT_EVIDENCE": 6,
+          "NOT_VERIFIABLE": 2
+        },
+        "MIXED": {
+          "SUPPORTED": 2,
+          "CONTRADICTED": 2,
+          "MIXED": 3,
+          "UNSUPPORTED": 0,
+          "INSUFFICIENT_EVIDENCE": 5,
+          "NOT_VERIFIABLE": 0
+        },
+        "UNSUPPORTED": {
+          "SUPPORTED": 0,
+          "CONTRADICTED": 0,
+          "MIXED": 0,
+          "UNSUPPORTED": 0,
+          "INSUFFICIENT_EVIDENCE": 7,
+          "NOT_VERIFIABLE": 0
+        },
+        "INSUFFICIENT_EVIDENCE": {
+          "SUPPORTED": 3,
+          "CONTRADICTED": 3,
+          "MIXED": 2,
+          "UNSUPPORTED": 0,
+          "INSUFFICIENT_EVIDENCE": 57,
+          "NOT_VERIFIABLE": 1
+        },
+        "NOT_VERIFIABLE": {
+          "SUPPORTED": 0,
+          "CONTRADICTED": 0,
+          "MIXED": 0,
+          "UNSUPPORTED": 0,
+          "INSUFFICIENT_EVIDENCE": 9,
+          "NOT_VERIFIABLE": 3
+        }
+      },
+      "failed_items": 0,
+      "cost_usd": 6.093,
+      "cost_per_item_usd": 0.0354,
+      "cost_per_model_called_item_usd": 0.0458,
+      "latency_ms_model_called": {
+        "median_ms": 6110.0,
+        "p95_ms": 10127.2
+      },
+      "input_tokens": 1092379,
+      "output_tokens": 86175,
+      "response_models": [
+        "claude-opus-5-5"
+      ],
+      "extras": {
+        "insufficient_called_contradicted": 3,
+        "unsupported_recall": 0.0,
+        "n_unsupported": 7
+      }
+    },
+    "claude-sonnet-5-5": {
+      "macro_f1": 0.4878,
+      "accuracy": 0.6919,
+      "per_class": {
+        "SUPPORTED": {
+          "precision": 0.9,
+          "recall": 0.766,
+          "f1": 0.8276,
+          "support": 47
+        },
+        "CONTRADICTED": {
+          "precision": 0.68,
+          "recall": 0.6071,
+          "f1": 0.6415,
+          "support": 28
+        },
+        "MIXED": {
+          "precision": 0.6667,
+          "recall": 0.3333,
+          "f1": 0.4444,
+          "support": 12
+        },
+        "UNSUPPORTED": {
+          "precision": null,
+          "recall": 0.0,
+          "f1": null,
+          "support": 7
+        },
+        "INSUFFICIENT_EVIDENCE": {
+          "precision": 0.6061,
+          "recall": 0.9091,
+          "f1": 0.7273,
+          "support": 66
+        },
+        "NOT_VERIFIABLE": {
+          "precision": 1.0,
+          "recall": 0.1667,
+          "f1": 0.2857,
+          "support": 12
+        }
+      },
+      "confusion": {
+        "SUPPORTED": {
+          "SUPPORTED": 36,
+          "CONTRADICTED": 2,
+          "MIXED": 0,
+          "UNSUPPORTED": 0,
+          "INSUFFICIENT_EVIDENCE": 9,
+          "NOT_VERIFIABLE": 0
+        },
+        "CONTRADICTED": {
+          "SUPPORTED": 1,
+          "CONTRADICTED": 17,
+          "MIXED": 1,
+          "UNSUPPORTED": 0,
+          "INSUFFICIENT_EVIDENCE": 9,
+          "NOT_VERIFIABLE": 0
+        },
+        "MIXED": {
+          "SUPPORTED": 2,
+          "CONTRADICTED": 2,
+          "MIXED": 4,
+          "UNSUPPORTED": 0,
+          "INSUFFICIENT_EVIDENCE": 4,
+          "NOT_VERIFIABLE": 0
+        },
+        "UNSUPPORTED": {
+          "SUPPORTED": 0,
+          "CONTRADICTED": 0,
+          "MIXED": 0,
+          "UNSUPPORTED": 0,
+          "INSUFFICIENT_EVIDENCE": 7,
+          "NOT_VERIFIABLE": 0
+        },
+        "INSUFFICIENT_EVIDENCE": {
+          "SUPPORTED": 1,
+          "CONTRADICTED": 4,
+          "MIXED": 1,
+          "UNSUPPORTED": 0,
+          "INSUFFICIENT_EVIDENCE": 60,
+          "NOT_VERIFIABLE": 0
+        },
+        "NOT_VERIFIABLE": {
+          "SUPPORTED": 0,
+          "CONTRADICTED": 0,
+          "MIXED": 0,
+          "UNSUPPORTED": 0,
+          "INSUFFICIENT_EVIDENCE": 10,
+          "NOT_VERIFIABLE": 2
+        }
+      },
+      "failed_items": 0,
+      "cost_usd": 3.0368,
+      "cost_per_item_usd": 0.0177,
+      "cost_per_model_called_item_usd": 0.0228,
+      "latency_ms_model_called": {
+        "median_ms": 3625.0,
+        "p95_ms": 7305.6
+      },
+      "input_tokens": 1122190,
+      "output_tokens": 79242,
+      "response_models": [
+        "claude-sonnet-5-5"
+      ],
+      "extras": {
+        "insufficient_called_contradicted": 4,
+        "unsupported_recall": 0.0,
+        "n_unsupported": 7
+      }
+    },
+    "disagreement": {
+      "overall": {
+        "n": 172,
+        "disagree": 23,
+        "share": 0.1337
+      },
+      "by_gold_class": {
+        "SUPPORTED": {
+          "n": 47,
+          "disagree": 6,
+          "share": 0.1277,
+          "opus_only_right": 4,
+          "sonnet_only_right": 1
+        },
+        "CONTRADICTED": {
+          "n": 28,
+          "disagree": 7,
+          "share": 0.25,
+          "opus_only_right": 3,
+          "sonnet_only_right": 1
+        },
+        "MIXED": {
+          "n": 12,
+          "disagree": 2,
+          "share": 0.1667,
+          "opus_only_right": 0,
+          "sonnet_only_right": 1
+        },
+        "UNSUPPORTED": {
+          "n": 7,
+          "disagree": 0,
+          "share": 0.0,
+          "opus_only_right": 0,
+          "sonnet_only_right": 0
+        },
+        "INSUFFICIENT_EVIDENCE": {
+          "n": 66,
+          "disagree": 7,
+          "share": 0.1061,
+          "opus_only_right": 2,
+          "sonnet_only_right": 5
+        },
+        "NOT_VERIFIABLE": {
+          "n": 12,
+          "disagree": 1,
+          "share": 0.0833,
+          "opus_only_right": 1,
+          "sonnet_only_right": 0
+        }
+      }
+    },
+    "kappa_opus_vs_sonnet": 0.7822,
+    "diff_sonnet_minus_opus": -0.0061,
+    "bootstrap_claim": {
+      "unit": "claim",
+      "units": 172,
+      "resamples": 10000,
+      "seed": 71,
+      "diff_sonnet_minus_opus_ci95": [
+        -0.066,
+        0.05
+      ],
+      "opus_macro_f1_ci95": [
+        0.4126,
+        0.5663
+      ],
+      "sonnet_macro_f1_ci95": [
+        0.398,
+        0.5638
+      ],
+      "p_diff_below_minus_margin": 0.2168,
+      "p_sonnet_not_worse": 0.405
+    },
+    "bootstrap_video": {
+      "unit": "video",
+      "units": 43,
+      "resamples": 10000,
+      "seed": 71,
+      "diff_sonnet_minus_opus_ci95": [
+        -0.0551,
+        0.0386
+      ],
+      "opus_macro_f1_ci95": [
+        0.396,
+        0.5795
+      ],
+      "sonnet_macro_f1_ci95": [
+        0.3934,
+        0.5609
+      ],
+      "p_diff_below_minus_margin": 0.1628,
+      "p_sonnet_not_worse": 0.3963
+    },
+    "switch_rule": {
+      "margin": 0.03,
+      "lower_bounds": [
+        -0.066,
+        -0.0551
+      ],
+      "excludes_meaningful_loss": false
+    }
+  },
+  "secondary_model_called_only": {
+    "n": 133,
+    "gold_counts": {
+      "MIXED": 12,
+      "SUPPORTED": 46,
+      "INSUFFICIENT_EVIDENCE": 38,
+      "UNSUPPORTED": 5,
+      "CONTRADICTED": 28,
+      "NOT_VERIFIABLE": 4
+    },
+    "claude-opus-5-5": {
+      "macro_f1": 0.5263,
+      "accuracy": 0.6992,
+      "per_class": {
+        "SUPPORTED": {
+          "precision": 0.8864,
+          "recall": 0.8478,
+          "f1": 0.8667,
+          "support": 46
+        },
+        "CONTRADICTED": {
+          "precision": 0.7917,
+          "recall": 0.6786,
+          "f1": 0.7308,
+          "support": 28
+        },
+        "MIXED": {
+          "precision": 0.4286,
+          "recall": 0.25,
+          "f1": 0.3158,
+          "support": 12
+        },
+        "UNSUPPORTED": {
+          "precision": null,
+          "recall": 0.0,
+          "f1": null,
+          "support": 5
+        },
+        "INSUFFICIENT_EVIDENCE": {
+          "precision": 0.5577,
+          "recall": 0.7632,
+          "f1": 0.6444,
+          "support": 38
+        },
+        "NOT_VERIFIABLE": {
+          "precision": 0.5,
+          "recall": 0.75,
+          "f1": 0.6,
+          "support": 4
+        }
+      },
+      "confusion": {
+        "SUPPORTED": {
+          "SUPPORTED": 39,
+          "CONTRADICTED": 0,
+          "MIXED": 1,
+          "UNSUPPORTED": 0,
+          "INSUFFICIENT_EVIDENCE": 6,
+          "NOT_VERIFIABLE": 0
+        },
+        "CONTRADICTED": {
+          "SUPPORTED": 0,
+          "CONTRADICTED": 19,
+          "MIXED": 1,
+          "UNSUPPORTED": 0,
+          "INSUFFICIENT_EVIDENCE": 6,
+          "NOT_VERIFIABLE": 2
+        },
+        "MIXED": {
+          "SUPPORTED": 2,
+          "CONTRADICTED": 2,
+          "MIXED": 3,
+          "UNSUPPORTED": 0,
+          "INSUFFICIENT_EVIDENCE": 5,
+          "NOT_VERIFIABLE": 0
+        },
+        "UNSUPPORTED": {
+          "SUPPORTED": 0,
+          "CONTRADICTED": 0,
+          "MIXED": 0,
+          "UNSUPPORTED": 0,
+          "INSUFFICIENT_EVIDENCE": 5,
+          "NOT_VERIFIABLE": 0
+        },
+        "INSUFFICIENT_EVIDENCE": {
+          "SUPPORTED": 3,
+          "CONTRADICTED": 3,
+          "MIXED": 2,
+          "UNSUPPORTED": 0,
+          "INSUFFICIENT_EVIDENCE": 29,
+          "NOT_VERIFIABLE": 1
+        },
+        "NOT_VERIFIABLE": {
+          "SUPPORTED": 0,
+          "CONTRADICTED": 0,
+          "MIXED": 0,
+          "UNSUPPORTED": 0,
+          "INSUFFICIENT_EVIDENCE": 1,
+          "NOT_VERIFIABLE": 3
+        }
+      },
+      "failed_items": 0,
+      "cost_usd": 6.093,
+      "cost_per_item_usd": 0.0458,
+      "cost_per_model_called_item_usd": 0.0458,
+      "latency_ms_model_called": {
+        "median_ms": 6110.0,
+        "p95_ms": 10127.2
+      },
+      "input_tokens": 1092379,
+      "output_tokens": 86175,
+      "response_models": [
+        "claude-opus-5-5"
+      ],
+      "extras": {
+        "insufficient_called_contradicted": 3,
+        "unsupported_recall": 0.0,
+        "n_unsupported": 5
+      }
+    },
+    "claude-sonnet-5-5": {
+      "macro_f1": 0.5405,
+      "accuracy": 0.6842,
+      "per_class": {
+        "SUPPORTED": {
+          "precision": 0.9,
+          "recall": 0.7826,
+          "f1": 0.8372,
+          "support": 46
+        },
+        "CONTRADICTED": {
+          "precision": 0.68,
+          "recall": 0.6071,
+          "f1": 0.6415,
+          "support": 28
+        },
+        "MIXED": {
+          "precision": 0.6667,
+          "recall": 0.3333,
+          "f1": 0.4444,
+          "support": 12
+        },
+        "UNSUPPORTED": {
+          "precision": null,
+          "recall": 0.0,
+          "f1": null,
+          "support": 5
+        },
+        "INSUFFICIENT_EVIDENCE": {
+          "precision": 0.5333,
+          "recall": 0.8421,
+          "f1": 0.6531,
+          "support": 38
+        },
+        "NOT_VERIFIABLE": {
+          "precision": 1.0,
+          "recall": 0.5,
+          "f1": 0.6667,
+          "support": 4
+        }
+      },
+      "confusion": {
+        "SUPPORTED": {
+          "SUPPORTED": 36,
+          "CONTRADICTED": 2,
+          "MIXED": 0,
+          "UNSUPPORTED": 0,
+          "INSUFFICIENT_EVIDENCE": 8,
+          "NOT_VERIFIABLE": 0
+        },
+        "CONTRADICTED": {
+          "SUPPORTED": 1,
+          "CONTRADICTED": 17,
+          "MIXED": 1,
+          "UNSUPPORTED": 0,
+          "INSUFFICIENT_EVIDENCE": 9,
+          "NOT_VERIFIABLE": 0
+        },
+        "MIXED": {
+          "SUPPORTED": 2,
+          "CONTRADICTED": 2,
+          "MIXED": 4,
+          "UNSUPPORTED": 0,
+          "INSUFFICIENT_EVIDENCE": 4,
+          "NOT_VERIFIABLE": 0
+        },
+        "UNSUPPORTED": {
+          "SUPPORTED": 0,
+          "CONTRADICTED": 0,
+          "MIXED": 0,
+          "UNSUPPORTED": 0,
+          "INSUFFICIENT_EVIDENCE": 5,
+          "NOT_VERIFIABLE": 0
+        },
+        "INSUFFICIENT_EVIDENCE": {
+          "SUPPORTED": 1,
+          "CONTRADICTED": 4,
+          "MIXED": 1,
+          "UNSUPPORTED": 0,
+          "INSUFFICIENT_EVIDENCE": 32,
+          "NOT_VERIFIABLE": 0
+        },
+        "NOT_VERIFIABLE": {
+          "SUPPORTED": 0,
+          "CONTRADICTED": 0,
+          "MIXED": 0,
+          "UNSUPPORTED": 0,
+          "INSUFFICIENT_EVIDENCE": 2,
+          "NOT_VERIFIABLE": 2
+        }
+      },
+      "failed_items": 0,
+      "cost_usd": 3.0368,
+      "cost_per_item_usd": 0.0228,
+      "cost_per_model_called_item_usd": 0.0228,
+      "latency_ms_model_called": {
+        "median_ms": 3625.0,
+        "p95_ms": 7305.6
+      },
+      "input_tokens": 1122190,
+      "output_tokens": 79242,
+      "response_models": [
+        "claude-sonnet-5-5"
+      ],
+      "extras": {
+        "insufficient_called_contradicted": 4,
+        "unsupported_recall": 0.0,
+        "n_unsupported": 5
+      }
+    },
+    "disagreement": {
+      "overall": {
+        "n": 133,
+        "disagree": 23,
+        "share": 0.1729
+      },
+      "by_gold_class": {
+        "SUPPORTED": {
+          "n": 46,
+          "disagree": 6,
+          "share": 0.1304,
+          "opus_only_right": 4,
+          "sonnet_only_right": 1
+        },
+        "CONTRADICTED": {
+          "n": 28,
+          "disagree": 7,
+          "share": 0.25,
+          "opus_only_right": 3,
+          "sonnet_only_right": 1
+        },
+        "MIXED": {
+          "n": 12,
+          "disagree": 2,
+          "share": 0.1667,
+          "opus_only_right": 0,
+          "sonnet_only_right": 1
+        },
+        "UNSUPPORTED": {
+          "n": 5,
+          "disagree": 0,
+          "share": 0.0,
+          "opus_only_right": 0,
+          "sonnet_only_right": 0
+        },
+        "INSUFFICIENT_EVIDENCE": {
+          "n": 38,
+          "disagree": 7,
+          "share": 0.1842,
+          "opus_only_right": 2,
+          "sonnet_only_right": 5
+        },
+        "NOT_VERIFIABLE": {
+          "n": 4,
+          "disagree": 1,
+          "share": 0.25,
+          "opus_only_right": 1,
+          "sonnet_only_right": 0
+        }
+      }
+    },
+    "kappa_opus_vs_sonnet": 0.7483,
+    "diff_sonnet_minus_opus": 0.0142,
+    "bootstrap_claim": {
+      "unit": "claim",
+      "units": 133,
+      "resamples": 10000,
+      "seed": 71,
+      "diff_sonnet_minus_opus_ci95": [
+        -0.0969,
+        0.1069
+      ],
+      "opus_macro_f1_ci95": [
+        0.4198,
+        0.6127
+      ],
+      "sonnet_macro_f1_ci95": [
+        0.3966,
+        0.6317
+      ],
+      "p_diff_below_minus_margin": 0.2168,
+      "p_sonnet_not_worse": 0.567
+    },
+    "bootstrap_video": {
+      "unit": "video",
+      "units": 40,
+      "resamples": 10000,
+      "seed": 71,
+      "diff_sonnet_minus_opus_ci95": [
+        -0.0569,
+        0.1059
+      ],
+      "opus_macro_f1_ci95": [
+        0.4005,
+        0.6376
+      ],
+      "sonnet_macro_f1_ci95": [
+        0.4102,
+        0.6455
+      ],
+      "p_diff_below_minus_margin": 0.1245,
+      "p_sonnet_not_worse": 0.6092
+    },
+    "switch_rule": {
+      "margin": 0.03,
+      "lower_bounds": [
+        -0.0969,
+        -0.0569
+      ],
+      "excludes_meaningful_loss": false
+    }
+  }
+}

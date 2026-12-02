@@ -1,0 +1,28 @@
+{
+  "schema_version": "1",
+  "run_group": "T71",
+  "date": "2026-12-02",
+  "task": "T71",
+  "pipeline_step": "verify_claims",
+  "split": "tune",
+  "synthetic": false,
+  "golden_set_ref": "langgraph-build@5116f9e2cab9:research/claim-level/dataset",
+  "variant": null,
+  "n_items": 172,
+  "n_unit": "claims (tune; 15 of 187 excluded, frozen evidence predates their text)",
+  "cost_usd": 9.1298,
+  "report_path": "evals/reports/T71/report.md",
+  "run_id": "T71-verify_claims-claude-sonnet-5-5-accuracy",
+  "models": [
+    {
+      "provider": "anthropic",
+      "prompt": "verify_v3",
+      "role": null,
+      "model": "claude-sonnet-5-5"
+    }
+  ],
+  "metric_name": "verification_accuracy",
+  "value": 0.6919,
+  "ci95": null,
+  "notes": "Tune split: development numbers. Paired run, both models on the same 172 claims (133 model-called, 39 decided in code). Frozen T38 evidence sha256 c4ff82bf69dc85c3b80503a2b7d559b820255b1a90ac3a3fc069593e8d4d4ca5, mode retrieved+cited. Gold model-drafted (labelling_pipeline_v1), mostly unreviewed. UNSUPPORTED (7 claims) F1=0 for both models. cost_usd is the T71 group spend (both models). No CI computed for accuracy."
+}
