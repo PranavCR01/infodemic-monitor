@@ -1,0 +1,6038 @@
+[
+ {
+  "item_id": "v11:c1",
+  "gold": "MIXED",
+  "model_called": true,
+  "by_model": {
+   "claude-opus-5-5": {
+    "pred": "CONTRADICTED",
+    "raw_output": "CONTRADICTED",
+    "calls": 1,
+    "latency_ms": 9173,
+    "wall_ms": 9177,
+    "input_tokens": 5920,
+    "output_tokens": 950,
+    "cost_usd": 0.04268,
+    "response_models": [
+     "claude-opus-5-5"
+    ],
+    "errors": []
+   },
+   "claude-sonnet-5-5": {
+    "pred": "MIXED",
+    "raw_output": "MIXED",
+    "calls": 1,
+    "latency_ms": 5305,
+    "wall_ms": 5309,
+    "input_tokens": 5920,
+    "output_tokens": 786,
+    "cost_usd": 0.0197,
+    "response_models": [
+     "claude-sonnet-5-5"
+    ],
+    "errors": []
+   }
+  },
+  "complete_pair": true
+ },
+ {
+  "item_id": "v11:c2",
+  "gold": "MIXED",
+  "model_called": true,
+  "by_model": {
+   "claude-sonnet-5-5": {
+    "pred": "SUPPORTED",
+    "raw_output": "SUPPORTED",
+    "calls": 1,
+    "latency_ms": 7672,
+    "wall_ms": 7683,
+    "input_tokens": 11807,
+    "output_tokens": 1106,
+    "cost_usd": 0.034674,
+    "response_models": [
+     "claude-sonnet-5-5"
+    ],
+    "errors": []
+   },
+   "claude-opus-5-5": {
+    "pred": "SUPPORTED",
+    "raw_output": "SUPPORTED",
+    "calls": 1,
+    "latency_ms": 10921,
+    "wall_ms": 10933,
+    "input_tokens": 11807,
+    "output_tokens": 1040,
+    "cost_usd": 0.068028,
+    "response_models": [
+     "claude-opus-5-5"
+    ],
+    "errors": []
+   }
+  },
+  "complete_pair": true
+ },
+ {
+  "item_id": "v11:c3",
+  "gold": "MIXED",
+  "model_called": true,
+  "by_model": {
+   "claude-opus-5-5": {
+    "pred": "SUPPORTED",
+    "raw_output": "SUPPORTED",
+    "calls": 1,
+    "latency_ms": 5506,
+    "wall_ms": 5514,
+    "input_tokens": 9951,
+    "output_tokens": 589,
+    "cost_usd": 0.051584,
+    "response_models": [
+     "claude-opus-5-5"
+    ],
+    "errors": []
+   },
+   "claude-sonnet-5-5": {
+    "pred": "SUPPORTED",
+    "raw_output": "SUPPORTED",
+    "calls": 1,
+    "latency_ms": 3714,
+    "wall_ms": 3723,
+    "input_tokens": 9951,
+    "output_tokens": 532,
+    "cost_usd": 0.025222,
+    "response_models": [
+     "claude-sonnet-5-5"
+    ],
+    "errors": []
+   }
+  },
+  "complete_pair": true
+ },
+ {
+  "item_id": "v21:c1",
+  "gold": "SUPPORTED",
+  "model_called": true,
+  "by_model": {
+   "claude-sonnet-5-5": {
+    "pred": "INSUFFICIENT_EVIDENCE",
+    "raw_output": "INSUFFICIENT_EVIDENCE",
+    "calls": 2,
+    "latency_ms": 9971,
+    "wall_ms": 9976,
+    "input_tokens": 9317,
+    "output_tokens": 1460,
+    "cost_usd": 0.033234,
+    "response_models": [
+     "claude-sonnet-5-5"
+    ],
+    "errors": []
+   },
+   "claude-opus-5-5": {
+    "pred": "SUPPORTED",
+    "raw_output": "SUPPORTED",
+    "calls": 1,
+    "latency_ms": 7898,
+    "wall_ms": 7901,
+    "input_tokens": 4616,
+    "output_tokens": 856,
+    "cost_usd": 0.035584,
+    "response_models": [
+     "claude-opus-5-5"
+    ],
+    "errors": []
+   }
+  },
+  "complete_pair": true
+ },
+ {
+  "item_id": "v21:c3",
+  "gold": "INSUFFICIENT_EVIDENCE",
+  "model_called": true,
+  "by_model": {
+   "claude-opus-5-5": {
+    "pred": "MIXED",
+    "raw_output": "MIXED",
+    "calls": 1,
+    "latency_ms": 6184,
+    "wall_ms": 6186,
+    "input_tokens": 5100,
+    "output_tokens": 676,
+    "cost_usd": 0.03392,
+    "response_models": [
+     "claude-opus-5-5"
+    ],
+    "errors": []
+   },
+   "claude-sonnet-5-5": {
+    "pred": "MIXED",
+    "raw_output": "MIXED",
+    "calls": 1,
+    "latency_ms": 3939,
+    "wall_ms": 3941,
+    "input_tokens": 5100,
+    "output_tokens": 445,
+    "cost_usd": 0.01465,
+    "response_models": [
+     "claude-sonnet-5-5"
+    ],
+    "errors": []
+   }
+  },
+  "complete_pair": true
+ },
+ {
+  "item_id": "v21:c4",
+  "gold": "INSUFFICIENT_EVIDENCE",
+  "model_called": false,
+  "by_model": {
+   "claude-sonnet-5-5": {
+    "pred": "INSUFFICIENT_EVIDENCE",
+    "raw_output": "INSUFFICIENT_EVIDENCE",
+    "calls": 0,
+    "latency_ms": 0,
+    "wall_ms": 0,
+    "input_tokens": 0,
+    "output_tokens": 0,
+    "cost_usd": 0,
+    "response_models": [],
+    "errors": []
+   },
+   "claude-opus-5-5": {
+    "pred": "INSUFFICIENT_EVIDENCE",
+    "raw_output": "INSUFFICIENT_EVIDENCE",
+    "calls": 0,
+    "latency_ms": 0,
+    "wall_ms": 0,
+    "input_tokens": 0,
+    "output_tokens": 0,
+    "cost_usd": 0,
+    "response_models": [],
+    "errors": []
+   }
+  },
+  "complete_pair": true
+ },
+ {
+  "item_id": "v21:c5",
+  "gold": "INSUFFICIENT_EVIDENCE",
+  "model_called": false,
+  "by_model": {
+   "claude-opus-5-5": {
+    "pred": "INSUFFICIENT_EVIDENCE",
+    "raw_output": "INSUFFICIENT_EVIDENCE",
+    "calls": 0,
+    "latency_ms": 0,
+    "wall_ms": 0,
+    "input_tokens": 0,
+    "output_tokens": 0,
+    "cost_usd": 0,
+    "response_models": [],
+    "errors": []
+   },
+   "claude-sonnet-5-5": {
+    "pred": "INSUFFICIENT_EVIDENCE",
+    "raw_output": "INSUFFICIENT_EVIDENCE",
+    "calls": 0,
+    "latency_ms": 0,
+    "wall_ms": 0,
+    "input_tokens": 0,
+    "output_tokens": 0,
+    "cost_usd": 0,
+    "response_models": [],
+    "errors": []
+   }
+  },
+  "complete_pair": true
+ },
+ {
+  "item_id": "v21:c6",
+  "gold": "INSUFFICIENT_EVIDENCE",
+  "model_called": true,
+  "by_model": {
+   "claude-sonnet-5-5": {
+    "pred": "SUPPORTED",
+    "raw_output": "SUPPORTED",
+    "calls": 1,
+    "latency_ms": 6953,
+    "wall_ms": 6959,
+    "input_tokens": 8484,
+    "output_tokens": 1029,
+    "cost_usd": 0.027258,
+    "response_models": [
+     "claude-sonnet-5-5"
+    ],
+    "errors": []
+   },
+   "claude-opus-5-5": {
+    "pred": "SUPPORTED",
+    "raw_output": "SUPPORTED",
+    "calls": 1,
+    "latency_ms": 9220,
+    "wall_ms": 9227,
+    "input_tokens": 8484,
+    "output_tokens": 1012,
+    "cost_usd": 0.054176,
+    "response_models": [
+     "claude-opus-5-5"
+    ],
+    "errors": []
+   }
+  },
+  "complete_pair": true
+ },
+ {
+  "item_id": "v22:c1",
+  "gold": "SUPPORTED",
+  "model_called": false,
+  "by_model": {
+   "claude-opus-5-5": {
+    "pred": "INSUFFICIENT_EVIDENCE",
+    "raw_output": "INSUFFICIENT_EVIDENCE",
+    "calls": 0,
+    "latency_ms": 0,
+    "wall_ms": 0,
+    "input_tokens": 0,
+    "output_tokens": 0,
+    "cost_usd": 0,
+    "response_models": [],
+    "errors": []
+   },
+   "claude-sonnet-5-5": {
+    "pred": "INSUFFICIENT_EVIDENCE",
+    "raw_output": "INSUFFICIENT_EVIDENCE",
+    "calls": 0,
+    "latency_ms": 0,
+    "wall_ms": 0,
+    "input_tokens": 0,
+    "output_tokens": 0,
+    "cost_usd": 0,
+    "response_models": [],
+    "errors": []
+   }
+  },
+  "complete_pair": true
+ },
+ {
+  "item_id": "v22:c2",
+  "gold": "UNSUPPORTED",
+  "model_called": true,
+  "by_model": {
+   "claude-sonnet-5-5": {
+    "pred": "INSUFFICIENT_EVIDENCE",
+    "raw_output": "INSUFFICIENT_EVIDENCE",
+    "calls": 1,
+    "latency_ms": 4177,
+    "wall_ms": 4179,
+    "input_tokens": 4108,
+    "output_tokens": 626,
+    "cost_usd": 0.014476,
+    "response_models": [
+     "claude-sonnet-5-5"
+    ],
+    "errors": []
+   },
+   "claude-opus-5-5": {
+    "pred": "INSUFFICIENT_EVIDENCE",
+    "raw_output": "INSUFFICIENT_EVIDENCE",
+    "calls": 1,
+    "latency_ms": 7173,
+    "wall_ms": 7174,
+    "input_tokens": 4108,
+    "output_tokens": 843,
+    "cost_usd": 0.033292,
+    "response_models": [
+     "claude-opus-5-5"
+    ],
+    "errors": []
+   }
+  },
+  "complete_pair": true
+ },
+ {
+  "item_id": "v22:c3",
+  "gold": "SUPPORTED",
+  "model_called": true,
+  "by_model": {
+   "claude-opus-5-5": {
+    "pred": "SUPPORTED",
+    "raw_output": "SUPPORTED",
+    "calls": 1,
+    "latency_ms": 3986,
+    "wall_ms": 3990,
+    "input_tokens": 5160,
+    "output_tokens": 448,
+    "cost_usd": 0.0296,
+    "response_models": [
+     "claude-opus-5-5"
+    ],
+    "errors": []
+   },
+   "claude-sonnet-5-5": {
+    "pred": "SUPPORTED",
+    "raw_output": "SUPPORTED",
+    "calls": 1,
+    "latency_ms": 3655,
+    "wall_ms": 3658,
+    "input_tokens": 5160,
+    "output_tokens": 477,
+    "cost_usd": 0.01509,
+    "response_models": [
+     "claude-sonnet-5-5"
+    ],
+    "errors": []
+   }
+  },
+  "complete_pair": true
+ },
+ {
+  "item_id": "v22:c4",
+  "gold": "INSUFFICIENT_EVIDENCE",
+  "model_called": true,
+  "by_model": {
+   "claude-sonnet-5-5": {
+    "pred": "INSUFFICIENT_EVIDENCE",
+    "raw_output": "INSUFFICIENT_EVIDENCE",
+    "calls": 1,
+    "latency_ms": 4585,
+    "wall_ms": 4592,
+    "input_tokens": 9192,
+    "output_tokens": 537,
+    "cost_usd": 0.023754,
+    "response_models": [
+     "claude-sonnet-5-5"
+    ],
+    "errors": []
+   },
+   "claude-opus-5-5": {
+    "pred": "INSUFFICIENT_EVIDENCE",
+    "raw_output": "INSUFFICIENT_EVIDENCE",
+    "calls": 1,
+    "latency_ms": 5856,
+    "wall_ms": 5864,
+    "input_tokens": 9192,
+    "output_tokens": 651,
+    "cost_usd": 0.049788,
+    "response_models": [
+     "claude-opus-5-5"
+    ],
+    "errors": []
+   }
+  },
+  "complete_pair": true
+ },
+ {
+  "item_id": "v22:c5",
+  "gold": "SUPPORTED",
+  "model_called": true,
+  "by_model": {
+   "claude-opus-5-5": {
+    "pred": "SUPPORTED",
+    "raw_output": "SUPPORTED",
+    "calls": 1,
+    "latency_ms": 5747,
+    "wall_ms": 5749,
+    "input_tokens": 4990,
+    "output_tokens": 697,
+    "cost_usd": 0.0339,
+    "response_models": [
+     "claude-opus-5-5"
+    ],
+    "errors": []
+   },
+   "claude-sonnet-5-5": {
+    "pred": "SUPPORTED",
+    "raw_output": "SUPPORTED",
+    "calls": 1,
+    "latency_ms": 3625,
+    "wall_ms": 3629,
+    "input_tokens": 4990,
+    "output_tokens": 449,
+    "cost_usd": 0.01447,
+    "response_models": [
+     "claude-sonnet-5-5"
+    ],
+    "errors": []
+   }
+  },
+  "complete_pair": true
+ },
+ {
+  "item_id": "v22:c6",
+  "gold": "INSUFFICIENT_EVIDENCE",
+  "model_called": true,
+  "by_model": {
+   "claude-sonnet-5-5": {
+    "pred": "INSUFFICIENT_EVIDENCE",
+    "raw_output": "INSUFFICIENT_EVIDENCE",
+    "calls": 1,
+    "latency_ms": 2774,
+    "wall_ms": 2789,
+    "input_tokens": 11513,
+    "output_tokens": 410,
+    "cost_usd": 0.027126,
+    "response_models": [
+     "claude-sonnet-5-5"
+    ],
+    "errors": []
+   },
+   "claude-opus-5-5": {
+    "pred": "INSUFFICIENT_EVIDENCE",
+    "raw_output": "INSUFFICIENT_EVIDENCE",
+    "calls": 1,
+    "latency_ms": 4446,
+    "wall_ms": 4456,
+    "input_tokens": 11513,
+    "output_tokens": 416,
+    "cost_usd": 0.054372,
+    "response_models": [
+     "claude-opus-5-5"
+    ],
+    "errors": []
+   }
+  },
+  "complete_pair": true
+ },
+ {
+  "item_id": "v23:c2",
+  "gold": "CONTRADICTED",
+  "model_called": true,
+  "by_model": {
+   "claude-opus-5-5": {
+    "pred": "CONTRADICTED",
+    "raw_output": "CONTRADICTED",
+    "calls": 1,
+    "latency_ms": 4408,
+    "wall_ms": 4414,
+    "input_tokens": 8048,
+    "output_tokens": 469,
+    "cost_usd": 0.041572,
+    "response_models": [
+     "claude-opus-5-5"
+    ],
+    "errors": []
+   },
+   "claude-sonnet-5-5": {
+    "pred": "CONTRADICTED",
+    "raw_output": "CONTRADICTED",
+    "calls": 2,
+    "latency_ms": 7026,
+    "wall_ms": 7039,
+    "input_tokens": 16243,
+    "output_tokens": 958,
+    "cost_usd": 0.042066,
+    "response_models": [
+     "claude-sonnet-5-5"
+    ],
+    "errors": []
+   }
+  },
+  "complete_pair": true
+ },
+ {
+  "item_id": "v23:c3",
+  "gold": "CONTRADICTED",
+  "model_called": true,
+  "by_model": {
+   "claude-sonnet-5-5": {
+    "pred": "CONTRADICTED",
+    "raw_output": "CONTRADICTED",
+    "calls": 1,
+    "latency_ms": 5190,
+    "wall_ms": 5198,
+    "input_tokens": 10120,
+    "output_tokens": 709,
+    "cost_usd": 0.02733,
+    "response_models": [
+     "claude-sonnet-5-5"
+    ],
+    "errors": []
+   },
+   "claude-opus-5-5": {
+    "pred": "CONTRADICTED",
+    "raw_output": "CONTRADICTED",
+    "calls": 1,
+    "latency_ms": 6465,
+    "wall_ms": 6476,
+    "input_tokens": 10120,
+    "output_tokens": 683,
+    "cost_usd": 0.05414,
+    "response_models": [
+     "claude-opus-5-5"
+    ],
+    "errors": []
+   }
+  },
+  "complete_pair": true
+ },
+ {
+  "item_id": "v24:c1",
+  "gold": "MIXED",
+  "model_called": true,
+  "by_model": {
+   "claude-opus-5-5": {
+    "pred": "INSUFFICIENT_EVIDENCE",
+    "raw_output": "INSUFFICIENT_EVIDENCE",
+    "calls": 1,
+    "latency_ms": 5306,
+    "wall_ms": 5309,
+    "input_tokens": 5934,
+    "output_tokens": 492,
+    "cost_usd": 0.033576,
+    "response_models": [
+     "claude-opus-5-5"
+    ],
+    "errors": []
+   },
+   "claude-sonnet-5-5": {
+    "pred": "INSUFFICIENT_EVIDENCE",
+    "raw_output": "INSUFFICIENT_EVIDENCE",
+    "calls": 1,
+    "latency_ms": 3366,
+    "wall_ms": 3370,
+    "input_tokens": 5934,
+    "output_tokens": 481,
+    "cost_usd": 0.016678,
+    "response_models": [
+     "claude-sonnet-5-5"
+    ],
+    "errors": []
+   }
+  },
+  "complete_pair": true
+ },
+ {
+  "item_id": "v24:c2",
+  "gold": "SUPPORTED",
+  "model_called": true,
+  "by_model": {
+   "claude-sonnet-5-5": {
+    "pred": "SUPPORTED",
+    "raw_output": "SUPPORTED",
+    "calls": 1,
+    "latency_ms": 2683,
+    "wall_ms": 2693,
+    "input_tokens": 9819,
+    "output_tokens": 412,
+    "cost_usd": 0.023758,
+    "response_models": [
+     "claude-sonnet-5-5"
+    ],
+    "errors": []
+   },
+   "claude-opus-5-5": {
+    "pred": "SUPPORTED",
+    "raw_output": "SUPPORTED",
+    "calls": 1,
+    "latency_ms": 4478,
+    "wall_ms": 4489,
+    "input_tokens": 9819,
+    "output_tokens": 474,
+    "cost_usd": 0.048756,
+    "response_models": [
+     "claude-opus-5-5"
+    ],
+    "errors": []
+   }
+  },
+  "complete_pair": true
+ },
+ {
+  "item_id": "v24:c3",
+  "gold": "MIXED",
+  "model_called": true,
+  "by_model": {
+   "claude-opus-5-5": {
+    "pred": "MIXED",
+    "raw_output": "MIXED",
+    "calls": 1,
+    "latency_ms": 8629,
+    "wall_ms": 8636,
+    "input_tokens": 9254,
+    "output_tokens": 926,
+    "cost_usd": 0.055536,
+    "response_models": [
+     "claude-opus-5-5"
+    ],
+    "errors": []
+   },
+   "claude-sonnet-5-5": {
+    "pred": "MIXED",
+    "raw_output": "MIXED",
+    "calls": 1,
+    "latency_ms": 6690,
+    "wall_ms": 6697,
+    "input_tokens": 9254,
+    "output_tokens": 1009,
+    "cost_usd": 0.028598,
+    "response_models": [
+     "claude-sonnet-5-5"
+    ],
+    "errors": []
+   }
+  },
+  "complete_pair": true
+ },
+ {
+  "item_id": "v24:c4",
+  "gold": "INSUFFICIENT_EVIDENCE",
+  "model_called": false,
+  "by_model": {
+   "claude-sonnet-5-5": {
+    "pred": "INSUFFICIENT_EVIDENCE",
+    "raw_output": "INSUFFICIENT_EVIDENCE",
+    "calls": 0,
+    "latency_ms": 0,
+    "wall_ms": 0,
+    "input_tokens": 0,
+    "output_tokens": 0,
+    "cost_usd": 0,
+    "response_models": [],
+    "errors": []
+   },
+   "claude-opus-5-5": {
+    "pred": "INSUFFICIENT_EVIDENCE",
+    "raw_output": "INSUFFICIENT_EVIDENCE",
+    "calls": 0,
+    "latency_ms": 0,
+    "wall_ms": 0,
+    "input_tokens": 0,
+    "output_tokens": 0,
+    "cost_usd": 0,
+    "response_models": [],
+    "errors": []
+   }
+  },
+  "complete_pair": true
+ },
+ {
+  "item_id": "v27:c1",
+  "gold": "INSUFFICIENT_EVIDENCE",
+  "model_called": true,
+  "by_model": {
+   "claude-opus-5-5": {
+    "pred": "INSUFFICIENT_EVIDENCE",
+    "raw_output": "INSUFFICIENT_EVIDENCE",
+    "calls": 1,
+    "latency_ms": 6776,
+    "wall_ms": 6785,
+    "input_tokens": 10354,
+    "output_tokens": 737,
+    "cost_usd": 0.056156,
+    "response_models": [
+     "claude-opus-5-5"
+    ],
+    "errors": []
+   },
+   "claude-sonnet-5-5": {
+    "pred": "INSUFFICIENT_EVIDENCE",
+    "raw_output": "INSUFFICIENT_EVIDENCE",
+    "calls": 1,
+    "latency_ms": 4012,
+    "wall_ms": 4023,
+    "input_tokens": 10354,
+    "output_tokens": 478,
+    "cost_usd": 0.025488,
+    "response_models": [
+     "claude-sonnet-5-5"
+    ],
+    "errors": []
+   }
+  },
+  "complete_pair": true
+ },
+ {
+  "item_id": "v27:c2",
+  "gold": "SUPPORTED",
+  "model_called": true,
+  "by_model": {
+   "claude-sonnet-5-5": {
+    "pred": "SUPPORTED",
+    "raw_output": "SUPPORTED",
+    "calls": 1,
+    "latency_ms": 5713,
+    "wall_ms": 5719,
+    "input_tokens": 8979,
+    "output_tokens": 803,
+    "cost_usd": 0.025988,
+    "response_models": [
+     "claude-sonnet-5-5"
+    ],
+    "errors": []
+   },
+   "claude-opus-5-5": {
+    "pred": "SUPPORTED",
+    "raw_output": "SUPPORTED",
+    "calls": 1,
+    "latency_ms": 7159,
+    "wall_ms": 7165,
+    "input_tokens": 8979,
+    "output_tokens": 789,
+    "cost_usd": 0.051696,
+    "response_models": [
+     "claude-opus-5-5"
+    ],
+    "errors": []
+   }
+  },
+  "complete_pair": true
+ },
+ {
+  "item_id": "v27:c3",
+  "gold": "CONTRADICTED",
+  "model_called": true,
+  "by_model": {
+   "claude-opus-5-5": {
+    "pred": "INSUFFICIENT_EVIDENCE",
+    "raw_output": "INSUFFICIENT_EVIDENCE",
+    "calls": 1,
+    "latency_ms": 7354,
+    "wall_ms": 7363,
+    "input_tokens": 10980,
+    "output_tokens": 751,
+    "cost_usd": 0.05894,
+    "response_models": [
+     "claude-opus-5-5"
+    ],
+    "errors": []
+   },
+   "claude-sonnet-5-5": {
+    "pred": "INSUFFICIENT_EVIDENCE",
+    "raw_output": "INSUFFICIENT_EVIDENCE",
+    "calls": 1,
+    "latency_ms": 2967,
+    "wall_ms": 2979,
+    "input_tokens": 10980,
+    "output_tokens": 419,
+    "cost_usd": 0.02615,
+    "response_models": [
+     "claude-sonnet-5-5"
+    ],
+    "errors": []
+   }
+  },
+  "complete_pair": true
+ },
+ {
+  "item_id": "v27:c4",
+  "gold": "CONTRADICTED",
+  "model_called": true,
+  "by_model": {
+   "claude-sonnet-5-5": {
+    "pred": "INSUFFICIENT_EVIDENCE",
+    "raw_output": "INSUFFICIENT_EVIDENCE",
+    "calls": 1,
+    "latency_ms": 3186,
+    "wall_ms": 3197,
+    "input_tokens": 9423,
+    "output_tokens": 442,
+    "cost_usd": 0.023266,
+    "response_models": [
+     "claude-sonnet-5-5"
+    ],
+    "errors": []
+   },
+   "claude-opus-5-5": {
+    "pred": "INSUFFICIENT_EVIDENCE",
+    "raw_output": "INSUFFICIENT_EVIDENCE",
+    "calls": 1,
+    "latency_ms": 4891,
+    "wall_ms": 4899,
+    "input_tokens": 9423,
+    "output_tokens": 489,
+    "cost_usd": 0.047472,
+    "response_models": [
+     "claude-opus-5-5"
+    ],
+    "errors": []
+   }
+  },
+  "complete_pair": true
+ },
+ {
+  "item_id": "v27:c5",
+  "gold": "INSUFFICIENT_EVIDENCE",
+  "model_called": true,
+  "by_model": {
+   "claude-opus-5-5": {
+    "pred": "INSUFFICIENT_EVIDENCE",
+    "raw_output": "INSUFFICIENT_EVIDENCE",
+    "calls": 1,
+    "latency_ms": 6653,
+    "wall_ms": 6662,
+    "input_tokens": 11025,
+    "output_tokens": 685,
+    "cost_usd": 0.0578,
+    "response_models": [
+     "claude-opus-5-5"
+    ],
+    "errors": []
+   },
+   "claude-sonnet-5-5": {
+    "pred": "INSUFFICIENT_EVIDENCE",
+    "raw_output": "INSUFFICIENT_EVIDENCE",
+    "calls": 1,
+    "latency_ms": 3330,
+    "wall_ms": 3339,
+    "input_tokens": 11025,
+    "output_tokens": 494,
+    "cost_usd": 0.02699,
+    "response_models": [
+     "claude-sonnet-5-5"
+    ],
+    "errors": []
+   }
+  },
+  "complete_pair": true
+ },
+ {
+  "item_id": "v27:c6",
+  "gold": "NOT_VERIFIABLE",
+  "model_called": false,
+  "by_model": {
+   "claude-sonnet-5-5": {
+    "pred": "INSUFFICIENT_EVIDENCE",
+    "raw_output": "INSUFFICIENT_EVIDENCE",
+    "calls": 0,
+    "latency_ms": 0,
+    "wall_ms": 0,
+    "input_tokens": 0,
+    "output_tokens": 0,
+    "cost_usd": 0,
+    "response_models": [],
+    "errors": []
+   },
+   "claude-opus-5-5": {
+    "pred": "INSUFFICIENT_EVIDENCE",
+    "raw_output": "INSUFFICIENT_EVIDENCE",
+    "calls": 0,
+    "latency_ms": 0,
+    "wall_ms": 0,
+    "input_tokens": 0,
+    "output_tokens": 0,
+    "cost_usd": 0,
+    "response_models": [],
+    "errors": []
+   }
+  },
+  "complete_pair": true
+ },
+ {
+  "item_id": "v27:c7",
+  "gold": "INSUFFICIENT_EVIDENCE",
+  "model_called": true,
+  "by_model": {
+   "claude-opus-5-5": {
+    "pred": "INSUFFICIENT_EVIDENCE",
+    "raw_output": "INSUFFICIENT_EVIDENCE",
+    "calls": 1,
+    "latency_ms": 7819,
+    "wall_ms": 7827,
+    "input_tokens": 10595,
+    "output_tokens": 778,
+    "cost_usd": 0.05794,
+    "response_models": [
+     "claude-opus-5-5"
+    ],
+    "errors": []
+   },
+   "claude-sonnet-5-5": {
+    "pred": "INSUFFICIENT_EVIDENCE",
+    "raw_output": "INSUFFICIENT_EVIDENCE",
+    "calls": 1,
+    "latency_ms": 5740,
+    "wall_ms": 5753,
+    "input_tokens": 10595,
+    "output_tokens": 868,
+    "cost_usd": 0.02987,
+    "response_models": [
+     "claude-sonnet-5-5"
+    ],
+    "errors": []
+   }
+  },
+  "complete_pair": true
+ },
+ {
+  "item_id": "v36:c1",
+  "gold": "INSUFFICIENT_EVIDENCE",
+  "model_called": false,
+  "by_model": {
+   "claude-sonnet-5-5": {
+    "pred": "INSUFFICIENT_EVIDENCE",
+    "raw_output": "INSUFFICIENT_EVIDENCE",
+    "calls": 0,
+    "latency_ms": 0,
+    "wall_ms": 0,
+    "input_tokens": 0,
+    "output_tokens": 0,
+    "cost_usd": 0,
+    "response_models": [],
+    "errors": []
+   },
+   "claude-opus-5-5": {
+    "pred": "INSUFFICIENT_EVIDENCE",
+    "raw_output": "INSUFFICIENT_EVIDENCE",
+    "calls": 0,
+    "latency_ms": 0,
+    "wall_ms": 0,
+    "input_tokens": 0,
+    "output_tokens": 0,
+    "cost_usd": 0,
+    "response_models": [],
+    "errors": []
+   }
+  },
+  "complete_pair": true
+ },
+ {
+  "item_id": "v36:c2",
+  "gold": "INSUFFICIENT_EVIDENCE",
+  "model_called": false,
+  "by_model": {
+   "claude-opus-5-5": {
+    "pred": "INSUFFICIENT_EVIDENCE",
+    "raw_output": "INSUFFICIENT_EVIDENCE",
+    "calls": 0,
+    "latency_ms": 0,
+    "wall_ms": 0,
+    "input_tokens": 0,
+    "output_tokens": 0,
+    "cost_usd": 0,
+    "response_models": [],
+    "errors": []
+   },
+   "claude-sonnet-5-5": {
+    "pred": "INSUFFICIENT_EVIDENCE",
+    "raw_output": "INSUFFICIENT_EVIDENCE",
+    "calls": 0,
+    "latency_ms": 0,
+    "wall_ms": 0,
+    "input_tokens": 0,
+    "output_tokens": 0,
+    "cost_usd": 0,
+    "response_models": [],
+    "errors": []
+   }
+  },
+  "complete_pair": true
+ },
+ {
+  "item_id": "v36:c3",
+  "gold": "INSUFFICIENT_EVIDENCE",
+  "model_called": false,
+  "by_model": {
+   "claude-sonnet-5-5": {
+    "pred": "INSUFFICIENT_EVIDENCE",
+    "raw_output": "INSUFFICIENT_EVIDENCE",
+    "calls": 0,
+    "latency_ms": 0,
+    "wall_ms": 0,
+    "input_tokens": 0,
+    "output_tokens": 0,
+    "cost_usd": 0,
+    "response_models": [],
+    "errors": []
+   },
+   "claude-opus-5-5": {
+    "pred": "INSUFFICIENT_EVIDENCE",
+    "raw_output": "INSUFFICIENT_EVIDENCE",
+    "calls": 0,
+    "latency_ms": 0,
+    "wall_ms": 0,
+    "input_tokens": 0,
+    "output_tokens": 0,
+    "cost_usd": 0,
+    "response_models": [],
+    "errors": []
+   }
+  },
+  "complete_pair": true
+ },
+ {
+  "item_id": "v36:c4",
+  "gold": "INSUFFICIENT_EVIDENCE",
+  "model_called": false,
+  "by_model": {
+   "claude-opus-5-5": {
+    "pred": "INSUFFICIENT_EVIDENCE",
+    "raw_output": "INSUFFICIENT_EVIDENCE",
+    "calls": 0,
+    "latency_ms": 0,
+    "wall_ms": 0,
+    "input_tokens": 0,
+    "output_tokens": 0,
+    "cost_usd": 0,
+    "response_models": [],
+    "errors": []
+   },
+   "claude-sonnet-5-5": {
+    "pred": "INSUFFICIENT_EVIDENCE",
+    "raw_output": "INSUFFICIENT_EVIDENCE",
+    "calls": 0,
+    "latency_ms": 0,
+    "wall_ms": 0,
+    "input_tokens": 0,
+    "output_tokens": 0,
+    "cost_usd": 0,
+    "response_models": [],
+    "errors": []
+   }
+  },
+  "complete_pair": true
+ },
+ {
+  "item_id": "v36:c5",
+  "gold": "INSUFFICIENT_EVIDENCE",
+  "model_called": true,
+  "by_model": {
+   "claude-sonnet-5-5": {
+    "pred": "INSUFFICIENT_EVIDENCE",
+    "raw_output": "INSUFFICIENT_EVIDENCE",
+    "calls": 1,
+    "latency_ms": 3086,
+    "wall_ms": 3089,
+    "input_tokens": 5034,
+    "output_tokens": 406,
+    "cost_usd": 0.014128,
+    "response_models": [
+     "claude-sonnet-5-5"
+    ],
+    "errors": []
+   },
+   "claude-opus-5-5": {
+    "pred": "INSUFFICIENT_EVIDENCE",
+    "raw_output": "INSUFFICIENT_EVIDENCE",
+    "calls": 1,
+    "latency_ms": 4103,
+    "wall_ms": 4106,
+    "input_tokens": 5034,
+    "output_tokens": 388,
+    "cost_usd": 0.027896,
+    "response_models": [
+     "claude-opus-5-5"
+    ],
+    "errors": []
+   }
+  },
+  "complete_pair": true
+ },
+ {
+  "item_id": "v39:c1",
+  "gold": "CONTRADICTED",
+  "model_called": true,
+  "by_model": {
+   "claude-opus-5-5": {
+    "pred": "CONTRADICTED",
+    "raw_output": "CONTRADICTED",
+    "calls": 1,
+    "latency_ms": 6687,
+    "wall_ms": 6694,
+    "input_tokens": 7308,
+    "output_tokens": 770,
+    "cost_usd": 0.044632,
+    "response_models": [
+     "claude-opus-5-5"
+    ],
+    "errors": []
+   },
+   "claude-sonnet-5-5": {
+    "pred": "CONTRADICTED",
+    "raw_output": "CONTRADICTED",
+    "calls": 1,
+    "latency_ms": 3336,
+    "wall_ms": 3342,
+    "input_tokens": 7308,
+    "output_tokens": 508,
+    "cost_usd": 0.019696,
+    "response_models": [
+     "claude-sonnet-5-5"
+    ],
+    "errors": []
+   }
+  },
+  "complete_pair": true
+ },
+ {
+  "item_id": "v39:c2",
+  "gold": "INSUFFICIENT_EVIDENCE",
+  "model_called": false,
+  "by_model": {
+   "claude-sonnet-5-5": {
+    "pred": "INSUFFICIENT_EVIDENCE",
+    "raw_output": "INSUFFICIENT_EVIDENCE",
+    "calls": 0,
+    "latency_ms": 0,
+    "wall_ms": 0,
+    "input_tokens": 0,
+    "output_tokens": 0,
+    "cost_usd": 0,
+    "response_models": [],
+    "errors": []
+   },
+   "claude-opus-5-5": {
+    "pred": "INSUFFICIENT_EVIDENCE",
+    "raw_output": "INSUFFICIENT_EVIDENCE",
+    "calls": 0,
+    "latency_ms": 0,
+    "wall_ms": 0,
+    "input_tokens": 0,
+    "output_tokens": 0,
+    "cost_usd": 0,
+    "response_models": [],
+    "errors": []
+   }
+  },
+  "complete_pair": true
+ },
+ {
+  "item_id": "v39:c3",
+  "gold": "MIXED",
+  "model_called": true,
+  "by_model": {
+   "claude-opus-5-5": {
+    "pred": "INSUFFICIENT_EVIDENCE",
+    "raw_output": "INSUFFICIENT_EVIDENCE",
+    "calls": 1,
+    "latency_ms": 4281,
+    "wall_ms": 4285,
+    "input_tokens": 5924,
+    "output_tokens": 438,
+    "cost_usd": 0.032456,
+    "response_models": [
+     "claude-opus-5-5"
+    ],
+    "errors": []
+   },
+   "claude-sonnet-5-5": {
+    "pred": "INSUFFICIENT_EVIDENCE",
+    "raw_output": "INSUFFICIENT_EVIDENCE",
+    "calls": 1,
+    "latency_ms": 2771,
+    "wall_ms": 2774,
+    "input_tokens": 5924,
+    "output_tokens": 422,
+    "cost_usd": 0.016068,
+    "response_models": [
+     "claude-sonnet-5-5"
+    ],
+    "errors": []
+   }
+  },
+  "complete_pair": true
+ },
+ {
+  "item_id": "v39:c4",
+  "gold": "INSUFFICIENT_EVIDENCE",
+  "model_called": false,
+  "by_model": {
+   "claude-sonnet-5-5": {
+    "pred": "INSUFFICIENT_EVIDENCE",
+    "raw_output": "INSUFFICIENT_EVIDENCE",
+    "calls": 0,
+    "latency_ms": 0,
+    "wall_ms": 0,
+    "input_tokens": 0,
+    "output_tokens": 0,
+    "cost_usd": 0,
+    "response_models": [],
+    "errors": []
+   },
+   "claude-opus-5-5": {
+    "pred": "INSUFFICIENT_EVIDENCE",
+    "raw_output": "INSUFFICIENT_EVIDENCE",
+    "calls": 0,
+    "latency_ms": 0,
+    "wall_ms": 0,
+    "input_tokens": 0,
+    "output_tokens": 0,
+    "cost_usd": 0,
+    "response_models": [],
+    "errors": []
+   }
+  },
+  "complete_pair": true
+ },
+ {
+  "item_id": "v39:c5",
+  "gold": "CONTRADICTED",
+  "model_called": true,
+  "by_model": {
+   "claude-opus-5-5": {
+    "pred": "CONTRADICTED",
+    "raw_output": "CONTRADICTED",
+    "calls": 1,
+    "latency_ms": 4236,
+    "wall_ms": 4246,
+    "input_tokens": 11601,
+    "output_tokens": 448,
+    "cost_usd": 0.055364,
+    "response_models": [
+     "claude-opus-5-5"
+    ],
+    "errors": []
+   },
+   "claude-sonnet-5-5": {
+    "pred": "CONTRADICTED",
+    "raw_output": "CONTRADICTED",
+    "calls": 1,
+    "latency_ms": 3177,
+    "wall_ms": 3187,
+    "input_tokens": 11601,
+    "output_tokens": 478,
+    "cost_usd": 0.027982,
+    "response_models": [
+     "claude-sonnet-5-5"
+    ],
+    "errors": []
+   }
+  },
+  "complete_pair": true
+ },
+ {
+  "item_id": "v44:c1",
+  "gold": "NOT_VERIFIABLE",
+  "model_called": true,
+  "by_model": {
+   "claude-sonnet-5-5": {
+    "pred": "INSUFFICIENT_EVIDENCE",
+    "raw_output": "INSUFFICIENT_EVIDENCE",
+    "calls": 1,
+    "latency_ms": 3505,
+    "wall_ms": 3519,
+    "input_tokens": 13357,
+    "output_tokens": 417,
+    "cost_usd": 0.030884,
+    "response_models": [
+     "claude-sonnet-5-5"
+    ],
+    "errors": []
+   },
+   "claude-opus-5-5": {
+    "pred": "INSUFFICIENT_EVIDENCE",
+    "raw_output": "INSUFFICIENT_EVIDENCE",
+    "calls": 1,
+    "latency_ms": 4712,
+    "wall_ms": 4728,
+    "input_tokens": 13357,
+    "output_tokens": 423,
+    "cost_usd": 0.061888,
+    "response_models": [
+     "claude-opus-5-5"
+    ],
+    "errors": []
+   }
+  },
+  "complete_pair": true
+ },
+ {
+  "item_id": "v44:c2",
+  "gold": "INSUFFICIENT_EVIDENCE",
+  "model_called": true,
+  "by_model": {
+   "claude-opus-5-5": {
+    "pred": "INSUFFICIENT_EVIDENCE",
+    "raw_output": "INSUFFICIENT_EVIDENCE",
+    "calls": 1,
+    "latency_ms": 4738,
+    "wall_ms": 4745,
+    "input_tokens": 8206,
+    "output_tokens": 427,
+    "cost_usd": 0.041364,
+    "response_models": [
+     "claude-opus-5-5"
+    ],
+    "errors": []
+   },
+   "claude-sonnet-5-5": {
+    "pred": "INSUFFICIENT_EVIDENCE",
+    "raw_output": "INSUFFICIENT_EVIDENCE",
+    "calls": 1,
+    "latency_ms": 3358,
+    "wall_ms": 3366,
+    "input_tokens": 8206,
+    "output_tokens": 448,
+    "cost_usd": 0.020892,
+    "response_models": [
+     "claude-sonnet-5-5"
+    ],
+    "errors": []
+   }
+  },
+  "complete_pair": true
+ },
+ {
+  "item_id": "v51:c1",
+  "gold": "SUPPORTED",
+  "model_called": true,
+  "by_model": {
+   "claude-sonnet-5-5": {
+    "pred": "INSUFFICIENT_EVIDENCE",
+    "raw_output": "INSUFFICIENT_EVIDENCE",
+    "calls": 1,
+    "latency_ms": 5354,
+    "wall_ms": 5364,
+    "input_tokens": 11914,
+    "output_tokens": 754,
+    "cost_usd": 0.031368,
+    "response_models": [
+     "claude-sonnet-5-5"
+    ],
+    "errors": []
+   },
+   "claude-opus-5-5": {
+    "pred": "INSUFFICIENT_EVIDENCE",
+    "raw_output": "INSUFFICIENT_EVIDENCE",
+    "calls": 1,
+    "latency_ms": 9201,
+    "wall_ms": 9212,
+    "input_tokens": 11914,
+    "output_tokens": 905,
+    "cost_usd": 0.065756,
+    "response_models": [
+     "claude-opus-5-5"
+    ],
+    "errors": []
+   }
+  },
+  "complete_pair": true
+ },
+ {
+  "item_id": "v51:c2",
+  "gold": "INSUFFICIENT_EVIDENCE",
+  "model_called": true,
+  "by_model": {
+   "claude-opus-5-5": {
+    "pred": "INSUFFICIENT_EVIDENCE",
+    "raw_output": "INSUFFICIENT_EVIDENCE",
+    "calls": 1,
+    "latency_ms": 3948,
+    "wall_ms": 3953,
+    "input_tokens": 8162,
+    "output_tokens": 398,
+    "cost_usd": 0.040608,
+    "response_models": [
+     "claude-opus-5-5"
+    ],
+    "errors": []
+   },
+   "claude-sonnet-5-5": {
+    "pred": "INSUFFICIENT_EVIDENCE",
+    "raw_output": "INSUFFICIENT_EVIDENCE",
+    "calls": 1,
+    "latency_ms": 3913,
+    "wall_ms": 3918,
+    "input_tokens": 8162,
+    "output_tokens": 564,
+    "cost_usd": 0.021964,
+    "response_models": [
+     "claude-sonnet-5-5"
+    ],
+    "errors": []
+   }
+  },
+  "complete_pair": true
+ },
+ {
+  "item_id": "v51:c3",
+  "gold": "NOT_VERIFIABLE",
+  "model_called": false,
+  "by_model": {
+   "claude-sonnet-5-5": {
+    "pred": "INSUFFICIENT_EVIDENCE",
+    "raw_output": "INSUFFICIENT_EVIDENCE",
+    "calls": 0,
+    "latency_ms": 0,
+    "wall_ms": 0,
+    "input_tokens": 0,
+    "output_tokens": 0,
+    "cost_usd": 0,
+    "response_models": [],
+    "errors": []
+   },
+   "claude-opus-5-5": {
+    "pred": "INSUFFICIENT_EVIDENCE",
+    "raw_output": "INSUFFICIENT_EVIDENCE",
+    "calls": 0,
+    "latency_ms": 0,
+    "wall_ms": 0,
+    "input_tokens": 0,
+    "output_tokens": 0,
+    "cost_usd": 0,
+    "response_models": [],
+    "errors": []
+   }
+  },
+  "complete_pair": true
+ },
+ {
+  "item_id": "v58:c1",
+  "gold": "INSUFFICIENT_EVIDENCE",
+  "model_called": true,
+  "by_model": {
+   "claude-opus-5-5": {
+    "pred": "INSUFFICIENT_EVIDENCE",
+    "raw_output": "INSUFFICIENT_EVIDENCE",
+    "calls": 1,
+    "latency_ms": 3948,
+    "wall_ms": 3956,
+    "input_tokens": 5514,
+    "output_tokens": 416,
+    "cost_usd": 0.030376,
+    "response_models": [
+     "claude-opus-5-5"
+    ],
+    "errors": []
+   },
+   "claude-sonnet-5-5": {
+    "pred": "INSUFFICIENT_EVIDENCE",
+    "raw_output": "INSUFFICIENT_EVIDENCE",
+    "calls": 1,
+    "latency_ms": 2498,
+    "wall_ms": 2506,
+    "input_tokens": 5514,
+    "output_tokens": 409,
+    "cost_usd": 0.015118,
+    "response_models": [
+     "claude-sonnet-5-5"
+    ],
+    "errors": []
+   }
+  },
+  "complete_pair": true
+ },
+ {
+  "item_id": "v65:c1",
+  "gold": "INSUFFICIENT_EVIDENCE",
+  "model_called": true,
+  "by_model": {
+   "claude-sonnet-5-5": {
+    "pred": "INSUFFICIENT_EVIDENCE",
+    "raw_output": "INSUFFICIENT_EVIDENCE",
+    "calls": 1,
+    "latency_ms": 2572,
+    "wall_ms": 2576,
+    "input_tokens": 7166,
+    "output_tokens": 369,
+    "cost_usd": 0.018022,
+    "response_models": [
+     "claude-sonnet-5-5"
+    ],
+    "errors": []
+   },
+   "claude-opus-5-5": {
+    "pred": "INSUFFICIENT_EVIDENCE",
+    "raw_output": "INSUFFICIENT_EVIDENCE",
+    "calls": 1,
+    "latency_ms": 3618,
+    "wall_ms": 3624,
+    "input_tokens": 7166,
+    "output_tokens": 395,
+    "cost_usd": 0.036564,
+    "response_models": [
+     "claude-opus-5-5"
+    ],
+    "errors": []
+   }
+  },
+  "complete_pair": true
+ },
+ {
+  "item_id": "v65:c2",
+  "gold": "MIXED",
+  "model_called": true,
+  "by_model": {
+   "claude-opus-5-5": {
+    "pred": "CONTRADICTED",
+    "raw_output": "CONTRADICTED",
+    "calls": 1,
+    "latency_ms": 7176,
+    "wall_ms": 7179,
+    "input_tokens": 5968,
+    "output_tokens": 755,
+    "cost_usd": 0.038972,
+    "response_models": [
+     "claude-opus-5-5"
+    ],
+    "errors": []
+   },
+   "claude-sonnet-5-5": {
+    "pred": "CONTRADICTED",
+    "raw_output": "CONTRADICTED",
+    "calls": 1,
+    "latency_ms": 3099,
+    "wall_ms": 3103,
+    "input_tokens": 5968,
+    "output_tokens": 469,
+    "cost_usd": 0.016626,
+    "response_models": [
+     "claude-sonnet-5-5"
+    ],
+    "errors": []
+   }
+  },
+  "complete_pair": true
+ },
+ {
+  "item_id": "v65:c3",
+  "gold": "INSUFFICIENT_EVIDENCE",
+  "model_called": false,
+  "by_model": {
+   "claude-sonnet-5-5": {
+    "pred": "INSUFFICIENT_EVIDENCE",
+    "raw_output": "INSUFFICIENT_EVIDENCE",
+    "calls": 0,
+    "latency_ms": 0,
+    "wall_ms": 0,
+    "input_tokens": 0,
+    "output_tokens": 0,
+    "cost_usd": 0,
+    "response_models": [],
+    "errors": []
+   },
+   "claude-opus-5-5": {
+    "pred": "INSUFFICIENT_EVIDENCE",
+    "raw_output": "INSUFFICIENT_EVIDENCE",
+    "calls": 0,
+    "latency_ms": 0,
+    "wall_ms": 0,
+    "input_tokens": 0,
+    "output_tokens": 0,
+    "cost_usd": 0,
+    "response_models": [],
+    "errors": []
+   }
+  },
+  "complete_pair": true
+ },
+ {
+  "item_id": "v68:c1",
+  "gold": "INSUFFICIENT_EVIDENCE",
+  "model_called": true,
+  "by_model": {
+   "claude-opus-5-5": {
+    "pred": "INSUFFICIENT_EVIDENCE",
+    "raw_output": "INSUFFICIENT_EVIDENCE",
+    "calls": 1,
+    "latency_ms": 6250,
+    "wall_ms": 6260,
+    "input_tokens": 7641,
+    "output_tokens": 592,
+    "cost_usd": 0.042404,
+    "response_models": [
+     "claude-opus-5-5"
+    ],
+    "errors": []
+   },
+   "claude-sonnet-5-5": {
+    "pred": "INSUFFICIENT_EVIDENCE",
+    "raw_output": "INSUFFICIENT_EVIDENCE",
+    "calls": 1,
+    "latency_ms": 3264,
+    "wall_ms": 3272,
+    "input_tokens": 7641,
+    "output_tokens": 477,
+    "cost_usd": 0.020052,
+    "response_models": [
+     "claude-sonnet-5-5"
+    ],
+    "errors": []
+   }
+  },
+  "complete_pair": true
+ },
+ {
+  "item_id": "v68:c2",
+  "gold": "SUPPORTED",
+  "model_called": true,
+  "by_model": {
+   "claude-sonnet-5-5": {
+    "pred": "SUPPORTED",
+    "raw_output": "SUPPORTED",
+    "calls": 1,
+    "latency_ms": 2689,
+    "wall_ms": 2713,
+    "input_tokens": 12907,
+    "output_tokens": 384,
+    "cost_usd": 0.029654,
+    "response_models": [
+     "claude-sonnet-5-5"
+    ],
+    "errors": []
+   },
+   "claude-opus-5-5": {
+    "pred": "SUPPORTED",
+    "raw_output": "SUPPORTED",
+    "calls": 1,
+    "latency_ms": 3627,
+    "wall_ms": 3642,
+    "input_tokens": 12907,
+    "output_tokens": 399,
+    "cost_usd": 0.059608,
+    "response_models": [
+     "claude-opus-5-5"
+    ],
+    "errors": []
+   }
+  },
+  "complete_pair": true
+ },
+ {
+  "item_id": "v68:c3",
+  "gold": "INSUFFICIENT_EVIDENCE",
+  "model_called": true,
+  "by_model": {
+   "claude-opus-5-5": {
+    "pred": "INSUFFICIENT_EVIDENCE",
+    "raw_output": "INSUFFICIENT_EVIDENCE",
+    "calls": 1,
+    "latency_ms": 6110,
+    "wall_ms": 6126,
+    "input_tokens": 13961,
+    "output_tokens": 631,
+    "cost_usd": 0.068464,
+    "response_models": [
+     "claude-opus-5-5"
+    ],
+    "errors": []
+   },
+   "claude-sonnet-5-5": {
+    "pred": "INSUFFICIENT_EVIDENCE",
+    "raw_output": "INSUFFICIENT_EVIDENCE",
+    "calls": 1,
+    "latency_ms": 4660,
+    "wall_ms": 4678,
+    "input_tokens": 13961,
+    "output_tokens": 699,
+    "cost_usd": 0.034912,
+    "response_models": [
+     "claude-sonnet-5-5"
+    ],
+    "errors": []
+   }
+  },
+  "complete_pair": true
+ },
+ {
+  "item_id": "v69:c1",
+  "gold": "SUPPORTED",
+  "model_called": true,
+  "by_model": {
+   "claude-sonnet-5-5": {
+    "pred": "SUPPORTED",
+    "raw_output": "SUPPORTED",
+    "calls": 2,
+    "latency_ms": 6843,
+    "wall_ms": 6862,
+    "input_tokens": 20995,
+    "output_tokens": 918,
+    "cost_usd": 0.05117,
+    "response_models": [
+     "claude-sonnet-5-5"
+    ],
+    "errors": []
+   },
+   "claude-opus-5-5": {
+    "pred": "SUPPORTED",
+    "raw_output": "SUPPORTED",
+    "calls": 1,
+    "latency_ms": 4519,
+    "wall_ms": 4529,
+    "input_tokens": 10424,
+    "output_tokens": 513,
+    "cost_usd": 0.051956,
+    "response_models": [
+     "claude-opus-5-5"
+    ],
+    "errors": []
+   }
+  },
+  "complete_pair": true
+ },
+ {
+  "item_id": "v69:c2",
+  "gold": "SUPPORTED",
+  "model_called": true,
+  "by_model": {
+   "claude-opus-5-5": {
+    "pred": "SUPPORTED",
+    "raw_output": "SUPPORTED",
+    "calls": 1,
+    "latency_ms": 7882,
+    "wall_ms": 7885,
+    "input_tokens": 5562,
+    "output_tokens": 843,
+    "cost_usd": 0.039108,
+    "response_models": [
+     "claude-opus-5-5"
+    ],
+    "errors": []
+   },
+   "claude-sonnet-5-5": {
+    "pred": "SUPPORTED",
+    "raw_output": "SUPPORTED",
+    "calls": 1,
+    "latency_ms": 6643,
+    "wall_ms": 6646,
+    "input_tokens": 5562,
+    "output_tokens": 902,
+    "cost_usd": 0.020144,
+    "response_models": [
+     "claude-sonnet-5-5"
+    ],
+    "errors": []
+   }
+  },
+  "complete_pair": true
+ },
+ {
+  "item_id": "v69:c3",
+  "gold": "SUPPORTED",
+  "model_called": true,
+  "by_model": {
+   "claude-sonnet-5-5": {
+    "pred": "INSUFFICIENT_EVIDENCE",
+    "raw_output": "INSUFFICIENT_EVIDENCE",
+    "calls": 1,
+    "latency_ms": 6552,
+    "wall_ms": 6567,
+    "input_tokens": 10999,
+    "output_tokens": 910,
+    "cost_usd": 0.031098,
+    "response_models": [
+     "claude-sonnet-5-5"
+    ],
+    "errors": []
+   },
+   "claude-opus-5-5": {
+    "pred": "INSUFFICIENT_EVIDENCE",
+    "raw_output": "INSUFFICIENT_EVIDENCE",
+    "calls": 1,
+    "latency_ms": 10944,
+    "wall_ms": 10953,
+    "input_tokens": 10999,
+    "output_tokens": 1120,
+    "cost_usd": 0.066396,
+    "response_models": [
+     "claude-opus-5-5"
+    ],
+    "errors": []
+   }
+  },
+  "complete_pair": true
+ },
+ {
+  "item_id": "v69:c4",
+  "gold": "INSUFFICIENT_EVIDENCE",
+  "model_called": false,
+  "by_model": {
+   "claude-opus-5-5": {
+    "pred": "INSUFFICIENT_EVIDENCE",
+    "raw_output": "INSUFFICIENT_EVIDENCE",
+    "calls": 0,
+    "latency_ms": 0,
+    "wall_ms": 0,
+    "input_tokens": 0,
+    "output_tokens": 0,
+    "cost_usd": 0,
+    "response_models": [],
+    "errors": []
+   },
+   "claude-sonnet-5-5": {
+    "pred": "INSUFFICIENT_EVIDENCE",
+    "raw_output": "INSUFFICIENT_EVIDENCE",
+    "calls": 0,
+    "latency_ms": 0,
+    "wall_ms": 0,
+    "input_tokens": 0,
+    "output_tokens": 0,
+    "cost_usd": 0,
+    "response_models": [],
+    "errors": []
+   }
+  },
+  "complete_pair": true
+ },
+ {
+  "item_id": "v69:c5",
+  "gold": "SUPPORTED",
+  "model_called": true,
+  "by_model": {
+   "claude-sonnet-5-5": {
+    "pred": "SUPPORTED",
+    "raw_output": "SUPPORTED",
+    "calls": 1,
+    "latency_ms": 5778,
+    "wall_ms": 5788,
+    "input_tokens": 9548,
+    "output_tokens": 838,
+    "cost_usd": 0.027476,
+    "response_models": [
+     "claude-sonnet-5-5"
+    ],
+    "errors": []
+   },
+   "claude-opus-5-5": {
+    "pred": "SUPPORTED",
+    "raw_output": "SUPPORTED",
+    "calls": 1,
+    "latency_ms": 4501,
+    "wall_ms": 4508,
+    "input_tokens": 9548,
+    "output_tokens": 488,
+    "cost_usd": 0.047952,
+    "response_models": [
+     "claude-opus-5-5"
+    ],
+    "errors": []
+   }
+  },
+  "complete_pair": true
+ },
+ {
+  "item_id": "v69:c6",
+  "gold": "SUPPORTED",
+  "model_called": true,
+  "by_model": {
+   "claude-opus-5-5": {
+    "pred": "SUPPORTED",
+    "raw_output": "SUPPORTED",
+    "calls": 1,
+    "latency_ms": 5906,
+    "wall_ms": 5910,
+    "input_tokens": 6007,
+    "output_tokens": 591,
+    "cost_usd": 0.035848,
+    "response_models": [
+     "claude-opus-5-5"
+    ],
+    "errors": []
+   },
+   "claude-sonnet-5-5": {
+    "pred": "SUPPORTED",
+    "raw_output": "SUPPORTED",
+    "calls": 1,
+    "latency_ms": 3348,
+    "wall_ms": 3352,
+    "input_tokens": 6007,
+    "output_tokens": 456,
+    "cost_usd": 0.016574,
+    "response_models": [
+     "claude-sonnet-5-5"
+    ],
+    "errors": []
+   }
+  },
+  "complete_pair": true
+ },
+ {
+  "item_id": "v69:c7",
+  "gold": "SUPPORTED",
+  "model_called": true,
+  "by_model": {
+   "claude-sonnet-5-5": {
+    "pred": "SUPPORTED",
+    "raw_output": "SUPPORTED",
+    "calls": 1,
+    "latency_ms": 2863,
+    "wall_ms": 2866,
+    "input_tokens": 5590,
+    "output_tokens": 434,
+    "cost_usd": 0.01552,
+    "response_models": [
+     "claude-sonnet-5-5"
+    ],
+    "errors": []
+   },
+   "claude-opus-5-5": {
+    "pred": "SUPPORTED",
+    "raw_output": "SUPPORTED",
+    "calls": 1,
+    "latency_ms": 4500,
+    "wall_ms": 4504,
+    "input_tokens": 5590,
+    "output_tokens": 523,
+    "cost_usd": 0.03282,
+    "response_models": [
+     "claude-opus-5-5"
+    ],
+    "errors": []
+   }
+  },
+  "complete_pair": true
+ },
+ {
+  "item_id": "v70:c1",
+  "gold": "NOT_VERIFIABLE",
+  "model_called": false,
+  "by_model": {
+   "claude-opus-5-5": {
+    "pred": "INSUFFICIENT_EVIDENCE",
+    "raw_output": "INSUFFICIENT_EVIDENCE",
+    "calls": 0,
+    "latency_ms": 0,
+    "wall_ms": 0,
+    "input_tokens": 0,
+    "output_tokens": 0,
+    "cost_usd": 0,
+    "response_models": [],
+    "errors": []
+   },
+   "claude-sonnet-5-5": {
+    "pred": "INSUFFICIENT_EVIDENCE",
+    "raw_output": "INSUFFICIENT_EVIDENCE",
+    "calls": 0,
+    "latency_ms": 0,
+    "wall_ms": 0,
+    "input_tokens": 0,
+    "output_tokens": 0,
+    "cost_usd": 0,
+    "response_models": [],
+    "errors": []
+   }
+  },
+  "complete_pair": true
+ },
+ {
+  "item_id": "v70:c2",
+  "gold": "SUPPORTED",
+  "model_called": true,
+  "by_model": {
+   "claude-sonnet-5-5": {
+    "pred": "SUPPORTED",
+    "raw_output": "SUPPORTED",
+    "calls": 1,
+    "latency_ms": 3584,
+    "wall_ms": 3589,
+    "input_tokens": 8018,
+    "output_tokens": 497,
+    "cost_usd": 0.021006,
+    "response_models": [
+     "claude-sonnet-5-5"
+    ],
+    "errors": []
+   },
+   "claude-opus-5-5": {
+    "pred": "SUPPORTED",
+    "raw_output": "SUPPORTED",
+    "calls": 1,
+    "latency_ms": 6539,
+    "wall_ms": 6544,
+    "input_tokens": 8018,
+    "output_tokens": 704,
+    "cost_usd": 0.046152,
+    "response_models": [
+     "claude-opus-5-5"
+    ],
+    "errors": []
+   }
+  },
+  "complete_pair": true
+ },
+ {
+  "item_id": "v70:c3",
+  "gold": "INSUFFICIENT_EVIDENCE",
+  "model_called": false,
+  "by_model": {
+   "claude-opus-5-5": {
+    "pred": "INSUFFICIENT_EVIDENCE",
+    "raw_output": "INSUFFICIENT_EVIDENCE",
+    "calls": 0,
+    "latency_ms": 0,
+    "wall_ms": 0,
+    "input_tokens": 0,
+    "output_tokens": 0,
+    "cost_usd": 0,
+    "response_models": [],
+    "errors": []
+   },
+   "claude-sonnet-5-5": {
+    "pred": "INSUFFICIENT_EVIDENCE",
+    "raw_output": "INSUFFICIENT_EVIDENCE",
+    "calls": 0,
+    "latency_ms": 0,
+    "wall_ms": 0,
+    "input_tokens": 0,
+    "output_tokens": 0,
+    "cost_usd": 0,
+    "response_models": [],
+    "errors": []
+   }
+  },
+  "complete_pair": true
+ },
+ {
+  "item_id": "v70:c4",
+  "gold": "MIXED",
+  "model_called": true,
+  "by_model": {
+   "claude-sonnet-5-5": {
+    "pred": "MIXED",
+    "raw_output": "MIXED",
+    "calls": 1,
+    "latency_ms": 6986,
+    "wall_ms": 7006,
+    "input_tokens": 13571,
+    "output_tokens": 959,
+    "cost_usd": 0.036732,
+    "response_models": [
+     "claude-sonnet-5-5"
+    ],
+    "errors": []
+   },
+   "claude-opus-5-5": {
+    "pred": "MIXED",
+    "raw_output": "MIXED",
+    "calls": 1,
+    "latency_ms": 7078,
+    "wall_ms": 7091,
+    "input_tokens": 13571,
+    "output_tokens": 737,
+    "cost_usd": 0.069024,
+    "response_models": [
+     "claude-opus-5-5"
+    ],
+    "errors": []
+   }
+  },
+  "complete_pair": true
+ },
+ {
+  "item_id": "v71:c1",
+  "gold": "MIXED",
+  "model_called": true,
+  "by_model": {
+   "claude-opus-5-5": {
+    "pred": "INSUFFICIENT_EVIDENCE",
+    "raw_output": "INSUFFICIENT_EVIDENCE",
+    "calls": 1,
+    "latency_ms": 8297,
+    "wall_ms": 8304,
+    "input_tokens": 9423,
+    "output_tokens": 820,
+    "cost_usd": 0.054092,
+    "response_models": [
+     "claude-opus-5-5"
+    ],
+    "errors": []
+   },
+   "claude-sonnet-5-5": {
+    "pred": "CONTRADICTED",
+    "raw_output": "CONTRADICTED",
+    "calls": 1,
+    "latency_ms": 7501,
+    "wall_ms": 7508,
+    "input_tokens": 9423,
+    "output_tokens": 992,
+    "cost_usd": 0.028766,
+    "response_models": [
+     "claude-sonnet-5-5"
+    ],
+    "errors": []
+   }
+  },
+  "complete_pair": true
+ },
+ {
+  "item_id": "v71:c2",
+  "gold": "SUPPORTED",
+  "model_called": true,
+  "by_model": {
+   "claude-sonnet-5-5": {
+    "pred": "SUPPORTED",
+    "raw_output": "SUPPORTED",
+    "calls": 1,
+    "latency_ms": 3195,
+    "wall_ms": 3213,
+    "input_tokens": 12425,
+    "output_tokens": 495,
+    "cost_usd": 0.0298,
+    "response_models": [
+     "claude-sonnet-5-5"
+    ],
+    "errors": []
+   },
+   "claude-opus-5-5": {
+    "pred": "SUPPORTED",
+    "raw_output": "SUPPORTED",
+    "calls": 1,
+    "latency_ms": 3943,
+    "wall_ms": 3963,
+    "input_tokens": 12425,
+    "output_tokens": 436,
+    "cost_usd": 0.05842,
+    "response_models": [
+     "claude-opus-5-5"
+    ],
+    "errors": []
+   }
+  },
+  "complete_pair": true
+ },
+ {
+  "item_id": "v71:c3",
+  "gold": "SUPPORTED",
+  "model_called": true,
+  "by_model": {
+   "claude-opus-5-5": {
+    "pred": "SUPPORTED",
+    "raw_output": "SUPPORTED",
+    "calls": 1,
+    "latency_ms": 5917,
+    "wall_ms": 5928,
+    "input_tokens": 9141,
+    "output_tokens": 624,
+    "cost_usd": 0.049044,
+    "response_models": [
+     "claude-opus-5-5"
+    ],
+    "errors": []
+   },
+   "claude-sonnet-5-5": {
+    "pred": "SUPPORTED",
+    "raw_output": "SUPPORTED",
+    "calls": 1,
+    "latency_ms": 3258,
+    "wall_ms": 3269,
+    "input_tokens": 9141,
+    "output_tokens": 459,
+    "cost_usd": 0.022872,
+    "response_models": [
+     "claude-sonnet-5-5"
+    ],
+    "errors": []
+   }
+  },
+  "complete_pair": true
+ },
+ {
+  "item_id": "v71:c4",
+  "gold": "SUPPORTED",
+  "model_called": true,
+  "by_model": {
+   "claude-sonnet-5-5": {
+    "pred": "SUPPORTED",
+    "raw_output": "SUPPORTED",
+    "calls": 1,
+    "latency_ms": 4948,
+    "wall_ms": 4954,
+    "input_tokens": 7802,
+    "output_tokens": 722,
+    "cost_usd": 0.022824,
+    "response_models": [
+     "claude-sonnet-5-5"
+    ],
+    "errors": []
+   },
+   "claude-opus-5-5": {
+    "pred": "SUPPORTED",
+    "raw_output": "SUPPORTED",
+    "calls": 1,
+    "latency_ms": 6678,
+    "wall_ms": 6683,
+    "input_tokens": 7802,
+    "output_tokens": 711,
+    "cost_usd": 0.045428,
+    "response_models": [
+     "claude-opus-5-5"
+    ],
+    "errors": []
+   }
+  },
+  "complete_pair": true
+ },
+ {
+  "item_id": "v71:c5",
+  "gold": "INSUFFICIENT_EVIDENCE",
+  "model_called": false,
+  "by_model": {
+   "claude-opus-5-5": {
+    "pred": "INSUFFICIENT_EVIDENCE",
+    "raw_output": "INSUFFICIENT_EVIDENCE",
+    "calls": 0,
+    "latency_ms": 0,
+    "wall_ms": 0,
+    "input_tokens": 0,
+    "output_tokens": 0,
+    "cost_usd": 0,
+    "response_models": [],
+    "errors": []
+   },
+   "claude-sonnet-5-5": {
+    "pred": "INSUFFICIENT_EVIDENCE",
+    "raw_output": "INSUFFICIENT_EVIDENCE",
+    "calls": 0,
+    "latency_ms": 0,
+    "wall_ms": 0,
+    "input_tokens": 0,
+    "output_tokens": 0,
+    "cost_usd": 0,
+    "response_models": [],
+    "errors": []
+   }
+  },
+  "complete_pair": true
+ },
+ {
+  "item_id": "v71:c6",
+  "gold": "INSUFFICIENT_EVIDENCE",
+  "model_called": true,
+  "by_model": {
+   "claude-sonnet-5-5": {
+    "pred": "INSUFFICIENT_EVIDENCE",
+    "raw_output": "INSUFFICIENT_EVIDENCE",
+    "calls": 2,
+    "latency_ms": 9375,
+    "wall_ms": 9382,
+    "input_tokens": 12582,
+    "output_tokens": 1323,
+    "cost_usd": 0.038394,
+    "response_models": [
+     "claude-sonnet-5-5"
+    ],
+    "errors": []
+   },
+   "claude-opus-5-5": {
+    "pred": "SUPPORTED",
+    "raw_output": "SUPPORTED",
+    "calls": 1,
+    "latency_ms": 9073,
+    "wall_ms": 9077,
+    "input_tokens": 6238,
+    "output_tokens": 934,
+    "cost_usd": 0.043632,
+    "response_models": [
+     "claude-opus-5-5"
+    ],
+    "errors": []
+   }
+  },
+  "complete_pair": true
+ },
+ {
+  "item_id": "v78:c1",
+  "gold": "CONTRADICTED",
+  "model_called": true,
+  "by_model": {
+   "claude-opus-5-5": {
+    "pred": "CONTRADICTED",
+    "raw_output": "CONTRADICTED",
+    "calls": 1,
+    "latency_ms": 6561,
+    "wall_ms": 6565,
+    "input_tokens": 5851,
+    "output_tokens": 697,
+    "cost_usd": 0.037344,
+    "response_models": [
+     "claude-opus-5-5"
+    ],
+    "errors": []
+   },
+   "claude-sonnet-5-5": {
+    "pred": "CONTRADICTED",
+    "raw_output": "CONTRADICTED",
+    "calls": 1,
+    "latency_ms": 3743,
+    "wall_ms": 3750,
+    "input_tokens": 5851,
+    "output_tokens": 489,
+    "cost_usd": 0.016592,
+    "response_models": [
+     "claude-sonnet-5-5"
+    ],
+    "errors": []
+   }
+  },
+  "complete_pair": true
+ },
+ {
+  "item_id": "v78:c2",
+  "gold": "CONTRADICTED",
+  "model_called": true,
+  "by_model": {
+   "claude-sonnet-5-5": {
+    "pred": "CONTRADICTED",
+    "raw_output": "CONTRADICTED",
+    "calls": 1,
+    "latency_ms": 4992,
+    "wall_ms": 5003,
+    "input_tokens": 9797,
+    "output_tokens": 661,
+    "cost_usd": 0.026204,
+    "response_models": [
+     "claude-sonnet-5-5"
+    ],
+    "errors": []
+   },
+   "claude-opus-5-5": {
+    "pred": "CONTRADICTED",
+    "raw_output": "CONTRADICTED",
+    "calls": 1,
+    "latency_ms": 4676,
+    "wall_ms": 4683,
+    "input_tokens": 9797,
+    "output_tokens": 459,
+    "cost_usd": 0.048368,
+    "response_models": [
+     "claude-opus-5-5"
+    ],
+    "errors": []
+   }
+  },
+  "complete_pair": true
+ },
+ {
+  "item_id": "v79:c1",
+  "gold": "CONTRADICTED",
+  "model_called": true,
+  "by_model": {
+   "claude-opus-5-5": {
+    "pred": "INSUFFICIENT_EVIDENCE",
+    "raw_output": "INSUFFICIENT_EVIDENCE",
+    "calls": 1,
+    "latency_ms": 4850,
+    "wall_ms": 4868,
+    "input_tokens": 12587,
+    "output_tokens": 440,
+    "cost_usd": 0.059148,
+    "response_models": [
+     "claude-opus-5-5"
+    ],
+    "errors": []
+   },
+   "claude-sonnet-5-5": {
+    "pred": "INSUFFICIENT_EVIDENCE",
+    "raw_output": "INSUFFICIENT_EVIDENCE",
+    "calls": 1,
+    "latency_ms": 2640,
+    "wall_ms": 2664,
+    "input_tokens": 12587,
+    "output_tokens": 407,
+    "cost_usd": 0.029244,
+    "response_models": [
+     "claude-sonnet-5-5"
+    ],
+    "errors": []
+   }
+  },
+  "complete_pair": true
+ },
+ {
+  "item_id": "v79:c2",
+  "gold": "SUPPORTED",
+  "model_called": true,
+  "by_model": {
+   "claude-sonnet-5-5": {
+    "pred": "SUPPORTED",
+    "raw_output": "SUPPORTED",
+    "calls": 1,
+    "latency_ms": 5645,
+    "wall_ms": 5653,
+    "input_tokens": 9651,
+    "output_tokens": 789,
+    "cost_usd": 0.027192,
+    "response_models": [
+     "claude-sonnet-5-5"
+    ],
+    "errors": []
+   },
+   "claude-opus-5-5": {
+    "pred": "SUPPORTED",
+    "raw_output": "SUPPORTED",
+    "calls": 1,
+    "latency_ms": 7179,
+    "wall_ms": 7188,
+    "input_tokens": 9651,
+    "output_tokens": 669,
+    "cost_usd": 0.051984,
+    "response_models": [
+     "claude-opus-5-5"
+    ],
+    "errors": []
+   }
+  },
+  "complete_pair": true
+ },
+ {
+  "item_id": "v79:c3",
+  "gold": "SUPPORTED",
+  "model_called": true,
+  "by_model": {
+   "claude-opus-5-5": {
+    "pred": "SUPPORTED",
+    "raw_output": "SUPPORTED",
+    "calls": 1,
+    "latency_ms": 7584,
+    "wall_ms": 7595,
+    "input_tokens": 11548,
+    "output_tokens": 805,
+    "cost_usd": 0.062292,
+    "response_models": [
+     "claude-opus-5-5"
+    ],
+    "errors": []
+   },
+   "claude-sonnet-5-5": {
+    "pred": "SUPPORTED",
+    "raw_output": "SUPPORTED",
+    "calls": 1,
+    "latency_ms": 5348,
+    "wall_ms": 5362,
+    "input_tokens": 11548,
+    "output_tokens": 739,
+    "cost_usd": 0.030486,
+    "response_models": [
+     "claude-sonnet-5-5"
+    ],
+    "errors": []
+   }
+  },
+  "complete_pair": true
+ },
+ {
+  "item_id": "v86:c1",
+  "gold": "UNSUPPORTED",
+  "model_called": false,
+  "by_model": {
+   "claude-sonnet-5-5": {
+    "pred": "INSUFFICIENT_EVIDENCE",
+    "raw_output": "INSUFFICIENT_EVIDENCE",
+    "calls": 0,
+    "latency_ms": 0,
+    "wall_ms": 1,
+    "input_tokens": 0,
+    "output_tokens": 0,
+    "cost_usd": 0,
+    "response_models": [],
+    "errors": []
+   },
+   "claude-opus-5-5": {
+    "pred": "INSUFFICIENT_EVIDENCE",
+    "raw_output": "INSUFFICIENT_EVIDENCE",
+    "calls": 0,
+    "latency_ms": 0,
+    "wall_ms": 0,
+    "input_tokens": 0,
+    "output_tokens": 0,
+    "cost_usd": 0,
+    "response_models": [],
+    "errors": []
+   }
+  },
+  "complete_pair": true
+ },
+ {
+  "item_id": "v86:c2",
+  "gold": "CONTRADICTED",
+  "model_called": true,
+  "by_model": {
+   "claude-opus-5-5": {
+    "pred": "CONTRADICTED",
+    "raw_output": "CONTRADICTED",
+    "calls": 1,
+    "latency_ms": 6817,
+    "wall_ms": 6823,
+    "input_tokens": 8274,
+    "output_tokens": 696,
+    "cost_usd": 0.047016,
+    "response_models": [
+     "claude-opus-5-5"
+    ],
+    "errors": []
+   },
+   "claude-sonnet-5-5": {
+    "pred": "INSUFFICIENT_EVIDENCE",
+    "raw_output": "INSUFFICIENT_EVIDENCE",
+    "calls": 1,
+    "latency_ms": 3580,
+    "wall_ms": 3588,
+    "input_tokens": 8274,
+    "output_tokens": 467,
+    "cost_usd": 0.021218,
+    "response_models": [
+     "claude-sonnet-5-5"
+    ],
+    "errors": []
+   }
+  },
+  "complete_pair": true
+ },
+ {
+  "item_id": "v86:c3",
+  "gold": "SUPPORTED",
+  "model_called": true,
+  "by_model": {
+   "claude-sonnet-5-5": {
+    "pred": "INSUFFICIENT_EVIDENCE",
+    "raw_output": "INSUFFICIENT_EVIDENCE",
+    "calls": 1,
+    "latency_ms": 7677,
+    "wall_ms": 7678,
+    "input_tokens": 3836,
+    "output_tokens": 981,
+    "cost_usd": 0.017482,
+    "response_models": [
+     "claude-sonnet-5-5"
+    ],
+    "errors": []
+   },
+   "claude-opus-5-5": {
+    "pred": "INSUFFICIENT_EVIDENCE",
+    "raw_output": "INSUFFICIENT_EVIDENCE",
+    "calls": 1,
+    "latency_ms": 8504,
+    "wall_ms": 8507,
+    "input_tokens": 3836,
+    "output_tokens": 912,
+    "cost_usd": 0.033584,
+    "response_models": [
+     "claude-opus-5-5"
+    ],
+    "errors": []
+   }
+  },
+  "complete_pair": true
+ },
+ {
+  "item_id": "v86:c4",
+  "gold": "CONTRADICTED",
+  "model_called": true,
+  "by_model": {
+   "claude-opus-5-5": {
+    "pred": "INSUFFICIENT_EVIDENCE",
+    "raw_output": "INSUFFICIENT_EVIDENCE",
+    "calls": 1,
+    "latency_ms": 8815,
+    "wall_ms": 8817,
+    "input_tokens": 4123,
+    "output_tokens": 873,
+    "cost_usd": 0.033952,
+    "response_models": [
+     "claude-opus-5-5"
+    ],
+    "errors": []
+   },
+   "claude-sonnet-5-5": {
+    "pred": "INSUFFICIENT_EVIDENCE",
+    "raw_output": "INSUFFICIENT_EVIDENCE",
+    "calls": 1,
+    "latency_ms": 2914,
+    "wall_ms": 2915,
+    "input_tokens": 4123,
+    "output_tokens": 395,
+    "cost_usd": 0.012196,
+    "response_models": [
+     "claude-sonnet-5-5"
+    ],
+    "errors": []
+   }
+  },
+  "complete_pair": true
+ },
+ {
+  "item_id": "v87:c1",
+  "gold": "CONTRADICTED",
+  "model_called": true,
+  "by_model": {
+   "claude-sonnet-5-5": {
+    "pred": "MIXED",
+    "raw_output": "MIXED",
+    "calls": 1,
+    "latency_ms": 2755,
+    "wall_ms": 2758,
+    "input_tokens": 4353,
+    "output_tokens": 414,
+    "cost_usd": 0.012846,
+    "response_models": [
+     "claude-sonnet-5-5"
+    ],
+    "errors": []
+   },
+   "claude-opus-5-5": {
+    "pred": "MIXED",
+    "raw_output": "MIXED",
+    "calls": 1,
+    "latency_ms": 5141,
+    "wall_ms": 5143,
+    "input_tokens": 4353,
+    "output_tokens": 537,
+    "cost_usd": 0.028152,
+    "response_models": [
+     "claude-opus-5-5"
+    ],
+    "errors": []
+   }
+  },
+  "complete_pair": true
+ },
+ {
+  "item_id": "v87:c2",
+  "gold": "INSUFFICIENT_EVIDENCE",
+  "model_called": true,
+  "by_model": {
+   "claude-opus-5-5": {
+    "pred": "MIXED",
+    "raw_output": "MIXED",
+    "calls": 1,
+    "latency_ms": 10219,
+    "wall_ms": 10238,
+    "input_tokens": 13133,
+    "output_tokens": 1093,
+    "cost_usd": 0.074392,
+    "response_models": [
+     "claude-opus-5-5"
+    ],
+    "errors": []
+   },
+   "claude-sonnet-5-5": {
+    "pred": "INSUFFICIENT_EVIDENCE",
+    "raw_output": "INSUFFICIENT_EVIDENCE",
+    "calls": 1,
+    "latency_ms": 4534,
+    "wall_ms": 4548,
+    "input_tokens": 13133,
+    "output_tokens": 617,
+    "cost_usd": 0.032436,
+    "response_models": [
+     "claude-sonnet-5-5"
+    ],
+    "errors": []
+   }
+  },
+  "complete_pair": true
+ },
+ {
+  "item_id": "v87:c3",
+  "gold": "CONTRADICTED",
+  "model_called": true,
+  "by_model": {
+   "claude-sonnet-5-5": {
+    "pred": "CONTRADICTED",
+    "raw_output": "CONTRADICTED",
+    "calls": 1,
+    "latency_ms": 5457,
+    "wall_ms": 5472,
+    "input_tokens": 12941,
+    "output_tokens": 777,
+    "cost_usd": 0.033652,
+    "response_models": [
+     "claude-sonnet-5-5"
+    ],
+    "errors": []
+   },
+   "claude-opus-5-5": {
+    "pred": "CONTRADICTED",
+    "raw_output": "CONTRADICTED",
+    "calls": 1,
+    "latency_ms": 9886,
+    "wall_ms": 9900,
+    "input_tokens": 12941,
+    "output_tokens": 988,
+    "cost_usd": 0.071524,
+    "response_models": [
+     "claude-opus-5-5"
+    ],
+    "errors": []
+   }
+  },
+  "complete_pair": true
+ },
+ {
+  "item_id": "v87:c4",
+  "gold": "INSUFFICIENT_EVIDENCE",
+  "model_called": true,
+  "by_model": {
+   "claude-opus-5-5": {
+    "pred": "CONTRADICTED",
+    "raw_output": "CONTRADICTED",
+    "calls": 1,
+    "latency_ms": 8714,
+    "wall_ms": 8722,
+    "input_tokens": 8151,
+    "output_tokens": 927,
+    "cost_usd": 0.051144,
+    "response_models": [
+     "claude-opus-5-5"
+    ],
+    "errors": []
+   },
+   "claude-sonnet-5-5": {
+    "pred": "INSUFFICIENT_EVIDENCE",
+    "raw_output": "INSUFFICIENT_EVIDENCE",
+    "calls": 1,
+    "latency_ms": 3545,
+    "wall_ms": 3553,
+    "input_tokens": 8151,
+    "output_tokens": 474,
+    "cost_usd": 0.021042,
+    "response_models": [
+     "claude-sonnet-5-5"
+    ],
+    "errors": []
+   }
+  },
+  "complete_pair": true
+ },
+ {
+  "item_id": "v88:c1",
+  "gold": "INSUFFICIENT_EVIDENCE",
+  "model_called": false,
+  "by_model": {
+   "claude-sonnet-5-5": {
+    "pred": "INSUFFICIENT_EVIDENCE",
+    "raw_output": "INSUFFICIENT_EVIDENCE",
+    "calls": 0,
+    "latency_ms": 0,
+    "wall_ms": 0,
+    "input_tokens": 0,
+    "output_tokens": 0,
+    "cost_usd": 0,
+    "response_models": [],
+    "errors": []
+   },
+   "claude-opus-5-5": {
+    "pred": "INSUFFICIENT_EVIDENCE",
+    "raw_output": "INSUFFICIENT_EVIDENCE",
+    "calls": 0,
+    "latency_ms": 0,
+    "wall_ms": 0,
+    "input_tokens": 0,
+    "output_tokens": 0,
+    "cost_usd": 0,
+    "response_models": [],
+    "errors": []
+   }
+  },
+  "complete_pair": true
+ },
+ {
+  "item_id": "v88:c2",
+  "gold": "CONTRADICTED",
+  "model_called": true,
+  "by_model": {
+   "claude-opus-5-5": {
+    "pred": "CONTRADICTED",
+    "raw_output": "CONTRADICTED",
+    "calls": 1,
+    "latency_ms": 3875,
+    "wall_ms": 3878,
+    "input_tokens": 4388,
+    "output_tokens": 422,
+    "cost_usd": 0.025992,
+    "response_models": [
+     "claude-opus-5-5"
+    ],
+    "errors": []
+   },
+   "claude-sonnet-5-5": {
+    "pred": "CONTRADICTED",
+    "raw_output": "CONTRADICTED",
+    "calls": 1,
+    "latency_ms": 2925,
+    "wall_ms": 2927,
+    "input_tokens": 4388,
+    "output_tokens": 350,
+    "cost_usd": 0.012276,
+    "response_models": [
+     "claude-sonnet-5-5"
+    ],
+    "errors": []
+   }
+  },
+  "complete_pair": true
+ },
+ {
+  "item_id": "v88:c3",
+  "gold": "CONTRADICTED",
+  "model_called": true,
+  "by_model": {
+   "claude-sonnet-5-5": {
+    "pred": "CONTRADICTED",
+    "raw_output": "CONTRADICTED",
+    "calls": 1,
+    "latency_ms": 3173,
+    "wall_ms": 3174,
+    "input_tokens": 3994,
+    "output_tokens": 372,
+    "cost_usd": 0.011708,
+    "response_models": [
+     "claude-sonnet-5-5"
+    ],
+    "errors": []
+   },
+   "claude-opus-5-5": {
+    "pred": "CONTRADICTED",
+    "raw_output": "CONTRADICTED",
+    "calls": 1,
+    "latency_ms": 4307,
+    "wall_ms": 4308,
+    "input_tokens": 3994,
+    "output_tokens": 425,
+    "cost_usd": 0.024476,
+    "response_models": [
+     "claude-opus-5-5"
+    ],
+    "errors": []
+   }
+  },
+  "complete_pair": true
+ },
+ {
+  "item_id": "v92:c1",
+  "gold": "INSUFFICIENT_EVIDENCE",
+  "model_called": false,
+  "by_model": {
+   "claude-opus-5-5": {
+    "pred": "INSUFFICIENT_EVIDENCE",
+    "raw_output": "INSUFFICIENT_EVIDENCE",
+    "calls": 0,
+    "latency_ms": 0,
+    "wall_ms": 1,
+    "input_tokens": 0,
+    "output_tokens": 0,
+    "cost_usd": 0,
+    "response_models": [],
+    "errors": []
+   },
+   "claude-sonnet-5-5": {
+    "pred": "INSUFFICIENT_EVIDENCE",
+    "raw_output": "INSUFFICIENT_EVIDENCE",
+    "calls": 0,
+    "latency_ms": 0,
+    "wall_ms": 1,
+    "input_tokens": 0,
+    "output_tokens": 0,
+    "cost_usd": 0,
+    "response_models": [],
+    "errors": []
+   }
+  },
+  "complete_pair": true
+ },
+ {
+  "item_id": "v92:c2",
+  "gold": "INSUFFICIENT_EVIDENCE",
+  "model_called": true,
+  "by_model": {
+   "claude-sonnet-5-5": {
+    "pred": "INSUFFICIENT_EVIDENCE",
+    "raw_output": "INSUFFICIENT_EVIDENCE",
+    "calls": 1,
+    "latency_ms": 2896,
+    "wall_ms": 2903,
+    "input_tokens": 9203,
+    "output_tokens": 398,
+    "cost_usd": 0.022386,
+    "response_models": [
+     "claude-sonnet-5-5"
+    ],
+    "errors": []
+   },
+   "claude-opus-5-5": {
+    "pred": "INSUFFICIENT_EVIDENCE",
+    "raw_output": "INSUFFICIENT_EVIDENCE",
+    "calls": 1,
+    "latency_ms": 3711,
+    "wall_ms": 3718,
+    "input_tokens": 9203,
+    "output_tokens": 402,
+    "cost_usd": 0.044852,
+    "response_models": [
+     "claude-opus-5-5"
+    ],
+    "errors": []
+   }
+  },
+  "complete_pair": true
+ },
+ {
+  "item_id": "v92:c3",
+  "gold": "INSUFFICIENT_EVIDENCE",
+  "model_called": true,
+  "by_model": {
+   "claude-opus-5-5": {
+    "pred": "INSUFFICIENT_EVIDENCE",
+    "raw_output": "INSUFFICIENT_EVIDENCE",
+    "calls": 1,
+    "latency_ms": 6138,
+    "wall_ms": 6145,
+    "input_tokens": 9857,
+    "output_tokens": 653,
+    "cost_usd": 0.052488,
+    "response_models": [
+     "claude-opus-5-5"
+    ],
+    "errors": []
+   },
+   "claude-sonnet-5-5": {
+    "pred": "CONTRADICTED",
+    "raw_output": "CONTRADICTED",
+    "calls": 1,
+    "latency_ms": 3669,
+    "wall_ms": 3677,
+    "input_tokens": 9857,
+    "output_tokens": 433,
+    "cost_usd": 0.024044,
+    "response_models": [
+     "claude-sonnet-5-5"
+    ],
+    "errors": []
+   }
+  },
+  "complete_pair": true
+ },
+ {
+  "item_id": "v94:c1",
+  "gold": "INSUFFICIENT_EVIDENCE",
+  "model_called": true,
+  "by_model": {
+   "claude-sonnet-5-5": {
+    "pred": "INSUFFICIENT_EVIDENCE",
+    "raw_output": "INSUFFICIENT_EVIDENCE",
+    "calls": 1,
+    "latency_ms": 3048,
+    "wall_ms": 3056,
+    "input_tokens": 10198,
+    "output_tokens": 414,
+    "cost_usd": 0.024536,
+    "response_models": [
+     "claude-sonnet-5-5"
+    ],
+    "errors": []
+   },
+   "claude-opus-5-5": {
+    "pred": "INSUFFICIENT_EVIDENCE",
+    "raw_output": "INSUFFICIENT_EVIDENCE",
+    "calls": 1,
+    "latency_ms": 4805,
+    "wall_ms": 4813,
+    "input_tokens": 10198,
+    "output_tokens": 482,
+    "cost_usd": 0.050432,
+    "response_models": [
+     "claude-opus-5-5"
+    ],
+    "errors": []
+   }
+  },
+  "complete_pair": true
+ },
+ {
+  "item_id": "v94:c2",
+  "gold": "INSUFFICIENT_EVIDENCE",
+  "model_called": true,
+  "by_model": {
+   "claude-opus-5-5": {
+    "pred": "INSUFFICIENT_EVIDENCE",
+    "raw_output": "INSUFFICIENT_EVIDENCE",
+    "calls": 1,
+    "latency_ms": 4130,
+    "wall_ms": 4136,
+    "input_tokens": 8563,
+    "output_tokens": 426,
+    "cost_usd": 0.042772,
+    "response_models": [
+     "claude-opus-5-5"
+    ],
+    "errors": []
+   },
+   "claude-sonnet-5-5": {
+    "pred": "INSUFFICIENT_EVIDENCE",
+    "raw_output": "INSUFFICIENT_EVIDENCE",
+    "calls": 1,
+    "latency_ms": 3225,
+    "wall_ms": 3230,
+    "input_tokens": 8563,
+    "output_tokens": 450,
+    "cost_usd": 0.021626,
+    "response_models": [
+     "claude-sonnet-5-5"
+    ],
+    "errors": []
+   }
+  },
+  "complete_pair": true
+ },
+ {
+  "item_id": "v95:c1",
+  "gold": "INSUFFICIENT_EVIDENCE",
+  "model_called": true,
+  "by_model": {
+   "claude-sonnet-5-5": {
+    "pred": "INSUFFICIENT_EVIDENCE",
+    "raw_output": "INSUFFICIENT_EVIDENCE",
+    "calls": 1,
+    "latency_ms": 2487,
+    "wall_ms": 2496,
+    "input_tokens": 9381,
+    "output_tokens": 365,
+    "cost_usd": 0.022412,
+    "response_models": [
+     "claude-sonnet-5-5"
+    ],
+    "errors": []
+   },
+   "claude-opus-5-5": {
+    "pred": "INSUFFICIENT_EVIDENCE",
+    "raw_output": "INSUFFICIENT_EVIDENCE",
+    "calls": 1,
+    "latency_ms": 4046,
+    "wall_ms": 4055,
+    "input_tokens": 9381,
+    "output_tokens": 400,
+    "cost_usd": 0.045524,
+    "response_models": [
+     "claude-opus-5-5"
+    ],
+    "errors": []
+   }
+  },
+  "complete_pair": true
+ },
+ {
+  "item_id": "v95:c2",
+  "gold": "SUPPORTED",
+  "model_called": true,
+  "by_model": {
+   "claude-opus-5-5": {
+    "pred": "SUPPORTED",
+    "raw_output": "SUPPORTED",
+    "calls": 1,
+    "latency_ms": 5721,
+    "wall_ms": 5732,
+    "input_tokens": 9825,
+    "output_tokens": 666,
+    "cost_usd": 0.05262,
+    "response_models": [
+     "claude-opus-5-5"
+    ],
+    "errors": []
+   },
+   "claude-sonnet-5-5": {
+    "pred": "SUPPORTED",
+    "raw_output": "SUPPORTED",
+    "calls": 1,
+    "latency_ms": 5375,
+    "wall_ms": 5382,
+    "input_tokens": 9825,
+    "output_tokens": 802,
+    "cost_usd": 0.02767,
+    "response_models": [
+     "claude-sonnet-5-5"
+    ],
+    "errors": []
+   }
+  },
+  "complete_pair": true
+ },
+ {
+  "item_id": "v95:c3",
+  "gold": "SUPPORTED",
+  "model_called": true,
+  "by_model": {
+   "claude-sonnet-5-5": {
+    "pred": "SUPPORTED",
+    "raw_output": "SUPPORTED",
+    "calls": 1,
+    "latency_ms": 4286,
+    "wall_ms": 4294,
+    "input_tokens": 9524,
+    "output_tokens": 670,
+    "cost_usd": 0.025748,
+    "response_models": [
+     "claude-sonnet-5-5"
+    ],
+    "errors": []
+   },
+   "claude-opus-5-5": {
+    "pred": "SUPPORTED",
+    "raw_output": "SUPPORTED",
+    "calls": 1,
+    "latency_ms": 5981,
+    "wall_ms": 5990,
+    "input_tokens": 9524,
+    "output_tokens": 603,
+    "cost_usd": 0.050156,
+    "response_models": [
+     "claude-opus-5-5"
+    ],
+    "errors": []
+   }
+  },
+  "complete_pair": true
+ },
+ {
+  "item_id": "v95:c4",
+  "gold": "INSUFFICIENT_EVIDENCE",
+  "model_called": true,
+  "by_model": {
+   "claude-opus-5-5": {
+    "pred": "NOT_VERIFIABLE",
+    "raw_output": "NOT_VERIFIABLE",
+    "calls": 1,
+    "latency_ms": 3569,
+    "wall_ms": 3574,
+    "input_tokens": 5269,
+    "output_tokens": 368,
+    "cost_usd": 0.028436,
+    "response_models": [
+     "claude-opus-5-5"
+    ],
+    "errors": []
+   },
+   "claude-sonnet-5-5": {
+    "pred": "INSUFFICIENT_EVIDENCE",
+    "raw_output": "INSUFFICIENT_EVIDENCE",
+    "calls": 1,
+    "latency_ms": 2484,
+    "wall_ms": 2487,
+    "input_tokens": 5269,
+    "output_tokens": 380,
+    "cost_usd": 0.014338,
+    "response_models": [
+     "claude-sonnet-5-5"
+    ],
+    "errors": []
+   }
+  },
+  "complete_pair": true
+ },
+ {
+  "item_id": "v96:c1",
+  "gold": "INSUFFICIENT_EVIDENCE",
+  "model_called": false,
+  "by_model": {
+   "claude-sonnet-5-5": {
+    "pred": "INSUFFICIENT_EVIDENCE",
+    "raw_output": "INSUFFICIENT_EVIDENCE",
+    "calls": 0,
+    "latency_ms": 0,
+    "wall_ms": 0,
+    "input_tokens": 0,
+    "output_tokens": 0,
+    "cost_usd": 0,
+    "response_models": [],
+    "errors": []
+   },
+   "claude-opus-5-5": {
+    "pred": "INSUFFICIENT_EVIDENCE",
+    "raw_output": "INSUFFICIENT_EVIDENCE",
+    "calls": 0,
+    "latency_ms": 0,
+    "wall_ms": 0,
+    "input_tokens": 0,
+    "output_tokens": 0,
+    "cost_usd": 0,
+    "response_models": [],
+    "errors": []
+   }
+  },
+  "complete_pair": true
+ },
+ {
+  "item_id": "v96:c2",
+  "gold": "INSUFFICIENT_EVIDENCE",
+  "model_called": false,
+  "by_model": {
+   "claude-opus-5-5": {
+    "pred": "INSUFFICIENT_EVIDENCE",
+    "raw_output": "INSUFFICIENT_EVIDENCE",
+    "calls": 0,
+    "latency_ms": 0,
+    "wall_ms": 0,
+    "input_tokens": 0,
+    "output_tokens": 0,
+    "cost_usd": 0,
+    "response_models": [],
+    "errors": []
+   },
+   "claude-sonnet-5-5": {
+    "pred": "INSUFFICIENT_EVIDENCE",
+    "raw_output": "INSUFFICIENT_EVIDENCE",
+    "calls": 0,
+    "latency_ms": 0,
+    "wall_ms": 0,
+    "input_tokens": 0,
+    "output_tokens": 0,
+    "cost_usd": 0,
+    "response_models": [],
+    "errors": []
+   }
+  },
+  "complete_pair": true
+ },
+ {
+  "item_id": "v100:c1",
+  "gold": "SUPPORTED",
+  "model_called": true,
+  "by_model": {
+   "claude-sonnet-5-5": {
+    "pred": "INSUFFICIENT_EVIDENCE",
+    "raw_output": "INSUFFICIENT_EVIDENCE",
+    "calls": 1,
+    "latency_ms": 3169,
+    "wall_ms": 3183,
+    "input_tokens": 13790,
+    "output_tokens": 480,
+    "cost_usd": 0.03238,
+    "response_models": [
+     "claude-sonnet-5-5"
+    ],
+    "errors": []
+   },
+   "claude-opus-5-5": {
+    "pred": "SUPPORTED",
+    "raw_output": "SUPPORTED",
+    "calls": 1,
+    "latency_ms": 7772,
+    "wall_ms": 7798,
+    "input_tokens": 13790,
+    "output_tokens": 814,
+    "cost_usd": 0.07144,
+    "response_models": [
+     "claude-opus-5-5"
+    ],
+    "errors": []
+   }
+  },
+  "complete_pair": true
+ },
+ {
+  "item_id": "v100:c2",
+  "gold": "INSUFFICIENT_EVIDENCE",
+  "model_called": true,
+  "by_model": {
+   "claude-opus-5-5": {
+    "pred": "INSUFFICIENT_EVIDENCE",
+    "raw_output": "INSUFFICIENT_EVIDENCE",
+    "calls": 1,
+    "latency_ms": 4492,
+    "wall_ms": 4507,
+    "input_tokens": 14088,
+    "output_tokens": 453,
+    "cost_usd": 0.065412,
+    "response_models": [
+     "claude-opus-5-5"
+    ],
+    "errors": []
+   },
+   "claude-sonnet-5-5": {
+    "pred": "INSUFFICIENT_EVIDENCE",
+    "raw_output": "INSUFFICIENT_EVIDENCE",
+    "calls": 1,
+    "latency_ms": 2800,
+    "wall_ms": 2817,
+    "input_tokens": 14088,
+    "output_tokens": 446,
+    "cost_usd": 0.032636,
+    "response_models": [
+     "claude-sonnet-5-5"
+    ],
+    "errors": []
+   }
+  },
+  "complete_pair": true
+ },
+ {
+  "item_id": "v100:c3",
+  "gold": "INSUFFICIENT_EVIDENCE",
+  "model_called": false,
+  "by_model": {
+   "claude-sonnet-5-5": {
+    "pred": "INSUFFICIENT_EVIDENCE",
+    "raw_output": "INSUFFICIENT_EVIDENCE",
+    "calls": 0,
+    "latency_ms": 0,
+    "wall_ms": 0,
+    "input_tokens": 0,
+    "output_tokens": 0,
+    "cost_usd": 0,
+    "response_models": [],
+    "errors": []
+   },
+   "claude-opus-5-5": {
+    "pred": "INSUFFICIENT_EVIDENCE",
+    "raw_output": "INSUFFICIENT_EVIDENCE",
+    "calls": 0,
+    "latency_ms": 0,
+    "wall_ms": 0,
+    "input_tokens": 0,
+    "output_tokens": 0,
+    "cost_usd": 0,
+    "response_models": [],
+    "errors": []
+   }
+  },
+  "complete_pair": true
+ },
+ {
+  "item_id": "v109:c1",
+  "gold": "SUPPORTED",
+  "model_called": true,
+  "by_model": {
+   "claude-opus-5-5": {
+    "pred": "SUPPORTED",
+    "raw_output": "SUPPORTED",
+    "calls": 1,
+    "latency_ms": 6544,
+    "wall_ms": 6559,
+    "input_tokens": 14742,
+    "output_tokens": 778,
+    "cost_usd": 0.074528,
+    "response_models": [
+     "claude-opus-5-5"
+    ],
+    "errors": []
+   },
+   "claude-sonnet-5-5": {
+    "pred": "SUPPORTED",
+    "raw_output": "SUPPORTED",
+    "calls": 1,
+    "latency_ms": 6576,
+    "wall_ms": 6592,
+    "input_tokens": 14742,
+    "output_tokens": 980,
+    "cost_usd": 0.039284,
+    "response_models": [
+     "claude-sonnet-5-5"
+    ],
+    "errors": []
+   }
+  },
+  "complete_pair": true
+ },
+ {
+  "item_id": "v109:c2",
+  "gold": "SUPPORTED",
+  "model_called": true,
+  "by_model": {
+   "claude-sonnet-5-5": {
+    "pred": "SUPPORTED",
+    "raw_output": "SUPPORTED",
+    "calls": 1,
+    "latency_ms": 4379,
+    "wall_ms": 4384,
+    "input_tokens": 5890,
+    "output_tokens": 712,
+    "cost_usd": 0.0189,
+    "response_models": [
+     "claude-sonnet-5-5"
+    ],
+    "errors": []
+   },
+   "claude-opus-5-5": {
+    "pred": "SUPPORTED",
+    "raw_output": "SUPPORTED",
+    "calls": 1,
+    "latency_ms": 5847,
+    "wall_ms": 5851,
+    "input_tokens": 5890,
+    "output_tokens": 686,
+    "cost_usd": 0.03728,
+    "response_models": [
+     "claude-opus-5-5"
+    ],
+    "errors": []
+   }
+  },
+  "complete_pair": true
+ },
+ {
+  "item_id": "v109:c3",
+  "gold": "SUPPORTED",
+  "model_called": true,
+  "by_model": {
+   "claude-opus-5-5": {
+    "pred": "SUPPORTED",
+    "raw_output": "SUPPORTED",
+    "calls": 1,
+    "latency_ms": 6543,
+    "wall_ms": 6550,
+    "input_tokens": 5713,
+    "output_tokens": 697,
+    "cost_usd": 0.036792,
+    "response_models": [
+     "claude-opus-5-5"
+    ],
+    "errors": []
+   },
+   "claude-sonnet-5-5": {
+    "pred": "SUPPORTED",
+    "raw_output": "SUPPORTED",
+    "calls": 1,
+    "latency_ms": 5497,
+    "wall_ms": 5500,
+    "input_tokens": 5713,
+    "output_tokens": 820,
+    "cost_usd": 0.019626,
+    "response_models": [
+     "claude-sonnet-5-5"
+    ],
+    "errors": []
+   }
+  },
+  "complete_pair": true
+ },
+ {
+  "item_id": "v109:c4",
+  "gold": "SUPPORTED",
+  "model_called": true,
+  "by_model": {
+   "claude-sonnet-5-5": {
+    "pred": "INSUFFICIENT_EVIDENCE",
+    "raw_output": "INSUFFICIENT_EVIDENCE",
+    "calls": 1,
+    "latency_ms": 5473,
+    "wall_ms": 5489,
+    "input_tokens": 14783,
+    "output_tokens": 824,
+    "cost_usd": 0.037806,
+    "response_models": [
+     "claude-sonnet-5-5"
+    ],
+    "errors": []
+   },
+   "claude-opus-5-5": {
+    "pred": "SUPPORTED",
+    "raw_output": "SUPPORTED",
+    "calls": 1,
+    "latency_ms": 6838,
+    "wall_ms": 6862,
+    "input_tokens": 14783,
+    "output_tokens": 716,
+    "cost_usd": 0.073452,
+    "response_models": [
+     "claude-opus-5-5"
+    ],
+    "errors": []
+   }
+  },
+  "complete_pair": true
+ },
+ {
+  "item_id": "v109:c5",
+  "gold": "SUPPORTED",
+  "model_called": true,
+  "by_model": {
+   "claude-opus-5-5": {
+    "pred": "SUPPORTED",
+    "raw_output": "SUPPORTED",
+    "calls": 1,
+    "latency_ms": 8429,
+    "wall_ms": 8436,
+    "input_tokens": 9587,
+    "output_tokens": 905,
+    "cost_usd": 0.056448,
+    "response_models": [
+     "claude-opus-5-5"
+    ],
+    "errors": []
+   },
+   "claude-sonnet-5-5": {
+    "pred": "SUPPORTED",
+    "raw_output": "SUPPORTED",
+    "calls": 1,
+    "latency_ms": 6938,
+    "wall_ms": 6949,
+    "input_tokens": 9587,
+    "output_tokens": 1001,
+    "cost_usd": 0.029184,
+    "response_models": [
+     "claude-sonnet-5-5"
+    ],
+    "errors": []
+   }
+  },
+  "complete_pair": true
+ },
+ {
+  "item_id": "v109:c6",
+  "gold": "CONTRADICTED",
+  "model_called": true,
+  "by_model": {
+   "claude-sonnet-5-5": {
+    "pred": "CONTRADICTED",
+    "raw_output": "CONTRADICTED",
+    "calls": 1,
+    "latency_ms": 3929,
+    "wall_ms": 3932,
+    "input_tokens": 5056,
+    "output_tokens": 512,
+    "cost_usd": 0.015232,
+    "response_models": [
+     "claude-sonnet-5-5"
+    ],
+    "errors": []
+   },
+   "claude-opus-5-5": {
+    "pred": "CONTRADICTED",
+    "raw_output": "CONTRADICTED",
+    "calls": 1,
+    "latency_ms": 7120,
+    "wall_ms": 7122,
+    "input_tokens": 5056,
+    "output_tokens": 782,
+    "cost_usd": 0.035864,
+    "response_models": [
+     "claude-opus-5-5"
+    ],
+    "errors": []
+   }
+  },
+  "complete_pair": true
+ },
+ {
+  "item_id": "v109:c7",
+  "gold": "CONTRADICTED",
+  "model_called": true,
+  "by_model": {
+   "claude-opus-5-5": {
+    "pred": "CONTRADICTED",
+    "raw_output": "CONTRADICTED",
+    "calls": 1,
+    "latency_ms": 8852,
+    "wall_ms": 8855,
+    "input_tokens": 5844,
+    "output_tokens": 851,
+    "cost_usd": 0.040396,
+    "response_models": [
+     "claude-opus-5-5"
+    ],
+    "errors": []
+   },
+   "claude-sonnet-5-5": {
+    "pred": "CONTRADICTED",
+    "raw_output": "CONTRADICTED",
+    "calls": 1,
+    "latency_ms": 6722,
+    "wall_ms": 6727,
+    "input_tokens": 5844,
+    "output_tokens": 870,
+    "cost_usd": 0.020388,
+    "response_models": [
+     "claude-sonnet-5-5"
+    ],
+    "errors": []
+   }
+  },
+  "complete_pair": true
+ },
+ {
+  "item_id": "v109:c8",
+  "gold": "CONTRADICTED",
+  "model_called": true,
+  "by_model": {
+   "claude-sonnet-5-5": {
+    "pred": "SUPPORTED",
+    "raw_output": "SUPPORTED",
+    "calls": 1,
+    "latency_ms": 5418,
+    "wall_ms": 5440,
+    "input_tokens": 14371,
+    "output_tokens": 658,
+    "cost_usd": 0.035322,
+    "response_models": [
+     "claude-sonnet-5-5"
+    ],
+    "errors": []
+   },
+   "claude-opus-5-5": {
+    "pred": "INSUFFICIENT_EVIDENCE",
+    "raw_output": "INSUFFICIENT_EVIDENCE",
+    "calls": 1,
+    "latency_ms": 6567,
+    "wall_ms": 6583,
+    "input_tokens": 14371,
+    "output_tokens": 659,
+    "cost_usd": 0.070664,
+    "response_models": [
+     "claude-opus-5-5"
+    ],
+    "errors": []
+   }
+  },
+  "complete_pair": true
+ },
+ {
+  "item_id": "v109:c9",
+  "gold": "CONTRADICTED",
+  "model_called": true,
+  "by_model": {
+   "claude-opus-5-5": {
+    "pred": "INSUFFICIENT_EVIDENCE",
+    "raw_output": "INSUFFICIENT_EVIDENCE",
+    "calls": 1,
+    "latency_ms": 10171,
+    "wall_ms": 10175,
+    "input_tokens": 5821,
+    "output_tokens": 989,
+    "cost_usd": 0.043064,
+    "response_models": [
+     "claude-opus-5-5"
+    ],
+    "errors": []
+   },
+   "claude-sonnet-5-5": {
+    "pred": "CONTRADICTED",
+    "raw_output": "CONTRADICTED",
+    "calls": 1,
+    "latency_ms": 7218,
+    "wall_ms": 7222,
+    "input_tokens": 5821,
+    "output_tokens": 956,
+    "cost_usd": 0.021202,
+    "response_models": [
+     "claude-sonnet-5-5"
+    ],
+    "errors": []
+   }
+  },
+  "complete_pair": true
+ },
+ {
+  "item_id": "v109:c10",
+  "gold": "INSUFFICIENT_EVIDENCE",
+  "model_called": false,
+  "by_model": {
+   "claude-sonnet-5-5": {
+    "pred": "INSUFFICIENT_EVIDENCE",
+    "raw_output": "INSUFFICIENT_EVIDENCE",
+    "calls": 0,
+    "latency_ms": 0,
+    "wall_ms": 0,
+    "input_tokens": 0,
+    "output_tokens": 0,
+    "cost_usd": 0,
+    "response_models": [],
+    "errors": []
+   },
+   "claude-opus-5-5": {
+    "pred": "INSUFFICIENT_EVIDENCE",
+    "raw_output": "INSUFFICIENT_EVIDENCE",
+    "calls": 0,
+    "latency_ms": 0,
+    "wall_ms": 0,
+    "input_tokens": 0,
+    "output_tokens": 0,
+    "cost_usd": 0,
+    "response_models": [],
+    "errors": []
+   }
+  },
+  "complete_pair": true
+ },
+ {
+  "item_id": "v109:c11",
+  "gold": "SUPPORTED",
+  "model_called": true,
+  "by_model": {
+   "claude-opus-5-5": {
+    "pred": "SUPPORTED",
+    "raw_output": "SUPPORTED",
+    "calls": 1,
+    "latency_ms": 7883,
+    "wall_ms": 7885,
+    "input_tokens": 4157,
+    "output_tokens": 820,
+    "cost_usd": 0.033028,
+    "response_models": [
+     "claude-opus-5-5"
+    ],
+    "errors": []
+   },
+   "claude-sonnet-5-5": {
+    "pred": "SUPPORTED",
+    "raw_output": "SUPPORTED",
+    "calls": 1,
+    "latency_ms": 5429,
+    "wall_ms": 5435,
+    "input_tokens": 4157,
+    "output_tokens": 740,
+    "cost_usd": 0.015714,
+    "response_models": [
+     "claude-sonnet-5-5"
+    ],
+    "errors": []
+   }
+  },
+  "complete_pair": true
+ },
+ {
+  "item_id": "v110:c1",
+  "gold": "SUPPORTED",
+  "model_called": true,
+  "by_model": {
+   "claude-sonnet-5-5": {
+    "pred": "SUPPORTED",
+    "raw_output": "SUPPORTED",
+    "calls": 1,
+    "latency_ms": 3143,
+    "wall_ms": 3147,
+    "input_tokens": 5449,
+    "output_tokens": 428,
+    "cost_usd": 0.015178,
+    "response_models": [
+     "claude-sonnet-5-5"
+    ],
+    "errors": []
+   },
+   "claude-opus-5-5": {
+    "pred": "SUPPORTED",
+    "raw_output": "SUPPORTED",
+    "calls": 1,
+    "latency_ms": 6074,
+    "wall_ms": 6081,
+    "input_tokens": 5449,
+    "output_tokens": 609,
+    "cost_usd": 0.033976,
+    "response_models": [
+     "claude-opus-5-5"
+    ],
+    "errors": []
+   }
+  },
+  "complete_pair": true
+ },
+ {
+  "item_id": "v111:c1",
+  "gold": "INSUFFICIENT_EVIDENCE",
+  "model_called": true,
+  "by_model": {
+   "claude-opus-5-5": {
+    "pred": "CONTRADICTED",
+    "raw_output": "CONTRADICTED",
+    "calls": 1,
+    "latency_ms": 7362,
+    "wall_ms": 7363,
+    "input_tokens": 4016,
+    "output_tokens": 736,
+    "cost_usd": 0.030784,
+    "response_models": [
+     "claude-opus-5-5"
+    ],
+    "errors": []
+   },
+   "claude-sonnet-5-5": {
+    "pred": "CONTRADICTED",
+    "raw_output": "CONTRADICTED",
+    "calls": 1,
+    "latency_ms": 5557,
+    "wall_ms": 5559,
+    "input_tokens": 4016,
+    "output_tokens": 787,
+    "cost_usd": 0.015902,
+    "response_models": [
+     "claude-sonnet-5-5"
+    ],
+    "errors": []
+   }
+  },
+  "complete_pair": true
+ },
+ {
+  "item_id": "v111:c2",
+  "gold": "CONTRADICTED",
+  "model_called": true,
+  "by_model": {
+   "claude-sonnet-5-5": {
+    "pred": "INSUFFICIENT_EVIDENCE",
+    "raw_output": "INSUFFICIENT_EVIDENCE",
+    "calls": 1,
+    "latency_ms": 3474,
+    "wall_ms": 3478,
+    "input_tokens": 6019,
+    "output_tokens": 409,
+    "cost_usd": 0.016128,
+    "response_models": [
+     "claude-sonnet-5-5"
+    ],
+    "errors": []
+   },
+   "claude-opus-5-5": {
+    "pred": "NOT_VERIFIABLE",
+    "raw_output": "NOT_VERIFIABLE",
+    "calls": 1,
+    "latency_ms": 4059,
+    "wall_ms": 4064,
+    "input_tokens": 6019,
+    "output_tokens": 369,
+    "cost_usd": 0.031456,
+    "response_models": [
+     "claude-opus-5-5"
+    ],
+    "errors": []
+   }
+  },
+  "complete_pair": true
+ },
+ {
+  "item_id": "v111:c3",
+  "gold": "INSUFFICIENT_EVIDENCE",
+  "model_called": true,
+  "by_model": {
+   "claude-opus-5-5": {
+    "pred": "INSUFFICIENT_EVIDENCE",
+    "raw_output": "INSUFFICIENT_EVIDENCE",
+    "calls": 1,
+    "latency_ms": 5278,
+    "wall_ms": 5280,
+    "input_tokens": 4147,
+    "output_tokens": 559,
+    "cost_usd": 0.027768,
+    "response_models": [
+     "claude-opus-5-5"
+    ],
+    "errors": []
+   },
+   "claude-sonnet-5-5": {
+    "pred": "INSUFFICIENT_EVIDENCE",
+    "raw_output": "INSUFFICIENT_EVIDENCE",
+    "calls": 1,
+    "latency_ms": 3094,
+    "wall_ms": 3096,
+    "input_tokens": 4147,
+    "output_tokens": 387,
+    "cost_usd": 0.012164,
+    "response_models": [
+     "claude-sonnet-5-5"
+    ],
+    "errors": []
+   }
+  },
+  "complete_pair": true
+ },
+ {
+  "item_id": "v111:c4",
+  "gold": "INSUFFICIENT_EVIDENCE",
+  "model_called": false,
+  "by_model": {
+   "claude-sonnet-5-5": {
+    "pred": "INSUFFICIENT_EVIDENCE",
+    "raw_output": "INSUFFICIENT_EVIDENCE",
+    "calls": 0,
+    "latency_ms": 0,
+    "wall_ms": 0,
+    "input_tokens": 0,
+    "output_tokens": 0,
+    "cost_usd": 0,
+    "response_models": [],
+    "errors": []
+   },
+   "claude-opus-5-5": {
+    "pred": "INSUFFICIENT_EVIDENCE",
+    "raw_output": "INSUFFICIENT_EVIDENCE",
+    "calls": 0,
+    "latency_ms": 0,
+    "wall_ms": 0,
+    "input_tokens": 0,
+    "output_tokens": 0,
+    "cost_usd": 0,
+    "response_models": [],
+    "errors": []
+   }
+  },
+  "complete_pair": true
+ },
+ {
+  "item_id": "v111:c5",
+  "gold": "CONTRADICTED",
+  "model_called": true,
+  "by_model": {
+   "claude-opus-5-5": {
+    "pred": "CONTRADICTED",
+    "raw_output": "CONTRADICTED",
+    "calls": 1,
+    "latency_ms": 4287,
+    "wall_ms": 4289,
+    "input_tokens": 4818,
+    "output_tokens": 477,
+    "cost_usd": 0.028812,
+    "response_models": [
+     "claude-opus-5-5"
+    ],
+    "errors": []
+   },
+   "claude-sonnet-5-5": {
+    "pred": "CONTRADICTED",
+    "raw_output": "CONTRADICTED",
+    "calls": 1,
+    "latency_ms": 2637,
+    "wall_ms": 2639,
+    "input_tokens": 4818,
+    "output_tokens": 393,
+    "cost_usd": 0.013566,
+    "response_models": [
+     "claude-sonnet-5-5"
+    ],
+    "errors": []
+   }
+  },
+  "complete_pair": true
+ },
+ {
+  "item_id": "v114:c1",
+  "gold": "CONTRADICTED",
+  "model_called": true,
+  "by_model": {
+   "claude-sonnet-5-5": {
+    "pred": "INSUFFICIENT_EVIDENCE",
+    "raw_output": "INSUFFICIENT_EVIDENCE",
+    "calls": 1,
+    "latency_ms": 5065,
+    "wall_ms": 5068,
+    "input_tokens": 4978,
+    "output_tokens": 663,
+    "cost_usd": 0.016586,
+    "response_models": [
+     "claude-sonnet-5-5"
+    ],
+    "errors": []
+   },
+   "claude-opus-5-5": {
+    "pred": "CONTRADICTED",
+    "raw_output": "CONTRADICTED",
+    "calls": 1,
+    "latency_ms": 6647,
+    "wall_ms": 6650,
+    "input_tokens": 4978,
+    "output_tokens": 730,
+    "cost_usd": 0.034512,
+    "response_models": [
+     "claude-opus-5-5"
+    ],
+    "errors": []
+   }
+  },
+  "complete_pair": true
+ },
+ {
+  "item_id": "v114:c2",
+  "gold": "MIXED",
+  "model_called": true,
+  "by_model": {
+   "claude-opus-5-5": {
+    "pred": "INSUFFICIENT_EVIDENCE",
+    "raw_output": "INSUFFICIENT_EVIDENCE",
+    "calls": 1,
+    "latency_ms": 12858,
+    "wall_ms": 12866,
+    "input_tokens": 6400,
+    "output_tokens": 1071,
+    "cost_usd": 0.04702,
+    "response_models": [
+     "claude-opus-5-5"
+    ],
+    "errors": []
+   },
+   "claude-sonnet-5-5": {
+    "pred": "INSUFFICIENT_EVIDENCE",
+    "raw_output": "INSUFFICIENT_EVIDENCE",
+    "calls": 1,
+    "latency_ms": 5863,
+    "wall_ms": 5877,
+    "input_tokens": 6400,
+    "output_tokens": 846,
+    "cost_usd": 0.02126,
+    "response_models": [
+     "claude-sonnet-5-5"
+    ],
+    "errors": []
+   }
+  },
+  "complete_pair": true
+ },
+ {
+  "item_id": "v114:c3",
+  "gold": "INSUFFICIENT_EVIDENCE",
+  "model_called": true,
+  "by_model": {
+   "claude-sonnet-5-5": {
+    "pred": "INSUFFICIENT_EVIDENCE",
+    "raw_output": "INSUFFICIENT_EVIDENCE",
+    "calls": 1,
+    "latency_ms": 3557,
+    "wall_ms": 3559,
+    "input_tokens": 4425,
+    "output_tokens": 452,
+    "cost_usd": 0.01337,
+    "response_models": [
+     "claude-sonnet-5-5"
+    ],
+    "errors": []
+   },
+   "claude-opus-5-5": {
+    "pred": "INSUFFICIENT_EVIDENCE",
+    "raw_output": "INSUFFICIENT_EVIDENCE",
+    "calls": 1,
+    "latency_ms": 4073,
+    "wall_ms": 4075,
+    "input_tokens": 4425,
+    "output_tokens": 481,
+    "cost_usd": 0.02732,
+    "response_models": [
+     "claude-opus-5-5"
+    ],
+    "errors": []
+   }
+  },
+  "complete_pair": true
+ },
+ {
+  "item_id": "v114:c4",
+  "gold": "INSUFFICIENT_EVIDENCE",
+  "model_called": false,
+  "by_model": {
+   "claude-opus-5-5": {
+    "pred": "INSUFFICIENT_EVIDENCE",
+    "raw_output": "INSUFFICIENT_EVIDENCE",
+    "calls": 0,
+    "latency_ms": 0,
+    "wall_ms": 0,
+    "input_tokens": 0,
+    "output_tokens": 0,
+    "cost_usd": 0,
+    "response_models": [],
+    "errors": []
+   },
+   "claude-sonnet-5-5": {
+    "pred": "INSUFFICIENT_EVIDENCE",
+    "raw_output": "INSUFFICIENT_EVIDENCE",
+    "calls": 0,
+    "latency_ms": 0,
+    "wall_ms": 0,
+    "input_tokens": 0,
+    "output_tokens": 0,
+    "cost_usd": 0,
+    "response_models": [],
+    "errors": []
+   }
+  },
+  "complete_pair": true
+ },
+ {
+  "item_id": "v114:c5",
+  "gold": "SUPPORTED",
+  "model_called": true,
+  "by_model": {
+   "claude-sonnet-5-5": {
+    "pred": "SUPPORTED",
+    "raw_output": "SUPPORTED",
+    "calls": 1,
+    "latency_ms": 3090,
+    "wall_ms": 3091,
+    "input_tokens": 3854,
+    "output_tokens": 370,
+    "cost_usd": 0.011408,
+    "response_models": [
+     "claude-sonnet-5-5"
+    ],
+    "errors": []
+   },
+   "claude-opus-5-5": {
+    "pred": "SUPPORTED",
+    "raw_output": "SUPPORTED",
+    "calls": 1,
+    "latency_ms": 3935,
+    "wall_ms": 3935,
+    "input_tokens": 3854,
+    "output_tokens": 384,
+    "cost_usd": 0.023096,
+    "response_models": [
+     "claude-opus-5-5"
+    ],
+    "errors": []
+   }
+  },
+  "complete_pair": true
+ },
+ {
+  "item_id": "v119:c1",
+  "gold": "INSUFFICIENT_EVIDENCE",
+  "model_called": true,
+  "by_model": {
+   "claude-opus-5-5": {
+    "pred": "INSUFFICIENT_EVIDENCE",
+    "raw_output": "INSUFFICIENT_EVIDENCE",
+    "calls": 1,
+    "latency_ms": 5862,
+    "wall_ms": 5875,
+    "input_tokens": 11442,
+    "output_tokens": 679,
+    "cost_usd": 0.059348,
+    "response_models": [
+     "claude-opus-5-5"
+    ],
+    "errors": []
+   },
+   "claude-sonnet-5-5": {
+    "pred": "INSUFFICIENT_EVIDENCE",
+    "raw_output": "INSUFFICIENT_EVIDENCE",
+    "calls": 1,
+    "latency_ms": 3317,
+    "wall_ms": 3328,
+    "input_tokens": 11442,
+    "output_tokens": 460,
+    "cost_usd": 0.027484,
+    "response_models": [
+     "claude-sonnet-5-5"
+    ],
+    "errors": []
+   }
+  },
+  "complete_pair": true
+ },
+ {
+  "item_id": "v119:c2",
+  "gold": "INSUFFICIENT_EVIDENCE",
+  "model_called": false,
+  "by_model": {
+   "claude-sonnet-5-5": {
+    "pred": "INSUFFICIENT_EVIDENCE",
+    "raw_output": "INSUFFICIENT_EVIDENCE",
+    "calls": 0,
+    "latency_ms": 0,
+    "wall_ms": 0,
+    "input_tokens": 0,
+    "output_tokens": 0,
+    "cost_usd": 0,
+    "response_models": [],
+    "errors": []
+   },
+   "claude-opus-5-5": {
+    "pred": "INSUFFICIENT_EVIDENCE",
+    "raw_output": "INSUFFICIENT_EVIDENCE",
+    "calls": 0,
+    "latency_ms": 0,
+    "wall_ms": 0,
+    "input_tokens": 0,
+    "output_tokens": 0,
+    "cost_usd": 0,
+    "response_models": [],
+    "errors": []
+   }
+  },
+  "complete_pair": true
+ },
+ {
+  "item_id": "v119:c3",
+  "gold": "NOT_VERIFIABLE",
+  "model_called": false,
+  "by_model": {
+   "claude-opus-5-5": {
+    "pred": "INSUFFICIENT_EVIDENCE",
+    "raw_output": "INSUFFICIENT_EVIDENCE",
+    "calls": 0,
+    "latency_ms": 0,
+    "wall_ms": 0,
+    "input_tokens": 0,
+    "output_tokens": 0,
+    "cost_usd": 0,
+    "response_models": [],
+    "errors": []
+   },
+   "claude-sonnet-5-5": {
+    "pred": "INSUFFICIENT_EVIDENCE",
+    "raw_output": "INSUFFICIENT_EVIDENCE",
+    "calls": 0,
+    "latency_ms": 0,
+    "wall_ms": 0,
+    "input_tokens": 0,
+    "output_tokens": 0,
+    "cost_usd": 0,
+    "response_models": [],
+    "errors": []
+   }
+  },
+  "complete_pair": true
+ },
+ {
+  "item_id": "v119:c4",
+  "gold": "CONTRADICTED",
+  "model_called": true,
+  "by_model": {
+   "claude-sonnet-5-5": {
+    "pred": "CONTRADICTED",
+    "raw_output": "CONTRADICTED",
+    "calls": 1,
+    "latency_ms": 7619,
+    "wall_ms": 7627,
+    "input_tokens": 9228,
+    "output_tokens": 1021,
+    "cost_usd": 0.028666,
+    "response_models": [
+     "claude-sonnet-5-5"
+    ],
+    "errors": []
+   },
+   "claude-opus-5-5": {
+    "pred": "CONTRADICTED",
+    "raw_output": "CONTRADICTED",
+    "calls": 1,
+    "latency_ms": 6886,
+    "wall_ms": 6897,
+    "input_tokens": 9228,
+    "output_tokens": 731,
+    "cost_usd": 0.051532,
+    "response_models": [
+     "claude-opus-5-5"
+    ],
+    "errors": []
+   }
+  },
+  "complete_pair": true
+ },
+ {
+  "item_id": "v120:c1",
+  "gold": "UNSUPPORTED",
+  "model_called": false,
+  "by_model": {
+   "claude-opus-5-5": {
+    "pred": "INSUFFICIENT_EVIDENCE",
+    "raw_output": "INSUFFICIENT_EVIDENCE",
+    "calls": 0,
+    "latency_ms": 0,
+    "wall_ms": 0,
+    "input_tokens": 0,
+    "output_tokens": 0,
+    "cost_usd": 0,
+    "response_models": [],
+    "errors": []
+   },
+   "claude-sonnet-5-5": {
+    "pred": "INSUFFICIENT_EVIDENCE",
+    "raw_output": "INSUFFICIENT_EVIDENCE",
+    "calls": 0,
+    "latency_ms": 0,
+    "wall_ms": 0,
+    "input_tokens": 0,
+    "output_tokens": 0,
+    "cost_usd": 0,
+    "response_models": [],
+    "errors": []
+   }
+  },
+  "complete_pair": true
+ },
+ {
+  "item_id": "v120:c2",
+  "gold": "INSUFFICIENT_EVIDENCE",
+  "model_called": false,
+  "by_model": {
+   "claude-sonnet-5-5": {
+    "pred": "INSUFFICIENT_EVIDENCE",
+    "raw_output": "INSUFFICIENT_EVIDENCE",
+    "calls": 0,
+    "latency_ms": 0,
+    "wall_ms": 0,
+    "input_tokens": 0,
+    "output_tokens": 0,
+    "cost_usd": 0,
+    "response_models": [],
+    "errors": []
+   },
+   "claude-opus-5-5": {
+    "pred": "INSUFFICIENT_EVIDENCE",
+    "raw_output": "INSUFFICIENT_EVIDENCE",
+    "calls": 0,
+    "latency_ms": 0,
+    "wall_ms": 0,
+    "input_tokens": 0,
+    "output_tokens": 0,
+    "cost_usd": 0,
+    "response_models": [],
+    "errors": []
+   }
+  },
+  "complete_pair": true
+ },
+ {
+  "item_id": "v120:c3",
+  "gold": "INSUFFICIENT_EVIDENCE",
+  "model_called": false,
+  "by_model": {
+   "claude-opus-5-5": {
+    "pred": "INSUFFICIENT_EVIDENCE",
+    "raw_output": "INSUFFICIENT_EVIDENCE",
+    "calls": 0,
+    "latency_ms": 0,
+    "wall_ms": 0,
+    "input_tokens": 0,
+    "output_tokens": 0,
+    "cost_usd": 0,
+    "response_models": [],
+    "errors": []
+   },
+   "claude-sonnet-5-5": {
+    "pred": "INSUFFICIENT_EVIDENCE",
+    "raw_output": "INSUFFICIENT_EVIDENCE",
+    "calls": 0,
+    "latency_ms": 0,
+    "wall_ms": 0,
+    "input_tokens": 0,
+    "output_tokens": 0,
+    "cost_usd": 0,
+    "response_models": [],
+    "errors": []
+   }
+  },
+  "complete_pair": true
+ },
+ {
+  "item_id": "v120:c4",
+  "gold": "INSUFFICIENT_EVIDENCE",
+  "model_called": false,
+  "by_model": {
+   "claude-sonnet-5-5": {
+    "pred": "INSUFFICIENT_EVIDENCE",
+    "raw_output": "INSUFFICIENT_EVIDENCE",
+    "calls": 0,
+    "latency_ms": 0,
+    "wall_ms": 0,
+    "input_tokens": 0,
+    "output_tokens": 0,
+    "cost_usd": 0,
+    "response_models": [],
+    "errors": []
+   },
+   "claude-opus-5-5": {
+    "pred": "INSUFFICIENT_EVIDENCE",
+    "raw_output": "INSUFFICIENT_EVIDENCE",
+    "calls": 0,
+    "latency_ms": 0,
+    "wall_ms": 0,
+    "input_tokens": 0,
+    "output_tokens": 0,
+    "cost_usd": 0,
+    "response_models": [],
+    "errors": []
+   }
+  },
+  "complete_pair": true
+ },
+ {
+  "item_id": "v121:c1",
+  "gold": "NOT_VERIFIABLE",
+  "model_called": false,
+  "by_model": {
+   "claude-opus-5-5": {
+    "pred": "INSUFFICIENT_EVIDENCE",
+    "raw_output": "INSUFFICIENT_EVIDENCE",
+    "calls": 0,
+    "latency_ms": 0,
+    "wall_ms": 0,
+    "input_tokens": 0,
+    "output_tokens": 0,
+    "cost_usd": 0,
+    "response_models": [],
+    "errors": []
+   },
+   "claude-sonnet-5-5": {
+    "pred": "INSUFFICIENT_EVIDENCE",
+    "raw_output": "INSUFFICIENT_EVIDENCE",
+    "calls": 0,
+    "latency_ms": 0,
+    "wall_ms": 0,
+    "input_tokens": 0,
+    "output_tokens": 0,
+    "cost_usd": 0,
+    "response_models": [],
+    "errors": []
+   }
+  },
+  "complete_pair": true
+ },
+ {
+  "item_id": "v121:c2",
+  "gold": "SUPPORTED",
+  "model_called": true,
+  "by_model": {
+   "claude-sonnet-5-5": {
+    "pred": "INSUFFICIENT_EVIDENCE",
+    "raw_output": "INSUFFICIENT_EVIDENCE",
+    "calls": 1,
+    "latency_ms": 3765,
+    "wall_ms": 3767,
+    "input_tokens": 4891,
+    "output_tokens": 606,
+    "cost_usd": 0.015842,
+    "response_models": [
+     "claude-sonnet-5-5"
+    ],
+    "errors": []
+   },
+   "claude-opus-5-5": {
+    "pred": "INSUFFICIENT_EVIDENCE",
+    "raw_output": "INSUFFICIENT_EVIDENCE",
+    "calls": 1,
+    "latency_ms": 4174,
+    "wall_ms": 4175,
+    "input_tokens": 4891,
+    "output_tokens": 434,
+    "cost_usd": 0.028244,
+    "response_models": [
+     "claude-opus-5-5"
+    ],
+    "errors": []
+   }
+  },
+  "complete_pair": true
+ },
+ {
+  "item_id": "v121:c3",
+  "gold": "SUPPORTED",
+  "model_called": true,
+  "by_model": {
+   "claude-opus-5-5": {
+    "pred": "SUPPORTED",
+    "raw_output": "SUPPORTED",
+    "calls": 1,
+    "latency_ms": 5897,
+    "wall_ms": 5899,
+    "input_tokens": 4837,
+    "output_tokens": 632,
+    "cost_usd": 0.031988,
+    "response_models": [
+     "claude-opus-5-5"
+    ],
+    "errors": []
+   },
+   "claude-sonnet-5-5": {
+    "pred": "SUPPORTED",
+    "raw_output": "SUPPORTED",
+    "calls": 1,
+    "latency_ms": 4471,
+    "wall_ms": 4473,
+    "input_tokens": 4837,
+    "output_tokens": 682,
+    "cost_usd": 0.016494,
+    "response_models": [
+     "claude-sonnet-5-5"
+    ],
+    "errors": []
+   }
+  },
+  "complete_pair": true
+ },
+ {
+  "item_id": "v122:c1",
+  "gold": "CONTRADICTED",
+  "model_called": true,
+  "by_model": {
+   "claude-sonnet-5-5": {
+    "pred": "CONTRADICTED",
+    "raw_output": "CONTRADICTED",
+    "calls": 1,
+    "latency_ms": 2854,
+    "wall_ms": 2857,
+    "input_tokens": 4534,
+    "output_tokens": 418,
+    "cost_usd": 0.013248,
+    "response_models": [
+     "claude-sonnet-5-5"
+    ],
+    "errors": []
+   },
+   "claude-opus-5-5": {
+    "pred": "CONTRADICTED",
+    "raw_output": "CONTRADICTED",
+    "calls": 1,
+    "latency_ms": 3651,
+    "wall_ms": 3655,
+    "input_tokens": 4534,
+    "output_tokens": 407,
+    "cost_usd": 0.026276,
+    "response_models": [
+     "claude-opus-5-5"
+    ],
+    "errors": []
+   }
+  },
+  "complete_pair": true
+ },
+ {
+  "item_id": "v122:c2",
+  "gold": "SUPPORTED",
+  "model_called": true,
+  "by_model": {
+   "claude-opus-5-5": {
+    "pred": "SUPPORTED",
+    "raw_output": "SUPPORTED",
+    "calls": 1,
+    "latency_ms": 5727,
+    "wall_ms": 5728,
+    "input_tokens": 3986,
+    "output_tokens": 595,
+    "cost_usd": 0.027844,
+    "response_models": [
+     "claude-opus-5-5"
+    ],
+    "errors": []
+   },
+   "claude-sonnet-5-5": {
+    "pred": "SUPPORTED",
+    "raw_output": "SUPPORTED",
+    "calls": 1,
+    "latency_ms": 4549,
+    "wall_ms": 4550,
+    "input_tokens": 3986,
+    "output_tokens": 644,
+    "cost_usd": 0.014412,
+    "response_models": [
+     "claude-sonnet-5-5"
+    ],
+    "errors": []
+   }
+  },
+  "complete_pair": true
+ },
+ {
+  "item_id": "v122:c3",
+  "gold": "CONTRADICTED",
+  "model_called": true,
+  "by_model": {
+   "claude-sonnet-5-5": {
+    "pred": "CONTRADICTED",
+    "raw_output": "CONTRADICTED",
+    "calls": 1,
+    "latency_ms": 3133,
+    "wall_ms": 3136,
+    "input_tokens": 5398,
+    "output_tokens": 478,
+    "cost_usd": 0.015576,
+    "response_models": [
+     "claude-sonnet-5-5"
+    ],
+    "errors": []
+   },
+   "claude-opus-5-5": {
+    "pred": "CONTRADICTED",
+    "raw_output": "CONTRADICTED",
+    "calls": 1,
+    "latency_ms": 5023,
+    "wall_ms": 5026,
+    "input_tokens": 5398,
+    "output_tokens": 598,
+    "cost_usd": 0.033552,
+    "response_models": [
+     "claude-opus-5-5"
+    ],
+    "errors": []
+   }
+  },
+  "complete_pair": true
+ },
+ {
+  "item_id": "v122:c4",
+  "gold": "CONTRADICTED",
+  "model_called": true,
+  "by_model": {
+   "claude-opus-5-5": {
+    "pred": "CONTRADICTED",
+    "raw_output": "CONTRADICTED",
+    "calls": 1,
+    "latency_ms": 3529,
+    "wall_ms": 3531,
+    "input_tokens": 4024,
+    "output_tokens": 394,
+    "cost_usd": 0.023976,
+    "response_models": [
+     "claude-opus-5-5"
+    ],
+    "errors": []
+   },
+   "claude-sonnet-5-5": {
+    "pred": "CONTRADICTED",
+    "raw_output": "CONTRADICTED",
+    "calls": 1,
+    "latency_ms": 2327,
+    "wall_ms": 2328,
+    "input_tokens": 4024,
+    "output_tokens": 351,
+    "cost_usd": 0.011558,
+    "response_models": [
+     "claude-sonnet-5-5"
+    ],
+    "errors": []
+   }
+  },
+  "complete_pair": true
+ },
+ {
+  "item_id": "v122:c5",
+  "gold": "SUPPORTED",
+  "model_called": true,
+  "by_model": {
+   "claude-sonnet-5-5": {
+    "pred": "SUPPORTED",
+    "raw_output": "SUPPORTED",
+    "calls": 1,
+    "latency_ms": 5002,
+    "wall_ms": 5005,
+    "input_tokens": 4550,
+    "output_tokens": 735,
+    "cost_usd": 0.01645,
+    "response_models": [
+     "claude-sonnet-5-5"
+    ],
+    "errors": []
+   },
+   "claude-opus-5-5": {
+    "pred": "SUPPORTED",
+    "raw_output": "SUPPORTED",
+    "calls": 1,
+    "latency_ms": 6369,
+    "wall_ms": 6374,
+    "input_tokens": 4550,
+    "output_tokens": 706,
+    "cost_usd": 0.03232,
+    "response_models": [
+     "claude-opus-5-5"
+    ],
+    "errors": []
+   }
+  },
+  "complete_pair": true
+ },
+ {
+  "item_id": "v122:c6",
+  "gold": "SUPPORTED",
+  "model_called": true,
+  "by_model": {
+   "claude-opus-5-5": {
+    "pred": "SUPPORTED",
+    "raw_output": "SUPPORTED",
+    "calls": 1,
+    "latency_ms": 4101,
+    "wall_ms": 4119,
+    "input_tokens": 13999,
+    "output_tokens": 422,
+    "cost_usd": 0.064436,
+    "response_models": [
+     "claude-opus-5-5"
+    ],
+    "errors": []
+   },
+   "claude-sonnet-5-5": {
+    "pred": "SUPPORTED",
+    "raw_output": "SUPPORTED",
+    "calls": 1,
+    "latency_ms": 3564,
+    "wall_ms": 3579,
+    "input_tokens": 13999,
+    "output_tokens": 513,
+    "cost_usd": 0.033128,
+    "response_models": [
+     "claude-sonnet-5-5"
+    ],
+    "errors": []
+   }
+  },
+  "complete_pair": true
+ },
+ {
+  "item_id": "v122:c7",
+  "gold": "INSUFFICIENT_EVIDENCE",
+  "model_called": false,
+  "by_model": {
+   "claude-sonnet-5-5": {
+    "pred": "INSUFFICIENT_EVIDENCE",
+    "raw_output": "INSUFFICIENT_EVIDENCE",
+    "calls": 0,
+    "latency_ms": 0,
+    "wall_ms": 0,
+    "input_tokens": 0,
+    "output_tokens": 0,
+    "cost_usd": 0,
+    "response_models": [],
+    "errors": []
+   },
+   "claude-opus-5-5": {
+    "pred": "INSUFFICIENT_EVIDENCE",
+    "raw_output": "INSUFFICIENT_EVIDENCE",
+    "calls": 0,
+    "latency_ms": 0,
+    "wall_ms": 0,
+    "input_tokens": 0,
+    "output_tokens": 0,
+    "cost_usd": 0,
+    "response_models": [],
+    "errors": []
+   }
+  },
+  "complete_pair": true
+ },
+ {
+  "item_id": "v122:c8",
+  "gold": "SUPPORTED",
+  "model_called": true,
+  "by_model": {
+   "claude-opus-5-5": {
+    "pred": "SUPPORTED",
+    "raw_output": "SUPPORTED",
+    "calls": 1,
+    "latency_ms": 3643,
+    "wall_ms": 3646,
+    "input_tokens": 4963,
+    "output_tokens": 388,
+    "cost_usd": 0.027612,
+    "response_models": [
+     "claude-opus-5-5"
+    ],
+    "errors": []
+   },
+   "claude-sonnet-5-5": {
+    "pred": "SUPPORTED",
+    "raw_output": "SUPPORTED",
+    "calls": 1,
+    "latency_ms": 2552,
+    "wall_ms": 2555,
+    "input_tokens": 4963,
+    "output_tokens": 397,
+    "cost_usd": 0.013896,
+    "response_models": [
+     "claude-sonnet-5-5"
+    ],
+    "errors": []
+   }
+  },
+  "complete_pair": true
+ },
+ {
+  "item_id": "v122:c9",
+  "gold": "MIXED",
+  "model_called": true,
+  "by_model": {
+   "claude-sonnet-5-5": {
+    "pred": "MIXED",
+    "raw_output": "MIXED",
+    "calls": 1,
+    "latency_ms": 3255,
+    "wall_ms": 3258,
+    "input_tokens": 5522,
+    "output_tokens": 478,
+    "cost_usd": 0.015824,
+    "response_models": [
+     "claude-sonnet-5-5"
+    ],
+    "errors": []
+   },
+   "claude-opus-5-5": {
+    "pred": "MIXED",
+    "raw_output": "MIXED",
+    "calls": 1,
+    "latency_ms": 4753,
+    "wall_ms": 4756,
+    "input_tokens": 5522,
+    "output_tokens": 496,
+    "cost_usd": 0.032008,
+    "response_models": [
+     "claude-opus-5-5"
+    ],
+    "errors": []
+   }
+  },
+  "complete_pair": true
+ },
+ {
+  "item_id": "v123:c1",
+  "gold": "NOT_VERIFIABLE",
+  "model_called": false,
+  "by_model": {
+   "claude-opus-5-5": {
+    "pred": "INSUFFICIENT_EVIDENCE",
+    "raw_output": "INSUFFICIENT_EVIDENCE",
+    "calls": 0,
+    "latency_ms": 0,
+    "wall_ms": 0,
+    "input_tokens": 0,
+    "output_tokens": 0,
+    "cost_usd": 0,
+    "response_models": [],
+    "errors": []
+   },
+   "claude-sonnet-5-5": {
+    "pred": "INSUFFICIENT_EVIDENCE",
+    "raw_output": "INSUFFICIENT_EVIDENCE",
+    "calls": 0,
+    "latency_ms": 0,
+    "wall_ms": 0,
+    "input_tokens": 0,
+    "output_tokens": 0,
+    "cost_usd": 0,
+    "response_models": [],
+    "errors": []
+   }
+  },
+  "complete_pair": true
+ },
+ {
+  "item_id": "v131:c1",
+  "gold": "CONTRADICTED",
+  "model_called": true,
+  "by_model": {
+   "claude-sonnet-5-5": {
+    "pred": "INSUFFICIENT_EVIDENCE",
+    "raw_output": "INSUFFICIENT_EVIDENCE",
+    "calls": 1,
+    "latency_ms": 5243,
+    "wall_ms": 5254,
+    "input_tokens": 12063,
+    "output_tokens": 767,
+    "cost_usd": 0.031796,
+    "response_models": [
+     "claude-sonnet-5-5"
+    ],
+    "errors": []
+   },
+   "claude-opus-5-5": {
+    "pred": "CONTRADICTED",
+    "raw_output": "CONTRADICTED",
+    "calls": 1,
+    "latency_ms": 7296,
+    "wall_ms": 7307,
+    "input_tokens": 12063,
+    "output_tokens": 789,
+    "cost_usd": 0.064032,
+    "response_models": [
+     "claude-opus-5-5"
+    ],
+    "errors": []
+   }
+  },
+  "complete_pair": true
+ },
+ {
+  "item_id": "v131:c2",
+  "gold": "INSUFFICIENT_EVIDENCE",
+  "model_called": true,
+  "by_model": {
+   "claude-opus-5-5": {
+    "pred": "INSUFFICIENT_EVIDENCE",
+    "raw_output": "INSUFFICIENT_EVIDENCE",
+    "calls": 1,
+    "latency_ms": 8169,
+    "wall_ms": 8180,
+    "input_tokens": 11718,
+    "output_tokens": 931,
+    "cost_usd": 0.065492,
+    "response_models": [
+     "claude-opus-5-5"
+    ],
+    "errors": []
+   },
+   "claude-sonnet-5-5": {
+    "pred": "INSUFFICIENT_EVIDENCE",
+    "raw_output": "INSUFFICIENT_EVIDENCE",
+    "calls": 1,
+    "latency_ms": 3625,
+    "wall_ms": 3643,
+    "input_tokens": 11718,
+    "output_tokens": 482,
+    "cost_usd": 0.028256,
+    "response_models": [
+     "claude-sonnet-5-5"
+    ],
+    "errors": []
+   }
+  },
+  "complete_pair": true
+ },
+ {
+  "item_id": "v131:c3",
+  "gold": "INSUFFICIENT_EVIDENCE",
+  "model_called": true,
+  "by_model": {
+   "claude-sonnet-5-5": {
+    "pred": "INSUFFICIENT_EVIDENCE",
+    "raw_output": "INSUFFICIENT_EVIDENCE",
+    "calls": 1,
+    "latency_ms": 4817,
+    "wall_ms": 4826,
+    "input_tokens": 11013,
+    "output_tokens": 716,
+    "cost_usd": 0.029186,
+    "response_models": [
+     "claude-sonnet-5-5"
+    ],
+    "errors": []
+   },
+   "claude-opus-5-5": {
+    "pred": "INSUFFICIENT_EVIDENCE",
+    "raw_output": "INSUFFICIENT_EVIDENCE",
+    "calls": 1,
+    "latency_ms": 7354,
+    "wall_ms": 7363,
+    "input_tokens": 11013,
+    "output_tokens": 736,
+    "cost_usd": 0.058772,
+    "response_models": [
+     "claude-opus-5-5"
+    ],
+    "errors": []
+   }
+  },
+  "complete_pair": true
+ },
+ {
+  "item_id": "v131:c4",
+  "gold": "SUPPORTED",
+  "model_called": true,
+  "by_model": {
+   "claude-opus-5-5": {
+    "pred": "INSUFFICIENT_EVIDENCE",
+    "raw_output": "INSUFFICIENT_EVIDENCE",
+    "calls": 1,
+    "latency_ms": 7112,
+    "wall_ms": 7122,
+    "input_tokens": 11063,
+    "output_tokens": 757,
+    "cost_usd": 0.059392,
+    "response_models": [
+     "claude-opus-5-5"
+    ],
+    "errors": []
+   },
+   "claude-sonnet-5-5": {
+    "pred": "SUPPORTED",
+    "raw_output": "SUPPORTED",
+    "calls": 1,
+    "latency_ms": 5296,
+    "wall_ms": 5306,
+    "input_tokens": 11063,
+    "output_tokens": 744,
+    "cost_usd": 0.029566,
+    "response_models": [
+     "claude-sonnet-5-5"
+    ],
+    "errors": []
+   }
+  },
+  "complete_pair": true
+ },
+ {
+  "item_id": "v131:c5",
+  "gold": "INSUFFICIENT_EVIDENCE",
+  "model_called": true,
+  "by_model": {
+   "claude-sonnet-5-5": {
+    "pred": "INSUFFICIENT_EVIDENCE",
+    "raw_output": "INSUFFICIENT_EVIDENCE",
+    "calls": 1,
+    "latency_ms": 3317,
+    "wall_ms": 3327,
+    "input_tokens": 10734,
+    "output_tokens": 451,
+    "cost_usd": 0.025978,
+    "response_models": [
+     "claude-sonnet-5-5"
+    ],
+    "errors": []
+   },
+   "claude-opus-5-5": {
+    "pred": "SUPPORTED",
+    "raw_output": "SUPPORTED",
+    "calls": 1,
+    "latency_ms": 6732,
+    "wall_ms": 6742,
+    "input_tokens": 10734,
+    "output_tokens": 673,
+    "cost_usd": 0.056396,
+    "response_models": [
+     "claude-opus-5-5"
+    ],
+    "errors": []
+   }
+  },
+  "complete_pair": true
+ },
+ {
+  "item_id": "v131:c6",
+  "gold": "INSUFFICIENT_EVIDENCE",
+  "model_called": true,
+  "by_model": {
+   "claude-opus-5-5": {
+    "pred": "INSUFFICIENT_EVIDENCE",
+    "raw_output": "INSUFFICIENT_EVIDENCE",
+    "calls": 1,
+    "latency_ms": 7335,
+    "wall_ms": 7349,
+    "input_tokens": 11422,
+    "output_tokens": 736,
+    "cost_usd": 0.060408,
+    "response_models": [
+     "claude-opus-5-5"
+    ],
+    "errors": []
+   },
+   "claude-sonnet-5-5": {
+    "pred": "INSUFFICIENT_EVIDENCE",
+    "raw_output": "INSUFFICIENT_EVIDENCE",
+    "calls": 1,
+    "latency_ms": 3253,
+    "wall_ms": 3267,
+    "input_tokens": 11422,
+    "output_tokens": 467,
+    "cost_usd": 0.027514,
+    "response_models": [
+     "claude-sonnet-5-5"
+    ],
+    "errors": []
+   }
+  },
+  "complete_pair": true
+ },
+ {
+  "item_id": "v131:c7",
+  "gold": "SUPPORTED",
+  "model_called": true,
+  "by_model": {
+   "claude-sonnet-5-5": {
+    "pred": "CONTRADICTED",
+    "raw_output": "CONTRADICTED",
+    "calls": 1,
+    "latency_ms": 7437,
+    "wall_ms": 7446,
+    "input_tokens": 10842,
+    "output_tokens": 1001,
+    "cost_usd": 0.031694,
+    "response_models": [
+     "claude-sonnet-5-5"
+    ],
+    "errors": []
+   },
+   "claude-opus-5-5": {
+    "pred": "SUPPORTED",
+    "raw_output": "SUPPORTED",
+    "calls": 1,
+    "latency_ms": 10502,
+    "wall_ms": 10510,
+    "input_tokens": 10842,
+    "output_tokens": 1095,
+    "cost_usd": 0.065268,
+    "response_models": [
+     "claude-opus-5-5"
+    ],
+    "errors": []
+   }
+  },
+  "complete_pair": true
+ },
+ {
+  "item_id": "v131:c8",
+  "gold": "INSUFFICIENT_EVIDENCE",
+  "model_called": true,
+  "by_model": {
+   "claude-opus-5-5": {
+    "pred": "CONTRADICTED",
+    "raw_output": "CONTRADICTED",
+    "calls": 1,
+    "latency_ms": 10098,
+    "wall_ms": 10106,
+    "input_tokens": 10308,
+    "output_tokens": 1139,
+    "cost_usd": 0.064012,
+    "response_models": [
+     "claude-opus-5-5"
+    ],
+    "errors": []
+   },
+   "claude-sonnet-5-5": {
+    "pred": "CONTRADICTED",
+    "raw_output": "CONTRADICTED",
+    "calls": 1,
+    "latency_ms": 3134,
+    "wall_ms": 3144,
+    "input_tokens": 10308,
+    "output_tokens": 430,
+    "cost_usd": 0.024916,
+    "response_models": [
+     "claude-sonnet-5-5"
+    ],
+    "errors": []
+   }
+  },
+  "complete_pair": true
+ },
+ {
+  "item_id": "v131:c9",
+  "gold": "INSUFFICIENT_EVIDENCE",
+  "model_called": true,
+  "by_model": {
+   "claude-sonnet-5-5": {
+    "pred": "CONTRADICTED",
+    "raw_output": "CONTRADICTED",
+    "calls": 1,
+    "latency_ms": 3496,
+    "wall_ms": 3505,
+    "input_tokens": 11242,
+    "output_tokens": 489,
+    "cost_usd": 0.027374,
+    "response_models": [
+     "claude-sonnet-5-5"
+    ],
+    "errors": []
+   },
+   "claude-opus-5-5": {
+    "pred": "INSUFFICIENT_EVIDENCE",
+    "raw_output": "INSUFFICIENT_EVIDENCE",
+    "calls": 1,
+    "latency_ms": 7370,
+    "wall_ms": 7384,
+    "input_tokens": 11242,
+    "output_tokens": 782,
+    "cost_usd": 0.060608,
+    "response_models": [
+     "claude-opus-5-5"
+    ],
+    "errors": []
+   }
+  },
+  "complete_pair": true
+ },
+ {
+  "item_id": "v135:c1",
+  "gold": "SUPPORTED",
+  "model_called": true,
+  "by_model": {
+   "claude-opus-5-5": {
+    "pred": "SUPPORTED",
+    "raw_output": "SUPPORTED",
+    "calls": 1,
+    "latency_ms": 6701,
+    "wall_ms": 6702,
+    "input_tokens": 3845,
+    "output_tokens": 702,
+    "cost_usd": 0.02942,
+    "response_models": [
+     "claude-opus-5-5"
+    ],
+    "errors": []
+   },
+   "claude-sonnet-5-5": {
+    "pred": "SUPPORTED",
+    "raw_output": "SUPPORTED",
+    "calls": 1,
+    "latency_ms": 5421,
+    "wall_ms": 5423,
+    "input_tokens": 3845,
+    "output_tokens": 815,
+    "cost_usd": 0.01584,
+    "response_models": [
+     "claude-sonnet-5-5"
+    ],
+    "errors": []
+   }
+  },
+  "complete_pair": true
+ },
+ {
+  "item_id": "v135:c2",
+  "gold": "INSUFFICIENT_EVIDENCE",
+  "model_called": true,
+  "by_model": {
+   "claude-sonnet-5-5": {
+    "pred": "INSUFFICIENT_EVIDENCE",
+    "raw_output": "INSUFFICIENT_EVIDENCE",
+    "calls": 1,
+    "latency_ms": 4151,
+    "wall_ms": 4160,
+    "input_tokens": 10416,
+    "output_tokens": 425,
+    "cost_usd": 0.025082,
+    "response_models": [
+     "claude-sonnet-5-5"
+    ],
+    "errors": []
+   },
+   "claude-opus-5-5": {
+    "pred": "INSUFFICIENT_EVIDENCE",
+    "raw_output": "INSUFFICIENT_EVIDENCE",
+    "calls": 1,
+    "latency_ms": 3416,
+    "wall_ms": 3428,
+    "input_tokens": 10416,
+    "output_tokens": 360,
+    "cost_usd": 0.048864,
+    "response_models": [
+     "claude-opus-5-5"
+    ],
+    "errors": []
+   }
+  },
+  "complete_pair": true
+ },
+ {
+  "item_id": "v135:c3",
+  "gold": "SUPPORTED",
+  "model_called": true,
+  "by_model": {
+   "claude-opus-5-5": {
+    "pred": "SUPPORTED",
+    "raw_output": "SUPPORTED",
+    "calls": 1,
+    "latency_ms": 6118,
+    "wall_ms": 6120,
+    "input_tokens": 4415,
+    "output_tokens": 672,
+    "cost_usd": 0.0311,
+    "response_models": [
+     "claude-opus-5-5"
+    ],
+    "errors": []
+   },
+   "claude-sonnet-5-5": {
+    "pred": "SUPPORTED",
+    "raw_output": "SUPPORTED",
+    "calls": 1,
+    "latency_ms": 3682,
+    "wall_ms": 3685,
+    "input_tokens": 4415,
+    "output_tokens": 542,
+    "cost_usd": 0.01425,
+    "response_models": [
+     "claude-sonnet-5-5"
+    ],
+    "errors": []
+   }
+  },
+  "complete_pair": true
+ },
+ {
+  "item_id": "v135:c4",
+  "gold": "INSUFFICIENT_EVIDENCE",
+  "model_called": true,
+  "by_model": {
+   "claude-sonnet-5-5": {
+    "pred": "INSUFFICIENT_EVIDENCE",
+    "raw_output": "INSUFFICIENT_EVIDENCE",
+    "calls": 1,
+    "latency_ms": 3188,
+    "wall_ms": 3189,
+    "input_tokens": 3723,
+    "output_tokens": 415,
+    "cost_usd": 0.011596,
+    "response_models": [
+     "claude-sonnet-5-5"
+    ],
+    "errors": []
+   },
+   "claude-opus-5-5": {
+    "pred": "INSUFFICIENT_EVIDENCE",
+    "raw_output": "INSUFFICIENT_EVIDENCE",
+    "calls": 1,
+    "latency_ms": 7492,
+    "wall_ms": 7493,
+    "input_tokens": 3723,
+    "output_tokens": 824,
+    "cost_usd": 0.031372,
+    "response_models": [
+     "claude-opus-5-5"
+    ],
+    "errors": []
+   }
+  },
+  "complete_pair": true
+ },
+ {
+  "item_id": "v135:c5",
+  "gold": "SUPPORTED",
+  "model_called": true,
+  "by_model": {
+   "claude-opus-5-5": {
+    "pred": "SUPPORTED",
+    "raw_output": "SUPPORTED",
+    "calls": 1,
+    "latency_ms": 3651,
+    "wall_ms": 3651,
+    "input_tokens": 3338,
+    "output_tokens": 371,
+    "cost_usd": 0.020772,
+    "response_models": [
+     "claude-opus-5-5"
+    ],
+    "errors": []
+   },
+   "claude-sonnet-5-5": {
+    "pred": "SUPPORTED",
+    "raw_output": "SUPPORTED",
+    "calls": 1,
+    "latency_ms": 2772,
+    "wall_ms": 2772,
+    "input_tokens": 3338,
+    "output_tokens": 388,
+    "cost_usd": 0.010556,
+    "response_models": [
+     "claude-sonnet-5-5"
+    ],
+    "errors": []
+   }
+  },
+  "complete_pair": true
+ },
+ {
+  "item_id": "v135:c6",
+  "gold": "SUPPORTED",
+  "model_called": true,
+  "by_model": {
+   "claude-sonnet-5-5": {
+    "pred": "SUPPORTED",
+    "raw_output": "SUPPORTED",
+    "calls": 1,
+    "latency_ms": 3198,
+    "wall_ms": 3204,
+    "input_tokens": 9106,
+    "output_tokens": 461,
+    "cost_usd": 0.022822,
+    "response_models": [
+     "claude-sonnet-5-5"
+    ],
+    "errors": []
+   },
+   "claude-opus-5-5": {
+    "pred": "SUPPORTED",
+    "raw_output": "SUPPORTED",
+    "calls": 1,
+    "latency_ms": 4504,
+    "wall_ms": 4511,
+    "input_tokens": 9106,
+    "output_tokens": 449,
+    "cost_usd": 0.045404,
+    "response_models": [
+     "claude-opus-5-5"
+    ],
+    "errors": []
+   }
+  },
+  "complete_pair": true
+ },
+ {
+  "item_id": "v141:c1",
+  "gold": "UNSUPPORTED",
+  "model_called": true,
+  "by_model": {
+   "claude-opus-5-5": {
+    "pred": "INSUFFICIENT_EVIDENCE",
+    "raw_output": "INSUFFICIENT_EVIDENCE",
+    "calls": 1,
+    "latency_ms": 5274,
+    "wall_ms": 5287,
+    "input_tokens": 9038,
+    "output_tokens": 547,
+    "cost_usd": 0.047092,
+    "response_models": [
+     "claude-opus-5-5"
+    ],
+    "errors": []
+   },
+   "claude-sonnet-5-5": {
+    "pred": "INSUFFICIENT_EVIDENCE",
+    "raw_output": "INSUFFICIENT_EVIDENCE",
+    "calls": 1,
+    "latency_ms": 3710,
+    "wall_ms": 3720,
+    "input_tokens": 9038,
+    "output_tokens": 543,
+    "cost_usd": 0.023506,
+    "response_models": [
+     "claude-sonnet-5-5"
+    ],
+    "errors": []
+   }
+  },
+  "complete_pair": true
+ },
+ {
+  "item_id": "v141:c2",
+  "gold": "UNSUPPORTED",
+  "model_called": true,
+  "by_model": {
+   "claude-sonnet-5-5": {
+    "pred": "INSUFFICIENT_EVIDENCE",
+    "raw_output": "INSUFFICIENT_EVIDENCE",
+    "calls": 1,
+    "latency_ms": 2129,
+    "wall_ms": 2141,
+    "input_tokens": 9031,
+    "output_tokens": 336,
+    "cost_usd": 0.021422,
+    "response_models": [
+     "claude-sonnet-5-5"
+    ],
+    "errors": []
+   },
+   "claude-opus-5-5": {
+    "pred": "INSUFFICIENT_EVIDENCE",
+    "raw_output": "INSUFFICIENT_EVIDENCE",
+    "calls": 1,
+    "latency_ms": 3587,
+    "wall_ms": 3599,
+    "input_tokens": 9031,
+    "output_tokens": 347,
+    "cost_usd": 0.043064,
+    "response_models": [
+     "claude-opus-5-5"
+    ],
+    "errors": []
+   }
+  },
+  "complete_pair": true
+ },
+ {
+  "item_id": "v141:c3",
+  "gold": "SUPPORTED",
+  "model_called": true,
+  "by_model": {
+   "claude-opus-5-5": {
+    "pred": "SUPPORTED",
+    "raw_output": "SUPPORTED",
+    "calls": 1,
+    "latency_ms": 5532,
+    "wall_ms": 5533,
+    "input_tokens": 4220,
+    "output_tokens": 614,
+    "cost_usd": 0.02916,
+    "response_models": [
+     "claude-opus-5-5"
+    ],
+    "errors": []
+   },
+   "claude-sonnet-5-5": {
+    "pred": "SUPPORTED",
+    "raw_output": "SUPPORTED",
+    "calls": 1,
+    "latency_ms": 2669,
+    "wall_ms": 2671,
+    "input_tokens": 4220,
+    "output_tokens": 401,
+    "cost_usd": 0.01245,
+    "response_models": [
+     "claude-sonnet-5-5"
+    ],
+    "errors": []
+   }
+  },
+  "complete_pair": true
+ },
+ {
+  "item_id": "v141:c4",
+  "gold": "INSUFFICIENT_EVIDENCE",
+  "model_called": false,
+  "by_model": {
+   "claude-sonnet-5-5": {
+    "pred": "INSUFFICIENT_EVIDENCE",
+    "raw_output": "INSUFFICIENT_EVIDENCE",
+    "calls": 0,
+    "latency_ms": 0,
+    "wall_ms": 0,
+    "input_tokens": 0,
+    "output_tokens": 0,
+    "cost_usd": 0,
+    "response_models": [],
+    "errors": []
+   },
+   "claude-opus-5-5": {
+    "pred": "INSUFFICIENT_EVIDENCE",
+    "raw_output": "INSUFFICIENT_EVIDENCE",
+    "calls": 0,
+    "latency_ms": 0,
+    "wall_ms": 0,
+    "input_tokens": 0,
+    "output_tokens": 0,
+    "cost_usd": 0,
+    "response_models": [],
+    "errors": []
+   }
+  },
+  "complete_pair": true
+ },
+ {
+  "item_id": "v143:c1",
+  "gold": "UNSUPPORTED",
+  "model_called": true,
+  "by_model": {
+   "claude-opus-5-5": {
+    "pred": "INSUFFICIENT_EVIDENCE",
+    "raw_output": "INSUFFICIENT_EVIDENCE",
+    "calls": 1,
+    "latency_ms": 3728,
+    "wall_ms": 3741,
+    "input_tokens": 9036,
+    "output_tokens": 398,
+    "cost_usd": 0.044104,
+    "response_models": [
+     "claude-opus-5-5"
+    ],
+    "errors": []
+   },
+   "claude-sonnet-5-5": {
+    "pred": "INSUFFICIENT_EVIDENCE",
+    "raw_output": "INSUFFICIENT_EVIDENCE",
+    "calls": 1,
+    "latency_ms": 2851,
+    "wall_ms": 2864,
+    "input_tokens": 9036,
+    "output_tokens": 352,
+    "cost_usd": 0.021592,
+    "response_models": [
+     "claude-sonnet-5-5"
+    ],
+    "errors": []
+   }
+  },
+  "complete_pair": true
+ },
+ {
+  "item_id": "v143:c2",
+  "gold": "UNSUPPORTED",
+  "model_called": true,
+  "by_model": {
+   "claude-sonnet-5-5": {
+    "pred": "INSUFFICIENT_EVIDENCE",
+    "raw_output": "INSUFFICIENT_EVIDENCE",
+    "calls": 1,
+    "latency_ms": 2538,
+    "wall_ms": 2552,
+    "input_tokens": 9059,
+    "output_tokens": 375,
+    "cost_usd": 0.021868,
+    "response_models": [
+     "claude-sonnet-5-5"
+    ],
+    "errors": []
+   },
+   "claude-opus-5-5": {
+    "pred": "INSUFFICIENT_EVIDENCE",
+    "raw_output": "INSUFFICIENT_EVIDENCE",
+    "calls": 1,
+    "latency_ms": 3454,
+    "wall_ms": 3469,
+    "input_tokens": 9059,
+    "output_tokens": 375,
+    "cost_usd": 0.043736,
+    "response_models": [
+     "claude-opus-5-5"
+    ],
+    "errors": []
+   }
+  },
+  "complete_pair": true
+ },
+ {
+  "item_id": "v167:c1",
+  "gold": "INSUFFICIENT_EVIDENCE",
+  "model_called": true,
+  "by_model": {
+   "claude-opus-5-5": {
+    "pred": "INSUFFICIENT_EVIDENCE",
+    "raw_output": "INSUFFICIENT_EVIDENCE",
+    "calls": 1,
+    "latency_ms": 7386,
+    "wall_ms": 7387,
+    "input_tokens": 3939,
+    "output_tokens": 830,
+    "cost_usd": 0.032356,
+    "response_models": [
+     "claude-opus-5-5"
+    ],
+    "errors": []
+   },
+   "claude-sonnet-5-5": {
+    "pred": "INSUFFICIENT_EVIDENCE",
+    "raw_output": "INSUFFICIENT_EVIDENCE",
+    "calls": 1,
+    "latency_ms": 4934,
+    "wall_ms": 4935,
+    "input_tokens": 3939,
+    "output_tokens": 722,
+    "cost_usd": 0.015098,
+    "response_models": [
+     "claude-sonnet-5-5"
+    ],
+    "errors": []
+   }
+  },
+  "complete_pair": true
+ },
+ {
+  "item_id": "v167:c2",
+  "gold": "INSUFFICIENT_EVIDENCE",
+  "model_called": true,
+  "by_model": {
+   "claude-sonnet-5-5": {
+    "pred": "INSUFFICIENT_EVIDENCE",
+    "raw_output": "INSUFFICIENT_EVIDENCE",
+    "calls": 1,
+    "latency_ms": 3409,
+    "wall_ms": 3409,
+    "input_tokens": 3951,
+    "output_tokens": 475,
+    "cost_usd": 0.012652,
+    "response_models": [
+     "claude-sonnet-5-5"
+    ],
+    "errors": []
+   },
+   "claude-opus-5-5": {
+    "pred": "INSUFFICIENT_EVIDENCE",
+    "raw_output": "INSUFFICIENT_EVIDENCE",
+    "calls": 1,
+    "latency_ms": 6663,
+    "wall_ms": 6664,
+    "input_tokens": 3951,
+    "output_tokens": 751,
+    "cost_usd": 0.030824,
+    "response_models": [
+     "claude-opus-5-5"
+    ],
+    "errors": []
+   }
+  },
+  "complete_pair": true
+ },
+ {
+  "item_id": "v167:c3",
+  "gold": "INSUFFICIENT_EVIDENCE",
+  "model_called": false,
+  "by_model": {
+   "claude-opus-5-5": {
+    "pred": "INSUFFICIENT_EVIDENCE",
+    "raw_output": "INSUFFICIENT_EVIDENCE",
+    "calls": 0,
+    "latency_ms": 0,
+    "wall_ms": 0,
+    "input_tokens": 0,
+    "output_tokens": 0,
+    "cost_usd": 0,
+    "response_models": [],
+    "errors": []
+   },
+   "claude-sonnet-5-5": {
+    "pred": "INSUFFICIENT_EVIDENCE",
+    "raw_output": "INSUFFICIENT_EVIDENCE",
+    "calls": 0,
+    "latency_ms": 0,
+    "wall_ms": 0,
+    "input_tokens": 0,
+    "output_tokens": 0,
+    "cost_usd": 0,
+    "response_models": [],
+    "errors": []
+   }
+  },
+  "complete_pair": true
+ },
+ {
+  "item_id": "v167:c4",
+  "gold": "NOT_VERIFIABLE",
+  "model_called": false,
+  "by_model": {
+   "claude-sonnet-5-5": {
+    "pred": "INSUFFICIENT_EVIDENCE",
+    "raw_output": "INSUFFICIENT_EVIDENCE",
+    "calls": 0,
+    "latency_ms": 0,
+    "wall_ms": 0,
+    "input_tokens": 0,
+    "output_tokens": 0,
+    "cost_usd": 0,
+    "response_models": [],
+    "errors": []
+   },
+   "claude-opus-5-5": {
+    "pred": "INSUFFICIENT_EVIDENCE",
+    "raw_output": "INSUFFICIENT_EVIDENCE",
+    "calls": 0,
+    "latency_ms": 0,
+    "wall_ms": 0,
+    "input_tokens": 0,
+    "output_tokens": 0,
+    "cost_usd": 0,
+    "response_models": [],
+    "errors": []
+   }
+  },
+  "complete_pair": true
+ },
+ {
+  "item_id": "v176:c1",
+  "gold": "NOT_VERIFIABLE",
+  "model_called": true,
+  "by_model": {
+   "claude-opus-5-5": {
+    "pred": "NOT_VERIFIABLE",
+    "raw_output": "NOT_VERIFIABLE",
+    "calls": 1,
+    "latency_ms": 3458,
+    "wall_ms": 3469,
+    "input_tokens": 11516,
+    "output_tokens": 364,
+    "cost_usd": 0.053344,
+    "response_models": [
+     "claude-opus-5-5"
+    ],
+    "errors": []
+   },
+   "claude-sonnet-5-5": {
+    "pred": "NOT_VERIFIABLE",
+    "raw_output": "NOT_VERIFIABLE",
+    "calls": 1,
+    "latency_ms": 2315,
+    "wall_ms": 2325,
+    "input_tokens": 11516,
+    "output_tokens": 368,
+    "cost_usd": 0.026712,
+    "response_models": [
+     "claude-sonnet-5-5"
+    ],
+    "errors": []
+   }
+  },
+  "complete_pair": true
+ },
+ {
+  "item_id": "v176:c2",
+  "gold": "NOT_VERIFIABLE",
+  "model_called": true,
+  "by_model": {
+   "claude-sonnet-5-5": {
+    "pred": "INSUFFICIENT_EVIDENCE",
+    "raw_output": "INSUFFICIENT_EVIDENCE",
+    "calls": 1,
+    "latency_ms": 2966,
+    "wall_ms": 2968,
+    "input_tokens": 5132,
+    "output_tokens": 454,
+    "cost_usd": 0.014804,
+    "response_models": [
+     "claude-sonnet-5-5"
+    ],
+    "errors": []
+   },
+   "claude-opus-5-5": {
+    "pred": "NOT_VERIFIABLE",
+    "raw_output": "NOT_VERIFIABLE",
+    "calls": 1,
+    "latency_ms": 3406,
+    "wall_ms": 3409,
+    "input_tokens": 5132,
+    "output_tokens": 376,
+    "cost_usd": 0.028048,
+    "response_models": [
+     "claude-opus-5-5"
+    ],
+    "errors": []
+   }
+  },
+  "complete_pair": true
+ },
+ {
+  "item_id": "v177:c1",
+  "gold": "SUPPORTED",
+  "model_called": true,
+  "by_model": {
+   "claude-opus-5-5": {
+    "pred": "MIXED",
+    "raw_output": "MIXED",
+    "calls": 1,
+    "latency_ms": 10493,
+    "wall_ms": 10502,
+    "input_tokens": 9767,
+    "output_tokens": 988,
+    "cost_usd": 0.058828,
+    "response_models": [
+     "claude-opus-5-5"
+    ],
+    "errors": []
+   },
+   "claude-sonnet-5-5": {
+    "pred": "CONTRADICTED",
+    "raw_output": "CONTRADICTED",
+    "calls": 1,
+    "latency_ms": 3322,
+    "wall_ms": 3330,
+    "input_tokens": 9767,
+    "output_tokens": 450,
+    "cost_usd": 0.024034,
+    "response_models": [
+     "claude-sonnet-5-5"
+    ],
+    "errors": []
+   }
+  },
+  "complete_pair": true
+ },
+ {
+  "item_id": "v177:c2",
+  "gold": "CONTRADICTED",
+  "model_called": true,
+  "by_model": {
+   "claude-sonnet-5-5": {
+    "pred": "INSUFFICIENT_EVIDENCE",
+    "raw_output": "INSUFFICIENT_EVIDENCE",
+    "calls": 1,
+    "latency_ms": 2927,
+    "wall_ms": 2937,
+    "input_tokens": 10712,
+    "output_tokens": 432,
+    "cost_usd": 0.025744,
+    "response_models": [
+     "claude-sonnet-5-5"
+    ],
+    "errors": []
+   },
+   "claude-opus-5-5": {
+    "pred": "NOT_VERIFIABLE",
+    "raw_output": "NOT_VERIFIABLE",
+    "calls": 1,
+    "latency_ms": 7352,
+    "wall_ms": 7365,
+    "input_tokens": 10712,
+    "output_tokens": 795,
+    "cost_usd": 0.058748,
+    "response_models": [
+     "claude-opus-5-5"
+    ],
+    "errors": []
+   }
+  },
+  "complete_pair": true
+ },
+ {
+  "item_id": "v177:c3",
+  "gold": "NOT_VERIFIABLE",
+  "model_called": false,
+  "by_model": {
+   "claude-opus-5-5": {
+    "pred": "INSUFFICIENT_EVIDENCE",
+    "raw_output": "INSUFFICIENT_EVIDENCE",
+    "calls": 0,
+    "latency_ms": 0,
+    "wall_ms": 0,
+    "input_tokens": 0,
+    "output_tokens": 0,
+    "cost_usd": 0,
+    "response_models": [],
+    "errors": []
+   },
+   "claude-sonnet-5-5": {
+    "pred": "INSUFFICIENT_EVIDENCE",
+    "raw_output": "INSUFFICIENT_EVIDENCE",
+    "calls": 0,
+    "latency_ms": 0,
+    "wall_ms": 0,
+    "input_tokens": 0,
+    "output_tokens": 0,
+    "cost_usd": 0,
+    "response_models": [],
+    "errors": []
+   }
+  },
+  "complete_pair": true
+ },
+ {
+  "item_id": "v177:c4",
+  "gold": "SUPPORTED",
+  "model_called": true,
+  "by_model": {
+   "claude-sonnet-5-5": {
+    "pred": "INSUFFICIENT_EVIDENCE",
+    "raw_output": "INSUFFICIENT_EVIDENCE",
+    "calls": 1,
+    "latency_ms": 3106,
+    "wall_ms": 3112,
+    "input_tokens": 7682,
+    "output_tokens": 464,
+    "cost_usd": 0.020004,
+    "response_models": [
+     "claude-sonnet-5-5"
+    ],
+    "errors": []
+   },
+   "claude-opus-5-5": {
+    "pred": "INSUFFICIENT_EVIDENCE",
+    "raw_output": "INSUFFICIENT_EVIDENCE",
+    "calls": 1,
+    "latency_ms": 5902,
+    "wall_ms": 5911,
+    "input_tokens": 7682,
+    "output_tokens": 629,
+    "cost_usd": 0.043308,
+    "response_models": [
+     "claude-opus-5-5"
+    ],
+    "errors": []
+   }
+  },
+  "complete_pair": true
+ },
+ {
+  "item_id": "v180:c1",
+  "gold": "NOT_VERIFIABLE",
+  "model_called": true,
+  "by_model": {
+   "claude-opus-5-5": {
+    "pred": "NOT_VERIFIABLE",
+    "raw_output": "NOT_VERIFIABLE",
+    "calls": 1,
+    "latency_ms": 4132,
+    "wall_ms": 4139,
+    "input_tokens": 9472,
+    "output_tokens": 401,
+    "cost_usd": 0.045908,
+    "response_models": [
+     "claude-opus-5-5"
+    ],
+    "errors": []
+   },
+   "claude-sonnet-5-5": {
+    "pred": "NOT_VERIFIABLE",
+    "raw_output": "NOT_VERIFIABLE",
+    "calls": 1,
+    "latency_ms": 3890,
+    "wall_ms": 3901,
+    "input_tokens": 9472,
+    "output_tokens": 423,
+    "cost_usd": 0.023174,
+    "response_models": [
+     "claude-sonnet-5-5"
+    ],
+    "errors": []
+   }
+  },
+  "complete_pair": true
+ },
+ {
+  "item_id": "v180:c2",
+  "gold": "MIXED",
+  "model_called": true,
+  "by_model": {
+   "claude-sonnet-5-5": {
+    "pred": "INSUFFICIENT_EVIDENCE",
+    "raw_output": "INSUFFICIENT_EVIDENCE",
+    "calls": 1,
+    "latency_ms": 6247,
+    "wall_ms": 6257,
+    "input_tokens": 10024,
+    "output_tokens": 854,
+    "cost_usd": 0.028588,
+    "response_models": [
+     "claude-sonnet-5-5"
+    ],
+    "errors": []
+   },
+   "claude-opus-5-5": {
+    "pred": "INSUFFICIENT_EVIDENCE",
+    "raw_output": "INSUFFICIENT_EVIDENCE",
+    "calls": 1,
+    "latency_ms": 9011,
+    "wall_ms": 9019,
+    "input_tokens": 10024,
+    "output_tokens": 873,
+    "cost_usd": 0.057556,
+    "response_models": [
+     "claude-opus-5-5"
+    ],
+    "errors": []
+   }
+  },
+  "complete_pair": true
+ }
+]
