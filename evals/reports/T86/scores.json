@@ -1,0 +1,1387 @@
+{
+  "split": "test",
+  "n_sample": 49,
+  "counts": {
+    "finished": 47,
+    "out_of_scope_no_audio": 2
+  },
+  "n_scored": 47,
+  "correct": 28,
+  "accuracy": 0.5957446808510638,
+  "accuracy_wilson95": [
+    0.45342122840772736,
+    0.7235996556902896
+  ],
+  "macro_f1": 0.5880291005291005,
+  "macro_f1_bootstrap95": [
+    0.4261832552155133,
+    0.7232418653471284
+  ],
+  "bootstrap_seed": 20261130,
+  "bootstrap_resamples": 10000,
+  "per_class": {
+    "MISINFO": {
+      "precision": 0.6923076923076923,
+      "recall": 0.6,
+      "n_gold": 15,
+      "n_pred": 13
+    },
+    "NO_MISINFO": {
+      "precision": 0.5384615384615384,
+      "recall": 0.6363636363636364,
+      "n_gold": 11,
+      "n_pred": 13
+    },
+    "DEBUNKING": {
+      "precision": 1.0,
+      "recall": 0.36363636363636365,
+      "n_gold": 11,
+      "n_pred": 4
+    },
+    "CANNOT_RECOGNIZE": {
+      "precision": 0.47058823529411764,
+      "recall": 0.8,
+      "n_gold": 10,
+      "n_pred": 17
+    }
+  },
+  "confusion_gold_x_system": {
+    "MISINFO": {
+      "MISINFO": 9,
+      "NO_MISINFO": 3,
+      "DEBUNKING": 0,
+      "CANNOT_RECOGNIZE": 3
+    },
+    "NO_MISINFO": {
+      "MISINFO": 1,
+      "NO_MISINFO": 7,
+      "DEBUNKING": 0,
+      "CANNOT_RECOGNIZE": 3
+    },
+    "DEBUNKING": {
+      "MISINFO": 1,
+      "NO_MISINFO": 3,
+      "DEBUNKING": 4,
+      "CANNOT_RECOGNIZE": 3
+    },
+    "CANNOT_RECOGNIZE": {
+      "MISINFO": 2,
+      "NO_MISINFO": 0,
+      "DEBUNKING": 0,
+      "CANNOT_RECOGNIZE": 8
+    }
+  },
+  "share_sent_to_review": 0.9148936170212766,
+  "cost_per_finished_video_mean": 0.9338452978723404,
+  "template_fallbacks": 5,
+  "per_video": [
+    {
+      "video_id": "v07",
+      "status": "finished",
+      "gold": "DEBUNKING",
+      "system": "DEBUNKING",
+      "decision_rule": "refuted_contradicted",
+      "review": true,
+      "template_fallback": false,
+      "cost_usd": 1.180104,
+      "deciding_claims": [
+        "c5:CONTRADICTED"
+      ],
+      "n_claims": 9,
+      "review_reasons": [
+        "validation_failed:merge_plausibility:c5",
+        "budget_exhausted:c1",
+        "budget_exhausted:c2",
+        "budget_exhausted:c3",
+        "budget_exhausted:c4",
+        "budget_exhausted:c7",
+        "budget_exhausted:c9",
+        "second_check_disagreed:c2",
+        "judge:possible_debunk:c1",
+        "judge:possible_debunk:c3",
+        "judge:possible_debunk:c6",
+        "judge:possible_debunk:c7",
+        "judge:possible_debunk:c9"
+      ]
+    },
+    {
+      "video_id": "v13",
+      "status": "finished",
+      "gold": "CANNOT_RECOGNIZE",
+      "system": "MISINFO",
+      "decision_rule": "unproven",
+      "review": true,
+      "template_fallback": true,
+      "cost_usd": 1.115457,
+      "deciding_claims": [
+        "c11:UNSUPPORTED"
+      ],
+      "n_claims": 11,
+      "review_reasons": [
+        "weak_evidence:c11",
+        "critic_escalated:c5",
+        "budget_exhausted:c2",
+        "budget_exhausted:c4",
+        "budget_exhausted:c6",
+        "budget_exhausted:c7",
+        "budget_exhausted:c8",
+        "budget_exhausted:c9",
+        "budget_exhausted:c11",
+        "second_check_disagreed:c8",
+        "high_risk_uncertain:c1",
+        "high_risk_uncertain:c11",
+        "judge:unproven_claim:c11"
+      ]
+    },
+    {
+      "video_id": "v19",
+      "status": "finished",
+      "gold": "DEBUNKING",
+      "system": "DEBUNKING",
+      "decision_rule": "refuted_contradicted",
+      "review": true,
+      "template_fallback": false,
+      "cost_usd": 1.632315,
+      "deciding_claims": [
+        "c1:CONTRADICTED"
+      ],
+      "n_claims": 13,
+      "review_reasons": [
+        "validation_failed:quote_membership:c7",
+        "validation_failed:timestamps",
+        "validation_failed:timestamps:c13",
+        "conflicting_evidence:c1",
+        "budget_exhausted:c1",
+        "budget_exhausted:c2",
+        "budget_exhausted:c3",
+        "budget_exhausted:c4",
+        "budget_exhausted:c6",
+        "budget_exhausted:c7",
+        "budget_exhausted:c8",
+        "budget_exhausted:c11",
+        "second_check_disagreed:c1",
+        "second_check_disagreed:c2",
+        "second_check_disagreed:c3",
+        "second_check_disagreed:c4",
+        "second_check_disagreed:c11",
+        "high_risk_uncertain:c4",
+        "judge:possible_debunk:c7",
+        "judge:mixed_evidence:c4"
+      ]
+    },
+    {
+      "video_id": "v20",
+      "status": "finished",
+      "gold": "MISINFO",
+      "system": "MISINFO",
+      "decision_rule": "unproven",
+      "review": true,
+      "template_fallback": true,
+      "cost_usd": 0.340682,
+      "deciding_claims": [
+        "c4:UNSUPPORTED"
+      ],
+      "n_claims": 4,
+      "review_reasons": [
+        "weak_evidence:c4",
+        "budget_exhausted:c1",
+        "budget_exhausted:c2",
+        "budget_exhausted:c3",
+        "budget_exhausted:c4",
+        "high_risk_uncertain:c1",
+        "high_risk_uncertain:c2",
+        "high_risk_uncertain:c3",
+        "high_risk_uncertain:c4",
+        "judge:unproven_claim:c4"
+      ]
+    },
+    {
+      "video_id": "v25",
+      "status": "finished",
+      "gold": "DEBUNKING",
+      "system": "CANNOT_RECOGNIZE",
+      "decision_rule": "refuted_unsettled",
+      "review": true,
+      "template_fallback": false,
+      "cost_usd": 1.150881,
+      "deciding_claims": [
+        "c1:INSUFFICIENT_EVIDENCE",
+        "c2:INSUFFICIENT_EVIDENCE",
+        "c7:INSUFFICIENT_EVIDENCE"
+      ],
+      "n_claims": 7,
+      "review_reasons": [
+        "validation_failed:quote_membership:c4",
+        "validation_failed:quote_membership:c6",
+        "weak_evidence:c1",
+        "weak_evidence:c2",
+        "weak_evidence:c7",
+        "critic_escalated:c5",
+        "budget_exhausted:c1",
+        "budget_exhausted:c2",
+        "budget_exhausted:c4",
+        "budget_exhausted:c7",
+        "second_check_disagreed:c4",
+        "judge:possible_debunk:c1",
+        "judge:possible_debunk:c2",
+        "judge:possible_debunk:c7"
+      ]
+    },
+    {
+      "video_id": "v28",
+      "status": "finished",
+      "gold": "MISINFO",
+      "system": "MISINFO",
+      "decision_rule": "endorsed_contradicted",
+      "review": true,
+      "template_fallback": false,
+      "cost_usd": 1.106251,
+      "deciding_claims": [
+        "c2:CONTRADICTED",
+        "c7:CONTRADICTED"
+      ],
+      "n_claims": 9,
+      "review_reasons": [
+        "budget_exhausted:c1",
+        "budget_exhausted:c3",
+        "budget_exhausted:c4",
+        "budget_exhausted:c5",
+        "budget_exhausted:c6",
+        "budget_exhausted:c7",
+        "budget_exhausted:c8",
+        "budget_exhausted:c9",
+        "second_check_disagreed:c7"
+      ]
+    },
+    {
+      "video_id": "v29",
+      "status": "finished",
+      "gold": "CANNOT_RECOGNIZE",
+      "system": "CANNOT_RECOGNIZE",
+      "decision_rule": "nothing_judged",
+      "review": true,
+      "template_fallback": false,
+      "cost_usd": 0.119247,
+      "deciding_claims": [],
+      "n_claims": 1,
+      "review_reasons": [
+        "budget_exhausted:c1",
+        "judge:nothing_judged"
+      ]
+    },
+    {
+      "video_id": "v30",
+      "status": "finished",
+      "gold": "NO_MISINFO",
+      "system": "NO_MISINFO",
+      "decision_rule": "judged_nothing_false_endorsed",
+      "review": true,
+      "template_fallback": false,
+      "cost_usd": 1.342896,
+      "deciding_claims": [
+        "c7:SUPPORTED",
+        "c8:SUPPORTED"
+      ],
+      "n_claims": 9,
+      "review_reasons": [
+        "validation_failed:quote_membership:c9",
+        "budget_exhausted:c1",
+        "budget_exhausted:c2",
+        "budget_exhausted:c3",
+        "budget_exhausted:c4",
+        "budget_exhausted:c5",
+        "budget_exhausted:c6",
+        "judge:possible_debunk:c1",
+        "judge:possible_debunk:c6",
+        "judge:possible_debunk:c9"
+      ]
+    },
+    {
+      "video_id": "v31",
+      "status": "finished",
+      "gold": "DEBUNKING",
+      "system": "CANNOT_RECOGNIZE",
+      "decision_rule": "refuted_unsettled",
+      "review": true,
+      "template_fallback": false,
+      "cost_usd": 0.474395,
+      "deciding_claims": [
+        "c1:MIXED",
+        "c3:INSUFFICIENT_EVIDENCE",
+        "c4:INSUFFICIENT_EVIDENCE",
+        "c5:INSUFFICIENT_EVIDENCE",
+        "c6:INSUFFICIENT_EVIDENCE"
+      ],
+      "n_claims": 6,
+      "review_reasons": [
+        "validation_failed:quote_membership:c6",
+        "validation_failed:merge_plausibility:c1",
+        "weak_evidence:c1",
+        "weak_evidence:c3",
+        "weak_evidence:c4",
+        "weak_evidence:c5",
+        "weak_evidence:c6",
+        "conflicting_evidence:c1",
+        "budget_exhausted:c1",
+        "budget_exhausted:c2",
+        "budget_exhausted:c3",
+        "budget_exhausted:c4",
+        "second_check_disagreed:c1",
+        "judge:possible_debunk:c1",
+        "judge:possible_debunk:c3",
+        "judge:possible_debunk:c4",
+        "judge:possible_debunk:c5",
+        "judge:possible_debunk:c6",
+        "judge:mixed_evidence:c1"
+      ]
+    },
+    {
+      "video_id": "v32",
+      "status": "finished",
+      "gold": "DEBUNKING",
+      "system": "MISINFO",
+      "decision_rule": "unproven",
+      "review": true,
+      "template_fallback": true,
+      "cost_usd": 2.704739,
+      "deciding_claims": [
+        "c13:UNSUPPORTED"
+      ],
+      "n_claims": 19,
+      "review_reasons": [
+        "validation_failed:quote_membership:c14",
+        "weak_evidence:c13",
+        "critic_escalated:c2",
+        "critic_escalated:c17",
+        "budget_exhausted:c1",
+        "budget_exhausted:c3",
+        "budget_exhausted:c4",
+        "budget_exhausted:c6",
+        "budget_exhausted:c8",
+        "budget_exhausted:c9",
+        "budget_exhausted:c11",
+        "budget_exhausted:c13",
+        "budget_exhausted:c14",
+        "budget_exhausted:c15",
+        "budget_exhausted:c16",
+        "budget_exhausted:c18",
+        "budget_exhausted:c19",
+        "second_check_disagreed:c19",
+        "high_risk_uncertain:c1",
+        "high_risk_uncertain:c2",
+        "high_risk_uncertain:c13",
+        "high_risk_uncertain:c15",
+        "high_risk_uncertain:c16",
+        "high_risk_uncertain:c17",
+        "judge:unproven_claim:c13",
+        "judge:possible_debunk:c12",
+        "judge:possible_debunk:c14"
+      ]
+    },
+    {
+      "video_id": "v33",
+      "status": "finished",
+      "gold": "NO_MISINFO",
+      "system": "CANNOT_RECOGNIZE",
+      "decision_rule": "nothing_judged",
+      "review": true,
+      "template_fallback": false,
+      "cost_usd": 0.348337,
+      "deciding_claims": [],
+      "n_claims": 4,
+      "review_reasons": [
+        "judge:nothing_judged"
+      ]
+    },
+    {
+      "video_id": "v35",
+      "status": "finished",
+      "gold": "MISINFO",
+      "system": "MISINFO",
+      "decision_rule": "unproven",
+      "review": true,
+      "template_fallback": false,
+      "cost_usd": 0.592328,
+      "deciding_claims": [
+        "c3:UNSUPPORTED"
+      ],
+      "n_claims": 6,
+      "review_reasons": [
+        "validation_failed:timestamps",
+        "weak_evidence:c3",
+        "budget_exhausted:c2",
+        "budget_exhausted:c3",
+        "budget_exhausted:c6",
+        "high_risk_uncertain:c3",
+        "high_risk_uncertain:c4",
+        "judge:unproven_claim:c3"
+      ]
+    },
+    {
+      "video_id": "v37",
+      "status": "finished",
+      "gold": "MISINFO",
+      "system": "NO_MISINFO",
+      "decision_rule": "judged_nothing_false_endorsed",
+      "review": true,
+      "template_fallback": false,
+      "cost_usd": 1.284536,
+      "deciding_claims": [
+        "c2:SUPPORTED"
+      ],
+      "n_claims": 11,
+      "review_reasons": [
+        "validation_failed:timestamps",
+        "budget_exhausted:c1",
+        "budget_exhausted:c4",
+        "budget_exhausted:c5",
+        "budget_exhausted:c6",
+        "budget_exhausted:c7",
+        "budget_exhausted:c8",
+        "budget_exhausted:c9",
+        "budget_exhausted:c11",
+        "second_check_disagreed:c4",
+        "second_check_disagreed:c5",
+        "second_check_disagreed:c6",
+        "high_risk_uncertain:c4",
+        "high_risk_uncertain:c5",
+        "high_risk_uncertain:c6",
+        "high_risk_uncertain:c8",
+        "high_risk_uncertain:c11",
+        "judge:main_claims_unchecked",
+        "prompt_injection_suspected:evidence_abstract:ev_27659301"
+      ]
+    },
+    {
+      "video_id": "v38",
+      "status": "out_of_scope_no_audio",
+      "gold": null,
+      "system": "CANNOT_RECOGNIZE",
+      "decision_rule": "out_of_scope:no_audio",
+      "review": false,
+      "template_fallback": false,
+      "cost_usd": 0.0,
+      "deciding_claims": [],
+      "n_claims": 0,
+      "review_reasons": []
+    },
+    {
+      "video_id": "v40",
+      "status": "finished",
+      "gold": "NO_MISINFO",
+      "system": "NO_MISINFO",
+      "decision_rule": "judged_nothing_false_endorsed",
+      "review": true,
+      "template_fallback": false,
+      "cost_usd": 0.441308,
+      "deciding_claims": [
+        "c2:SUPPORTED"
+      ],
+      "n_claims": 4,
+      "review_reasons": [
+        "budget_exhausted:c1",
+        "budget_exhausted:c2",
+        "budget_exhausted:c3",
+        "budget_exhausted:c4",
+        "second_check_disagreed:c2",
+        "high_risk_uncertain:c3",
+        "judge:main_claims_unchecked"
+      ]
+    },
+    {
+      "video_id": "v41",
+      "status": "finished",
+      "gold": "NO_MISINFO",
+      "system": "NO_MISINFO",
+      "decision_rule": "judged_nothing_false_endorsed",
+      "review": true,
+      "template_fallback": false,
+      "cost_usd": 0.34959,
+      "deciding_claims": [
+        "c3:SUPPORTED"
+      ],
+      "n_claims": 4,
+      "review_reasons": [
+        "budget_exhausted:c3",
+        "budget_exhausted:c4",
+        "second_check_disagreed:c3",
+        "judge:main_claims_unchecked"
+      ]
+    },
+    {
+      "video_id": "v42",
+      "status": "finished",
+      "gold": "MISINFO",
+      "system": "MISINFO",
+      "decision_rule": "endorsed_contradicted",
+      "review": true,
+      "template_fallback": false,
+      "cost_usd": 0.826321,
+      "deciding_claims": [
+        "c1:CONTRADICTED"
+      ],
+      "n_claims": 7,
+      "review_reasons": [
+        "critic_escalated:c6",
+        "budget_exhausted:c1",
+        "budget_exhausted:c7",
+        "second_check_disagreed:c1"
+      ]
+    },
+    {
+      "video_id": "v52",
+      "status": "finished",
+      "gold": "NO_MISINFO",
+      "system": "CANNOT_RECOGNIZE",
+      "decision_rule": "nothing_judged",
+      "review": true,
+      "template_fallback": false,
+      "cost_usd": 0.212137,
+      "deciding_claims": [],
+      "n_claims": 4,
+      "review_reasons": [
+        "budget_exhausted:c4",
+        "judge:nothing_judged"
+      ]
+    },
+    {
+      "video_id": "v55",
+      "status": "finished",
+      "gold": "NO_MISINFO",
+      "system": "NO_MISINFO",
+      "decision_rule": "judged_nothing_false_endorsed",
+      "review": true,
+      "template_fallback": false,
+      "cost_usd": 2.687387,
+      "deciding_claims": [
+        "c2:SUPPORTED",
+        "c3:SUPPORTED",
+        "c10:SUPPORTED",
+        "c11:SUPPORTED",
+        "c12:SUPPORTED",
+        "c14:SUPPORTED",
+        "c15:SUPPORTED",
+        "c17:SUPPORTED"
+      ],
+      "n_claims": 21,
+      "review_reasons": [
+        "budget_exhausted:c2",
+        "budget_exhausted:c3",
+        "budget_exhausted:c4",
+        "budget_exhausted:c6",
+        "budget_exhausted:c7",
+        "budget_exhausted:c9",
+        "budget_exhausted:c10",
+        "budget_exhausted:c11",
+        "budget_exhausted:c13",
+        "budget_exhausted:c14",
+        "budget_exhausted:c15",
+        "budget_exhausted:c16",
+        "budget_exhausted:c17",
+        "budget_exhausted:c18",
+        "budget_exhausted:c20",
+        "second_check_disagreed:c2",
+        "second_check_disagreed:c3",
+        "second_check_disagreed:c10",
+        "second_check_disagreed:c11",
+        "second_check_disagreed:c14",
+        "second_check_disagreed:c15",
+        "second_check_disagreed:c17"
+      ]
+    },
+    {
+      "video_id": "v61",
+      "status": "finished",
+      "gold": "MISINFO",
+      "system": "NO_MISINFO",
+      "decision_rule": "judged_nothing_false_endorsed",
+      "review": true,
+      "template_fallback": false,
+      "cost_usd": 2.169046,
+      "deciding_claims": [
+        "c4:SUPPORTED",
+        "c13:SUPPORTED"
+      ],
+      "n_claims": 15,
+      "review_reasons": [
+        "budget_exhausted:c1",
+        "budget_exhausted:c3",
+        "budget_exhausted:c5",
+        "budget_exhausted:c6",
+        "budget_exhausted:c7",
+        "budget_exhausted:c10",
+        "budget_exhausted:c11",
+        "budget_exhausted:c13",
+        "budget_exhausted:c14",
+        "budget_exhausted:c15",
+        "second_check_disagreed:c6",
+        "second_check_disagreed:c7",
+        "second_check_disagreed:c10",
+        "second_check_disagreed:c11",
+        "second_check_disagreed:c13",
+        "judge:main_claims_unchecked",
+        "judge:mixed_evidence:c7",
+        "judge:mixed_evidence:c10",
+        "judge:mixed_evidence:c11"
+      ]
+    },
+    {
+      "video_id": "v62",
+      "status": "finished",
+      "gold": "DEBUNKING",
+      "system": "NO_MISINFO",
+      "decision_rule": "judged_nothing_false_endorsed",
+      "review": true,
+      "template_fallback": false,
+      "cost_usd": 2.386166,
+      "deciding_claims": [
+        "c1:CONTRADICTED",
+        "c2:SUPPORTED",
+        "c5:SUPPORTED",
+        "c9:SUPPORTED",
+        "c14:SUPPORTED",
+        "c15:SUPPORTED",
+        "c18:SUPPORTED"
+      ],
+      "n_claims": 18,
+      "review_reasons": [
+        "validation_failed:quote_membership:c17",
+        "validation_failed:merge_plausibility:c3",
+        "validation_failed:merge_plausibility:c4",
+        "validation_failed:merge_plausibility:c11",
+        "validation_failed:merge_plausibility:c12",
+        "unclear_stance:c1",
+        "budget_exhausted:c3",
+        "budget_exhausted:c4",
+        "budget_exhausted:c6",
+        "budget_exhausted:c7",
+        "budget_exhausted:c10",
+        "budget_exhausted:c11",
+        "budget_exhausted:c12",
+        "budget_exhausted:c13",
+        "budget_exhausted:c14",
+        "budget_exhausted:c17",
+        "budget_exhausted:c18",
+        "second_check_disagreed:c14",
+        "second_check_disagreed:c17",
+        "second_check_disagreed:c18",
+        "judge:possible_debunk:c3",
+        "judge:possible_debunk:c4",
+        "judge:possible_debunk:c12",
+        "judge:possible_debunk:c16",
+        "judge:unclear_stance_contradicted:c1"
+      ]
+    },
+    {
+      "video_id": "v63",
+      "status": "finished",
+      "gold": "NO_MISINFO",
+      "system": "NO_MISINFO",
+      "decision_rule": "judged_nothing_false_endorsed",
+      "review": true,
+      "template_fallback": false,
+      "cost_usd": 2.200698,
+      "deciding_claims": [
+        "c2:SUPPORTED",
+        "c3:SUPPORTED",
+        "c4:SUPPORTED",
+        "c7:SUPPORTED",
+        "c8:SUPPORTED",
+        "c10:SUPPORTED",
+        "c12:SUPPORTED",
+        "c13:SUPPORTED",
+        "c16:SUPPORTED",
+        "c18:SUPPORTED"
+      ],
+      "n_claims": 18,
+      "review_reasons": [
+        "validation_failed:merge_plausibility:c3",
+        "conflicting_evidence:c3",
+        "budget_exhausted:c2",
+        "budget_exhausted:c3",
+        "budget_exhausted:c4",
+        "budget_exhausted:c5",
+        "budget_exhausted:c6",
+        "budget_exhausted:c7",
+        "budget_exhausted:c8",
+        "budget_exhausted:c9",
+        "budget_exhausted:c11",
+        "budget_exhausted:c12",
+        "budget_exhausted:c13",
+        "budget_exhausted:c14",
+        "budget_exhausted:c15",
+        "budget_exhausted:c16",
+        "budget_exhausted:c17",
+        "budget_exhausted:c18",
+        "second_check_disagreed:c2",
+        "second_check_disagreed:c3",
+        "second_check_disagreed:c4",
+        "second_check_disagreed:c5",
+        "second_check_disagreed:c6",
+        "second_check_disagreed:c7",
+        "second_check_disagreed:c8",
+        "second_check_disagreed:c12",
+        "second_check_disagreed:c13",
+        "second_check_disagreed:c16",
+        "second_check_disagreed:c18",
+        "high_risk_uncertain:c1",
+        "high_risk_uncertain:c5",
+        "high_risk_uncertain:c6",
+        "high_risk_uncertain:c15",
+        "judge:mixed_evidence:c6",
+        "guardrail:extract_claims:claim_ungrounded"
+      ]
+    },
+    {
+      "video_id": "v64",
+      "status": "finished",
+      "gold": "CANNOT_RECOGNIZE",
+      "system": "CANNOT_RECOGNIZE",
+      "decision_rule": "refuted_unsettled",
+      "review": true,
+      "template_fallback": false,
+      "cost_usd": 1.044756,
+      "deciding_claims": [
+        "c1:INSUFFICIENT_EVIDENCE",
+        "c11:INSUFFICIENT_EVIDENCE"
+      ],
+      "n_claims": 12,
+      "review_reasons": [
+        "validation_failed:quote_membership:c1",
+        "validation_failed:merge_plausibility:c3",
+        "validation_failed:merge_plausibility:c10",
+        "weak_evidence:c1",
+        "weak_evidence:c11",
+        "budget_exhausted:c1",
+        "budget_exhausted:c2",
+        "budget_exhausted:c3",
+        "budget_exhausted:c4",
+        "budget_exhausted:c5",
+        "budget_exhausted:c6",
+        "budget_exhausted:c7",
+        "budget_exhausted:c8",
+        "budget_exhausted:c9",
+        "budget_exhausted:c11",
+        "budget_exhausted:c12",
+        "judge:possible_debunk:c1",
+        "judge:possible_debunk:c11"
+      ]
+    },
+    {
+      "video_id": "v66",
+      "status": "finished",
+      "gold": "DEBUNKING",
+      "system": "NO_MISINFO",
+      "decision_rule": "judged_nothing_false_endorsed",
+      "review": true,
+      "template_fallback": false,
+      "cost_usd": 1.041116,
+      "deciding_claims": [
+        "c3:SUPPORTED",
+        "c4:SUPPORTED"
+      ],
+      "n_claims": 9,
+      "review_reasons": [
+        "validation_failed:quote_membership:c1",
+        "validation_failed:quote_membership:c5",
+        "validation_failed:merge_plausibility:c2",
+        "budget_exhausted:c1",
+        "budget_exhausted:c2",
+        "budget_exhausted:c3",
+        "budget_exhausted:c4",
+        "budget_exhausted:c6",
+        "budget_exhausted:c7",
+        "budget_exhausted:c9",
+        "second_check_disagreed:c1",
+        "second_check_disagreed:c3",
+        "second_check_disagreed:c4",
+        "judge:possible_debunk:c2",
+        "judge:mixed_evidence:c1"
+      ]
+    },
+    {
+      "video_id": "v67",
+      "status": "finished",
+      "gold": "DEBUNKING",
+      "system": "DEBUNKING",
+      "decision_rule": "refuted_contradicted",
+      "review": true,
+      "template_fallback": false,
+      "cost_usd": 2.811261,
+      "deciding_claims": [
+        "c25:CONTRADICTED"
+      ],
+      "n_claims": 29,
+      "review_reasons": [
+        "validation_failed:quote_membership:c9",
+        "validation_failed:merge_plausibility:c1",
+        "validation_failed:merge_plausibility:c2",
+        "validation_failed:merge_plausibility:c10",
+        "validation_failed:merge_plausibility:c19",
+        "critic_escalated:c4",
+        "critic_escalated:c5",
+        "budget_exhausted:c1",
+        "budget_exhausted:c2",
+        "budget_exhausted:c3",
+        "budget_exhausted:c6",
+        "budget_exhausted:c8",
+        "budget_exhausted:c9",
+        "budget_exhausted:c13",
+        "budget_exhausted:c14",
+        "budget_exhausted:c15",
+        "budget_exhausted:c17",
+        "budget_exhausted:c20",
+        "budget_exhausted:c22",
+        "budget_exhausted:c26",
+        "budget_exhausted:c27",
+        "budget_exhausted:c29",
+        "second_check_disagreed:c8",
+        "second_check_disagreed:c17",
+        "second_check_disagreed:c22",
+        "second_check_disagreed:c26",
+        "second_check_disagreed:c29",
+        "judge:possible_debunk:c1",
+        "judge:possible_debunk:c3",
+        "judge:possible_debunk:c4",
+        "judge:possible_debunk:c5"
+      ]
+    },
+    {
+      "video_id": "v72",
+      "status": "finished",
+      "gold": "MISINFO",
+      "system": "MISINFO",
+      "decision_rule": "endorsed_contradicted",
+      "review": true,
+      "template_fallback": false,
+      "cost_usd": 1.032731,
+      "deciding_claims": [
+        "c7:CONTRADICTED"
+      ],
+      "n_claims": 7,
+      "review_reasons": [
+        "validation_failed:merge_plausibility:c1",
+        "budget_exhausted:c1",
+        "budget_exhausted:c2",
+        "budget_exhausted:c3",
+        "budget_exhausted:c4",
+        "budget_exhausted:c5",
+        "budget_exhausted:c6",
+        "second_check_disagreed:c3",
+        "high_risk_uncertain:c6",
+        "judge:unproven_claim:c6"
+      ]
+    },
+    {
+      "video_id": "v73",
+      "status": "finished",
+      "gold": "DEBUNKING",
+      "system": "NO_MISINFO",
+      "decision_rule": "judged_nothing_false_endorsed",
+      "review": true,
+      "template_fallback": false,
+      "cost_usd": 1.222834,
+      "deciding_claims": [
+        "c3:SUPPORTED"
+      ],
+      "n_claims": 10,
+      "review_reasons": [
+        "validation_failed:quote_membership:c6",
+        "validation_failed:merge_plausibility:c1",
+        "validation_failed:merge_plausibility:c6",
+        "unclear_stance:c3",
+        "budget_exhausted:c2",
+        "budget_exhausted:c3",
+        "budget_exhausted:c5",
+        "budget_exhausted:c6",
+        "budget_exhausted:c7",
+        "budget_exhausted:c8",
+        "budget_exhausted:c9",
+        "budget_exhausted:c10",
+        "second_check_disagreed:c3",
+        "judge:possible_debunk:c1",
+        "judge:possible_debunk:c4",
+        "judge:possible_debunk:c5",
+        "judge:main_claims_unchecked"
+      ]
+    },
+    {
+      "video_id": "v74",
+      "status": "finished",
+      "gold": "CANNOT_RECOGNIZE",
+      "system": "MISINFO",
+      "decision_rule": "endorsed_contradicted",
+      "review": true,
+      "template_fallback": false,
+      "cost_usd": 0.72274,
+      "deciding_claims": [
+        "c4:CONTRADICTED"
+      ],
+      "n_claims": 4,
+      "review_reasons": [
+        "validation_failed:merge_plausibility:c1",
+        "validation_failed:merge_plausibility:c2",
+        "budget_exhausted:c1",
+        "budget_exhausted:c2",
+        "budget_exhausted:c4",
+        "second_check_disagreed:c4",
+        "high_risk_uncertain:c2",
+        "judge:unproven_claim:c1"
+      ]
+    },
+    {
+      "video_id": "v76",
+      "status": "finished",
+      "gold": "NO_MISINFO",
+      "system": "CANNOT_RECOGNIZE",
+      "decision_rule": "refuted_unsettled",
+      "review": true,
+      "template_fallback": false,
+      "cost_usd": 0.92504,
+      "deciding_claims": [
+        "c2:INSUFFICIENT_EVIDENCE",
+        "c3:INSUFFICIENT_EVIDENCE",
+        "c7:INSUFFICIENT_EVIDENCE",
+        "c8:INSUFFICIENT_EVIDENCE"
+      ],
+      "n_claims": 11,
+      "review_reasons": [
+        "validation_failed:quote_membership:c1",
+        "validation_failed:merge_plausibility:c1",
+        "weak_evidence:c2",
+        "weak_evidence:c3",
+        "weak_evidence:c7",
+        "weak_evidence:c8",
+        "budget_exhausted:c3",
+        "budget_exhausted:c4",
+        "budget_exhausted:c5",
+        "budget_exhausted:c6",
+        "budget_exhausted:c7",
+        "budget_exhausted:c8",
+        "budget_exhausted:c9",
+        "budget_exhausted:c10",
+        "budget_exhausted:c11",
+        "judge:possible_debunk:c2",
+        "judge:possible_debunk:c3",
+        "judge:possible_debunk:c7",
+        "judge:possible_debunk:c8"
+      ]
+    },
+    {
+      "video_id": "v77",
+      "status": "finished",
+      "gold": "MISINFO",
+      "system": "NO_MISINFO",
+      "decision_rule": "judged_nothing_false_endorsed",
+      "review": true,
+      "template_fallback": false,
+      "cost_usd": 1.006211,
+      "deciding_claims": [
+        "c9:SUPPORTED"
+      ],
+      "n_claims": 10,
+      "review_reasons": [
+        "budget_exhausted:c2",
+        "budget_exhausted:c7",
+        "budget_exhausted:c8",
+        "budget_exhausted:c10",
+        "second_check_disagreed:c8"
+      ]
+    },
+    {
+      "video_id": "v80",
+      "status": "finished",
+      "gold": "DEBUNKING",
+      "system": "CANNOT_RECOGNIZE",
+      "decision_rule": "refuted_unsettled",
+      "review": true,
+      "template_fallback": false,
+      "cost_usd": 0.526041,
+      "deciding_claims": [
+        "c1:INSUFFICIENT_EVIDENCE"
+      ],
+      "n_claims": 4,
+      "review_reasons": [
+        "weak_evidence:c1",
+        "critic_escalated:c1",
+        "judge:possible_debunk:c1"
+      ]
+    },
+    {
+      "video_id": "v82",
+      "status": "finished",
+      "gold": "DEBUNKING",
+      "system": "DEBUNKING",
+      "decision_rule": "refuted_contradicted",
+      "review": true,
+      "template_fallback": false,
+      "cost_usd": 1.306618,
+      "deciding_claims": [
+        "c9:CONTRADICTED"
+      ],
+      "n_claims": 10,
+      "review_reasons": [
+        "validation_failed:merge_plausibility:c1",
+        "validation_failed:merge_plausibility:c2",
+        "validation_failed:merge_plausibility:c3",
+        "validation_failed:merge_plausibility:c9",
+        "critic_escalated:c1",
+        "budget_exhausted:c3",
+        "budget_exhausted:c4",
+        "budget_exhausted:c5",
+        "budget_exhausted:c7",
+        "budget_exhausted:c8",
+        "second_check_disagreed:c4",
+        "judge:possible_debunk:c1",
+        "judge:possible_debunk:c2",
+        "judge:possible_debunk:c3",
+        "judge:possible_debunk:c7",
+        "judge:possible_debunk:c8"
+      ]
+    },
+    {
+      "video_id": "v84",
+      "status": "finished",
+      "gold": "MISINFO",
+      "system": "MISINFO",
+      "decision_rule": "unproven",
+      "review": true,
+      "template_fallback": false,
+      "cost_usd": 0.885672,
+      "deciding_claims": [
+        "c1:UNSUPPORTED",
+        "c4:UNSUPPORTED"
+      ],
+      "n_claims": 6,
+      "review_reasons": [
+        "validation_failed:merge_plausibility:c1",
+        "weak_evidence:c1",
+        "weak_evidence:c4",
+        "budget_exhausted:c1",
+        "budget_exhausted:c4",
+        "budget_exhausted:c6",
+        "high_risk_uncertain:c4",
+        "judge:unproven_claim:c1",
+        "judge:unproven_claim:c4"
+      ]
+    },
+    {
+      "video_id": "v91",
+      "status": "finished",
+      "gold": "MISINFO",
+      "system": "MISINFO",
+      "decision_rule": "endorsed_contradicted",
+      "review": true,
+      "template_fallback": false,
+      "cost_usd": 0.808123,
+      "deciding_claims": [
+        "c2:CONTRADICTED"
+      ],
+      "n_claims": 8,
+      "review_reasons": [
+        "budget_exhausted:c1",
+        "budget_exhausted:c2",
+        "budget_exhausted:c3",
+        "budget_exhausted:c4",
+        "budget_exhausted:c5",
+        "budget_exhausted:c6",
+        "budget_exhausted:c7",
+        "second_check_disagreed:c2",
+        "second_check_disagreed:c3",
+        "second_check_disagreed:c5",
+        "judge:mixed_evidence:c3"
+      ]
+    },
+    {
+      "video_id": "v117",
+      "status": "finished",
+      "gold": "NO_MISINFO",
+      "system": "NO_MISINFO",
+      "decision_rule": "judged_nothing_false_endorsed",
+      "review": true,
+      "template_fallback": false,
+      "cost_usd": 0.156892,
+      "deciding_claims": [
+        "c1:SUPPORTED"
+      ],
+      "n_claims": 2,
+      "review_reasons": [
+        "budget_exhausted:c1",
+        "second_check_disagreed:c1"
+      ]
+    },
+    {
+      "video_id": "v118",
+      "status": "finished",
+      "gold": "CANNOT_RECOGNIZE",
+      "system": "CANNOT_RECOGNIZE",
+      "decision_rule": "no_claims",
+      "review": false,
+      "template_fallback": false,
+      "cost_usd": 0.01152,
+      "deciding_claims": [],
+      "n_claims": 0,
+      "review_reasons": []
+    },
+    {
+      "video_id": "v124",
+      "status": "finished",
+      "gold": "MISINFO",
+      "system": "MISINFO",
+      "decision_rule": "endorsed_contradicted",
+      "review": true,
+      "template_fallback": false,
+      "cost_usd": 0.547126,
+      "deciding_claims": [
+        "c3:CONTRADICTED"
+      ],
+      "n_claims": 7,
+      "review_reasons": [
+        "validation_failed:merge_plausibility:c3",
+        "budget_exhausted:c3",
+        "second_check_disagreed:c3",
+        "high_risk_uncertain:c7"
+      ]
+    },
+    {
+      "video_id": "v126",
+      "status": "finished",
+      "gold": "MISINFO",
+      "system": "CANNOT_RECOGNIZE",
+      "decision_rule": "nothing_judged",
+      "review": true,
+      "template_fallback": false,
+      "cost_usd": 0.941331,
+      "deciding_claims": [],
+      "n_claims": 14,
+      "review_reasons": [
+        "validation_failed:merge_plausibility:c7",
+        "validation_failed:merge_plausibility:c14",
+        "critic_escalated:c12",
+        "critic_escalated:c13",
+        "budget_exhausted:c7",
+        "budget_exhausted:c10",
+        "budget_exhausted:c14",
+        "high_risk_uncertain:c10",
+        "high_risk_uncertain:c13",
+        "high_risk_uncertain:c14",
+        "judge:nothing_judged"
+      ]
+    },
+    {
+      "video_id": "v137",
+      "status": "finished",
+      "gold": "CANNOT_RECOGNIZE",
+      "system": "CANNOT_RECOGNIZE",
+      "decision_rule": "no_claims",
+      "review": false,
+      "template_fallback": false,
+      "cost_usd": 0.01252,
+      "deciding_claims": [],
+      "n_claims": 0,
+      "review_reasons": []
+    },
+    {
+      "video_id": "v149",
+      "status": "finished",
+      "gold": "MISINFO",
+      "system": "CANNOT_RECOGNIZE",
+      "decision_rule": "nothing_judged",
+      "review": true,
+      "template_fallback": false,
+      "cost_usd": 0.851157,
+      "deciding_claims": [],
+      "n_claims": 6,
+      "review_reasons": [
+        "validation_failed:timestamps",
+        "validation_failed:timestamps:c6",
+        "budget_exhausted:c1",
+        "budget_exhausted:c2",
+        "budget_exhausted:c3",
+        "budget_exhausted:c4",
+        "budget_exhausted:c5",
+        "high_risk_uncertain:c1",
+        "high_risk_uncertain:c2",
+        "high_risk_uncertain:c3",
+        "high_risk_uncertain:c4",
+        "high_risk_uncertain:c5",
+        "high_risk_uncertain:c6",
+        "judge:nothing_judged"
+      ]
+    },
+    {
+      "video_id": "v155",
+      "status": "out_of_scope_no_audio",
+      "gold": null,
+      "system": "CANNOT_RECOGNIZE",
+      "decision_rule": "out_of_scope:no_audio",
+      "review": false,
+      "template_fallback": false,
+      "cost_usd": 0.0,
+      "deciding_claims": [],
+      "n_claims": 0,
+      "review_reasons": []
+    },
+    {
+      "video_id": "v157",
+      "status": "finished",
+      "gold": "CANNOT_RECOGNIZE",
+      "system": "CANNOT_RECOGNIZE",
+      "decision_rule": "no_claims",
+      "review": false,
+      "template_fallback": false,
+      "cost_usd": 0.011876,
+      "deciding_claims": [],
+      "n_claims": 0,
+      "review_reasons": []
+    },
+    {
+      "video_id": "v161",
+      "status": "finished",
+      "gold": "MISINFO",
+      "system": "MISINFO",
+      "decision_rule": "unproven",
+      "review": true,
+      "template_fallback": true,
+      "cost_usd": 0.939214,
+      "deciding_claims": [
+        "c6:UNSUPPORTED"
+      ],
+      "n_claims": 6,
+      "review_reasons": [
+        "weak_evidence:c6",
+        "budget_exhausted:c1",
+        "budget_exhausted:c3",
+        "budget_exhausted:c4",
+        "budget_exhausted:c5",
+        "budget_exhausted:c6",
+        "second_check_disagreed:c5",
+        "high_risk_uncertain:c4",
+        "high_risk_uncertain:c6",
+        "judge:unproven_claim:c6"
+      ]
+    },
+    {
+      "video_id": "v165",
+      "status": "finished",
+      "gold": "NO_MISINFO",
+      "system": "NO_MISINFO",
+      "decision_rule": "judged_nothing_false_endorsed",
+      "review": true,
+      "template_fallback": false,
+      "cost_usd": 0.841026,
+      "deciding_claims": [
+        "c6:SUPPORTED"
+      ],
+      "n_claims": 6,
+      "review_reasons": [
+        "validation_failed:merge_plausibility:c1",
+        "critic_escalated:c3",
+        "budget_exhausted:c2",
+        "budget_exhausted:c4",
+        "second_check_disagreed:c2",
+        "high_risk_uncertain:c3",
+        "judge:main_claims_unchecked"
+      ]
+    },
+    {
+      "video_id": "v168",
+      "status": "finished",
+      "gold": "NO_MISINFO",
+      "system": "MISINFO",
+      "decision_rule": "unproven",
+      "review": true,
+      "template_fallback": true,
+      "cost_usd": 0.631459,
+      "deciding_claims": [
+        "c1:UNSUPPORTED"
+      ],
+      "n_claims": 3,
+      "review_reasons": [
+        "weak_evidence:c1",
+        "budget_exhausted:c1",
+        "budget_exhausted:c2",
+        "budget_exhausted:c3",
+        "second_check_disagreed:c2",
+        "second_check_disagreed:c3",
+        "high_risk_uncertain:c1",
+        "judge:unproven_claim:c1",
+        "judge:mixed_evidence:c3"
+      ]
+    },
+    {
+      "video_id": "v170",
+      "status": "finished",
+      "gold": "CANNOT_RECOGNIZE",
+      "system": "CANNOT_RECOGNIZE",
+      "decision_rule": "nothing_judged",
+      "review": true,
+      "template_fallback": false,
+      "cost_usd": 0.30897,
+      "deciding_claims": [],
+      "n_claims": 3,
+      "review_reasons": [
+        "critic_escalated:c3",
+        "budget_exhausted:c2",
+        "high_risk_uncertain:c2",
+        "high_risk_uncertain:c3",
+        "judge:nothing_judged"
+      ]
+    },
+    {
+      "video_id": "v172",
+      "status": "finished",
+      "gold": "CANNOT_RECOGNIZE",
+      "system": "CANNOT_RECOGNIZE",
+      "decision_rule": "nothing_judged",
+      "review": true,
+      "template_fallback": false,
+      "cost_usd": 0.094105,
+      "deciding_claims": [],
+      "n_claims": 2,
+      "review_reasons": [
+        "budget_exhausted:c1",
+        "budget_exhausted:c2",
+        "high_risk_uncertain:c1",
+        "high_risk_uncertain:c2",
+        "judge:nothing_judged"
+      ]
+    },
+    {
+      "video_id": "v174",
+      "status": "finished",
+      "gold": "MISINFO",
+      "system": "CANNOT_RECOGNIZE",
+      "decision_rule": "refuted_unsettled",
+      "review": true,
+      "template_fallback": false,
+      "cost_usd": 0.529315,
+      "deciding_claims": [
+        "c2:INSUFFICIENT_EVIDENCE"
+      ],
+      "n_claims": 7,
+      "review_reasons": [
+        "validation_failed:quote_membership:c1",
+        "weak_evidence:c2",
+        "budget_exhausted:c2",
+        "budget_exhausted:c4",
+        "budget_exhausted:c6",
+        "budget_exhausted:c7",
+        "judge:possible_debunk:c2"
+      ]
+    },
+    {
+      "video_id": "v179",
+      "status": "finished",
+      "gold": "CANNOT_RECOGNIZE",
+      "system": "CANNOT_RECOGNIZE",
+      "decision_rule": "no_claims",
+      "review": false,
+      "template_fallback": false,
+      "cost_usd": 0.016254,
+      "deciding_claims": [],
+      "n_claims": 0,
+      "review_reasons": []
+    }
+  ]
+}

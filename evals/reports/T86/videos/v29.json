@@ -1,0 +1,967 @@
+{
+ "video_id": "v29",
+ "order_index": 6,
+ "status": "finished",
+ "error": null,
+ "pipeline": "graph",
+ "fallback_reason": null,
+ "label": "CANNOT_RECOGNIZE",
+ "requires_human_review": true,
+ "decision_rule": "nothing_judged",
+ "misinfo_basis": null,
+ "cost_usd": 0.119247,
+ "latency_ms": 28131,
+ "template_fallback": false,
+ "node_errors": {
+  "template_rejected": [],
+  "template_model_failed": [],
+  "routine": [],
+  "other": []
+ },
+ "model_call_errors": 0,
+ "pipeline_version": "graph_v1+unknown+p70b785e4",
+ "langgraph_build_sha": "b395ffba46cd6403eb0989f67037b990ce8149c7",
+ "segment_counts_omitted": {
+  "transcript_segments": 12,
+  "ocr_segments": 0,
+  "fused_segments": 12
+ },
+ "model_calls": [
+  {
+   "step": "extract_claims",
+   "provider": "anthropic",
+   "model": "claude-sonnet-5-5",
+   "prompt_version": "extract_v3",
+   "attempts": 1,
+   "fallback_used": false,
+   "fallback_reason": null,
+   "latency_ms": 1135,
+   "input_tokens": 4291,
+   "output_tokens": 146,
+   "reasoning_tokens": 0,
+   "response_model": "claude-sonnet-5-5",
+   "reasoning_effort": null,
+   "cost_usd": 0.010042,
+   "error": null
+  },
+  {
+   "step": "analyze_stance",
+   "provider": "anthropic",
+   "model": "claude-sonnet-5-5",
+   "prompt_version": "stance_v1",
+   "attempts": 1,
+   "fallback_used": false,
+   "fallback_reason": null,
+   "latency_ms": 1372,
+   "input_tokens": 2543,
+   "output_tokens": 177,
+   "reasoning_tokens": 0,
+   "response_model": "claude-sonnet-5-5",
+   "reasoning_effort": null,
+   "cost_usd": 0.006856,
+   "error": null
+  },
+  {
+   "step": "find_study",
+   "provider": "anthropic",
+   "model": "claude-haiku-5-5",
+   "prompt_version": "find_study_v1",
+   "attempts": 1,
+   "fallback_used": false,
+   "fallback_reason": null,
+   "latency_ms": 4000,
+   "input_tokens": 24954,
+   "output_tokens": 688,
+   "reasoning_tokens": 0,
+   "response_model": "claude-haiku-5-5",
+   "reasoning_effort": null,
+   "cost_usd": 0.0028394,
+   "error": null
+  },
+  {
+   "step": "verify_claims",
+   "provider": "anthropic",
+   "model": "claude-opus-5-5",
+   "prompt_version": "verify_v3",
+   "attempts": 1,
+   "fallback_used": false,
+   "fallback_reason": null,
+   "latency_ms": 6467,
+   "input_tokens": 4032,
+   "output_tokens": 682,
+   "reasoning_tokens": 0,
+   "response_model": "claude-opus-5-5",
+   "reasoning_effort": null,
+   "cost_usd": 0.029768,
+   "error": null
+  },
+  {
+   "step": "critique",
+   "provider": "openai",
+   "model": "gpt-4o-2024-08-06",
+   "prompt_version": "critic_v1",
+   "attempts": 1,
+   "fallback_used": false,
+   "fallback_reason": null,
+   "latency_ms": 2061,
+   "input_tokens": 1762,
+   "output_tokens": 126,
+   "reasoning_tokens": 0,
+   "response_model": "gpt-4o-2024-08-06",
+   "reasoning_effort": null,
+   "cost_usd": 0.005665,
+   "error": null
+  },
+  {
+   "step": "verify_claims",
+   "provider": "anthropic",
+   "model": "claude-opus-5-5",
+   "prompt_version": "verify_v3",
+   "attempts": 1,
+   "fallback_used": false,
+   "fallback_reason": null,
+   "latency_ms": 7680,
+   "input_tokens": 4341,
+   "output_tokens": 769,
+   "reasoning_tokens": 0,
+   "response_model": "claude-opus-5-5",
+   "reasoning_effort": null,
+   "cost_usd": 0.032744,
+   "error": null
+  },
+  {
+   "step": "critique",
+   "provider": "openai",
+   "model": "gpt-4o-2024-08-06",
+   "prompt_version": "critic_v1",
+   "attempts": 1,
+   "fallback_used": false,
+   "fallback_reason": null,
+   "latency_ms": 1341,
+   "input_tokens": 1762,
+   "output_tokens": 88,
+   "reasoning_tokens": 0,
+   "response_model": "gpt-4o-2024-08-06",
+   "reasoning_effort": null,
+   "cost_usd": 0.005285,
+   "error": null
+  },
+  {
+   "step": "judge_explanation",
+   "provider": "anthropic",
+   "model": "claude-sonnet-5-5",
+   "prompt_version": "explain_v2",
+   "attempts": 1,
+   "fallback_used": false,
+   "fallback_reason": null,
+   "latency_ms": 2007,
+   "input_tokens": 2119,
+   "output_tokens": 181,
+   "reasoning_tokens": 0,
+   "response_model": "claude-sonnet-5-5",
+   "reasoning_effort": null,
+   "cost_usd": 0.006048,
+   "error": null
+  }
+ ],
+ "state": {
+  "state_schema_version": "1.0.0",
+  "job_id": "t86-v29",
+  "video_id": "v29",
+  "pipeline_version": "graph_v1+unknown+p70b785e4",
+  "media_uri": "fusion://t86-v29",
+  "video_duration_seconds": 40.06,
+  "artifacts": [
+   {
+    "kind": "video",
+    "uri": "fusion://t86-v29",
+    "sha256": null
+   }
+  ],
+  "claims": [
+   {
+    "claim_id": "c1",
+    "claim_text": "you blend up three to four of them [Venus fly traps] and eats them every day. And that kills your cancer.",
+    "claim_category": "treatment_efficacy",
+    "source_segment_ids": [
+     "t4",
+     "t5",
+     "t6"
+    ],
+    "start_seconds": 16.88,
+    "end_seconds": 31.13,
+    "requires_verification": true,
+    "claim_kind": "research_question"
+   }
+  ],
+  "stance_results": {
+   "c1": {
+    "claim_id": "c1",
+    "stance": "QUOTES",
+    "stance_segment_ids": [
+     "t2",
+     "t4",
+     "t6",
+     "t7"
+    ],
+    "rationale": "The speaker relays a \"miracle cure\" someone told them (\"apparently you blend up three to four of them... that kills your cancer\"). They take no side, asking \"has anyone heard of that one yet?\"",
+    "confidence": null,
+    "model": "claude-sonnet-5-5",
+    "prompt_version": "stance_v1"
+   }
+  },
+  "retrieval_queries": {
+   "c1": [
+    "(Neoplasms[MeSH Terms] OR cancer[tiab] OR neoplasm[tiab] OR tumor[tiab])"
+   ]
+  },
+  "retrieved_evidence": {
+   "c1": [
+    {
+     "evidence_id": "ev_30269130",
+     "source": "pubmed",
+     "title": "Familial Pancreatic Cancer.",
+     "abstract": "Familial pancreatic cancer accounts for 10% of all patients with pancreatic cancer. Because the 5-year survival rate of pancreatic cancer is only 7%, screening programs for high-risk individuals are essential and might be advantageous. Pancreatic ductal adenocarcinoma mostly shows symptoms at an advanced state and treatment is not efficient enough to cure most patients. People with hereditary tumor syndromes or their affected relatives can also be included in such screening programs. Besides the collection of data to investigate the background of the disease, these screening programs aim to diagnose and treat precursor lesions so that more dangerous, invasive lesions are prevented. These precursor lesions can be pancreatic intraepithelial neoplasia, intraductal papillary mucinous neoplasm, and mucinous cystic neoplasm. This review summarizes the latest knowledge of pancreatic screening programs, shows the procedure of pancreatic cancer screening, and gives an overview of current guidelines.",
+     "pmid": "30269130",
+     "doi": "10.1159/000493473",
+     "document_id": null,
+     "page": null,
+     "publication_year": 2018,
+     "publication_type": [
+      "Journal Article",
+      "Review"
+     ],
+     "source_url": "https://pubmed.ncbi.nlm.nih.gov/30269130/",
+     "query": "(Neoplasms[MeSH Terms] OR cancer[tiab] OR neoplasm[tiab] OR tumor[tiab])",
+     "relevance_score": null,
+     "study_type": null,
+     "quality_score": null,
+     "publisher": null,
+     "retrieved_at": null,
+     "snapshot_sha256": null,
+     "journal": "Oncol Res Treat",
+     "pub_date": "2018-09-28"
+    },
+    {
+     "evidence_id": "ev_26658103",
+     "source": "pubmed",
+     "title": "DAB2IP in cancer.",
+     "abstract": "DOC-2/DAB2 is a member of the disable gene family that features tumor-inhibiting activity. The DOC-2/DAB2 interactive protein, DAB2IP, is a new member of the Ras GTPase-activating protein family. It interacts directly with DAB2 and has distinct cellular functions such as modulating different signal cascades associated with cell proliferation, survival, apoptosis and metastasis. Recently, DAB2IP has been found significantly down regulated in multiple types of cancer. The aberrant alteration of DAB2IP in cancer is caused by a variety of mechanisms, including the aberrant promoter methylation, histone deacetylation, and others. Reduced expression of DAB2IP in neoplasm may indicate a poor prognosis of many malignant cancers. Moreover, DAB2IP stands for a promising direction for developing targeted therapies due to its capacity to inhibit tumor cell growth in vitro and in vivo. Here, we summarize the present understanding of the tumor suppressive role of DAB2IP in cancer progression; the mechanisms underlying the dysregulation of DAB2IP; the gene functional mechanism and the prospects of DAB2IP in the future cancer research.",
+     "pmid": "26658103",
+     "doi": "10.18632/oncotarget.6501",
+     "document_id": null,
+     "page": null,
+     "publication_year": 2016,
+     "publication_type": [
+      "Journal Article",
+      "Research Support, Non-U.S. Gov't",
+      "Review"
+     ],
+     "source_url": "https://pubmed.ncbi.nlm.nih.gov/26658103/",
+     "query": "(Neoplasms[MeSH Terms] OR cancer[tiab] OR neoplasm[tiab] OR tumor[tiab])",
+     "relevance_score": null,
+     "study_type": null,
+     "quality_score": null,
+     "publisher": null,
+     "retrieved_at": null,
+     "snapshot_sha256": null,
+     "journal": "Oncotarget",
+     "pub_date": "2016-01-26"
+    },
+    {
+     "evidence_id": "ev_14184708",
+     "source": "pubmed",
+     "title": "TERATOMA.",
+     "abstract": "",
+     "pmid": "14184708",
+     "doi": null,
+     "document_id": null,
+     "page": null,
+     "publication_year": 1964,
+     "publication_type": [
+      "Journal Article"
+     ],
+     "source_url": "https://pubmed.ncbi.nlm.nih.gov/14184708/",
+     "query": "(Neoplasms[MeSH Terms] OR cancer[tiab] OR neoplasm[tiab] OR tumor[tiab])",
+     "relevance_score": null,
+     "study_type": null,
+     "quality_score": null,
+     "publisher": null,
+     "retrieved_at": null,
+     "snapshot_sha256": null,
+     "journal": "Br J Urol",
+     "pub_date": "1964-06"
+    },
+    {
+     "evidence_id": "ev_39073542",
+     "source": "pubmed",
+     "title": "[Breast granular cell tumor].",
+     "abstract": "The report of the biopsy diagnosis of the granular cell tumor with rare localization in the breast is given. Currently, the tumor is considered a neoplasm of neuroectodermal origin. Differential diagnostic criteria for the tumor are positive expression in cytoplasm of protein S-100, absence of expression of epithelial antigens, histiocytic antigens, oncoproteins, estrogens and progesterone receptors, PAS-positive reaction of intracellular granules. With ultrasound examination and mammography, a tumor always initially assessed as cancer or calcification.",
+     "pmid": "39073542",
+     "doi": "10.17116/patol20248604148",
+     "document_id": null,
+     "page": null,
+     "publication_year": 2024,
+     "publication_type": [
+      "Journal Article",
+      "Case Reports",
+      "English Abstract"
+     ],
+     "source_url": "https://pubmed.ncbi.nlm.nih.gov/39073542/",
+     "query": "(Neoplasms[MeSH Terms] OR cancer[tiab] OR neoplasm[tiab] OR tumor[tiab])",
+     "relevance_score": null,
+     "study_type": null,
+     "quality_score": null,
+     "publisher": null,
+     "retrieved_at": null,
+     "snapshot_sha256": null,
+     "journal": "Arkh Patol",
+     "pub_date": "2024"
+    },
+    {
+     "evidence_id": "ev_34030582",
+     "source": "pubmed",
+     "title": "Mapping the colorectal tumor microbiota.",
+     "abstract": "The gut microbiome in patients with colorectal cancer (CRC) is different than that of healthy controls. Previous studies have profiled the CRC tumor microbiome using a single biopsy. However, since the morphology and cellular subtype vary significantly within an individual tumor, the possibility of sampling error arises for the microbiome within an individual tumor. To test this hypothesis, seven biopsies were taken from representative areas on and off the tumor in five patients with CRC. The microbiome composition was strikingly similar across all samples from an individual. The variation in microbiome alpha-diversity was significantly greater between individuals' samples then within individuals. This is the first study, to our knowledge, that shows that the microbiome of an individual tumor is spatially homogeneous. Our finding strengthens the assumption that a single biopsy is representative of the entire tumor, and that microbiota changes are not limited to a specific area of the neoplasm.",
+     "pmid": "34030582",
+     "doi": "10.1080/19490976.2021.1920657",
+     "document_id": null,
+     "page": null,
+     "publication_year": 2021,
+     "publication_type": [
+      "Journal Article",
+      "Research Support, Non-U.S. Gov't"
+     ],
+     "source_url": "https://pubmed.ncbi.nlm.nih.gov/34030582/",
+     "query": "(Neoplasms[MeSH Terms] OR cancer[tiab] OR neoplasm[tiab] OR tumor[tiab])",
+     "relevance_score": null,
+     "study_type": null,
+     "quality_score": null,
+     "publisher": null,
+     "retrieved_at": null,
+     "snapshot_sha256": null,
+     "journal": "Gut Microbes",
+     "pub_date": "2021"
+    },
+    {
+     "evidence_id": "ev_24471965",
+     "source": "pubmed",
+     "title": "Molecular pathology of pancreatic cancer.",
+     "abstract": "By genomic and epigenomic screening techniques, substantial progress has been made in our understanding of pancreatic cancer. The comprehensive studies of the pancreatic cancer genome have revealed that most genetic alterations are identified to be associated with specific core signaling pathways including high-frequency mutated genes such as KRAS, CDKN2A, TP53, and SMAD4 along with several low-frequency mutated genes. Three types of histological precursors of pancreatic cancer: pancreatic intraepithelial neoplasia, mucinous cystic neoplasm, and intraductal papillary mucinous neoplasm, had been recognized by morphological studies and the recent genomic screening techniques revealed that each of these precursor lesions were associated with specific molecular alterations. In the familial pancreatic cancer cases, several responsible genes were discovered. Epigenetic changes also play an important role in the progression of pancreatic cancer. Several tumor suppressor genes were silenced due to aberrant promoter CpG island hypermethylation. Several genetically engineered mouse models, based on the Kras mutation, were created, and provided reliable tools to identify the key molecules responsible for the development or progression of pancreatic cancer.",
+     "pmid": "24471965",
+     "doi": "10.1111/pin.12114",
+     "document_id": null,
+     "page": null,
+     "publication_year": 2014,
+     "publication_type": [
+      "Journal Article",
+      "Research Support, Non-U.S. Gov't",
+      "Review"
+     ],
+     "source_url": "https://pubmed.ncbi.nlm.nih.gov/24471965/",
+     "query": "(Neoplasms[MeSH Terms] OR cancer[tiab] OR neoplasm[tiab] OR tumor[tiab])",
+     "relevance_score": null,
+     "study_type": null,
+     "quality_score": null,
+     "publisher": null,
+     "retrieved_at": null,
+     "snapshot_sha256": null,
+     "journal": "Pathol Int",
+     "pub_date": "2014-01"
+    },
+    {
+     "evidence_id": "ev_37330400",
+     "source": "pubmed",
+     "title": "Imaging of colon and rectal cancer.",
+     "abstract": "Colon and rectal cancer imaging has traditionally been performed to assess for distant disease (typically lung and liver metastases) and to assess the resectability of the primary tumor. With technological and scientific advances in imaging and the evolution of treatment options, the role of imaging has expanded. Radiologists are now expected to provide a precise description of primary tumor invasion extent, including adjacent organ invasion, involvement of the surgical resection plane, extramural vascular invasion, lymphadenopathy, and response to neoadjuvant treatment, and to monitor for recurrence after clinical complete response.",
+     "pmid": "37330400",
+     "doi": "10.1016/j.currproblcancer.2023.100970",
+     "document_id": null,
+     "page": null,
+     "publication_year": 2023,
+     "publication_type": [
+      "Journal Article"
+     ],
+     "source_url": "https://pubmed.ncbi.nlm.nih.gov/37330400/",
+     "query": "(Neoplasms[MeSH Terms] OR cancer[tiab] OR neoplasm[tiab] OR tumor[tiab])",
+     "relevance_score": null,
+     "study_type": null,
+     "quality_score": null,
+     "publisher": null,
+     "retrieved_at": null,
+     "snapshot_sha256": null,
+     "journal": "Curr Probl Cancer",
+     "pub_date": "2023-06-08"
+    },
+    {
+     "evidence_id": "ev_39665969",
+     "source": "pubmed",
+     "title": "GLP-1R agonist promotes proliferation of neuroendocrine neoplasm cells expressing GLP-1 receptors.",
+     "abstract": "OBJECTIVES: Semaglutide is a glucagon-like peptide 1 (GLP-1) analog that binds to GLP-1 receptors (GLP-1R) on beta-cells and neuronal cells and is used for treating type 2 diabetes and obesity. Insulin-secreting pancreatic neuroendocrine neoplasms have been reported to express high levels of GLP-1R protein, raising the possibility that GLP-1 receptor agonists could promote tumor growth. Our goal was to quantify GLP-1R expression levels in 6 neuroendocrine neoplasm cellular models and determine their proliferative response to semaglutide treatment.\nMETHODS: Gene expression of GLP-1R in neuroendocrine neoplasm cells (BON, GOT1, NT-3, NEC913, NEC1452, and NEC1583) was measured by quantitative polymerase chain reaction. Protein expression was determined by immunofluorescent staining and Western blotting. Neuroendocrine neoplasm cells were incubated with semaglutide, and cell growth was measured using a cell viability assay. Mice harboring GOT1 xenografts were treated with semaglutide, and tumor volumes were measured.\nRESULTS: BON, NEC1452, and NEC1583 cells expressed significantly lower levels of GLP-1R transcript and protein than GOT1, NT-3, and NEC913 cells. GOT1 and NT-3 showed the highest response to semaglutide treatment, with a 19% and 22% increase in growth. Semaglutide promotes tumor growth in mice with GOT1 xenografts by 72%.\nCONCLUSION: The impact of the GLP-1 receptor agonist semaglutide on neuroendocrine cancer growth is understudied. Our data revealed that 50% of neuroendocrine neoplasm cell lines tested expressed GLP-1R, and semaglutide treatment promoted their growth. These results indicate a potential risk in the use of semaglutide in patients with neuroendocrine neoplasms expressing GLP-1R. Investigations into a larger set of neuroendocrine neoplasms would be important because they are highly heterogeneous.",
+     "pmid": "39665969",
+     "doi": "10.1016/j.surg.2024.09.052",
+     "document_id": null,
+     "page": null,
+     "publication_year": 2025,
+     "publication_type": [
+      "Journal Article",
+      "Research Support, Non-U.S. Gov't"
+     ],
+     "source_url": "https://pubmed.ncbi.nlm.nih.gov/39665969/",
+     "query": "(Neoplasms[MeSH Terms] OR cancer[tiab] OR neoplasm[tiab] OR tumor[tiab])",
+     "relevance_score": null,
+     "study_type": null,
+     "quality_score": null,
+     "publisher": null,
+     "retrieved_at": null,
+     "snapshot_sha256": null,
+     "journal": "Surgery",
+     "pub_date": "2025-03"
+    },
+    {
+     "evidence_id": "ev_14176027",
+     "source": "pubmed",
+     "title": "GERMINAL TESTICULAR TUMORS.",
+     "abstract": "",
+     "pmid": "14176027",
+     "doi": null,
+     "document_id": null,
+     "page": null,
+     "publication_year": 1964,
+     "publication_type": [
+      "Journal Article"
+     ],
+     "source_url": "https://pubmed.ncbi.nlm.nih.gov/14176027/",
+     "query": "(Neoplasms[MeSH Terms] OR cancer[tiab] OR neoplasm[tiab] OR tumor[tiab])",
+     "relevance_score": null,
+     "study_type": null,
+     "quality_score": null,
+     "publisher": null,
+     "retrieved_at": null,
+     "snapshot_sha256": null,
+     "journal": "Am J Roentgenol Radium Ther Nucl Med",
+     "pub_date": "1964-07"
+    },
+    {
+     "evidence_id": "ev_37883072",
+     "source": "pubmed",
+     "title": "Tumor Mutational Burden Testing in Solid Tumors.",
+     "abstract": "",
+     "pmid": "37883072",
+     "doi": "10.1001/jamaoncol.2023.4293",
+     "document_id": null,
+     "page": null,
+     "publication_year": 2023,
+     "publication_type": [
+      "Journal Article",
+      "Research Support, Non-U.S. Gov't"
+     ],
+     "source_url": "https://pubmed.ncbi.nlm.nih.gov/37883072/",
+     "query": "(Neoplasms[MeSH Terms] OR cancer[tiab] OR neoplasm[tiab] OR tumor[tiab])",
+     "relevance_score": null,
+     "study_type": null,
+     "quality_score": null,
+     "publisher": null,
+     "retrieved_at": null,
+     "snapshot_sha256": null,
+     "journal": "JAMA Oncol",
+     "pub_date": "2023-12-01"
+    },
+    {
+     "evidence_id": "ev_40922085",
+     "source": "pubmed",
+     "title": "Akkermansia muciniphila ameliorates chronic stress-induced colorectal tumor growth by releasing outer membrane vesicles.",
+     "abstract": "Genetic predisposition and environmental factors, including psychological stress, play prominent roles in driving the development and progression of colorectal neoplasms. However, the mechanisms through which chronic stress drives the progression of colorectal neoplasm remain unclear. The gut microbiota is closely linked to chronic psychological stress (chronic stress) and colorectal neoplasms. Here, we found that chronic stress significantly promoted tumor growth in patients with colorectal cancer and mouse models of colitis-associated colorectal cancer, while concurrently reducing the abundance of Akkermansia muciniphila in fecal and tumor samples. Restoring the A. muciniphila abundance mitigated the tumor-promoting effects of chronic stress. Furthermore, we identified A. muciniphila outer membrane vesicles as key mediators of the protective effect of this microbe. In conclusion, A. muciniphila alleviates chronic stress-induced colorectal neoplasm growth by releasing outer membrane vesicles. These findings highlight a connection among chronic stress, the gut microbiota, and colorectal neoplasms, providing a theoretical foundation for therapeutic strategies aimed at managing tumor progression in patients with colorectal cancer experiencing chronic stress.",
+     "pmid": "40922085",
+     "doi": "10.1080/19490976.2025.2555618",
+     "document_id": null,
+     "page": null,
+     "publication_year": 2025,
+     "publication_type": [
+      "Journal Article",
+      "Research Support, Non-U.S. Gov't"
+     ],
+     "source_url": "https://pubmed.ncbi.nlm.nih.gov/40922085/",
+     "query": "(Neoplasms[MeSH Terms] OR cancer[tiab] OR neoplasm[tiab] OR tumor[tiab])",
+     "relevance_score": null,
+     "study_type": null,
+     "quality_score": null,
+     "publisher": null,
+     "retrieved_at": null,
+     "snapshot_sha256": null,
+     "journal": "Gut Microbes",
+     "pub_date": "2025-09-08"
+    },
+    {
+     "evidence_id": "ev_3123081",
+     "source": "pubmed",
+     "title": "Cancer cachexia.",
+     "abstract": "Cancer cachexia is a complex syndrome that includes host tissue wasting, anorexia, asthenia, and abnormal host intermediary metabolism. It is present in approximately 50% of cancer patients during treatment and nearly 100% of treated cancer patients at death. Cachexia has a detrimental impact on cancer therapy. The central problem of cancer cachexia is that energy balance is not maintained, and the host has a relative hypophagia which results in host tissue wasting. The tumor by its nature and obligate growth can continue to consume glucose, amino acids, and lipids at the expense of the host. This produces abnormal host intermediary metabolism including elevated glucose production and recycling, decreased muscle protein synthesis, and increased muscle and fat breakdown. The exact mechanisms of cancer cachexia have been only partially elucidated. The identification of signal molecules like cachectin which mediate these changes may be on the horizon. Nutritional support can reverse some of the derangements seen with cachexia, and there is evidence that functional lean body mass or body cell mass can be restored in some (but not all) patients. However, nutritional support has not yet improved response to chemotherapy or radiation therapy, nor has it improved host tolerance of chemotherapy. It has improved operative mortality and morbidity in cachectic cancer patients undergoing major surgical procedures. Optimum host nutritional support appears to be dependent on high insulin concentrations in both humans and rats. Insulin and exercise may be methods to preserve host lean tissue and feed the host rather than the tumor. Future studies depend on better definition of tumor-bearing host metabolism, altering the relationship between neoplasm and host to preferentially feed the host, and making the neoplasm more susceptible to effective treatment.",
+     "pmid": "3123081",
+     "doi": "10.1016/s1040-8428(87)80003-3",
+     "document_id": null,
+     "page": null,
+     "publication_year": 1987,
+     "publication_type": [
+      "Journal Article",
+      "Review"
+     ],
+     "source_url": "https://pubmed.ncbi.nlm.nih.gov/3123081/",
+     "query": "(Neoplasms[MeSH Terms] OR cancer[tiab] OR neoplasm[tiab] OR tumor[tiab])",
+     "relevance_score": null,
+     "study_type": null,
+     "quality_score": null,
+     "publisher": null,
+     "retrieved_at": null,
+     "snapshot_sha256": null,
+     "journal": "Crit Rev Oncol Hematol",
+     "pub_date": "1987"
+    },
+    {
+     "evidence_id": "ev_9337527",
+     "source": "pubmed",
+     "title": "Angiogenesis in cancer.",
+     "abstract": "The concept of angiogenesis and consecutive stages of the neovascularization processes under physiological and pathological conditions have been described. Angiogenesis is regulated by the different mechanisms which are in dynamic balance. The regulating components of these processes are the stimulating and inhibiting factors, the mediators of these reactions under influence of the host cell-tumor cell interaction. The role of angiogenesis in cancer development is connected with obtaining the angiogenic phenotype by tumor when the transformation from prevascular to vascular phase of neoplasm goes on. The further tumor growth and metastasis processes depend on neovascularization. Actual research trends in the field of angiogenesis have been presented in this paper. We need to know such markers of angiogenesis would be the most useful for doing research work and monitoring neoplasm diseases in clinics. Antiangiogenic management seems to be a new promising therapeutic concept in oncology.",
+     "pmid": "9337527",
+     "doi": null,
+     "document_id": null,
+     "page": null,
+     "publication_year": 1997,
+     "publication_type": [
+      "Journal Article",
+      "Research Support, Non-U.S. Gov't",
+      "Review"
+     ],
+     "source_url": "https://pubmed.ncbi.nlm.nih.gov/9337527/",
+     "query": "(Neoplasms[MeSH Terms] OR cancer[tiab] OR neoplasm[tiab] OR tumor[tiab])",
+     "relevance_score": null,
+     "study_type": null,
+     "quality_score": null,
+     "publisher": null,
+     "retrieved_at": null,
+     "snapshot_sha256": null,
+     "journal": "Rocz Akad Med Bialymst",
+     "pub_date": "1997"
+    },
+    {
+     "evidence_id": "ev_29632979",
+     "source": "pubmed",
+     "title": "[Local treatment of penile cancer].",
+     "abstract": "In recent decades, the local treatment of penile cancer has focused primary on the removal of the primary tumor. Due to the significant psycho-oncological effects of treating the primary tumor, the guidelines on penile cancer now contain a clear recommendation for preserving the target organ and prior to each surgical procedure histological examination should be performed to confirm the penile cancer. For more advanced tumors, reconstructive plastic surgery should also be considered. The treatment of the primary tumor should be based on the stage and the local extent and size of the tumor. The aim of this article is to highlight current standards in the local treatment of penile cancer.",
+     "pmid": "29632979",
+     "doi": "10.1007/s00120-018-0609-3",
+     "document_id": null,
+     "page": null,
+     "publication_year": 2018,
+     "publication_type": [
+      "Journal Article",
+      "Review"
+     ],
+     "source_url": "https://pubmed.ncbi.nlm.nih.gov/29632979/",
+     "query": "(Neoplasms[MeSH Terms] OR cancer[tiab] OR neoplasm[tiab] OR tumor[tiab])",
+     "relevance_score": null,
+     "study_type": null,
+     "quality_score": null,
+     "publisher": null,
+     "retrieved_at": null,
+     "snapshot_sha256": null,
+     "journal": "Urologe A",
+     "pub_date": "2018-04"
+    },
+    {
+     "evidence_id": "ev_12057158",
+     "source": "pubmed",
+     "title": "Papillary thyroid cancer.",
+     "abstract": "Papillary thyroid cancer is the most common neoplasm of the thyroid gland. Surgical resection is the cornerstone of therapy. There is controversy regarding the extent of resection, ranging from thyroid lobectomy plus isthmusectomy to total thyroidectomy, but in experienced hands total thyroidectomy has many significant advantages over a lesser operation. Nonoperative therapy has no role as primary therapy for papillary thyroid cancer, but can be used in conjunction with surgery to improve outcome. Radioiodine in patients who have received total thyroidectomy can be used to identify residual occult tumor, recurrence, and metastasis, and can also be used to ablate the neoplasm, resulting in a substantial cure rate. Thyroid hormone is needed as replacement after total thyroidectomy, but can also be given as thyroid-stimulating hormone suppression, which may have an adjunctive benefit after resection.",
+     "pmid": "12057158",
+     "doi": "10.1007/s11864-000-0048-3",
+     "document_id": null,
+     "page": null,
+     "publication_year": 2000,
+     "publication_type": [
+      "Journal Article",
+      "Review"
+     ],
+     "source_url": "https://pubmed.ncbi.nlm.nih.gov/12057158/",
+     "query": "(Neoplasms[MeSH Terms] OR cancer[tiab] OR neoplasm[tiab] OR tumor[tiab])",
+     "relevance_score": null,
+     "study_type": null,
+     "quality_score": null,
+     "publisher": null,
+     "retrieved_at": null,
+     "snapshot_sha256": null,
+     "journal": "Curr Treat Options Oncol",
+     "pub_date": "2000-10"
+    },
+    {
+     "evidence_id": "ev_30098710",
+     "source": "pubmed",
+     "title": "The New World Health Organization Classification for Pancreatic Neuroendocrine Neoplasia.",
+     "abstract": "Based on the 2010 version, the 2017 World Health Organization (WHO 2017) classification is for pancreatic neuroendocrine neoplasms (PanNEN). The WHO 2017 classification introduces the novel well-differentiated neuroendocrine tumor of high grade (NET G3). A sharp distinction between NET and poorly differentiated neuroendocrine carcinoma (NEC) is emphasized to highlight substantial biological differences. Further changes comprise the definition of mixed neuroendocrine non-neuroendocrine neoplasm (MiNEN), to accommodate all grades of both neoplasm components, and the abolition of preneoplastic lesions given their rarity in the pancreas. The 2017 American Joint Cancer Committee classification (AJCC 2017) adopts such a classification for all digestive sites.",
+     "pmid": "30098710",
+     "doi": "10.1016/j.ecl.2018.04.008",
+     "document_id": null,
+     "page": null,
+     "publication_year": 2018,
+     "publication_type": [
+      "Journal Article",
+      "Research Support, Non-U.S. Gov't",
+      "Review"
+     ],
+     "source_url": "https://pubmed.ncbi.nlm.nih.gov/30098710/",
+     "query": "(Neoplasms[MeSH Terms] OR cancer[tiab] OR neoplasm[tiab] OR tumor[tiab])",
+     "relevance_score": null,
+     "study_type": null,
+     "quality_score": null,
+     "publisher": null,
+     "retrieved_at": null,
+     "snapshot_sha256": null,
+     "journal": "Endocrinol Metab Clin North Am",
+     "pub_date": "2018-07-11"
+    },
+    {
+     "evidence_id": "ev_36870166",
+     "source": "pubmed",
+     "title": "A Neoplastic Lesion in the Pineal Region.",
+     "abstract": "",
+     "pmid": "36870166",
+     "doi": "10.1016/j.currproblcancer.2023.100954",
+     "document_id": null,
+     "page": null,
+     "publication_year": 2023,
+     "publication_type": [
+      "Case Reports",
+      "Journal Article"
+     ],
+     "source_url": "https://pubmed.ncbi.nlm.nih.gov/36870166/",
+     "query": "(Neoplasms[MeSH Terms] OR cancer[tiab] OR neoplasm[tiab] OR tumor[tiab])",
+     "relevance_score": null,
+     "study_type": null,
+     "quality_score": null,
+     "publisher": null,
+     "retrieved_at": null,
+     "snapshot_sha256": null,
+     "journal": "Curr Probl Cancer",
+     "pub_date": "2023-02-17"
+    },
+    {
+     "evidence_id": "ev_32276263",
+     "source": "pubmed",
+     "title": "Neuroendocrine neoplasm update: toward universal nomenclature.",
+     "abstract": "Neuroendocrine neoplasia is described in almost every tissue, either in the pure endocrine organs, the nerve structures or in the so-called diffuse neuroendocrine system. The current nomenclature contains time-honored, widely accepted definitions; however, it is different according to anatomical sites. Diverse definitions may generate confusion and non-standard patient management. The International Agency for Research on Cancer - World Health Organization (IARC-WHO) proposed a framework for universal classification of neuroendocrine neoplasia. Evidence indicates that neuroendocrine cancer is composed by cells with a distinctive phenotype characterized by the expression of general and specific neuroendocrine markers. The neuroendocrine phenotype is indicated as descriptor of a unique cancer category, now recommended for all organs as neuroendocrine neoplasm. Evidence indicates that neuroendocrine neoplasia may be well or poorly differentiated, with diverse incidence and prevalence in different organs. It is proposed that the well-differentiated neoplasm is universally defined as neuroendocrine tumor (NET) and the poorly differentiated as neoplasm neuroendocrine carcinoma (NEC). Evidence indicates that a cancer grading tool based on a proliferation measure by mitotic count, Ki67 % and/or necrosis assessment is useful to predict NET patient behavior. It is proposed to utilize this tool for grading NET universally, with site-specific cut-offs to be defined. It is also acknowledged that significant biological site-specific differences exist. It is recommended that current pathology reports contain this classification together with the current traditional classifiers. This IARC-WHO common classification framework for neuroendocrine neoplasm aims at uniformizing nomenclature toward different organs and at fostering the definition of a similar site-specific gene signature.",
+     "pmid": "32276263",
+     "doi": "10.1530/erc-20-0036",
+     "document_id": null,
+     "page": null,
+     "publication_year": 2020,
+     "publication_type": [
+      "Journal Article",
+      "Research Support, Non-U.S. Gov't",
+      "Review"
+     ],
+     "source_url": "https://pubmed.ncbi.nlm.nih.gov/32276263/",
+     "query": "(Neoplasms[MeSH Terms] OR cancer[tiab] OR neoplasm[tiab] OR tumor[tiab])",
+     "relevance_score": null,
+     "study_type": null,
+     "quality_score": null,
+     "publisher": null,
+     "retrieved_at": null,
+     "snapshot_sha256": null,
+     "journal": "Endocr Relat Cancer",
+     "pub_date": "2020-06"
+    },
+    {
+     "evidence_id": "ev_27926359",
+     "source": "pubmed",
+     "title": "Pancreatic Ductal Adenocarcinoma and Its Variants.",
+     "abstract": "Pancreatic cancer represents the seventh leading cause of cancer death in the world, responsible for more than 300,000 deaths per year. The most common tumor type among pancreatic cancers is pancreatic ductal adenocarcinoma, an infiltrating neoplasm with glandular differentiation that is derived from pancreatic ductal tree. Here we present and discuss the most important macroscopic, microscopic, and immunohistochemical characteristics of this tumor, highlighting its key diagnostic features. Furthermore, we present the classic features of the most common variants of pancreatic ductal adenocarcinoma. Last, we summarize the prognostic landscape of this highly malignant tumor and its variants.",
+     "pmid": "27926359",
+     "doi": "10.1016/j.path.2016.05.003",
+     "document_id": null,
+     "page": null,
+     "publication_year": 2016,
+     "publication_type": [
+      "Journal Article",
+      "Review"
+     ],
+     "source_url": "https://pubmed.ncbi.nlm.nih.gov/27926359/",
+     "query": "(Neoplasms[MeSH Terms] OR cancer[tiab] OR neoplasm[tiab] OR tumor[tiab])",
+     "relevance_score": null,
+     "study_type": null,
+     "quality_score": null,
+     "publisher": null,
+     "retrieved_at": null,
+     "snapshot_sha256": null,
+     "journal": "Surg Pathol Clin",
+     "pub_date": "2016-10-12"
+    },
+    {
+     "evidence_id": "ev_38271945",
+     "source": "pubmed",
+     "title": "[Bazex syndrome: a rare paraneoplastic disease].",
+     "abstract": "Bazex syndrome is a paraneoplastic disorder most commonly linked to squamous cell carcinomas of the upper aerodigestive tract, followed by lung cancer and other malignancies. It manifests through three stages of skin involvement that mirror the tumor's progression. Remarkably, skin lesions precede tumor symptoms or diagnosis in two-thirds of cases, underscoring the crucial role of suspecting this condition as it can promptly reveal an underlying neoplasm. Treatment primarily focuses on addressing the root neoplasm, with recurrent skin lesions potentially indicating tumor relapse. In this context, we present a clinical case involving a male patient whose manifestation of this syndrome facilitated the timely diagnosis of lung adenocarcinoma. This case underscores the significance of understanding this uncommon syndrome and its link to cancer, enabling early and accurate oncological diagnosis.",
+     "pmid": "38271945",
+     "doi": null,
+     "document_id": null,
+     "page": null,
+     "publication_year": 2024,
+     "publication_type": [
+      "Case Reports",
+      "English Abstract",
+      "Journal Article"
+     ],
+     "source_url": "https://pubmed.ncbi.nlm.nih.gov/38271945/",
+     "query": "(Neoplasms[MeSH Terms] OR cancer[tiab] OR neoplasm[tiab] OR tumor[tiab])",
+     "relevance_score": null,
+     "study_type": null,
+     "quality_score": null,
+     "publisher": null,
+     "retrieved_at": null,
+     "snapshot_sha256": null,
+     "journal": "Medicina (B Aires)",
+     "pub_date": "2024"
+    }
+   ]
+  },
+  "retrieval_attempts": {
+   "c1": 1
+  },
+  "reranked_evidence": {
+   "c1": [
+    {
+     "evidence_id": "ev_23971004",
+     "source": "pubmed",
+     "title": "Venus Flytrap (Dionaea muscipula Solander ex Ellis) Contains Powerful Compounds that Prevent and Cure Cancer.",
+     "abstract": "Chemoprevention uses natural or synthetic molecules without toxic effects to prevent and/or block emergence and development of diseases including cancer. Many of these natural molecules modulate mitogenic signals involved in cell survival, apoptosis, cell cycle regulation, angiogenesis, or on processes involved in the development of metastases occur naturally, especially in fruits and vegetables bur also in non-comestible plants. Carnivorous plants including the Venus flytrap (Dionaea muscipula Solander ex Ellis) are much less investigated, but appear to contain a wealth of potent bioactive secondary metabolites. Aim of this review is to give insight into molecular mechanisms triggered by compounds isolated from these interesting plants with either therapeutic or chemopreventive potential.",
+     "pmid": "23971004",
+     "doi": "10.3389/fonc.2013.00202",
+     "document_id": null,
+     "page": null,
+     "publication_year": 2013,
+     "publication_type": [
+      "Journal Article"
+     ],
+     "source_url": "https://pubmed.ncbi.nlm.nih.gov/23971004/",
+     "query": "find_study:nothing_on_topic",
+     "relevance_score": null,
+     "study_type": null,
+     "quality_score": null,
+     "publisher": null,
+     "retrieved_at": null,
+     "snapshot_sha256": null,
+     "journal": "Front Oncol",
+     "pub_date": "2013-08-20"
+    },
+    {
+     "evidence_id": "doi_0cce3f4688d7e211",
+     "source": "journal_doi",
+     "title": "Antitumor Activity of Dionaea Muscipula E. Preparation Carnivora\u00ae New in Vitro and in Vivo, on Animal and Human Tumors, Sensitive and Resistant to Antitumor Drugs",
+     "abstract": "",
+     "pmid": null,
+     "doi": "10.1080/13102818.1998.10818990",
+     "document_id": null,
+     "page": null,
+     "publication_year": 1998,
+     "publication_type": [],
+     "source_url": "https://doi.org/10.1080/13102818.1998.10818990",
+     "query": "find_study:nothing_on_topic",
+     "relevance_score": null,
+     "study_type": null,
+     "quality_score": null,
+     "publisher": "Biotechnology & Biotechnological Equipment",
+     "retrieved_at": "2026-11-30T17:22:15Z",
+     "snapshot_sha256": "aa7f78fb3048b35095751d1ec686f941c72af8919ba18babf928426f96aaad3a",
+     "journal": null,
+     "pub_date": null
+    }
+   ]
+  },
+  "search_trail": {
+   "c1": [
+    {
+     "round": 1,
+     "pubmed_query": "(Neoplasms[MeSH Terms] OR cancer[tiab] OR neoplasm[tiab] OR tumor[tiab])",
+     "pubmed_hits": 20,
+     "pubmed_records": 20,
+     "from_cache": false,
+     "pubmed_error": null,
+     "references": [],
+     "reference_passages": null,
+     "reference_error": null,
+     "new_records": 20,
+     "query_kind": "outcome_only",
+     "ladder_exhausted": false,
+     "plan": {
+      "language": "en",
+      "translated": false,
+      "search_text": null,
+      "translation_error": null,
+      "context_concept": null,
+      "citation": null,
+      "assistant_used": false,
+      "assistant_error": null,
+      "no_query_reason": null,
+      "rungs": [
+       {
+        "kind": "outcome_only",
+        "query": "(Neoplasms[MeSH Terms] OR cancer[tiab] OR neoplasm[tiab] OR tumor[tiab])"
+       }
+      ]
+     }
+    }
+   ]
+  },
+  "found_study_evidence": {
+   "c1": [
+    {
+     "evidence_id": "ev_23971004",
+     "source": "pubmed",
+     "title": "Venus Flytrap (Dionaea muscipula Solander ex Ellis) Contains Powerful Compounds that Prevent and Cure Cancer.",
+     "abstract": "Chemoprevention uses natural or synthetic molecules without toxic effects to prevent and/or block emergence and development of diseases including cancer. Many of these natural molecules modulate mitogenic signals involved in cell survival, apoptosis, cell cycle regulation, angiogenesis, or on processes involved in the development of metastases occur naturally, especially in fruits and vegetables bur also in non-comestible plants. Carnivorous plants including the Venus flytrap (Dionaea muscipula Solander ex Ellis) are much less investigated, but appear to contain a wealth of potent bioactive secondary metabolites. Aim of this review is to give insight into molecular mechanisms triggered by compounds isolated from these interesting plants with either therapeutic or chemopreventive potential.",
+     "pmid": "23971004",
+     "doi": "10.3389/fonc.2013.00202",
+     "document_id": null,
+     "page": null,
+     "publication_year": 2013,
+     "publication_type": [
+      "Journal Article"
+     ],
+     "source_url": "https://pubmed.ncbi.nlm.nih.gov/23971004/",
+     "query": "find_study:nothing_on_topic",
+     "relevance_score": null,
+     "study_type": null,
+     "quality_score": null,
+     "publisher": null,
+     "retrieved_at": null,
+     "snapshot_sha256": null,
+     "journal": "Front Oncol",
+     "pub_date": "2013-08-20"
+    },
+    {
+     "evidence_id": "doi_0cce3f4688d7e211",
+     "source": "journal_doi",
+     "title": "Antitumor Activity of Dionaea Muscipula E. Preparation Carnivora\u00ae New in Vitro and in Vivo, on Animal and Human Tumors, Sensitive and Resistant to Antitumor Drugs",
+     "abstract": "",
+     "pmid": null,
+     "doi": "10.1080/13102818.1998.10818990",
+     "document_id": null,
+     "page": null,
+     "publication_year": 1998,
+     "publication_type": [],
+     "source_url": "https://doi.org/10.1080/13102818.1998.10818990",
+     "query": "find_study:nothing_on_topic",
+     "relevance_score": null,
+     "study_type": null,
+     "quality_score": null,
+     "publisher": "Biotechnology & Biotechnological Equipment",
+     "retrieved_at": "2026-11-30T17:22:15Z",
+     "snapshot_sha256": "aa7f78fb3048b35095751d1ec686f941c72af8919ba18babf928426f96aaad3a",
+     "journal": null,
+     "pub_date": null
+    }
+   ]
+  },
+  "find_study_trail": {
+   "c1": {
+    "reason": "nothing_on_topic",
+    "round": 1,
+    "web_queries": [
+     "Venus flytrap extract cancer cells study",
+     "Dionaea muscipula anticancer study journal"
+    ],
+    "web_searches": 2,
+    "candidates": [
+     {
+      "pmid": "23971004",
+      "doi": "10.3389/fonc.2013.00202",
+      "outcome": "verified_pubmed",
+      "reason": "",
+      "evidence_id": "ev_23971004",
+      "via": "esearch_doi"
+     },
+     {
+      "pmid": null,
+      "doi": "10.1080/13102818.1998.10818990",
+      "outcome": "verified_journal_doi",
+      "reason": "",
+      "evidence_id": "doi_0cce3f4688d7e211",
+      "via": "crossref"
+     }
+    ],
+    "verified": 2,
+    "model": "claude-haiku-5-5",
+    "cost_usd": 0.022839,
+    "latency_ms": 5206,
+    "error": null
+   }
+  },
+  "verification_results": {
+   "c1": {
+    "claim_id": "c1",
+    "verdict": "INSUFFICIENT_EVIDENCE",
+    "supporting_evidence_ids": [],
+    "contradicting_evidence_ids": [],
+    "explanation": "Not determined: the search kept no record about this claim's intervention, so it is unknown whether any study tests the claim.",
+    "limitations": [
+     "The evidence is lab, animal and mechanism work, not trials in humans",
+     "The 1998 study tested a commercial extract (Carnivora), not blended fresh plants eaten daily",
+     "Despite its title, the 2013 review only describes possible effects and does not show a cure",
+     "No human data on the dose, the eating method or cancer outcomes",
+     "search_found_nothing_on_topic"
+    ],
+    "raw_confidence": 0.8,
+    "model": "claude-opus-5-5",
+    "prompt_version": "verify_v3"
+   }
+  },
+  "verification_revisions": {
+   "c1": 1
+  },
+  "critic_results": {
+   "c1": {
+    "claim_id": "c1",
+    "decision": "REVISE_VERIFICATION",
+    "issues": [
+     "ev_23971004: The paper discusses the potential of Venus flytrap compounds but does not provide direct evidence of curing cancer in humans.",
+     "doi_0cce3f4688d7e211: The paper title suggests in vitro and in vivo studies, but without the abstract, it's unclear if it supports the claim.",
+     "revision budget exhausted (1 of 1): the claim abstains and goes to review"
+    ],
+    "suggested_queries": [],
+    "requires_review": false,
+    "reviewed_attempt": 1,
+    "reviewed_revision": 1,
+    "checks": [
+     "model"
+    ],
+    "model": "gpt-4o-2024-08-06",
+    "prompt_version": "critic_v1"
+   }
+  },
+  "final_result": {
+   "video_id": "v29",
+   "classification": "CANNOT_RECOGNIZE",
+   "claim_ids": [],
+   "evidence_ids": [],
+   "explanation": "The label is CANNOT RECOGNIZE because no claim in the video could be judged. The only claim is the first claim, that blending three to four Venus fly traps and eating them every day kills cancer. The speaker only quotes this claim and does not clearly endorse or refute it. The evidence step found insufficient evidence, meaning no study was found that tests it, which is not the same as showing it false. No claim decided the label. Needs review: no claim in this video could be checked against the evidence.",
+   "limitations": [],
+   "confidence": null,
+   "decision_rule": "nothing_judged",
+   "review_flags": [
+    "nothing_judged"
+   ],
+   "model": "claude-sonnet-5-5",
+   "prompt_version": "explain_v2",
+   "misinfo_basis": null
+  },
+  "validation_errors": [],
+  "validation_attempts": 1,
+  "requires_human_review": true,
+  "review_reasons": [
+   "budget_exhausted:c1",
+   "judge:nothing_judged"
+  ],
+  "review_status": "REVIEW_REQUIRED",
+  "persisted_result_ref": "artifacts/t86-v29/result.json",
+  "errors": []
+ }
+}

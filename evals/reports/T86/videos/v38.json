@@ -1,0 +1,65 @@
+{
+ "video_id": "v38",
+ "order_index": 13,
+ "status": "out_of_scope_no_audio",
+ "error": null,
+ "pipeline": "graph",
+ "fallback_reason": null,
+ "label": "CANNOT_RECOGNIZE",
+ "requires_human_review": false,
+ "decision_rule": "out_of_scope:no_audio",
+ "misinfo_basis": null,
+ "cost_usd": 0.0,
+ "latency_ms": 29,
+ "template_fallback": false,
+ "node_errors": {
+  "template_rejected": [],
+  "template_model_failed": [],
+  "routine": [],
+  "other": []
+ },
+ "model_call_errors": 0,
+ "pipeline_version": "graph_v1+unknown+p70b785e4",
+ "langgraph_build_sha": "b395ffba46cd6403eb0989f67037b990ce8149c7",
+ "segment_counts_omitted": {
+  "transcript_segments": 1,
+  "ocr_segments": 0,
+  "fused_segments": 1
+ },
+ "model_calls": [],
+ "state": {
+  "state_schema_version": "1.0.0",
+  "job_id": "t86-v38",
+  "video_id": "v38",
+  "pipeline_version": "graph_v1+unknown+p70b785e4",
+  "media_uri": "fusion://t86-v38",
+  "video_duration_seconds": 59.05,
+  "artifacts": [
+   {
+    "kind": "video",
+    "uri": "fusion://t86-v38",
+    "sha256": null
+   }
+  ],
+  "final_result": {
+   "video_id": "v38",
+   "classification": "CANNOT_RECOGNIZE",
+   "claim_ids": [],
+   "evidence_ids": [],
+   "explanation": "This video has no speech, so it is outside what the monitor analyses.",
+   "limitations": [],
+   "confidence": null,
+   "decision_rule": "out_of_scope:no_audio",
+   "review_flags": [],
+   "model": null,
+   "prompt_version": null,
+   "misinfo_basis": null
+  },
+  "validation_errors": [],
+  "validation_attempts": 1,
+  "requires_human_review": false,
+  "review_reasons": [],
+  "persisted_result_ref": "artifacts/t86-v38/result.json",
+  "errors": []
+ }
+}
